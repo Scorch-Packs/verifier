@@ -1,0 +1,11 @@
+HTTP/1.1 200 OK
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+cache-control: public, max-age=31536000, immutable
+content-disposition: inline; filename="scorch-leaf-set-2.json"
+content-type: application/json; charset=utf-8
+etag: "9b25a7d29fd2ad4f0aaf881d94ccd9dd204a069b1c4dcf08df364e2e1197b16f"
+Date: Fri, 21 Aug 2026 21:51:19 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+

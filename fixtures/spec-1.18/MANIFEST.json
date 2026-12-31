@@ -1,0 +1,1545 @@
+{
+ "spec": "1.18",
+ "section": "§13.23",
+ "provenance": "Built from the 1.18 design (§3.2, §4, §5.1, §6.3, §7, §8, §9.1) with SHA-256 and big-endian packing, by a script that imports neither this repository's verifier nor the publisher's code. Not from SPEC 1.18's prose alone: the script was written before the 1.18 text of §3.2, §6.2m and §6.3 existed, so the prose is held to these files, segment by segment (hashVectors), and not these files derived from it. Its positive control reproduced §13.9's zero-leaf entry, §13.10's card_issuance with its commitment, leaf and the three wrong values of its mistakes table, §13.11's leaf set byte for byte, and §13.22's episode B, before any value here was written. No publisher witness: the publisher wrote no entry at format 5 when these were written.",
+ "universe": [
+  {
+   "editionId": "399ce242-4d3e-817c-8461-327f3f706db6",
+   "artworkContentHash": "sha256:abababababababababababababababababababababababababababababababab",
+   "metadataContentHash": "sha256:cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+   "serials": [
+    0,
+    63
+   ]
+  },
+  {
+   "editionId": "6b1d3c5e-7f90-4a2b-8c4d-5e6f708192a3",
+   "artworkContentHash": "sha256:e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2",
+   "metadataContentHash": "sha256:f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2",
+   "serials": [
+    0,
+    63
+   ]
+  },
+  {
+   "editionId": "a4c6e809-1b2d-4f30-9152-63748596a7b8",
+   "artworkContentHash": "sha256:e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3",
+   "metadataContentHash": "sha256:f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3",
+   "serials": [
+    0,
+    63
+   ]
+  }
+ ],
+ "holders": {
+  "W": {
+   "verificationId": "0198f0c1-2a3b-7c4d-8e5f-6a7b8c9d0e1f",
+   "note": "§13.10's holder; chain A"
+  },
+  "Q": {
+   "verificationId": "0199b0c1-d2e3-7f40-8a51-6b7c8d9e0fa1",
+   "seqs": [
+    3,
+    4
+   ],
+   "issuedAt": 1793404800100,
+   "note": "pack Q never certifies: its nonces are in no file of this repository"
+  },
+  "P": {
+   "verificationId": "0199c0d1-e2f3-7a40-9b51-7c8d9e0fa1b2",
+   "seqs": [
+    5
+   ],
+   "issuedAt": 1793491200200,
+   "note": "pack P certifies after N02: its leaf set and proof are N10's and N09's"
+  },
+  "R": {
+   "verificationId": "0199d0e1-f203-7b40-8c51-8d9e0fa1b2c3",
+   "seqs": [
+    6
+   ],
+   "issuedAt": 1793577600300,
+   "note": "pack R is still pending in N09: its nonce is in no file of this repository"
+  },
+  "format4": {
+   "verificationId": "0198f0c1-2a3b-7c4d-8e5f-6a7b8c9d0e1f",
+   "seqs": [
+    2
+   ],
+   "note": "§13.10's card at entry format 4: the attack's positive control"
+  }
+ },
+ "attackTiming": {
+  "windowMs": 10,
+  "note": "A candidate issuedAt runs from windowMs before an entry's publishedAt to that instant. Every issuance here falls inside it; widening it changes the search's cost and not its result, which for a format-5 entry rests on the nonce."
+ },
+ "chains": {
+  "A": [
+   {
+    "seq": 1,
+    "formatVersion": 3,
+    "entryType": "daily_root",
+    "entryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+    "merkleRoot": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "salt": "101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f",
+    "publishedAt": 1791936000000
+   },
+   {
+    "seq": 2,
+    "formatVersion": 5,
+    "entryType": "card_issuance",
+    "entryHash": "530a14f40239b81dcb401e71b66909e8faab2a3fa23d3ced43522445ce014868",
+    "merkleRoot": "5a20e070507128e50aad3b9bbc5b106b0b2c827c272097baefea4af1b7b4115a",
+    "salt": "303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f",
+    "publishedAt": 1792022400123
+   }
+  ],
+  "L": [
+   {
+    "seq": 1,
+    "formatVersion": 3,
+    "entryType": "daily_root",
+    "entryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+    "merkleRoot": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "salt": "101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f",
+    "publishedAt": 1791936000000
+   },
+   {
+    "seq": 2,
+    "formatVersion": 4,
+    "entryType": "card_issuance",
+    "entryHash": "2914e3679fc2800217a3d79a5fd905f81c50e64258c702dec38ecb0f6f6b4803",
+    "merkleRoot": "5ba0a160417777f4fc608d4c0ab1f955109d661c436b84da2612d52ab039b646",
+    "salt": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebf",
+    "publishedAt": 1792022400123
+   },
+   {
+    "seq": 3,
+    "formatVersion": 5,
+    "entryType": "card_issuance",
+    "entryHash": "1522f6f069cc67dd67fa7e1e7fc6ea10ea15ffd14a86552ca2e2d0ee828d3a66",
+    "merkleRoot": "70f1e73d14eac1138b211bb71f542d62ee3b5068acc545580726b22748a82e6a",
+    "salt": "505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f",
+    "publishedAt": 1793404800102
+   },
+   {
+    "seq": 4,
+    "formatVersion": 5,
+    "entryType": "card_issuance",
+    "entryHash": "d4347a7b276891fdd8fca1a5cd880e324fee33c7e052e42936beee67f1aa5a0d",
+    "merkleRoot": "e30c8783bd418862ae7c66a928a953022750fedf2ab6c1100a128a016dfcdf4d",
+    "salt": "707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f",
+    "publishedAt": 1793404800103
+   },
+   {
+    "seq": 5,
+    "formatVersion": 5,
+    "entryType": "card_issuance",
+    "entryHash": "0ca01c70cda3fe6497a8bb2e24f9aef2922e85b5c347c00963598e231b3cc7a2",
+    "merkleRoot": "f941e5ec826c23f0e9e8f0770a6c686382bf7cec5d72b520dd42c822e91dadb3",
+    "salt": "909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeaf",
+    "publishedAt": 1793491200201
+   },
+   {
+    "seq": 6,
+    "formatVersion": 5,
+    "entryType": "card_issuance",
+    "entryHash": "d3b6a846f0f1b7bf3768575efd3afb9212ec4e049d56c8b1a5df33b75b7b6cbe",
+    "merkleRoot": "7e41a4276cd366668deadcd33fff23361a34b7ec676f6de849f75a80438e8864",
+    "salt": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedf",
+    "publishedAt": 1793577600301
+   }
+  ]
+ },
+ "disclosedLeaves": {
+  "W": {
+   "artworkContentHash": "sha256:abababababababababababababababababababababababababababababababab",
+   "editionId": "399ce242-4d3e-817c-8461-327f3f706db6",
+   "holderCommitment": "a7cf340ba78e051d77327012d819369f53f7cf2f06a801f19d93be21d7758a65",
+   "issuedAt": 1792022400121,
+   "metadataContentHash": "sha256:cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+   "serialNo": 7,
+   "leafNonce": "66edb585c35c570af1f4ebfd92e6a0d46d825ff493ef6407b4c970bdc2491b69",
+   "leafFormat": 4,
+   "leafHash": "5a20e070507128e50aad3b9bbc5b106b0b2c827c272097baefea4af1b7b4115a"
+  },
+  "P1": {
+   "artworkContentHash": "sha256:e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2",
+   "editionId": "6b1d3c5e-7f90-4a2b-8c4d-5e6f708192a3",
+   "holderCommitment": "670fef12185be940f5a1cadced604cd6812862b8599849e3dbdc79f86d4e5aa0",
+   "issuedAt": 1793491200200,
+   "metadataContentHash": "sha256:f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2",
+   "serialNo": 5,
+   "leafNonce": "eaecf51ae3105d0c2b238af4fdc5ec5051dd463f797c46a84c834cd4ec337f0e",
+   "leafFormat": 4,
+   "leafHash": "f941e5ec826c23f0e9e8f0770a6c686382bf7cec5d72b520dd42c822e91dadb3"
+  }
+ },
+ "hashVectors": {
+  "leaf-W": {
+   "leafFormat": 4,
+   "bytes": 204,
+   "segments": [
+    {
+     "label": "u32(leafFormat)",
+     "hex": "00000004"
+    },
+    {
+     "label": "lp(editionId)",
+     "hex": "0000002433393963653234322d346433652d383137632d383436312d333237663366373036646236"
+    },
+    {
+     "label": "u64(serialNo)",
+     "hex": "0000000000000007"
+    },
+    {
+     "label": "u64(issuedAt)",
+     "hex": "000001a13cdbcc79"
+    },
+    {
+     "label": "lp(artworkContentHash)",
+     "hex": "00000020abababababababababababababababababababababababababababababababab"
+    },
+    {
+     "label": "lp(metadataContentHash)",
+     "hex": "00000020cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd"
+    },
+    {
+     "label": "lp(holderCommitment)",
+     "hex": "00000020a7cf340ba78e051d77327012d819369f53f7cf2f06a801f19d93be21d7758a65"
+    },
+    {
+     "label": "lp(leafNonce)",
+     "hex": "0000002066edb585c35c570af1f4ebfd92e6a0d46d825ff493ef6407b4c970bdc2491b69"
+    }
+   ],
+   "leafHash": "5a20e070507128e50aad3b9bbc5b106b0b2c827c272097baefea4af1b7b4115a"
+  },
+  "holder-W": {
+   "segments": [
+    {
+     "label": "tag",
+     "hex": "73636f7263683a686f6c6465723a7632"
+    },
+    {
+     "label": "lp(verificationId)",
+     "hex": "0000002430313938663063312d326133622d376334642d386535662d366137623863396430653166"
+    },
+    {
+     "label": "lp(editionId)",
+     "hex": "0000002433393963653234322d346433652d383137632d383436312d333237663366373036646236"
+    },
+    {
+     "label": "u64(serialNo)",
+     "hex": "0000000000000007"
+    },
+    {
+     "label": "lp(salt)",
+     "hex": "00000020303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f"
+    }
+   ],
+   "holderCommitment": "a7cf340ba78e051d77327012d819369f53f7cf2f06a801f19d93be21d7758a65"
+  },
+  "entry-W": {
+   "formatVersion": 5,
+   "bytes": 168,
+   "segments": [
+    {
+     "label": "domain tag",
+     "hex": "73636f7263683a656e7472793a7631"
+    },
+    {
+     "label": "prevEntryHash",
+     "hex": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+    },
+    {
+     "label": "merkleRoot",
+     "hex": "5a20e070507128e50aad3b9bbc5b106b0b2c827c272097baefea4af1b7b4115a"
+    },
+    {
+     "label": "u64(seq)",
+     "hex": "0000000000000002"
+    },
+    {
+     "label": "u64(publishedAt)",
+     "hex": "000001a13cdbcc7b"
+    },
+    {
+     "label": "u64(leafCount)",
+     "hex": "0000000000000001"
+    },
+    {
+     "label": "u32(formatVersion)",
+     "hex": "00000005"
+    },
+    {
+     "label": "u8(entryType)",
+     "hex": "05"
+    },
+    {
+     "label": "u64(correctsSeq)",
+     "hex": "0000000000000000"
+    },
+    {
+     "label": "u32(len(correctionReason))",
+     "hex": "00000000"
+    },
+    {
+     "label": "u32(len(salt))",
+     "hex": "00000020"
+    },
+    {
+     "label": "salt",
+     "hex": "303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f"
+    },
+    {
+     "label": "u32(tierCount)",
+     "hex": "00000000"
+    },
+    {
+     "label": "u64(drawOpenSeq)",
+     "hex": "0000000000000000"
+    }
+   ],
+   "entryHash": "530a14f40239b81dcb401e71b66909e8faab2a3fa23d3ced43522445ce014868",
+   "asFormat4": "a7ebb3126946984e912c0ef3bbee1970b944e641f78fab18437e2440b4f18d56"
+  },
+  "entry-Q1": {
+   "formatVersion": 5,
+   "segments": [
+    {
+     "label": "domain tag",
+     "hex": "73636f7263683a656e7472793a7631"
+    },
+    {
+     "label": "prevEntryHash",
+     "hex": "2914e3679fc2800217a3d79a5fd905f81c50e64258c702dec38ecb0f6f6b4803"
+    },
+    {
+     "label": "merkleRoot",
+     "hex": "70f1e73d14eac1138b211bb71f542d62ee3b5068acc545580726b22748a82e6a"
+    },
+    {
+     "label": "u64(seq)",
+     "hex": "0000000000000003"
+    },
+    {
+     "label": "u64(publishedAt)",
+     "hex": "000001a18f418c66"
+    },
+    {
+     "label": "u64(leafCount)",
+     "hex": "0000000000000001"
+    },
+    {
+     "label": "u32(formatVersion)",
+     "hex": "00000005"
+    },
+    {
+     "label": "u8(entryType)",
+     "hex": "05"
+    },
+    {
+     "label": "u64(correctsSeq)",
+     "hex": "0000000000000000"
+    },
+    {
+     "label": "u32(len(correctionReason))",
+     "hex": "00000000"
+    },
+    {
+     "label": "u32(len(salt))",
+     "hex": "00000020"
+    },
+    {
+     "label": "salt",
+     "hex": "505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f"
+    },
+    {
+     "label": "u32(tierCount)",
+     "hex": "00000000"
+    },
+    {
+     "label": "u64(drawOpenSeq)",
+     "hex": "0000000000000000"
+    }
+   ],
+   "entryHash": "1522f6f069cc67dd67fa7e1e7fc6ea10ea15ffd14a86552ca2e2d0ee828d3a66"
+  },
+  "leaf-P1": {
+   "leafFormat": 4,
+   "segments": [
+    {
+     "label": "u32(leafFormat)",
+     "hex": "00000004"
+    },
+    {
+     "label": "lp(editionId)",
+     "hex": "0000002436623164336335652d376639302d346132622d386334642d356536663730383139326133"
+    },
+    {
+     "label": "u64(serialNo)",
+     "hex": "0000000000000005"
+    },
+    {
+     "label": "u64(issuedAt)",
+     "hex": "000001a19467e8c8"
+    },
+    {
+     "label": "lp(artworkContentHash)",
+     "hex": "00000020e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2"
+    },
+    {
+     "label": "lp(metadataContentHash)",
+     "hex": "00000020f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2"
+    },
+    {
+     "label": "lp(holderCommitment)",
+     "hex": "00000020670fef12185be940f5a1cadced604cd6812862b8599849e3dbdc79f86d4e5aa0"
+    },
+    {
+     "label": "lp(leafNonce)",
+     "hex": "00000020eaecf51ae3105d0c2b238af4fdc5ec5051dd463f797c46a84c834cd4ec337f0e"
+    }
+   ],
+   "leafHash": "f941e5ec826c23f0e9e8f0770a6c686382bf7cec5d72b520dd42c822e91dadb3"
+  },
+  "leaf-W-without-its-nonce-at-leaf-format-3": {
+   "leafHash": "080aa1eae02ec610eee8cc01879de10014adb7e8dae8a1fdc8aa197f9fea29ba"
+  }
+ },
+ "vectors": [
+  {
+   "id": "N01",
+   "dir": "n01-format-5-valid",
+   "title": "a format-5 card_issuance with its disclosed leaf set and proof",
+   "files": {
+    "entries-1.json": "97c40bf8798159ff04adf1bfb85d86c7631f83e394e80abca4d705eb75c5d9e0",
+    "leaf-set-2.json": "5d8006cbe3787f78adef86449c93b404f2172cae6a874fef97db732006314f02",
+    "proof-card-w.json": "69e0745107c45c54716fbd28d740b76d3a327337648a2ff9f9d271ed1df88491"
+   },
+   "expect": {
+    "verdict": "VERIFIED",
+    "chainIntegrityProblems": 0,
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES"
+     },
+     {
+      "seq": 2,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES",
+      "leafFormat": 4
+     }
+    ],
+    "leafSets": [
+     {
+      "file": "leaf-set-2.json",
+      "outcome": "BOUND"
+     }
+    ],
+    "proofs": [
+     {
+      "file": "proof-card-w.json",
+      "cls": "VERIFIED"
+     }
+    ]
+   },
+   "spec117Witness": {
+    "verdict": "INCOMPLETE",
+    "exit": 2,
+    "integrity": 0,
+    "capability": 3,
+    "availability": 0
+   }
+  },
+  {
+   "id": "N02",
+   "dir": "n02-before-certification",
+   "title": "the entries walk alone, before any format-5 issuance is disclosed",
+   "files": {
+    "entries-1.json": "b36006449cd8e11c93de35c040bcfd4fb5f8a7f3a2b7736c465c48cc47e28e50",
+    "entries-2.json": "53c7800701ec740c5a1f5dec053f7e300eababf9124ca77b1a6729a1e3a8c007",
+    "entries-3.json": "a3619d4f32375ad9ba8a7aa4c8c89b8d0a4e1d13243527fd6f1de285dce1efc8"
+   },
+   "expect": {
+    "verdict": "VERIFIED",
+    "chainIntegrityProblems": 0,
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES"
+     },
+     {
+      "seq": 2,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES"
+     },
+     {
+      "seq": 3,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES"
+     },
+     {
+      "seq": 4,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES"
+     },
+     {
+      "seq": 5,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES"
+     }
+    ],
+    "leafSets": [],
+    "proofs": [],
+    "noNonceIn": [
+     "Q1",
+     "Q2",
+     "P1"
+    ],
+    "attack": {
+     "holder": "Q",
+     "cards": [
+      3,
+      4
+     ],
+     "recovered": 0
+    }
+   },
+   "spec117Witness": {
+    "verdict": "INCOMPLETE",
+    "exit": 2,
+    "integrity": 0,
+    "capability": 3,
+    "availability": 0
+   }
+  },
+  {
+   "id": "N03a",
+   "dir": "n03a-wrong-nonce-leaf-set",
+   "title": "the disclosed leaf set with its nonce's last bit flipped, nothing recomputed",
+   "files": {
+    "entries-1.json": "97c40bf8798159ff04adf1bfb85d86c7631f83e394e80abca4d705eb75c5d9e0",
+    "leaf-set-2.json": "cd11759c41527469111c8b6e62a18844f930831d83bc45d685bfd89caf524458"
+   },
+   "expect": {
+    "verdict": "FAILED",
+    "chainIntegrityProblems": 0,
+    "leafSets": [
+     {
+      "file": "leaf-set-2.json",
+      "outcome": "FAILED",
+      "recomputedRoot": "25432f68fb42b5c375f3a7624a4db9ab74e5c46181f64cad8801b2c9f2b8e9c4"
+     }
+    ]
+   },
+   "spec117Witness": {
+    "verdict": "INCOMPLETE",
+    "exit": 2,
+    "integrity": 0,
+    "capability": 2,
+    "availability": 0
+   }
+  },
+  {
+   "id": "N03b",
+   "dir": "n03b-wrong-nonce-proof",
+   "title": "the disclosed proof with its leaf's nonce's last bit flipped, its leafHash kept",
+   "files": {
+    "entries-1.json": "97c40bf8798159ff04adf1bfb85d86c7631f83e394e80abca4d705eb75c5d9e0",
+    "proof-card-w.json": "64fde7af47c891e1e844c3813f661c8b45f7cac4e8d71b6b66002c64f2aaa6fc"
+   },
+   "expect": {
+    "verdict": "FAILED",
+    "chainIntegrityProblems": 0,
+    "proofs": [
+     {
+      "file": "proof-card-w.json",
+      "cls": "FAILED"
+     }
+    ]
+   },
+   "spec117Witness": {
+    "verdict": "INCOMPLETE",
+    "exit": 2,
+    "integrity": 0,
+    "capability": 2,
+    "availability": 0
+   }
+  },
+  {
+   "id": "N04a",
+   "dir": "n04a-nonce-omitted-leaf-set",
+   "title": "the disclosed leaf set at leaf format 4 with no leafNonce",
+   "files": {
+    "entries-1.json": "97c40bf8798159ff04adf1bfb85d86c7631f83e394e80abca4d705eb75c5d9e0",
+    "leaf-set-2.json": "4c8eafc8f55b9bcb109467e2e6373a63f1fe97fa18833f2f11727d36e9d84fd6"
+   },
+   "expect": {
+    "verdict": "FAILED",
+    "chainIntegrityProblems": 0,
+    "leafSets": [
+     {
+      "file": "leaf-set-2.json",
+      "outcome": "MALFORMED"
+     }
+    ]
+   },
+   "spec117Witness": {
+    "verdict": "INCOMPLETE",
+    "exit": 2,
+    "integrity": 0,
+    "capability": 2,
+    "availability": 0
+   }
+  },
+  {
+   "id": "N04b",
+   "dir": "n04b-nonce-omitted-proof",
+   "title": "the disclosed proof at leaf format 4 with no leafNonce",
+   "files": {
+    "entries-1.json": "97c40bf8798159ff04adf1bfb85d86c7631f83e394e80abca4d705eb75c5d9e0",
+    "proof-card-w.json": "81a590a68f2988449e93aafef295d0c7ad8f113ccb6b177973ded22eb9970904"
+   },
+   "expect": {
+    "verdict": "FAILED",
+    "chainIntegrityProblems": 0,
+    "proofs": [
+     {
+      "file": "proof-card-w.json",
+      "cls": "MALFORMED"
+     }
+    ]
+   },
+   "spec117Witness": {
+    "verdict": "INCOMPLETE",
+    "exit": 2,
+    "integrity": 0,
+    "capability": 2,
+    "availability": 0
+   }
+  },
+  {
+   "id": "N04c",
+   "dir": "n04c-served-at-leaf-format-3",
+   "title": "the disclosed card served as a leaf-format-3 leaf set, no nonce, the entry's root kept",
+   "files": {
+    "entries-1.json": "97c40bf8798159ff04adf1bfb85d86c7631f83e394e80abca4d705eb75c5d9e0",
+    "leaf-set-2.json": "3c496d5805626bd1a8bc3a47b53dbde004789e867c53d7835ea11f01f913dab2"
+   },
+   "expect": {
+    "verdict": "FAILED",
+    "chainIntegrityProblems": 0,
+    "leafSets": [
+     {
+      "file": "leaf-set-2.json",
+      "outcome": "FAILED",
+      "recomputedRoot": "080aa1eae02ec610eee8cc01879de10014adb7e8dae8a1fdc8aa197f9fea29ba"
+     }
+    ]
+   },
+   "spec117Witness": {
+    "verdict": "FAILED",
+    "exit": 1,
+    "integrity": 1,
+    "capability": 2,
+    "availability": 0
+   }
+  },
+  {
+   "id": "N05",
+   "dir": "n05-format-4-unchanged",
+   "title": "the format-4 issuance at seq 2, with V05's leaf set and proof byte for byte",
+   "files": {
+    "entries-1.json": "b36006449cd8e11c93de35c040bcfd4fb5f8a7f3a2b7736c465c48cc47e28e50",
+    "entries-2.json": "53c7800701ec740c5a1f5dec053f7e300eababf9124ca77b1a6729a1e3a8c007",
+    "entries-3.json": "a3619d4f32375ad9ba8a7aa4c8c89b8d0a4e1d13243527fd6f1de285dce1efc8",
+    "leaf-set-2.json": "1ea422044789b347543a02b8bb58a5d4bd6c93efaa275747ec264981127b8cf8",
+    "proof-card.json": "8e4c01023b39a60a16521c72c9882afd85956ff01e23a86c13a7e4e0cf6fad3c"
+   },
+   "expect": {
+    "verdict": "VERIFIED",
+    "chainIntegrityProblems": 0,
+    "leafSets": [
+     {
+      "file": "leaf-set-2.json",
+      "outcome": "BOUND",
+      "leafFormat": 3
+     }
+    ],
+    "proofs": [
+     {
+      "file": "proof-card.json",
+      "cls": "VERIFIED"
+     }
+    ],
+    "sameBytesAs": {
+     "leaf-set-2.json": "fixtures/spec-1.7/v05-format4-draw-open-seq-present/leaf-set-2.json",
+     "proof-card.json": "fixtures/spec-1.7/v05-format4-draw-open-seq-present/proof-card.json"
+    }
+   },
+   "spec117Witness": {
+    "verdict": "INCOMPLETE",
+    "exit": 2,
+    "integrity": 0,
+    "capability": 3,
+    "availability": 0
+   }
+  },
+  {
+   "id": "N06a",
+   "dir": "n06a-predecessor-rewritten",
+   "title": "seq 2 rewritten (its salt) and rehashed; the format-5 entry after it untouched",
+   "files": {
+    "entries-1.json": "b50d1b5c0ca5671a2688d0a91853d8493cc33c3d2184fd5c90b9ba3731d58e4d",
+    "entries-2.json": "53c7800701ec740c5a1f5dec053f7e300eababf9124ca77b1a6729a1e3a8c007",
+    "entries-3.json": "a3619d4f32375ad9ba8a7aa4c8c89b8d0a4e1d13243527fd6f1de285dce1efc8"
+   },
+   "expect": {
+    "verdict": "FAILED",
+    "chainIntegrityProblems": 1,
+    "chainProblems": [
+     "link mismatch at seq 3"
+    ]
+   },
+   "spec117Witness": {
+    "verdict": "FAILED",
+    "exit": 1,
+    "integrity": 1,
+    "capability": 3,
+    "availability": 0
+   }
+  },
+  {
+   "id": "N06b",
+   "dir": "n06b-envelope-member-moved",
+   "title": "seq 3's publishedAt moved 1 ms later, its stored hash kept",
+   "files": {
+    "entries-1.json": "b36006449cd8e11c93de35c040bcfd4fb5f8a7f3a2b7736c465c48cc47e28e50",
+    "entries-2.json": "0e2e06dcfdfcce0ec39ed79de080f2e21cd4ef8b8c3ec09b8fb475e96187c386",
+    "entries-3.json": "a3619d4f32375ad9ba8a7aa4c8c89b8d0a4e1d13243527fd6f1de285dce1efc8"
+   },
+   "expect": {
+    "verdict": "FAILED",
+    "chainIntegrityProblems": 1,
+    "chainProblems": [
+     "seq 3 does not reproduce under the v5 preimage"
+    ]
+   },
+   "spec117Witness": {
+    "verdict": "INCOMPLETE",
+    "exit": 2,
+    "integrity": 0,
+    "capability": 3,
+    "availability": 0
+   }
+  },
+  {
+   "id": "N06c",
+   "dir": "n06c-predecessor-rewritten-link-restated",
+   "title": "seq 2 rewritten and rehashed, seq 3's prevEntryHash restated to it, seq 3's hash kept",
+   "files": {
+    "entries-1.json": "b50d1b5c0ca5671a2688d0a91853d8493cc33c3d2184fd5c90b9ba3731d58e4d",
+    "entries-2.json": "623e8f58957c704e16b142804250b3b2faf1e9121078c8b4007a3a7cae80912a",
+    "entries-3.json": "a3619d4f32375ad9ba8a7aa4c8c89b8d0a4e1d13243527fd6f1de285dce1efc8"
+   },
+   "expect": {
+    "verdict": "FAILED",
+    "chainIntegrityProblems": 1,
+    "chainProblems": [
+     "seq 3 does not reproduce under the v5 preimage"
+    ]
+   },
+   "spec117Witness": {
+    "verdict": "INCOMPLETE",
+    "exit": 2,
+    "integrity": 0,
+    "capability": 3,
+    "availability": 0
+   }
+  },
+  {
+   "id": "N07a",
+   "dir": "n07a-type-relabelled",
+   "title": "seq 4's entryType restated as draw_snapshot, registered at format 5 and not implemented there",
+   "files": {
+    "entries-1.json": "b36006449cd8e11c93de35c040bcfd4fb5f8a7f3a2b7736c465c48cc47e28e50",
+    "entries-2.json": "638e88df649b0b84d6fac027ec35dfada897a5b5fcdef8e93af4a10abdcb8e92",
+    "entries-3.json": "a3619d4f32375ad9ba8a7aa4c8c89b8d0a4e1d13243527fd6f1de285dce1efc8"
+   },
+   "expect": {
+    "verdict": "INCOMPLETE",
+    "chainIntegrityProblems": 0,
+    "entries": [
+     {
+      "seq": 4,
+      "cls": "UNSUPPORTED_TYPE"
+     }
+    ]
+   },
+   "spec117Witness": {
+    "verdict": "INCOMPLETE",
+    "exit": 2,
+    "integrity": 0,
+    "capability": 3,
+    "availability": 0
+   }
+  },
+  {
+   "id": "N07b",
+   "dir": "n07b-format-relabelled",
+   "title": "seq 4's formatVersion restated as 4, its stored hash kept",
+   "files": {
+    "entries-1.json": "b36006449cd8e11c93de35c040bcfd4fb5f8a7f3a2b7736c465c48cc47e28e50",
+    "entries-2.json": "fb436d9bb680a8bf709a4032910a43d2bcb40dbf00ba6390822d59f16c2fb3a7",
+    "entries-3.json": "a3619d4f32375ad9ba8a7aa4c8c89b8d0a4e1d13243527fd6f1de285dce1efc8"
+   },
+   "expect": {
+    "verdict": "FAILED",
+    "chainIntegrityProblems": 1,
+    "chainProblems": [
+     "seq 4 does not reproduce under the v4 preimage"
+    ]
+   },
+   "spec117Witness": {
+    "verdict": "FAILED",
+    "exit": 1,
+    "integrity": 1,
+    "capability": 2,
+    "availability": 0
+   }
+  },
+  {
+   "id": "N08a",
+   "dir": "n08a-snapshot-as-issuance",
+   "title": "§13.14's E01 with its draw_snapshot restated as a format-5 card_issuance, and its document not offered",
+   "files": {
+    "commitment-2.json": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+    "commitment-3.json": "f9bf4b47e368c5dfd439454dc5eec5a0ced4c0d10bd0c996728468cab62c2ce0",
+    "entries.json": "d0eb7c68943e9b01f3f55a9144282ee304477ae95821dcfd171f48a6067667a7"
+   },
+   "expect": {
+    "verdict": "FAILED",
+    "chainIntegrityProblems": 1,
+    "chainProblems": [
+     "seq 4 does not reproduce under the v5 preimage"
+    ],
+    "honestVerdict": "INCOMPLETE",
+    "sameBytesAs": {
+     "commitment-2.json": "fixtures/spec-1.9/e01-open-close-snapshot-bound/commitment-2.json",
+     "commitment-3.json": "fixtures/spec-1.9/e01-open-close-snapshot-bound/commitment-3.json"
+    }
+   },
+   "spec117Witness": {
+    "verdict": "INCOMPLETE",
+    "exit": 2,
+    "integrity": 0,
+    "capability": 1,
+    "availability": 0
+   }
+  },
+  {
+   "id": "N08b",
+   "dir": "n08b-daily-root-as-issuance",
+   "title": "seq 1, a daily_root, restated as a format-5 card_issuance of one leaf, its stored hash kept",
+   "files": {
+    "entries-1.json": "75c9952cf617f564c57fb5664e03e86bfcb0e281b036254df7777d013aacd8bd",
+    "entries-2.json": "53c7800701ec740c5a1f5dec053f7e300eababf9124ca77b1a6729a1e3a8c007",
+    "entries-3.json": "a3619d4f32375ad9ba8a7aa4c8c89b8d0a4e1d13243527fd6f1de285dce1efc8"
+   },
+   "expect": {
+    "verdict": "FAILED",
+    "chainIntegrityProblems": 1,
+    "chainProblems": [
+     "seq 1 does not reproduce under the v5 preimage"
+    ]
+   },
+   "spec117Witness": {
+    "verdict": "INCOMPLETE",
+    "exit": 2,
+    "integrity": 0,
+    "capability": 4,
+    "availability": 0
+   }
+  },
+  {
+   "id": "N09",
+   "dir": "n09-never-certified",
+   "title": "a later walk: pack P disclosed, pack R pending, pack Q never",
+   "files": {
+    "entries-1.json": "755d3f785130583320910535f1cc6c5f37fa28d79a59bd497491866ff6d299eb",
+    "entries-2.json": "1ef8f5027f9ede699fab8c2b82e6a38f5a3f4fa5578b79f7d67b153744f6a429",
+    "entries-3.json": "eaa54222933da81bf48fe12aa8b1ef2b6f81cceea484498331619ee625009e9c",
+    "leaf-set-2.json": "1ea422044789b347543a02b8bb58a5d4bd6c93efaa275747ec264981127b8cf8",
+    "leaf-set-5.json": "e14c5d0f6153aa958df2ed232b775c5d9f0c527513ef909deb21aeb8917a0e5b",
+    "proof-card-p1.json": "29ec87b56f8045b35bfc10cd826ade33b498a4ec3a0da55da7f8caf304254bfe",
+    "proof-card.json": "8e4c01023b39a60a16521c72c9882afd85956ff01e23a86c13a7e4e0cf6fad3c"
+   },
+   "expect": {
+    "verdict": "VERIFIED",
+    "chainIntegrityProblems": 0,
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES"
+     },
+     {
+      "seq": 2,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES"
+     },
+     {
+      "seq": 3,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES"
+     },
+     {
+      "seq": 4,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES"
+     },
+     {
+      "seq": 5,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES"
+     },
+     {
+      "seq": 6,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES"
+     }
+    ],
+    "leafSets": [
+     {
+      "file": "leaf-set-2.json",
+      "outcome": "BOUND"
+     },
+     {
+      "file": "leaf-set-5.json",
+      "outcome": "BOUND"
+     }
+    ],
+    "proofs": [
+     {
+      "file": "proof-card.json",
+      "cls": "VERIFIED"
+     },
+     {
+      "file": "proof-card-p1.json",
+      "cls": "VERIFIED"
+     }
+    ],
+    "noNonceIn": [
+     "Q1",
+     "Q2",
+     "R1"
+    ],
+    "attack": {
+     "holder": "Q",
+     "cards": [
+      3,
+      4
+     ],
+     "recovered": 0
+    }
+   },
+   "spec117Witness": {
+    "verdict": "INCOMPLETE",
+    "exit": 2,
+    "integrity": 0,
+    "capability": 6,
+    "availability": 0
+   }
+  },
+  {
+   "id": "N10",
+   "dir": "n10-certified-later",
+   "title": "N02's walk byte for byte, and pack P's disclosed leaf set and proof",
+   "files": {
+    "entries-1.json": "b36006449cd8e11c93de35c040bcfd4fb5f8a7f3a2b7736c465c48cc47e28e50",
+    "entries-2.json": "53c7800701ec740c5a1f5dec053f7e300eababf9124ca77b1a6729a1e3a8c007",
+    "entries-3.json": "a3619d4f32375ad9ba8a7aa4c8c89b8d0a4e1d13243527fd6f1de285dce1efc8",
+    "leaf-set-5.json": "e14c5d0f6153aa958df2ed232b775c5d9f0c527513ef909deb21aeb8917a0e5b",
+    "proof-card-p1.json": "29ec87b56f8045b35bfc10cd826ade33b498a4ec3a0da55da7f8caf304254bfe"
+   },
+   "expect": {
+    "verdict": "VERIFIED",
+    "chainIntegrityProblems": 0,
+    "leafSets": [
+     {
+      "file": "leaf-set-5.json",
+      "outcome": "BOUND"
+     }
+    ],
+    "proofs": [
+     {
+      "file": "proof-card-p1.json",
+      "cls": "VERIFIED"
+     }
+    ],
+    "sameBytesAs": {
+     "entries-1.json": "fixtures/spec-1.18/n02-before-certification/entries-1.json",
+     "entries-2.json": "fixtures/spec-1.18/n02-before-certification/entries-2.json",
+     "entries-3.json": "fixtures/spec-1.18/n02-before-certification/entries-3.json"
+    },
+    "attack": {
+     "holder": "P",
+     "cards": [
+      5
+     ],
+     "recoveredWithDisclosedLeaf": 1
+    }
+   },
+   "spec117Witness": {
+    "verdict": "INCOMPLETE",
+    "exit": 2,
+    "integrity": 0,
+    "capability": 5,
+    "availability": 0
+   }
+  },
+  {
+   "id": "N11",
+   "dir": "n11-nonce-on-the-entry",
+   "title": "N02's walk with P1's real leafNonce served as a member of its format-5 entry at seq 5, nothing else changed",
+   "files": {
+    "entries-1.json": "b36006449cd8e11c93de35c040bcfd4fb5f8a7f3a2b7736c465c48cc47e28e50",
+    "entries-2.json": "53c7800701ec740c5a1f5dec053f7e300eababf9124ca77b1a6729a1e3a8c007",
+    "entries-3.json": "79d6a9eacef3284ef0bfed3c7bb5bbdb3483ce3b671ca5f1adf71005f848de1c"
+   },
+   "expect": {
+    "verdict": "FAILED",
+    "chainIntegrityProblems": 1,
+    "chainProblems": [
+     "seq 5: malformed leafNonce"
+    ],
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES"
+     },
+     {
+      "seq": 2,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES"
+     },
+     {
+      "seq": 3,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES"
+     },
+     {
+      "seq": 4,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES"
+     },
+     {
+      "seq": 5,
+      "cls": "MALFORMED"
+     }
+    ],
+    "leafSets": [],
+    "proofs": [],
+    "sameBytesAs": {
+     "entries-1.json": "fixtures/spec-1.18/n02-before-certification/entries-1.json",
+     "entries-2.json": "fixtures/spec-1.18/n02-before-certification/entries-2.json"
+    },
+    "attack": {
+     "holder": "P",
+     "cards": [
+      5
+     ],
+     "recovered": 1
+    }
+   },
+   "spec117Witness": {
+    "verdict": "INCOMPLETE",
+    "exit": 2,
+    "integrity": 0,
+    "capability": 3,
+    "availability": 0
+   }
+  }
+ ],
+ "supersedes": {
+  "note": "SPEC 1.18 defines entry format 5, so five SPEC 1.7 records describe a verifier of an earlier revision. fixtures/spec-1.7/ is unchanged, byte for byte; this replaces what a 1.18 verifier is expected to SAY about it. Each vector's format-5 element carries entryType example_future_type, which format 5 does not register: format 5 is open, so the element is an unsupported TYPE rather than an unsupported FORMAT — capability either way, its envelope compared, its hash not recomputed, and every verdict and problem count as it was.",
+  "vectors": {
+   "V08": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES",
+      "layout": "v3",
+      "universal": [
+       "seq",
+       "entryHash",
+       "prevEntryHash",
+       "publishedAt",
+       "formatVersion"
+      ],
+      "formatSpecific": [
+       "merkleRoot",
+       "leafCount",
+       "salt",
+       "entryType",
+       "correctsSeq",
+       "correctionReason",
+       "tierStats"
+      ],
+      "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "recomputedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+     },
+     {
+      "seq": 2,
+      "cls": "UNSUPPORTED_TYPE",
+      "formatVersion": 5,
+      "notInterpreted": [
+       "merkleRoot",
+       "leafCount",
+       "salt",
+       "correctsSeq",
+       "correctionReason",
+       "tierStats",
+       "futureMember"
+      ],
+      "universal": [
+       "seq",
+       "entryHash",
+       "prevEntryHash",
+       "publishedAt",
+       "formatVersion"
+      ],
+      "formatSpecific": [
+       "merkleRoot",
+       "leafCount",
+       "salt",
+       "entryType",
+       "correctsSeq",
+       "correctionReason",
+       "tierStats",
+       "futureMember"
+      ],
+      "publishedEntryHash": "772b27f26f76fef077ea8fb2ca389ecc3598f5356d902154fa270dbc28fb8e9a",
+      "recomputedEntryHash": null,
+      "notRecomputedBecause": "unsupported: SPEC 1.18 defines format 5 and implements only card_issuance there, and example_future_type is not registered at the open format 5 (§0.5)",
+      "entryType": "example_future_type",
+      "registered": false
+     },
+     {
+      "seq": 3,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES",
+      "layout": "v3",
+      "universal": [
+       "seq",
+       "entryHash",
+       "prevEntryHash",
+       "publishedAt",
+       "formatVersion"
+      ],
+      "formatSpecific": [
+       "merkleRoot",
+       "leafCount",
+       "salt",
+       "entryType",
+       "correctsSeq",
+       "correctionReason",
+       "tierStats"
+      ],
+      "publishedEntryHash": "b117ded7ae0a080120057254437b86be3eeca13c7e2474b79f7ce9513645ba7c",
+      "recomputedEntryHash": "b117ded7ae0a080120057254437b86be3eeca13c7e2474b79f7ce9513645ba7c"
+     }
+    ],
+    "chainProblems": [],
+    "comparisonsRun": [
+     "seq 1->2",
+     "link 2->1",
+     "order 1->2",
+     "seq 2->3",
+     "link 3->2",
+     "order 2->3"
+    ],
+    "chainIntegrityProblems": 0,
+    "integrity": false,
+    "capability": true,
+    "referenceVerdict": "INCOMPLETE",
+    "c1": "2 of 3 entry hashes recomputed and matched; 1 not compared (unsupported format)"
+   },
+   "V11c": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES",
+      "layout": "v3",
+      "universal": [
+       "seq",
+       "entryHash",
+       "prevEntryHash",
+       "publishedAt",
+       "formatVersion"
+      ],
+      "formatSpecific": [
+       "merkleRoot",
+       "leafCount",
+       "salt",
+       "entryType",
+       "correctsSeq",
+       "correctionReason",
+       "tierStats"
+      ],
+      "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "recomputedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+     },
+     {
+      "seq": 2,
+      "cls": "UNSUPPORTED_TYPE",
+      "formatVersion": 5,
+      "universal": [
+       "seq",
+       "entryHash",
+       "prevEntryHash",
+       "publishedAt",
+       "formatVersion"
+      ],
+      "formatSpecific": [
+       "merkleRoot",
+       "leafCount",
+       "salt",
+       "entryType",
+       "correctsSeq",
+       "correctionReason",
+       "tierStats",
+       "futureMember"
+      ],
+      "publishedEntryHash": "772b27f26f76fef077ea8fb2ca389ecc3598f5356d902154fa270dbc28fb8e9a",
+      "recomputedEntryHash": null,
+      "notRecomputedBecause": "unsupported: SPEC 1.18 defines format 5 and implements only card_issuance there, and example_future_type is not registered at the open format 5 (§0.5)",
+      "entryType": "example_future_type",
+      "registered": false
+     }
+    ],
+    "chainProblems": [],
+    "leafSets": [
+     {
+      "seq": 2,
+      "internal": "ROOT_REPRODUCES",
+      "binding": "INCOMPLETE",
+      "compared": [
+       "seq",
+       "entryHash",
+       "publishedAt"
+      ],
+      "notCompared": [
+       "merkleRoot",
+       "salt",
+       "leafCount",
+       "leafFormatVersion"
+      ],
+      "file": "leaf-set-2.json",
+      "documentSha256": "98f45413c5b773510a4cbf2a3753b6b9311249aacf44e02e4abbf7e7b84c17c0",
+      "universal": [
+       "seq",
+       "entryHash",
+       "publishedAt"
+      ],
+      "formatSpecific": [
+       "leafCount",
+       "leafFormatVersion",
+       "leafSetFormatVersion",
+       "leaves",
+       "merkleRoot",
+       "salt"
+      ],
+      "declaredRoot": "5ba0a160417777f4fc608d4c0ab1f955109d661c436b84da2612d52ab039b646",
+      "recomputedRoot": "5ba0a160417777f4fc608d4c0ab1f955109d661c436b84da2612d52ab039b646"
+     }
+    ],
+    "chainIntegrityProblems": 0,
+    "integrity": false,
+    "capability": true,
+    "referenceVerdict": "INCOMPLETE"
+   },
+   "V11d": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES",
+      "layout": "v3",
+      "universal": [
+       "seq",
+       "entryHash",
+       "prevEntryHash",
+       "publishedAt",
+       "formatVersion"
+      ],
+      "formatSpecific": [
+       "merkleRoot",
+       "leafCount",
+       "salt",
+       "entryType",
+       "correctsSeq",
+       "correctionReason",
+       "tierStats"
+      ],
+      "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "recomputedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+     },
+     {
+      "seq": 2,
+      "cls": "UNSUPPORTED_TYPE",
+      "formatVersion": 5,
+      "universal": [
+       "seq",
+       "entryHash",
+       "prevEntryHash",
+       "publishedAt",
+       "formatVersion"
+      ],
+      "formatSpecific": [
+       "merkleRoot",
+       "leafCount",
+       "salt",
+       "entryType",
+       "correctsSeq",
+       "correctionReason",
+       "tierStats",
+       "futureMember"
+      ],
+      "publishedEntryHash": "772b27f26f76fef077ea8fb2ca389ecc3598f5356d902154fa270dbc28fb8e9a",
+      "recomputedEntryHash": null,
+      "notRecomputedBecause": "unsupported: SPEC 1.18 defines format 5 and implements only card_issuance there, and example_future_type is not registered at the open format 5 (§0.5)",
+      "entryType": "example_future_type",
+      "registered": false
+     }
+    ],
+    "chainProblems": [],
+    "leafSets": [
+     {
+      "seq": 2,
+      "internal": "ROOT_REPRODUCES",
+      "binding": "MISMATCH",
+      "fields": [
+       "publishedAt"
+      ],
+      "file": "leaf-set-2.json",
+      "documentSha256": "2ad12a551fcced8f2e5ae1434969eb414b862955532e0b33e56171ce4fc6d457",
+      "universal": [
+       "seq",
+       "entryHash",
+       "publishedAt"
+      ],
+      "formatSpecific": [
+       "leafCount",
+       "leafFormatVersion",
+       "leafSetFormatVersion",
+       "leaves",
+       "merkleRoot",
+       "salt"
+      ],
+      "declaredRoot": "5ba0a160417777f4fc608d4c0ab1f955109d661c436b84da2612d52ab039b646",
+      "recomputedRoot": "5ba0a160417777f4fc608d4c0ab1f955109d661c436b84da2612d52ab039b646"
+     }
+    ],
+    "chainIntegrityProblems": 0,
+    "integrity": true,
+    "capability": true,
+    "referenceVerdict": "FAILED"
+   },
+   "V12d": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES",
+      "layout": "v3",
+      "universal": [
+       "seq",
+       "entryHash",
+       "prevEntryHash",
+       "publishedAt",
+       "formatVersion"
+      ],
+      "formatSpecific": [
+       "merkleRoot",
+       "leafCount",
+       "salt",
+       "entryType",
+       "correctsSeq",
+       "correctionReason",
+       "tierStats"
+      ],
+      "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "recomputedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+     },
+     {
+      "seq": 2,
+      "cls": "UNSUPPORTED_TYPE",
+      "formatVersion": 5,
+      "universal": [
+       "seq",
+       "entryHash",
+       "prevEntryHash",
+       "publishedAt",
+       "formatVersion"
+      ],
+      "formatSpecific": [
+       "merkleRoot",
+       "leafCount",
+       "salt",
+       "entryType",
+       "correctsSeq",
+       "correctionReason",
+       "tierStats",
+       "futureMember"
+      ],
+      "publishedEntryHash": "772b27f26f76fef077ea8fb2ca389ecc3598f5356d902154fa270dbc28fb8e9a",
+      "recomputedEntryHash": null,
+      "notRecomputedBecause": "unsupported: SPEC 1.18 defines format 5 and implements only card_issuance there, and example_future_type is not registered at the open format 5 (§0.5)",
+      "entryType": "example_future_type",
+      "registered": false
+     }
+    ],
+    "chainProblems": [],
+    "proofs": [
+     {
+      "file": "proof-x2.json",
+      "cls": "UNSUPPORTED",
+      "compared": [
+       "seq",
+       "entryHash",
+       "prevEntryHash",
+       "formatVersion",
+       "publishedAt"
+      ],
+      "stepsRun": [],
+      "documentSha256": "2e8a24365e28a98b445f25a23333be6650c7849705be1ef709b95c4dcb874f3d",
+      "entryUniversal": [
+       "seq",
+       "entryHash",
+       "prevEntryHash",
+       "publishedAt",
+       "formatVersion"
+      ],
+      "entryFormatSpecific": [
+       "merkleRoot",
+       "leafCount",
+       "salt",
+       "entryType",
+       "correctsSeq",
+       "correctionReason",
+       "tierStats",
+       "futureMember"
+      ],
+      "leafFormatOfEntry": null,
+      "declaredLeafFormatVersion": 3,
+      "declaredLeafHash": "5ba0a160417777f4fc608d4c0ab1f955109d661c436b84da2612d52ab039b646"
+     }
+    ],
+    "chainIntegrityProblems": 0,
+    "integrity": false,
+    "capability": true,
+    "referenceVerdict": "INCOMPLETE"
+   },
+   "V12e": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES",
+      "layout": "v3",
+      "universal": [
+       "seq",
+       "entryHash",
+       "prevEntryHash",
+       "publishedAt",
+       "formatVersion"
+      ],
+      "formatSpecific": [
+       "merkleRoot",
+       "leafCount",
+       "salt",
+       "entryType",
+       "correctsSeq",
+       "correctionReason",
+       "tierStats"
+      ],
+      "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "recomputedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+     },
+     {
+      "seq": 2,
+      "cls": "UNSUPPORTED_TYPE",
+      "formatVersion": 5,
+      "universal": [
+       "seq",
+       "entryHash",
+       "prevEntryHash",
+       "publishedAt",
+       "formatVersion"
+      ],
+      "formatSpecific": [
+       "merkleRoot",
+       "leafCount",
+       "salt",
+       "entryType",
+       "correctsSeq",
+       "correctionReason",
+       "tierStats",
+       "futureMember"
+      ],
+      "publishedEntryHash": "772b27f26f76fef077ea8fb2ca389ecc3598f5356d902154fa270dbc28fb8e9a",
+      "recomputedEntryHash": null,
+      "notRecomputedBecause": "unsupported: SPEC 1.18 defines format 5 and implements only card_issuance there, and example_future_type is not registered at the open format 5 (§0.5)",
+      "entryType": "example_future_type",
+      "registered": false
+     }
+    ],
+    "chainProblems": [],
+    "proofs": [
+     {
+      "file": "proof-x2.json",
+      "cls": "FAILED",
+      "fields": [
+       "prevEntryHash"
+      ],
+      "documentSha256": "bf8b93972c97165cd575449d3bfd3d453f33be793be3e4f140a7e9b7476d412d",
+      "entryUniversal": [
+       "seq",
+       "entryHash",
+       "prevEntryHash",
+       "publishedAt",
+       "formatVersion"
+      ],
+      "entryFormatSpecific": [
+       "merkleRoot",
+       "leafCount",
+       "salt",
+       "entryType",
+       "correctsSeq",
+       "correctionReason",
+       "tierStats",
+       "futureMember"
+      ],
+      "leafFormatOfEntry": null,
+      "declaredLeafFormatVersion": 3,
+      "declaredLeafHash": "5ba0a160417777f4fc608d4c0ab1f955109d661c436b84da2612d52ab039b646"
+     }
+    ],
+    "chainIntegrityProblems": 0,
+    "integrity": true,
+    "capability": true,
+    "referenceVerdict": "FAILED"
+   }
+  }
+ },
+ "spec117Witness": "Each vector's spec117Witness is what the SPEC 1.17 verifier, unchanged, reported for that directory: its verdict, exit code and finding counts by kind. It is a measurement, recorded once, and this repository's suite does not re-run it."
+}

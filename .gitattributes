@@ -1,0 +1,11 @@
+# The general rule first, because in .gitattributes — as in .gitignore — the
+# LAST matching pattern wins. Written the other way round, the catch-all silently
+# overrode the fixture rule below it, and `git ls-files --eol` said so while the
+# file read as though it were doing its job.
+* text=auto eol=lf
+
+# The published artifacts are checked by DIGEST. A line-ending translation on
+# checkout would change their bytes and make an honest log read as forged, which
+# is the precise failure this repository exists to detect. Nothing under
+# fixtures/ is text as far as git is concerned.
+fixtures/** -text

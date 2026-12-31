@@ -1,0 +1,540 @@
+{
+ "spec": "1.23",
+ "what": "What the SPEC 1.22 verifier reported for each directory of fixtures/spec-1.23/: its verdict, exit code and finding counts by kind.",
+ "verifier": "this checker as it was at SPEC 1.22, unchanged, run as `python -m verifier --dir <directory> --json` on Python 3.13",
+ "note": "A measurement, recorded once when SPEC 1.23 was written and taken again, over every directory, at each correction - each correction rebuilt every file, the second for the carrier schedule and the companion envelope. generate.py does not produce this file and --check does not compare it. Once the package implements 1.23 these are no longer what it reports.",
+ "witness": {
+  "G01": {
+   "verdict": "INCOMPLETE",
+   "exit": 2,
+   "integrity": 0,
+   "capability": 35,
+   "availability": 0
+  },
+  "G02": {
+   "verdict": "INCOMPLETE",
+   "exit": 2,
+   "integrity": 0,
+   "capability": 13,
+   "availability": 0
+  },
+  "G03": {
+   "verdict": "INCOMPLETE",
+   "exit": 2,
+   "integrity": 0,
+   "capability": 28,
+   "availability": 0
+  },
+  "G04": {
+   "verdict": "INCOMPLETE",
+   "exit": 2,
+   "integrity": 0,
+   "capability": 29,
+   "availability": 0
+  },
+  "G05": {
+   "verdict": "INCOMPLETE",
+   "exit": 2,
+   "integrity": 0,
+   "capability": 29,
+   "availability": 0
+  },
+  "G06": {
+   "verdict": "INCOMPLETE",
+   "exit": 2,
+   "integrity": 0,
+   "capability": 35,
+   "availability": 0
+  },
+  "G07": {
+   "verdict": "INCOMPLETE",
+   "exit": 2,
+   "integrity": 0,
+   "capability": 29,
+   "availability": 0
+  },
+  "G08": {
+   "verdict": "INCOMPLETE",
+   "exit": 2,
+   "integrity": 0,
+   "capability": 26,
+   "availability": 0
+  },
+  "G09": {
+   "verdict": "INCOMPLETE",
+   "exit": 2,
+   "integrity": 0,
+   "capability": 26,
+   "availability": 0
+  },
+  "G10": {
+   "verdict": "INCOMPLETE",
+   "exit": 2,
+   "integrity": 0,
+   "capability": 43,
+   "availability": 0
+  },
+  "G11": {
+   "verdict": "INCOMPLETE",
+   "exit": 2,
+   "integrity": 0,
+   "capability": 65,
+   "availability": 0
+  },
+  "G12": {
+   "verdict": "INCOMPLETE",
+   "exit": 2,
+   "integrity": 0,
+   "capability": 65,
+   "availability": 0
+  },
+  "X01": {
+   "verdict": "INCOMPLETE",
+   "exit": 2,
+   "integrity": 0,
+   "capability": 11,
+   "availability": 0
+  },
+  "X02": {
+   "verdict": "INCOMPLETE",
+   "exit": 2,
+   "integrity": 0,
+   "capability": 11,
+   "availability": 0
+  },
+  "X03a": {
+   "verdict": "INCOMPLETE",
+   "exit": 2,
+   "integrity": 0,
+   "capability": 11,
+   "availability": 0
+  },
+  "X03b": {
+   "verdict": "INCOMPLETE",
+   "exit": 2,
+   "integrity": 0,
+   "capability": 11,
+   "availability": 0
+  },
+  "X04": {
+   "verdict": "INCOMPLETE",
+   "exit": 2,
+   "integrity": 0,
+   "capability": 11,
+   "availability": 0
+  },
+  "X05": {
+   "verdict": "INCOMPLETE",
+   "exit": 2,
+   "integrity": 0,
+   "capability": 29,
+   "availability": 0
+  },
+  "X06": {
+   "verdict": "INCOMPLETE",
+   "exit": 2,
+   "integrity": 0,
+   "capability": 32,
+   "availability": 0
+  },
+  "X07": {
+   "verdict": "INCOMPLETE",
+   "exit": 2,
+   "integrity": 0,
+   "capability": 33,
+   "availability": 0
+  },
+  "X08": {
+   "verdict": "INCOMPLETE",
+   "exit": 2,
+   "integrity": 0,
+   "capability": 41,
+   "availability": 0
+  },
+  "X09": {
+   "verdict": "INCOMPLETE",
+   "exit": 2,
+   "integrity": 0,
+   "capability": 31,
+   "availability": 0
+  },
+  "X10": {
+   "verdict": "INCOMPLETE",
+   "exit": 2,
+   "integrity": 0,
+   "capability": 8,
+   "availability": 0
+  },
+  "X11": {
+   "verdict": "INCOMPLETE",
+   "exit": 2,
+   "integrity": 0,
+   "capability": 8,
+   "availability": 0
+  },
+  "X12": {
+   "verdict": "INCOMPLETE",
+   "exit": 2,
+   "integrity": 0,
+   "capability": 11,
+   "availability": 0
+  },
+  "X13": {
+   "verdict": "INCOMPLETE",
+   "exit": 2,
+   "integrity": 0,
+   "capability": 8,
+   "availability": 0
+  },
+  "X14": {
+   "verdict": "INCOMPLETE",
+   "exit": 2,
+   "integrity": 0,
+   "capability": 8,
+   "availability": 0
+  },
+  "X15": {
+   "verdict": "INCOMPLETE",
+   "exit": 2,
+   "integrity": 0,
+   "capability": 29,
+   "availability": 0
+  },
+  "X16": {
+   "verdict": "INCOMPLETE",
+   "exit": 2,
+   "integrity": 0,
+   "capability": 29,
+   "availability": 0
+  },
+  "X17": {
+   "verdict": "INCOMPLETE",
+   "exit": 2,
+   "integrity": 0,
+   "capability": 8,
+   "availability": 0
+  },
+  "X18": {
+   "verdict": "INCOMPLETE",
+   "exit": 2,
+   "integrity": 0,
+   "capability": 30,
+   "availability": 0
+  },
+  "X19": {
+   "verdict": "INCOMPLETE",
+   "exit": 2,
+   "integrity": 0,
+   "capability": 4,
+   "availability": 0
+  },
+  "X20": {
+   "verdict": "INCOMPLETE",
+   "exit": 2,
+   "integrity": 0,
+   "capability": 37,
+   "availability": 0
+  },
+  "X20b": {
+   "verdict": "INCOMPLETE",
+   "exit": 2,
+   "integrity": 0,
+   "capability": 37,
+   "availability": 0
+  },
+  "X20c": {
+   "verdict": "INCOMPLETE",
+   "exit": 2,
+   "integrity": 0,
+   "capability": 5,
+   "availability": 0
+  },
+  "X20d": {
+   "verdict": "INCOMPLETE",
+   "exit": 2,
+   "integrity": 0,
+   "capability": 40,
+   "availability": 0
+  },
+  "X20e": {
+   "verdict": "INCOMPLETE",
+   "exit": 2,
+   "integrity": 0,
+   "capability": 37,
+   "availability": 0
+  },
+  "X20f": {
+   "verdict": "INCOMPLETE",
+   "exit": 2,
+   "integrity": 0,
+   "capability": 37,
+   "availability": 0
+  },
+  "X20g": {
+   "verdict": "INCOMPLETE",
+   "exit": 2,
+   "integrity": 0,
+   "capability": 5,
+   "availability": 0
+  },
+  "X20h": {
+   "verdict": "INCOMPLETE",
+   "exit": 2,
+   "integrity": 0,
+   "capability": 5,
+   "availability": 0
+  },
+  "X20i": {
+   "verdict": "INCOMPLETE",
+   "exit": 2,
+   "integrity": 0,
+   "capability": 5,
+   "availability": 0
+  },
+  "X20j": {
+   "verdict": "INCOMPLETE",
+   "exit": 2,
+   "integrity": 0,
+   "capability": 8,
+   "availability": 0
+  },
+  "X21": {
+   "verdict": "INCOMPLETE",
+   "exit": 2,
+   "integrity": 0,
+   "capability": 5,
+   "availability": 0
+  },
+  "X22": {
+   "verdict": "INCOMPLETE",
+   "exit": 2,
+   "integrity": 0,
+   "capability": 5,
+   "availability": 0
+  },
+  "X23": {
+   "verdict": "INCOMPLETE",
+   "exit": 2,
+   "integrity": 0,
+   "capability": 28,
+   "availability": 0
+  },
+  "X24": {
+   "verdict": "INCOMPLETE",
+   "exit": 2,
+   "integrity": 0,
+   "capability": 29,
+   "availability": 0
+  },
+  "X25": {
+   "verdict": "INCOMPLETE",
+   "exit": 2,
+   "integrity": 0,
+   "capability": 31,
+   "availability": 0
+  },
+  "X25b": {
+   "verdict": "INCOMPLETE",
+   "exit": 2,
+   "integrity": 0,
+   "capability": 34,
+   "availability": 0
+  },
+  "X26": {
+   "verdict": "INCOMPLETE",
+   "exit": 2,
+   "integrity": 0,
+   "capability": 29,
+   "availability": 1
+  },
+  "X27": {
+   "verdict": "INCOMPLETE",
+   "exit": 2,
+   "integrity": 0,
+   "capability": 30,
+   "availability": 0
+  },
+  "X27b": {
+   "verdict": "INCOMPLETE",
+   "exit": 2,
+   "integrity": 0,
+   "capability": 30,
+   "availability": 0
+  },
+  "X28a": {
+   "verdict": "INCOMPLETE",
+   "exit": 2,
+   "integrity": 0,
+   "capability": 29,
+   "availability": 0
+  },
+  "X28b": {
+   "verdict": "INCOMPLETE",
+   "exit": 2,
+   "integrity": 0,
+   "capability": 29,
+   "availability": 0
+  },
+  "X28c": {
+   "verdict": "INCOMPLETE",
+   "exit": 2,
+   "integrity": 0,
+   "capability": 29,
+   "availability": 0
+  },
+  "X28d": {
+   "verdict": "INCOMPLETE",
+   "exit": 2,
+   "integrity": 0,
+   "capability": 29,
+   "availability": 0
+  },
+  "X28e": {
+   "verdict": "INCOMPLETE",
+   "exit": 2,
+   "integrity": 0,
+   "capability": 29,
+   "availability": 0
+  },
+  "X28f": {
+   "verdict": "INCOMPLETE",
+   "exit": 2,
+   "integrity": 0,
+   "capability": 29,
+   "availability": 0
+  },
+  "X29a": {
+   "verdict": "INCOMPLETE",
+   "exit": 2,
+   "integrity": 0,
+   "capability": 29,
+   "availability": 0
+  },
+  "X29b": {
+   "verdict": "INCOMPLETE",
+   "exit": 2,
+   "integrity": 0,
+   "capability": 29,
+   "availability": 0
+  },
+  "X29c": {
+   "verdict": "INCOMPLETE",
+   "exit": 2,
+   "integrity": 0,
+   "capability": 29,
+   "availability": 0
+  },
+  "X29d": {
+   "verdict": "INCOMPLETE",
+   "exit": 2,
+   "integrity": 0,
+   "capability": 29,
+   "availability": 0
+  },
+  "X29e": {
+   "verdict": "FAILED",
+   "exit": 1,
+   "integrity": 1,
+   "capability": 28,
+   "availability": 0
+  },
+  "X29f": {
+   "verdict": "INCOMPLETE",
+   "exit": 2,
+   "integrity": 0,
+   "capability": 29,
+   "availability": 0
+  },
+  "X29g": {
+   "verdict": "INCOMPLETE",
+   "exit": 2,
+   "integrity": 0,
+   "capability": 1,
+   "availability": 0
+  },
+  "X29h": {
+   "verdict": "INCOMPLETE",
+   "exit": 2,
+   "integrity": 0,
+   "capability": 17,
+   "availability": 0
+  },
+  "X29i": {
+   "verdict": "INCOMPLETE",
+   "exit": 2,
+   "integrity": 0,
+   "capability": 29,
+   "availability": 0
+  },
+  "X30": {
+   "verdict": "INCOMPLETE",
+   "exit": 2,
+   "integrity": 0,
+   "capability": 2,
+   "availability": 0
+  },
+  "X30b": {
+   "verdict": "INCOMPLETE",
+   "exit": 2,
+   "integrity": 0,
+   "capability": 6,
+   "availability": 0
+  },
+  "X31": {
+   "verdict": "INCOMPLETE",
+   "exit": 2,
+   "integrity": 0,
+   "capability": 28,
+   "availability": 0
+  },
+  "X32": {
+   "verdict": "INCOMPLETE",
+   "exit": 2,
+   "integrity": 0,
+   "capability": 17,
+   "availability": 0
+  },
+  "X33": {
+   "verdict": "INCOMPLETE",
+   "exit": 2,
+   "integrity": 0,
+   "capability": 7,
+   "availability": 0
+  },
+  "X33b": {
+   "verdict": "INCOMPLETE",
+   "exit": 2,
+   "integrity": 0,
+   "capability": 30,
+   "availability": 0
+  },
+  "X34": {
+   "verdict": "INCOMPLETE",
+   "exit": 2,
+   "integrity": 0,
+   "capability": 30,
+   "availability": 0
+  },
+  "X35": {
+   "verdict": "INCOMPLETE",
+   "exit": 2,
+   "integrity": 0,
+   "capability": 29,
+   "availability": 0
+  },
+  "X36": {
+   "verdict": "INCOMPLETE",
+   "exit": 2,
+   "integrity": 0,
+   "capability": 12,
+   "availability": 0
+  },
+  "X37": {
+   "verdict": "INCOMPLETE",
+   "exit": 2,
+   "integrity": 0,
+   "capability": 29,
+   "availability": 0
+  }
+ }
+}

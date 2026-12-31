@@ -1,0 +1,1009 @@
+{
+ "vectors": "scorch-verifier SPEC 1.22: card metadata formatVersion 2",
+ "vectorsVersion": 1,
+ "spec": "SPEC.md version 1.22, sections 0, 0.3, 1, 2.1, 2.2 and 13.27",
+ "encoding": "This file is ASCII: every character above U+007E is a JSON \\uXXXX escape. Read it with an ordinary JSON parser. scjText is the SCJ document as text; scjHex is its UTF-8 bytes, and is what is hashed.",
+ "rule": {
+  "hash": "metadataContentHash = \"sha256:\" || hex(SHA256(SCJ(metadata))), at formatVersion 1 and at formatVersion 2 alike. The version is a member of the object, so it is inside the bytes hashed.",
+  "version1": {
+   "required": [
+    "formatVersion",
+    "name",
+    "rarity",
+    "editionCap"
+   ],
+   "optional": [
+    "flavorText",
+    "lore",
+    "artist",
+    "seriesLabel"
+   ]
+  },
+  "version2": {
+   "required": [
+    "formatVersion",
+    "name",
+    "rarity",
+    "editionCap",
+    "cardCode",
+    "family",
+    "parallelOfCardCode",
+    "seriesSlug"
+   ],
+   "optional": [
+    "flavorText",
+    "lore",
+    "artist",
+    "seriesLabel"
+   ],
+   "identity": {
+    "cardCode": "non-empty string",
+    "family": "null, or non-empty string",
+    "parallelOfCardCode": "null, or non-empty string",
+    "seriesSlug": "non-empty string"
+   }
+  },
+  "expectValues": {
+   "recomputed": "the object satisfies the schema its formatVersion selects and has SCJ bytes; its metadataContentHash is the value given",
+   "malformed": "the object is refused and no hash is computed: integrity, a finding about the supplied object",
+   "unsupported": "formatVersion is an integer from 1 that this document does not define; no schema rule is applied and no hash is computed: capability",
+   "match": "the recomputed hash is the committed value",
+   "mismatch": "the recomputed hash is not the committed value"
+  },
+  "publisherIssues": "The publisher's authoring rule since 1.21 (well-formed NFC only). Not a verifier's verdict: a verifier computes every accepted row alike and reads this member nowhere."
+ },
+ "accepted": [
+  {
+   "id": "MA01",
+   "shows": "The smallest version-2 object: the three other required version-1 members and the four identity members, both nullable ones null. An explicit null is written as null (rule 3).",
+   "document": {
+    "formatVersion": 2,
+    "name": "Vector Card",
+    "rarity": "common",
+    "editionCap": null,
+    "cardCode": "VEC-001",
+    "family": null,
+    "parallelOfCardCode": null,
+    "seriesSlug": "vector-series"
+   },
+   "expect": "recomputed",
+   "schemaApplied": 2,
+   "scjText": "{\"cardCode\":\"VEC-001\",\"editionCap\":null,\"family\":null,\"formatVersion\":2,\"name\":\"Vector Card\",\"parallelOfCardCode\":null,\"rarity\":\"common\",\"seriesSlug\":\"vector-series\"}",
+   "scjHex": "7b2263617264436f6465223a225645432d303031222c2265646974696f6e436170223a6e756c6c2c2266616d696c79223a6e756c6c2c22666f726d617456657273696f6e223a322c226e616d65223a22566563746f722043617264222c22706172616c6c656c4f6643617264436f6465223a6e756c6c2c22726172697479223a22636f6d6d6f6e222c22736572696573536c7567223a22766563746f722d736572696573227d",
+   "scjLength": 166,
+   "metadataContentHash": "sha256:97d94fadd9852b0f92da2e42c5355763b81b9fe806e16d5f5df9f15c62781c98",
+   "publisherIssues": true
+  },
+  {
+   "id": "MA02",
+   "shows": "A family that is a string, no parallel, a capped edition.",
+   "document": {
+    "formatVersion": 2,
+    "name": "Vector Card Two",
+    "rarity": "rare",
+    "editionCap": 50,
+    "cardCode": "VEC-002",
+    "family": "vector-family",
+    "parallelOfCardCode": null,
+    "seriesSlug": "vector-series"
+   },
+   "expect": "recomputed",
+   "schemaApplied": 2,
+   "scjText": "{\"cardCode\":\"VEC-002\",\"editionCap\":50,\"family\":\"vector-family\",\"formatVersion\":2,\"name\":\"Vector Card Two\",\"parallelOfCardCode\":null,\"rarity\":\"rare\",\"seriesSlug\":\"vector-series\"}",
+   "scjHex": "7b2263617264436f6465223a225645432d303032222c2265646974696f6e436170223a35302c2266616d696c79223a22766563746f722d66616d696c79222c22666f726d617456657273696f6e223a322c226e616d65223a22566563746f7220436172642054776f222c22706172616c6c656c4f6643617264436f6465223a6e756c6c2c22726172697479223a2272617265222c22736572696573536c7567223a22766563746f722d736572696573227d",
+   "scjLength": 177,
+   "metadataContentHash": "sha256:41fe294e010b2cd137e0a8a983d6d128fede6831f91e92b48a69e17430f830b4",
+   "publisherIssues": true
+  },
+  {
+   "id": "MA03",
+   "shows": "All twelve members: every optional text member present, both nullable identity members strings. The member order SCJ gives all twelve.",
+   "document": {
+    "formatVersion": 2,
+    "name": "Vector Card Two (Parallel)",
+    "rarity": "rare",
+    "editionCap": 5,
+    "cardCode": "VEC-002-P",
+    "family": "vector-family",
+    "parallelOfCardCode": "VEC-002",
+    "seriesSlug": "vector-series",
+    "flavorText": "A fixture. Means nothing.",
+    "lore": "Built for a test vector.",
+    "artist": "A. Fixture",
+    "seriesLabel": "Vector Series"
+   },
+   "expect": "recomputed",
+   "schemaApplied": 2,
+   "scjText": "{\"artist\":\"A. Fixture\",\"cardCode\":\"VEC-002-P\",\"editionCap\":5,\"family\":\"vector-family\",\"flavorText\":\"A fixture. Means nothing.\",\"formatVersion\":2,\"lore\":\"Built for a test vector.\",\"name\":\"Vector Card Two (Parallel)\",\"parallelOfCardCode\":\"VEC-002\",\"rarity\":\"rare\",\"seriesLabel\":\"Vector Series\",\"seriesSlug\":\"vector-series\"}",
+   "scjHex": "7b22617274697374223a22412e2046697874757265222c2263617264436f6465223a225645432d3030322d50222c2265646974696f6e436170223a352c2266616d696c79223a22766563746f722d66616d696c79222c22666c61766f7254657874223a224120666978747572652e204d65616e73206e6f7468696e672e222c22666f726d617456657273696f6e223a322c226c6f7265223a224275696c7420666f722061207465737420766563746f722e222c226e616d65223a22566563746f7220436172642054776f2028506172616c6c656c29222c22706172616c6c656c4f6643617264436f6465223a225645432d303032222c22726172697479223a2272617265222c227365726965734c6162656c223a22566563746f7220536572696573222c22736572696573536c7567223a22766563746f722d736572696573227d",
+   "scjLength": 321,
+   "metadataContentHash": "sha256:564fdaab8051cdee79ef384f0796c4bce9af2d70d472d78e8635b26fe5b3610e",
+   "publisherIssues": true
+  },
+  {
+   "id": "MA04",
+   "shows": "No relation between members is checked: family is null beside a parallelOfCardCode, and that code is carried by no object here. Whether it names a card is not a question the hash can answer.",
+   "document": {
+    "formatVersion": 2,
+    "name": "Vector Card Four",
+    "rarity": "common",
+    "editionCap": null,
+    "cardCode": "VEC-004",
+    "family": null,
+    "parallelOfCardCode": "VEC-999",
+    "seriesSlug": "vector-series"
+   },
+   "expect": "recomputed",
+   "schemaApplied": 2,
+   "scjText": "{\"cardCode\":\"VEC-004\",\"editionCap\":null,\"family\":null,\"formatVersion\":2,\"name\":\"Vector Card Four\",\"parallelOfCardCode\":\"VEC-999\",\"rarity\":\"common\",\"seriesSlug\":\"vector-series\"}",
+   "scjHex": "7b2263617264436f6465223a225645432d303034222c2265646974696f6e436170223a6e756c6c2c2266616d696c79223a6e756c6c2c22666f726d617456657273696f6e223a322c226e616d65223a22566563746f72204361726420466f7572222c22706172616c6c656c4f6643617264436f6465223a225645432d393939222c22726172697479223a22636f6d6d6f6e222c22736572696573536c7567223a22766563746f722d736572696573227d",
+   "scjLength": 176,
+   "metadataContentHash": "sha256:089d8c62cf05380c0142295e05c766765517534fd15e1ecf9f0b08de8b8b2554",
+   "publisherIssues": true
+  },
+  {
+   "id": "MA05",
+   "shows": "parallelOfCardCode equals the object's own cardCode. No rule of the schema compares the two, so it is hashed like any other.",
+   "document": {
+    "formatVersion": 2,
+    "name": "Vector Card Five",
+    "rarity": "common",
+    "editionCap": null,
+    "cardCode": "VEC-005",
+    "family": null,
+    "parallelOfCardCode": "VEC-005",
+    "seriesSlug": "vector-series"
+   },
+   "expect": "recomputed",
+   "schemaApplied": 2,
+   "scjText": "{\"cardCode\":\"VEC-005\",\"editionCap\":null,\"family\":null,\"formatVersion\":2,\"name\":\"Vector Card Five\",\"parallelOfCardCode\":\"VEC-005\",\"rarity\":\"common\",\"seriesSlug\":\"vector-series\"}",
+   "scjHex": "7b2263617264436f6465223a225645432d303035222c2265646974696f6e436170223a6e756c6c2c2266616d696c79223a6e756c6c2c22666f726d617456657273696f6e223a322c226e616d65223a22566563746f7220436172642046697665222c22706172616c6c656c4f6643617264436f6465223a225645432d303035222c22726172697479223a22636f6d6d6f6e222c22736572696573536c7567223a22766563746f722d736572696573227d",
+   "scjLength": 176,
+   "metadataContentHash": "sha256:ec700b7985c363e5b93b4cd90560dbba1d35923618289ec68f705b048260cbac",
+   "publisherIssues": true
+  },
+  {
+   "id": "MA06",
+   "shows": "Non-empty means at least one code point, and nothing is trimmed: each identity string is the single character U+0020.",
+   "document": {
+    "formatVersion": 2,
+    "name": "Vector Card",
+    "rarity": "common",
+    "editionCap": null,
+    "cardCode": " ",
+    "family": " ",
+    "parallelOfCardCode": " ",
+    "seriesSlug": " "
+   },
+   "expect": "recomputed",
+   "schemaApplied": 2,
+   "scjText": "{\"cardCode\":\" \",\"editionCap\":null,\"family\":\" \",\"formatVersion\":2,\"name\":\"Vector Card\",\"parallelOfCardCode\":\" \",\"rarity\":\"common\",\"seriesSlug\":\" \"}",
+   "scjHex": "7b2263617264436f6465223a2220222c2265646974696f6e436170223a6e756c6c2c2266616d696c79223a2220222c22666f726d617456657273696f6e223a322c226e616d65223a22566563746f722043617264222c22706172616c6c656c4f6643617264436f6465223a2220222c22726172697479223a22636f6d6d6f6e222c22736572696573536c7567223a2220227d",
+   "scjLength": 146,
+   "metadataContentHash": "sha256:d4bb83d851ffc9ca49c67f76f1096f29b760500fc502ebfd6f15036e70124b54",
+   "publisherIssues": true
+  },
+  {
+   "id": "MA07",
+   "shows": "The non-empty rule is the four identity members' alone: name, rarity and flavorText are empty strings here, as version 1 has always permitted, and the object is hashed.",
+   "document": {
+    "formatVersion": 2,
+    "name": "",
+    "rarity": "",
+    "editionCap": null,
+    "cardCode": "VEC-007",
+    "family": null,
+    "parallelOfCardCode": null,
+    "seriesSlug": "vector-series",
+    "flavorText": ""
+   },
+   "expect": "recomputed",
+   "schemaApplied": 2,
+   "scjText": "{\"cardCode\":\"VEC-007\",\"editionCap\":null,\"family\":null,\"flavorText\":\"\",\"formatVersion\":2,\"name\":\"\",\"parallelOfCardCode\":null,\"rarity\":\"\",\"seriesSlug\":\"vector-series\"}",
+   "scjHex": "7b2263617264436f6465223a225645432d303037222c2265646974696f6e436170223a6e756c6c2c2266616d696c79223a6e756c6c2c22666c61766f7254657874223a22222c22666f726d617456657273696f6e223a322c226e616d65223a22222c22706172616c6c656c4f6643617264436f6465223a6e756c6c2c22726172697479223a22222c22736572696573536c7567223a22766563746f722d736572696573227d",
+   "scjLength": 165,
+   "metadataContentHash": "sha256:bddd2c24eba19b59c8fb5c5a6f1e5b8934dcb362813bbc4d02102159f7ad0081",
+   "publisherIssues": true
+  },
+  {
+   "id": "MA08",
+   "shows": "An identity string above ASCII, in NFC (1.21's UT01): emitted as literal UTF-8, c3 a9.",
+   "document": {
+    "formatVersion": 2,
+    "name": "Vector Card Eight",
+    "rarity": "common",
+    "editionCap": null,
+    "cardCode": "VEC-008",
+    "family": "Jos\u00e9",
+    "parallelOfCardCode": null,
+    "seriesSlug": "vector-series"
+   },
+   "expect": "recomputed",
+   "schemaApplied": 2,
+   "scjText": "{\"cardCode\":\"VEC-008\",\"editionCap\":null,\"family\":\"Jos\u00e9\",\"formatVersion\":2,\"name\":\"Vector Card Eight\",\"parallelOfCardCode\":null,\"rarity\":\"common\",\"seriesSlug\":\"vector-series\"}",
+   "scjHex": "7b2263617264436f6465223a225645432d303038222c2265646974696f6e436170223a6e756c6c2c2266616d696c79223a224a6f73c3a9222c22666f726d617456657273696f6e223a322c226e616d65223a22566563746f722043617264204569676874222c22706172616c6c656c4f6643617264436f6465223a6e756c6c2c22726172697479223a22636f6d6d6f6e222c22736572696573536c7567223a22766563746f722d736572696573227d",
+   "scjLength": 175,
+   "metadataContentHash": "sha256:9ffe583449f6746c347eaa0848630dee8419915cdffd7a8181677f90bda9551b",
+   "publisherIssues": true
+  },
+  {
+   "id": "MA09",
+   "shows": "MA08 but for the form of family (1.21's UT02, not NFC): hashed as received, 65 cc 81, and another digest. A verifier neither refuses nor converts it; a publisher following 1.21 does not issue it.",
+   "document": {
+    "formatVersion": 2,
+    "name": "Vector Card Eight",
+    "rarity": "common",
+    "editionCap": null,
+    "cardCode": "VEC-008",
+    "family": "Jose\u0301",
+    "parallelOfCardCode": null,
+    "seriesSlug": "vector-series"
+   },
+   "expect": "recomputed",
+   "schemaApplied": 2,
+   "scjText": "{\"cardCode\":\"VEC-008\",\"editionCap\":null,\"family\":\"Jose\u0301\",\"formatVersion\":2,\"name\":\"Vector Card Eight\",\"parallelOfCardCode\":null,\"rarity\":\"common\",\"seriesSlug\":\"vector-series\"}",
+   "scjHex": "7b2263617264436f6465223a225645432d303038222c2265646974696f6e436170223a6e756c6c2c2266616d696c79223a224a6f7365cc81222c22666f726d617456657273696f6e223a322c226e616d65223a22566563746f722043617264204569676874222c22706172616c6c656c4f6643617264436f6465223a6e756c6c2c22726172697479223a22636f6d6d6f6e222c22736572696573536c7567223a22766563746f722d736572696573227d",
+   "scjLength": 176,
+   "metadataContentHash": "sha256:684e2869a555b12982ca8d58180146f52fd11dd792198daa280204ba5a03e007",
+   "publisherIssues": false
+  },
+  {
+   "id": "MA10",
+   "shows": "Rule 7 in the identity members: cardCode is V, a quotation mark, 1, a backslash and U+000A, which SCJ writes with three escapes; seriesSlug is s, /, U+007F, U+00E9 and U+1F600, none of which is escaped.",
+   "document": {
+    "formatVersion": 2,
+    "name": "Vector Card Ten",
+    "rarity": "common",
+    "editionCap": null,
+    "cardCode": "V\"1\\\n",
+    "family": null,
+    "parallelOfCardCode": null,
+    "seriesSlug": "s/\u007f\u00e9\ud83d\ude00"
+   },
+   "expect": "recomputed",
+   "schemaApplied": 2,
+   "scjText": "{\"cardCode\":\"V\\\"1\\\\\\n\",\"editionCap\":null,\"family\":null,\"formatVersion\":2,\"name\":\"Vector Card Ten\",\"parallelOfCardCode\":null,\"rarity\":\"common\",\"seriesSlug\":\"s/\u007f\u00e9\ud83d\ude00\"}",
+   "scjHex": "7b2263617264436f6465223a22565c22315c5c5c6e222c2265646974696f6e436170223a6e756c6c2c2266616d696c79223a6e756c6c2c22666f726d617456657273696f6e223a322c226e616d65223a22566563746f7220436172642054656e222c22706172616c6c656c4f6643617264436f6465223a6e756c6c2c22726172697479223a22636f6d6d6f6e222c22736572696573536c7567223a22732f7fc3a9f09f9880227d",
+   "scjLength": 167,
+   "metadataContentHash": "sha256:8e560908d0908e463a4546d397a5bf5d83741b5146b0c9141fbb81684bf85d1c",
+   "publisherIssues": true
+  },
+  {
+   "id": "MB01",
+   "shows": "Section 13.2's first object, a version-1 object. Its digest is the one 13.2 has printed since 1.1.",
+   "document": {
+    "formatVersion": 1,
+    "name": "Rehearsal Ember Grunt",
+    "rarity": "common",
+    "editionCap": null,
+    "flavorText": "A fixture. Runs hot, means nothing.",
+    "seriesLabel": "Rehearsal Series Zero"
+   },
+   "expect": "recomputed",
+   "schemaApplied": 1,
+   "scjText": "{\"editionCap\":null,\"flavorText\":\"A fixture. Runs hot, means nothing.\",\"formatVersion\":1,\"name\":\"Rehearsal Ember Grunt\",\"rarity\":\"common\",\"seriesLabel\":\"Rehearsal Series Zero\"}",
+   "scjHex": "7b2265646974696f6e436170223a6e756c6c2c22666c61766f7254657874223a224120666978747572652e2052756e7320686f742c206d65616e73206e6f7468696e672e222c22666f726d617456657273696f6e223a312c226e616d65223a2252656865617273616c20456d626572204772756e74222c22726172697479223a22636f6d6d6f6e222c227365726965734c6162656c223a2252656865617273616c20536572696573205a65726f227d",
+   "scjLength": 175,
+   "metadataContentHash": "sha256:350cde23dd59aa35fb4b7015a4e165b83811455aa75d317f4090323c3d0b324c",
+   "publisherIssues": true
+  },
+  {
+   "id": "MB02",
+   "shows": "Section 13.2's second object: every version-1 member. Unchanged.",
+   "document": {
+    "formatVersion": 1,
+    "name": "Test Card",
+    "rarity": "chase",
+    "editionCap": 5,
+    "flavorText": "flavour",
+    "lore": "lore",
+    "artist": "artist",
+    "seriesLabel": "series"
+   },
+   "expect": "recomputed",
+   "schemaApplied": 1,
+   "scjText": "{\"artist\":\"artist\",\"editionCap\":5,\"flavorText\":\"flavour\",\"formatVersion\":1,\"lore\":\"lore\",\"name\":\"Test Card\",\"rarity\":\"chase\",\"seriesLabel\":\"series\"}",
+   "scjHex": "7b22617274697374223a22617274697374222c2265646974696f6e436170223a352c22666c61766f7254657874223a22666c61766f7572222c22666f726d617456657273696f6e223a312c226c6f7265223a226c6f7265222c226e616d65223a22546573742043617264222c22726172697479223a226368617365222c227365726965734c6162656c223a22736572696573227d",
+   "scjLength": 148,
+   "metadataContentHash": "sha256:f7a5bf32d654ff56d241c96cfdaa438e1d930e5f7ba7ac86fb227a9fad09db44",
+   "publisherIssues": true
+  },
+  {
+   "id": "MB03",
+   "shows": "Section 13.26's UM01. Unchanged.",
+   "document": {
+    "formatVersion": 1,
+    "name": "Jos\u00e9",
+    "rarity": "common",
+    "editionCap": null
+   },
+   "expect": "recomputed",
+   "schemaApplied": 1,
+   "scjText": "{\"editionCap\":null,\"formatVersion\":1,\"name\":\"Jos\u00e9\",\"rarity\":\"common\"}",
+   "scjHex": "7b2265646974696f6e436170223a6e756c6c2c22666f726d617456657273696f6e223a312c226e616d65223a224a6f73c3a9222c22726172697479223a22636f6d6d6f6e227d",
+   "scjLength": 70,
+   "metadataContentHash": "sha256:cec1b1a56a4fe67924cbe7df2cbfe09cb4265f5d3369944a170298a5a99e9643",
+   "publisherIssues": true
+  },
+  {
+   "id": "MB04",
+   "shows": "MA01's name, rarity and editionCap as a version-1 object. It carries no identity member and needs none: version 1 is the schema it always was.",
+   "document": {
+    "formatVersion": 1,
+    "name": "Vector Card",
+    "rarity": "common",
+    "editionCap": null
+   },
+   "expect": "recomputed",
+   "schemaApplied": 1,
+   "scjText": "{\"editionCap\":null,\"formatVersion\":1,\"name\":\"Vector Card\",\"rarity\":\"common\"}",
+   "scjHex": "7b2265646974696f6e436170223a6e756c6c2c22666f726d617456657273696f6e223a312c226e616d65223a22566563746f722043617264222c22726172697479223a22636f6d6d6f6e227d",
+   "scjLength": 76,
+   "metadataContentHash": "sha256:7c4d8e751f27f1d3a213662c232bb5b9d486095e3c345686e8296095ed644279",
+   "publisherIssues": true
+  },
+  {
+   "id": "MB05",
+   "shows": "A version-1 object whose strings are empty. 1.22 adds no rule to version 1.",
+   "document": {
+    "formatVersion": 1,
+    "name": "",
+    "rarity": "",
+    "editionCap": null,
+    "flavorText": ""
+   },
+   "expect": "recomputed",
+   "schemaApplied": 1,
+   "scjText": "{\"editionCap\":null,\"flavorText\":\"\",\"formatVersion\":1,\"name\":\"\",\"rarity\":\"\"}",
+   "scjHex": "7b2265646974696f6e436170223a6e756c6c2c22666c61766f7254657874223a22222c22666f726d617456657273696f6e223a312c226e616d65223a22222c22726172697479223a22227d",
+   "scjLength": 75,
+   "metadataContentHash": "sha256:d27a803fd91ee54a8b0375aaab841171d8006f6826ab3f82a6e8da7935531eba",
+   "publisherIssues": true
+  }
+ ],
+ "refused": [
+  {
+   "id": "MR01",
+   "document": {
+    "formatVersion": 2,
+    "name": "Vector Card",
+    "rarity": "common",
+    "editionCap": null,
+    "family": null,
+    "parallelOfCardCode": null,
+    "seriesSlug": "vector-series"
+   },
+   "expect": "malformed",
+   "schemaApplied": 2,
+   "member": "cardCode",
+   "rule": "required",
+   "because": "MA01 without cardCode. A version-2 object lacking a required member is malformed version-2 metadata; it is not an unsupported version."
+  },
+  {
+   "id": "MR02",
+   "document": {
+    "formatVersion": 2,
+    "name": "Vector Card",
+    "rarity": "common",
+    "editionCap": null,
+    "cardCode": "VEC-001",
+    "parallelOfCardCode": null,
+    "seriesSlug": "vector-series"
+   },
+   "expect": "malformed",
+   "schemaApplied": 2,
+   "member": "family",
+   "rule": "required",
+   "because": "MA01 without family. Absent is not null: family is required and nullable, as editionCap is."
+  },
+  {
+   "id": "MR03",
+   "document": {
+    "formatVersion": 2,
+    "name": "Vector Card",
+    "rarity": "common",
+    "editionCap": null,
+    "cardCode": "VEC-001",
+    "family": null,
+    "seriesSlug": "vector-series"
+   },
+   "expect": "malformed",
+   "schemaApplied": 2,
+   "member": "parallelOfCardCode",
+   "rule": "required",
+   "because": "MA01 without parallelOfCardCode. Absent is not null."
+  },
+  {
+   "id": "MR04",
+   "document": {
+    "formatVersion": 2,
+    "name": "Vector Card",
+    "rarity": "common",
+    "editionCap": null,
+    "cardCode": "VEC-001",
+    "family": null,
+    "parallelOfCardCode": null
+   },
+   "expect": "malformed",
+   "schemaApplied": 2,
+   "member": "seriesSlug",
+   "rule": "required",
+   "because": "MA01 without seriesSlug."
+  },
+  {
+   "id": "MR05",
+   "document": {
+    "formatVersion": 2,
+    "name": "Vector Card",
+    "rarity": "common",
+    "editionCap": null
+   },
+   "expect": "malformed",
+   "schemaApplied": 2,
+   "member": "cardCode, family, parallelOfCardCode, seriesSlug",
+   "rule": "required",
+   "because": "MB04 with formatVersion 2 and nothing else changed: a version-1 body under a version-2 number. All four identity members are missing. It is not read as version 1, and no member is defaulted."
+  },
+  {
+   "id": "MR06",
+   "document": {
+    "formatVersion": 2,
+    "name": "Vector Card",
+    "rarity": "common",
+    "editionCap": null,
+    "cardCode": null,
+    "family": null,
+    "parallelOfCardCode": null,
+    "seriesSlug": "vector-series"
+   },
+   "expect": "malformed",
+   "schemaApplied": 2,
+   "member": "cardCode",
+   "rule": "type",
+   "because": "cardCode is null. Only family and parallelOfCardCode are nullable."
+  },
+  {
+   "id": "MR07",
+   "document": {
+    "formatVersion": 2,
+    "name": "Vector Card",
+    "rarity": "common",
+    "editionCap": null,
+    "cardCode": 7,
+    "family": null,
+    "parallelOfCardCode": null,
+    "seriesSlug": "vector-series"
+   },
+   "expect": "malformed",
+   "schemaApplied": 2,
+   "member": "cardCode",
+   "rule": "type",
+   "because": "cardCode is the number 7, not a string. It is not converted to \"7\"."
+  },
+  {
+   "id": "MR08",
+   "document": {
+    "formatVersion": 2,
+    "name": "Vector Card Two",
+    "rarity": "rare",
+    "editionCap": 50,
+    "cardCode": "VEC-002",
+    "family": false,
+    "parallelOfCardCode": null,
+    "seriesSlug": "vector-series"
+   },
+   "expect": "malformed",
+   "schemaApplied": 2,
+   "member": "family",
+   "rule": "type",
+   "because": "family is false. It is a string or null; false is neither, and is not read as null."
+  },
+  {
+   "id": "MR09",
+   "document": {
+    "formatVersion": 2,
+    "name": "Vector Card Two (Parallel)",
+    "rarity": "rare",
+    "editionCap": 5,
+    "cardCode": "VEC-002-P",
+    "family": "vector-family",
+    "parallelOfCardCode": [
+     "VEC-002"
+    ],
+    "seriesSlug": "vector-series",
+    "flavorText": "A fixture. Means nothing.",
+    "lore": "Built for a test vector.",
+    "artist": "A. Fixture",
+    "seriesLabel": "Vector Series"
+   },
+   "expect": "malformed",
+   "schemaApplied": 2,
+   "member": "parallelOfCardCode",
+   "rule": "type",
+   "because": "parallelOfCardCode is an array holding a string."
+  },
+  {
+   "id": "MR10",
+   "document": {
+    "formatVersion": 2,
+    "name": "Vector Card",
+    "rarity": "common",
+    "editionCap": null,
+    "cardCode": "VEC-001",
+    "family": null,
+    "parallelOfCardCode": null,
+    "seriesSlug": null
+   },
+   "expect": "malformed",
+   "schemaApplied": 2,
+   "member": "seriesSlug",
+   "rule": "type",
+   "because": "seriesSlug is null."
+  },
+  {
+   "id": "MR11",
+   "document": {
+    "formatVersion": 2,
+    "name": "Vector Card",
+    "rarity": "common",
+    "editionCap": null,
+    "cardCode": "",
+    "family": null,
+    "parallelOfCardCode": null,
+    "seriesSlug": "vector-series"
+   },
+   "expect": "malformed",
+   "schemaApplied": 2,
+   "member": "cardCode",
+   "rule": "non-empty",
+   "because": "cardCode is the empty string."
+  },
+  {
+   "id": "MR12",
+   "document": {
+    "formatVersion": 2,
+    "name": "Vector Card Two",
+    "rarity": "rare",
+    "editionCap": 50,
+    "cardCode": "VEC-002",
+    "family": "",
+    "parallelOfCardCode": null,
+    "seriesSlug": "vector-series"
+   },
+   "expect": "malformed",
+   "schemaApplied": 2,
+   "member": "family",
+   "rule": "non-empty",
+   "because": "family is the empty string. A card with no family says null; \"\" is not a spelling of null."
+  },
+  {
+   "id": "MR13",
+   "document": {
+    "formatVersion": 2,
+    "name": "Vector Card Two (Parallel)",
+    "rarity": "rare",
+    "editionCap": 5,
+    "cardCode": "VEC-002-P",
+    "family": "vector-family",
+    "parallelOfCardCode": "",
+    "seriesSlug": "vector-series",
+    "flavorText": "A fixture. Means nothing.",
+    "lore": "Built for a test vector.",
+    "artist": "A. Fixture",
+    "seriesLabel": "Vector Series"
+   },
+   "expect": "malformed",
+   "schemaApplied": 2,
+   "member": "parallelOfCardCode",
+   "rule": "non-empty",
+   "because": "parallelOfCardCode is the empty string."
+  },
+  {
+   "id": "MR14",
+   "document": {
+    "formatVersion": 2,
+    "name": "Vector Card",
+    "rarity": "common",
+    "editionCap": null,
+    "cardCode": "VEC-001",
+    "family": null,
+    "parallelOfCardCode": null,
+    "seriesSlug": ""
+   },
+   "expect": "malformed",
+   "schemaApplied": 2,
+   "member": "seriesSlug",
+   "rule": "non-empty",
+   "because": "seriesSlug is the empty string."
+  },
+  {
+   "id": "MR15",
+   "document": {
+    "formatVersion": 2,
+    "name": "Vector Card",
+    "rarity": "common",
+    "editionCap": null,
+    "cardCode": "VEC-001",
+    "family": null,
+    "parallelOfCardCode": null,
+    "seriesSlug": "vector-series",
+    "mintStatus": "pending"
+   },
+   "expect": "malformed",
+   "schemaApplied": 2,
+   "member": "mintStatus",
+   "rule": "unknown member",
+   "because": "MA01 with a member version 2 does not define. It would be hashed, so it is refused, as in version 1."
+  },
+  {
+   "id": "MR16",
+   "document": {
+    "formatVersion": 2,
+    "name": "Vector Card",
+    "rarity": "common",
+    "editionCap": null,
+    "cardCode": "VEC-001",
+    "family": null,
+    "parallelOfCardCode": null,
+    "seriesslug": "vector-series"
+   },
+   "expect": "malformed",
+   "schemaApplied": 2,
+   "member": "seriesslug",
+   "rule": "unknown member",
+   "because": "seriesslug for seriesSlug. Member names are compared exactly: one member is unknown and one is missing, and either is enough."
+  },
+  {
+   "id": "MR17",
+   "document": {
+    "formatVersion": 2,
+    "name": "Vector Card",
+    "rarity": "common",
+    "cardCode": "VEC-001",
+    "family": null,
+    "parallelOfCardCode": null,
+    "seriesSlug": "vector-series"
+   },
+   "expect": "malformed",
+   "schemaApplied": 2,
+   "member": "editionCap",
+   "rule": "required",
+   "because": "MA01 without editionCap. Version 1's rules for its members hold in version 2."
+  },
+  {
+   "id": "MR18",
+   "document": {
+    "formatVersion": 2,
+    "name": "Vector Card",
+    "rarity": "common",
+    "editionCap": 0,
+    "cardCode": "VEC-001",
+    "family": null,
+    "parallelOfCardCode": null,
+    "seriesSlug": "vector-series"
+   },
+   "expect": "malformed",
+   "schemaApplied": 2,
+   "member": "editionCap",
+   "rule": "type",
+   "because": "editionCap is 0, invalid outright in version 2 as in version 1."
+  },
+  {
+   "id": "MR19",
+   "document": {
+    "formatVersion": 2,
+    "name": "Vector Card",
+    "rarity": "common",
+    "editionCap": null,
+    "cardCode": "VEC-001",
+    "family": null,
+    "parallelOfCardCode": null,
+    "seriesSlug": "vector-series",
+    "lore": null
+   },
+   "expect": "malformed",
+   "schemaApplied": 2,
+   "member": "lore",
+   "rule": "type",
+   "because": "An optional text member is null. It is omitted when absent, never null, in version 2 as in version 1."
+  },
+  {
+   "id": "MR20",
+   "document": {
+    "formatVersion": 2,
+    "name": "Vector Card",
+    "rarity": "common",
+    "editionCap": null,
+    "cardCode": "VEC-\ud800",
+    "family": null,
+    "parallelOfCardCode": null,
+    "seriesSlug": "vector-series"
+   },
+   "expect": "malformed",
+   "schemaApplied": 2,
+   "member": "cardCode",
+   "rule": "unpaired surrogate",
+   "because": "cardCode holds U+D800 unpaired. It passes every schema rule and has no UTF-8 encoding, so the object has no SCJ bytes (rule 8). Refused; never escaped, replaced or dropped."
+  },
+  {
+   "id": "MR21",
+   "document": {
+    "formatVersion": 2,
+    "name": "Vector Card Two",
+    "rarity": "rare",
+    "editionCap": 50,
+    "cardCode": "VEC-002",
+    "family": "\udfff",
+    "parallelOfCardCode": null,
+    "seriesSlug": "vector-series"
+   },
+   "expect": "malformed",
+   "schemaApplied": 2,
+   "member": "family",
+   "rule": "unpaired surrogate",
+   "because": "family is U+DFFF alone: one code unit, so not the empty string, and no bytes."
+  },
+  {
+   "id": "MR22",
+   "document": {
+    "formatVersion": 1,
+    "name": "Vector Card",
+    "rarity": "common",
+    "editionCap": null,
+    "cardCode": "VEC-001"
+   },
+   "expect": "malformed",
+   "schemaApplied": 1,
+   "member": "cardCode",
+   "rule": "unknown member",
+   "because": "A version-1 object carrying cardCode. Version 1's member set is closed and is what it was: an identity member is an unknown member there."
+  },
+  {
+   "id": "MR23",
+   "document": {
+    "formatVersion": 1,
+    "name": "Vector Card",
+    "rarity": "common",
+    "editionCap": null,
+    "cardCode": "VEC-001",
+    "family": null,
+    "parallelOfCardCode": null,
+    "seriesSlug": "vector-series"
+   },
+   "expect": "malformed",
+   "schemaApplied": 1,
+   "member": "cardCode, family, parallelOfCardCode, seriesSlug",
+   "rule": "unknown member",
+   "because": "MA01 with formatVersion 1: a version-2 body under a version-1 number. A verifier does not drop the four members to make it hash."
+  },
+  {
+   "id": "MR24",
+   "document": {
+    "name": "Vector Card",
+    "rarity": "common",
+    "editionCap": null,
+    "cardCode": "VEC-001",
+    "family": null,
+    "parallelOfCardCode": null,
+    "seriesSlug": "vector-series"
+   },
+   "expect": "malformed",
+   "schemaApplied": null,
+   "member": "formatVersion",
+   "rule": "version",
+   "because": "No formatVersion. No schema is selected; it is not read as version 1 or as version 2."
+  },
+  {
+   "id": "MR25",
+   "document": {
+    "formatVersion": "2",
+    "name": "Vector Card",
+    "rarity": "common",
+    "editionCap": null,
+    "cardCode": "VEC-001",
+    "family": null,
+    "parallelOfCardCode": null,
+    "seriesSlug": "vector-series"
+   },
+   "expect": "malformed",
+   "schemaApplied": null,
+   "member": "formatVersion",
+   "rule": "version",
+   "because": "formatVersion is the string \"2\"."
+  },
+  {
+   "id": "MR26",
+   "document": {
+    "formatVersion": 0,
+    "name": "Vector Card",
+    "rarity": "common",
+    "editionCap": null,
+    "cardCode": "VEC-001",
+    "family": null,
+    "parallelOfCardCode": null,
+    "seriesSlug": "vector-series"
+   },
+   "expect": "malformed",
+   "schemaApplied": null,
+   "member": "formatVersion",
+   "rule": "version",
+   "because": "formatVersion is 0. A version is an integer from 1; 0 is not a version this document merely does not implement."
+  },
+  {
+   "id": "MR27",
+   "document": {
+    "formatVersion": true,
+    "name": "Vector Card",
+    "rarity": "common",
+    "editionCap": null,
+    "cardCode": "VEC-001",
+    "family": null,
+    "parallelOfCardCode": null,
+    "seriesSlug": "vector-series"
+   },
+   "expect": "malformed",
+   "schemaApplied": null,
+   "member": "formatVersion",
+   "rule": "version",
+   "because": "formatVersion is true. A boolean is not an integer, in languages where true equals 1 too."
+  },
+  {
+   "id": "MR28",
+   "document": {
+    "formatVersion": 2.5,
+    "name": "Vector Card",
+    "rarity": "common",
+    "editionCap": null
+   },
+   "expect": "malformed",
+   "schemaApplied": null,
+   "member": "formatVersion",
+   "rule": "version",
+   "because": "formatVersion is 2.5, not an integer."
+  }
+ ],
+ "unsupported": [
+  {
+   "id": "MU01",
+   "document": {
+    "formatVersion": 3,
+    "name": "Vector Card",
+    "rarity": "common",
+    "editionCap": null,
+    "cardCode": "VEC-001",
+    "family": null,
+    "parallelOfCardCode": null,
+    "seriesSlug": "vector-series"
+   },
+   "expect": "unsupported",
+   "channel": "capability",
+   "because": "MA01 with formatVersion 3. This document defines versions 1 and 2. Capability: the object may be perfectly intact."
+  },
+  {
+   "id": "MU02",
+   "document": {
+    "formatVersion": 3,
+    "title": "Vector Card"
+   },
+   "expect": "unsupported",
+   "channel": "capability",
+   "because": "formatVersion 3, none of the members versions 1 and 2 require, and one that neither defines. Still capability, and nothing about it is malformed: no schema this document defines applies to it, so no member of it can be called missing or unknown."
+  },
+  {
+   "id": "MU03",
+   "document": {
+    "formatVersion": 9007199254740991,
+    "name": "Vector Card Two",
+    "rarity": "rare",
+    "editionCap": 50,
+    "cardCode": "VEC-002",
+    "family": "",
+    "parallelOfCardCode": null,
+    "seriesSlug": "vector-series"
+   },
+   "expect": "unsupported",
+   "channel": "capability",
+   "because": "formatVersion 2^53-1 with an empty family. Capability: version 2's non-empty rule is version 2's, and is not applied to a version this document does not define."
+  }
+ ],
+ "comparisons": [
+  {
+   "id": "MH01",
+   "object": "MA01",
+   "committed": "sha256:97d94fadd9852b0f92da2e42c5355763b81b9fe806e16d5f5df9f15c62781c98",
+   "expect": "match",
+   "because": "The object opens the commitment: every member, the four identity members included, is what those 32 bytes commit.",
+   "recomputed": "sha256:97d94fadd9852b0f92da2e42c5355763b81b9fe806e16d5f5df9f15c62781c98"
+  },
+  {
+   "id": "MH02",
+   "object": "MA01",
+   "committed": "97d94fadd9852b0f92da2e42c5355763b81b9fe806e16d5f5df9f15c62781c98",
+   "expect": "match",
+   "because": "The same committed value in its bare spelling (2.1).",
+   "recomputed": "sha256:97d94fadd9852b0f92da2e42c5355763b81b9fe806e16d5f5df9f15c62781c98"
+  },
+  {
+   "id": "MH03",
+   "object": "MA01",
+   "committed": "sha256:41fe294e010b2cd137e0a8a983d6d128fede6831f91e92b48a69e17430f830b4",
+   "expect": "mismatch",
+   "because": "Another card's committed value.",
+   "recomputed": "sha256:97d94fadd9852b0f92da2e42c5355763b81b9fe806e16d5f5df9f15c62781c98"
+  },
+  {
+   "id": "MH04",
+   "object": "MA01",
+   "committed": "sha256:97d94fadd9852b0f92da2e42c5355763b81b9fe806e16d5f5df9f15c62781c90",
+   "expect": "mismatch",
+   "because": "MA01's committed value with its last hex digit changed.",
+   "recomputed": "sha256:97d94fadd9852b0f92da2e42c5355763b81b9fe806e16d5f5df9f15c62781c98"
+  },
+  {
+   "id": "MH05",
+   "object": "MB04",
+   "committed": "sha256:97d94fadd9852b0f92da2e42c5355763b81b9fe806e16d5f5df9f15c62781c98",
+   "expect": "mismatch",
+   "because": "A version-1 object with MA01's name, rarity and editionCap does not open MA01's version-2 commitment. A verifier adds no identity member to make it.",
+   "recomputed": "sha256:7c4d8e751f27f1d3a213662c232bb5b9d486095e3c345686e8296095ed644279"
+  },
+  {
+   "id": "MH06",
+   "object": "MA09",
+   "committed": "sha256:9ffe583449f6746c347eaa0848630dee8419915cdffd7a8181677f90bda9551b",
+   "expect": "mismatch",
+   "because": "Two forms of one family name are two objects (1.21). A verifier does not normalise MA09 into a match.",
+   "recomputed": "sha256:684e2869a555b12982ca8d58180146f52fd11dd792198daa280204ba5a03e007"
+  },
+  {
+   "id": "MH07",
+   "object": "MB01",
+   "committed": "sha256:350cde23dd59aa35fb4b7015a4e165b83811455aa75d317f4090323c3d0b324c",
+   "expect": "match",
+   "because": "A version-1 object against the value 13.2 prints for it: version 1 is compared as it always was.",
+   "recomputed": "sha256:350cde23dd59aa35fb4b7015a4e165b83811455aa75d317f4090323c3d0b324c"
+  },
+  {
+   "id": "MH08",
+   "object": "MU01",
+   "committed": "sha256:97d94fadd9852b0f92da2e42c5355763b81b9fe806e16d5f5df9f15c62781c98",
+   "expect": "unsupported",
+   "because": "Nothing was recomputed, so nothing was compared: neither a match nor a mismatch.",
+   "recomputed": null
+  },
+  {
+   "id": "MH09",
+   "object": "MR01",
+   "committed": "sha256:97d94fadd9852b0f92da2e42c5355763b81b9fe806e16d5f5df9f15c62781c98",
+   "expect": "malformed",
+   "because": "The object is refused before any hash: neither a match nor a mismatch.",
+   "recomputed": null
+  },
+  {
+   "id": "MH10",
+   "object": "MR05",
+   "committed": "sha256:7c4d8e751f27f1d3a213662c232bb5b9d486095e3c345686e8296095ed644279",
+   "expect": "malformed",
+   "because": "MR05 would hash to MB04's digest if its formatVersion were quietly read as 1. It is refused; it is not a match.",
+   "recomputed": null
+  }
+ ],
+ "controls": [
+  {
+   "what": "13.2 first object",
+   "metadataContentHash": "sha256:350cde23dd59aa35fb4b7015a4e165b83811455aa75d317f4090323c3d0b324c"
+  },
+  {
+   "what": "13.2 second object",
+   "metadataContentHash": "sha256:f7a5bf32d654ff56d241c96cfdaa438e1d930e5f7ba7ac86fb227a9fad09db44"
+  },
+  {
+   "what": "13.26 UM01",
+   "metadataContentHash": "sha256:cec1b1a56a4fe67924cbe7df2cbfe09cb4265f5d3369944a170298a5a99e9643"
+  },
+  {
+   "what": "13.26 UM02",
+   "metadataContentHash": "sha256:ebb5c36eaaf46ad16d62db97d1b723eec279f4b59df62ab10f88a1d1e508c89a"
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+[
+  {
+    "seq": 1,
+    "entryHash": "1859e8ce712a485e9bf627dce2519e3d0dbf1f423d573450f7ffe35af6507005",
+    "prevEntryHash": null,
+    "merkleRoot": "393bbfc48c545c74a9b291d4092678fd624fdc54c52dc39f518b6b56546fb09c",
+    "leafCount": 121,
+    "salt": "14a15972907f6543ba48f6ca18a13fd4dab8bda21b7af5a33dbb192bb7e63a1d",
+    "publishedAt": 1787260664590,
+    "formatVersion": 1,
+    "entryType": "daily_root",
+    "correctsSeq": 0,
+    "correctionReason": ""
+  },
+  {
+    "seq": 2,
+    "entryHash": "2c9a3d80b541f9b7f2e6edecd0066b56357f0ec8c78f95ee4a70c40250ddf00d",
+    "prevEntryHash": "1859e8ce712a485e9bf627dce2519e3d0dbf1f423d573450f7ffe35af6507005",
+    "merkleRoot": "7391939e550171841b8f3a545ced70bf747073cbfddaf488250af9e3fc194be6",
+    "leafCount": 121,
+    "salt": "c06bceeb7b7dab7d944d20a420696307029b2b271dcdff98533d61fff5ef25d4",
+    "publishedAt": 1787275911064,
+    "formatVersion": 1,
+    "entryType": "daily_root",
+    "correctsSeq": 0,
+    "correctionReason": ""
+  }
+]

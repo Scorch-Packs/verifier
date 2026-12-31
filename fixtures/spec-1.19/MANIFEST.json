@@ -1,0 +1,5161 @@
+{
+ "spec": "1.19",
+ "section": "§13.24",
+ "provenance": "Built from the 1.19 design (§3.2 at leaf formats 3, 4 and 5, §4, §5.1, §6.2n's release rule, §6.3, §7, §8, §9.1) with SHA-256 and big-endian packing, by a script that imports neither this repository's verifier nor the publisher's code, written before the 1.19 text of §3.2, §6.2n and §9.2 existed. Its positive control reproduced §13.9's zero-leaf entry, §13.23's W — commitment, leaf hash and entry hash — N01's leaf set and walk page byte for byte, and RFC 6962 audit paths for every size to 7, before any value here was written. After a first review the script was revised to compute every statistic over the listing's public attribution, after a second to count the cohorts over card identities that visibly enter or leave, and then to let only fresh identities — in no earlier whole-ledger listing — vote for addition (§6.2n); each revision rebuilt every vector with the same random values, L01-L07's bytes came out unchanged, and L08-L11 are the revisions' own. No publisher witness: the publisher wrote no whole-ledger entry at format 5 when these were written.",
+ "accounts": {
+  "A": {
+   "verificationId": "019a10a1-1b2c-7d3e-8f40-51a2b3c4d5e6",
+   "kind": "customer"
+  },
+  "B": {
+   "verificationId": "019a20b2-2c3d-7e4f-9051-62b3c4d5e6f7",
+   "kind": "customer"
+  },
+  "C": {
+   "verificationId": "019a30c3-3d4e-7f50-a162-73c4d5e6f708",
+   "kind": "customer"
+  },
+  "D": {
+   "verificationId": "019a40d4-4e5f-7061-b273-84d5e6f70819",
+   "kind": "customer"
+  },
+  "E": {
+   "verificationId": "019a50e5-5f60-7172-8384-95e6f708192a",
+   "kind": "customer"
+  },
+  "G": {
+   "verificationId": "019a7007-7182-7394-a5a6-b708192a3b4c",
+   "kind": "customer"
+  },
+  "J": {
+   "verificationId": "019a8018-8293-74a5-b6b7-c8192a3b4c5d",
+   "kind": "customer"
+  },
+  "K": {
+   "verificationId": "019a9029-93a4-75b6-87c8-d92a3b4c5d6e",
+   "kind": "customer"
+  },
+  "M": {
+   "verificationId": "019aa03a-a4b5-76c7-98d9-ea3b4c5d6e7f",
+   "kind": "customer"
+  }
+ },
+ "cards": {
+  "A1": {
+   "editionId": "1a2b3c4d-0001-4a00-8000-00000000000a",
+   "serialNo": 10,
+   "tier": "common",
+   "artworkContentHash": "sha256:a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+   "metadataContentHash": "sha256:b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1"
+  },
+  "A2": {
+   "editionId": "1a2b3c4d-0002-4a00-8000-00000000000a",
+   "serialNo": 11,
+   "tier": "rare",
+   "artworkContentHash": "sha256:a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2",
+   "metadataContentHash": "sha256:b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2"
+  },
+  "B1": {
+   "editionId": "1a2b3c4d-0003-4a00-8000-00000000000a",
+   "serialNo": 3,
+   "tier": "common",
+   "artworkContentHash": "sha256:a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3",
+   "metadataContentHash": "sha256:b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3"
+  },
+  "D1": {
+   "editionId": "1a2b3c4d-0005-4a00-8000-00000000000a",
+   "serialNo": 0,
+   "tier": "common",
+   "artworkContentHash": "sha256:a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5",
+   "metadataContentHash": "sha256:b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5"
+  },
+  "C1": {
+   "editionId": "1a2b3c4d-0004-4a00-8000-00000000000a",
+   "serialNo": 4,
+   "tier": "rare",
+   "artworkContentHash": "sha256:a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4",
+   "metadataContentHash": "sha256:b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4"
+  },
+  "A3": {
+   "editionId": "1a2b3c4d-0006-4a00-8000-00000000000a",
+   "serialNo": 1,
+   "tier": "epic",
+   "artworkContentHash": "sha256:a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6",
+   "metadataContentHash": "sha256:b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6"
+  },
+  "E1": {
+   "editionId": "1a2b3c4d-0007-4a00-8000-00000000000a",
+   "serialNo": 2,
+   "tier": "common",
+   "artworkContentHash": "sha256:a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7",
+   "metadataContentHash": "sha256:b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7"
+  },
+  "G1": {
+   "editionId": "1a2b3c4d-0008-4a00-8000-00000000000a",
+   "serialNo": 5,
+   "tier": "rare",
+   "artworkContentHash": "sha256:a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8",
+   "metadataContentHash": "sha256:b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8"
+  },
+  "J1": {
+   "editionId": "1a2b3c4d-0009-4a00-8000-00000000000a",
+   "serialNo": 6,
+   "tier": "common",
+   "artworkContentHash": "sha256:a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9",
+   "metadataContentHash": "sha256:b9b9b9b9b9b9b9b9b9b9b9b9b9b9b9b9b9b9b9b9b9b9b9b9b9b9b9b9b9b9b9b9"
+  },
+  "X": {
+   "editionId": "2b3c4d5e-0001-4b00-9000-00000000000b",
+   "serialNo": 1,
+   "tier": "common",
+   "artworkContentHash": "sha256:c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1",
+   "metadataContentHash": "sha256:d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1"
+  },
+  "Y": {
+   "editionId": "2b3c4d5e-0002-4b00-9000-00000000000b",
+   "serialNo": 2,
+   "tier": "common",
+   "artworkContentHash": "sha256:c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2",
+   "metadataContentHash": "sha256:d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2"
+  },
+  "Z": {
+   "editionId": "2b3c4d5e-0003-4b00-9000-00000000000b",
+   "serialNo": 3,
+   "tier": "rare",
+   "artworkContentHash": "sha256:c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3",
+   "metadataContentHash": "sha256:d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3"
+  },
+  "Q1": {
+   "editionId": "2b3c4d5e-0004-4b00-9000-00000000000b",
+   "serialNo": 4,
+   "tier": "rare",
+   "artworkContentHash": "sha256:c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4",
+   "metadataContentHash": "sha256:d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4"
+  },
+  "Q2": {
+   "editionId": "2b3c4d5e-0005-4b00-9000-00000000000b",
+   "serialNo": 5,
+   "tier": "common",
+   "artworkContentHash": "sha256:c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5",
+   "metadataContentHash": "sha256:d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5"
+  },
+  "R1": {
+   "editionId": "2b3c4d5e-0006-4b00-9000-00000000000b",
+   "serialNo": 6,
+   "tier": "common",
+   "artworkContentHash": "sha256:c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6",
+   "metadataContentHash": "sha256:d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6"
+  },
+  "R2": {
+   "editionId": "2b3c4d5e-0007-4b00-9000-00000000000b",
+   "serialNo": 7,
+   "tier": "rare",
+   "artworkContentHash": "sha256:c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7",
+   "metadataContentHash": "sha256:d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7"
+  },
+  "S1": {
+   "editionId": "3c4d5e6f-0001-4c00-a000-00000000000c",
+   "serialNo": 1,
+   "tier": "common",
+   "artworkContentHash": "sha256:e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1",
+   "metadataContentHash": "sha256:f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1"
+  },
+  "T1": {
+   "editionId": "3c4d5e6f-0002-4c00-a000-00000000000c",
+   "serialNo": 2,
+   "tier": "common",
+   "artworkContentHash": "sha256:e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2",
+   "metadataContentHash": "sha256:f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2"
+  },
+  "U1": {
+   "editionId": "3c4d5e6f-0003-4c00-a000-00000000000c",
+   "serialNo": 3,
+   "tier": "rare",
+   "artworkContentHash": "sha256:e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3",
+   "metadataContentHash": "sha256:f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3"
+  },
+  "W1": {
+   "editionId": "3c4d5e6f-0004-4c00-a000-00000000000c",
+   "serialNo": 4,
+   "tier": "common",
+   "artworkContentHash": "sha256:e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4",
+   "metadataContentHash": "sha256:f4f4f4f4f4f4f4f4f4f4f4f4f4f4f4f4f4f4f4f4f4f4f4f4f4f4f4f4f4f4f4f4"
+  },
+  "W2": {
+   "editionId": "3c4d5e6f-0005-4c00-a000-00000000000c",
+   "serialNo": 5,
+   "tier": "rare",
+   "artworkContentHash": "sha256:e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5",
+   "metadataContentHash": "sha256:f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5"
+  },
+  "V1": {
+   "editionId": "3c4d5e6f-0006-4c00-a000-00000000000c",
+   "serialNo": 6,
+   "tier": "common",
+   "artworkContentHash": "sha256:e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6",
+   "metadataContentHash": "sha256:f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6"
+  },
+  "O1": {
+   "editionId": "3c4d5e6f-0007-4c00-a000-00000000000c",
+   "serialNo": 7,
+   "tier": "epic",
+   "artworkContentHash": "sha256:e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7",
+   "metadataContentHash": "sha256:f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7"
+  },
+  "X1": {
+   "editionId": "3c4d5e6f-0008-4c00-a000-00000000000c",
+   "serialNo": 8,
+   "tier": "common",
+   "artworkContentHash": "sha256:e8e8e8e8e8e8e8e8e8e8e8e8e8e8e8e8e8e8e8e8e8e8e8e8e8e8e8e8e8e8e8e8",
+   "metadataContentHash": "sha256:f8f8f8f8f8f8f8f8f8f8f8f8f8f8f8f8f8f8f8f8f8f8f8f8f8f8f8f8f8f8f8f8"
+  },
+  "Y1": {
+   "editionId": "3c4d5e6f-0009-4c00-a000-00000000000c",
+   "serialNo": 9,
+   "tier": "rare",
+   "artworkContentHash": "sha256:e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9",
+   "metadataContentHash": "sha256:f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9"
+  }
+ },
+ "chains": {
+  "C": {
+   "plan": [
+    [
+     2,
+     "issue",
+     "A1",
+     "A",
+     "pack",
+     "A1",
+     1794268800100
+    ],
+    [
+     3,
+     "issue",
+     "A2",
+     "A",
+     "pack",
+     "A2",
+     1794268800100
+    ],
+    [
+     4,
+     "listing",
+     null,
+     null,
+     null,
+     null,
+     1794355200000
+    ],
+    [
+     5,
+     "issue",
+     "B1",
+     "B",
+     "pack",
+     "B1",
+     1794358800200
+    ],
+    [
+     6,
+     "issue",
+     "D1",
+     "D",
+     "welcome",
+     "D1",
+     1794358800300
+    ],
+    [
+     7,
+     "listing",
+     null,
+     null,
+     null,
+     null,
+     1794441600000
+    ],
+    [
+     8,
+     "issue",
+     "C1",
+     "C",
+     "pack",
+     "C1",
+     1794446600400
+    ],
+    [
+     9,
+     "listing",
+     null,
+     null,
+     null,
+     null,
+     1794528000000
+    ],
+    [
+     "leave",
+     "A2"
+    ],
+    [
+     10,
+     "issue",
+     "A3",
+     "A",
+     "recipe",
+     "A3",
+     1794535000500
+    ],
+    [
+     11,
+     "listing",
+     null,
+     null,
+     null,
+     null,
+     1794614400000
+    ],
+    [
+     12,
+     "correction",
+     11,
+     null,
+     null,
+     null,
+     1794618000000
+    ],
+    [
+     "leave",
+     "B1"
+    ],
+    [
+     "leave",
+     "C1"
+    ],
+    [
+     13,
+     "listing",
+     null,
+     null,
+     null,
+     null,
+     1794700800000
+    ]
+   ],
+   "listingTrace": [
+    {
+     "seq": 4,
+     "entryType": "daily_root",
+     "held": {
+      "A1": "A",
+      "A2": "A"
+     },
+     "heldPath": {
+      "A1": "pack",
+      "A2": "pack"
+     },
+     "attributionBefore": {},
+     "pendingRemovals": [],
+     "qualifyingRemovalAccounts": [],
+     "removalsReleased": [],
+     "pendingAdditions": [
+      "A1",
+      "A2"
+     ],
+     "qualifyingAdditionAccounts": [
+      "A"
+     ],
+     "additionsReleased": [],
+     "ridingAlong": [],
+     "freshAdditions": [
+      "A1",
+      "A2"
+     ],
+     "reenteringAdditions": [],
+     "r2Counting": {
+      "qualifyingAdditionAccounts": [
+       "A"
+      ],
+      "additionsReleased": []
+     },
+     "attribution": {},
+     "listing": [],
+     "vacant": [],
+     "tierStats": [],
+     "liveHolderTierStats": [],
+     "r1Counting": {
+      "qualifyingRemovalAccounts": [],
+      "removalsReleased": [],
+      "qualifyingAdditionAccounts": [
+       "A"
+      ],
+      "additionsReleased": [],
+      "visibleChange": {
+       "leave": [],
+       "enter": []
+      }
+     }
+    },
+    {
+     "seq": 7,
+     "entryType": "daily_root",
+     "held": {
+      "A1": "A",
+      "A2": "A",
+      "B1": "B",
+      "D1": "D"
+     },
+     "heldPath": {
+      "A1": "pack",
+      "A2": "pack",
+      "B1": "pack",
+      "D1": "welcome"
+     },
+     "attributionBefore": {},
+     "pendingRemovals": [],
+     "qualifyingRemovalAccounts": [],
+     "removalsReleased": [],
+     "pendingAdditions": [
+      "A1",
+      "A2",
+      "B1",
+      "D1"
+     ],
+     "qualifyingAdditionAccounts": [
+      "A",
+      "B"
+     ],
+     "additionsReleased": [],
+     "ridingAlong": [],
+     "freshAdditions": [
+      "A1",
+      "A2",
+      "B1",
+      "D1"
+     ],
+     "reenteringAdditions": [],
+     "r2Counting": {
+      "qualifyingAdditionAccounts": [
+       "A",
+       "B"
+      ],
+      "additionsReleased": []
+     },
+     "attribution": {},
+     "listing": [],
+     "vacant": [],
+     "tierStats": [],
+     "liveHolderTierStats": [],
+     "r1Counting": {
+      "qualifyingRemovalAccounts": [],
+      "removalsReleased": [],
+      "qualifyingAdditionAccounts": [
+       "A",
+       "B"
+      ],
+      "additionsReleased": [],
+      "visibleChange": {
+       "leave": [],
+       "enter": []
+      }
+     }
+    },
+    {
+     "seq": 9,
+     "entryType": "daily_root",
+     "held": {
+      "A1": "A",
+      "A2": "A",
+      "B1": "B",
+      "C1": "C",
+      "D1": "D"
+     },
+     "heldPath": {
+      "A1": "pack",
+      "A2": "pack",
+      "B1": "pack",
+      "C1": "pack",
+      "D1": "welcome"
+     },
+     "attributionBefore": {},
+     "pendingRemovals": [],
+     "qualifyingRemovalAccounts": [],
+     "removalsReleased": [],
+     "pendingAdditions": [
+      "A1",
+      "A2",
+      "B1",
+      "C1",
+      "D1"
+     ],
+     "qualifyingAdditionAccounts": [
+      "A",
+      "B",
+      "C"
+     ],
+     "additionsReleased": [
+      "A1",
+      "A2",
+      "B1",
+      "C1",
+      "D1"
+     ],
+     "ridingAlong": [],
+     "freshAdditions": [
+      "A1",
+      "A2",
+      "B1",
+      "C1",
+      "D1"
+     ],
+     "reenteringAdditions": [],
+     "r2Counting": {
+      "qualifyingAdditionAccounts": [
+       "A",
+       "B",
+       "C"
+      ],
+      "additionsReleased": [
+       "A1",
+       "A2",
+       "B1",
+       "C1",
+       "D1"
+      ]
+     },
+     "attribution": {
+      "A1": "A",
+      "A2": "A",
+      "B1": "B",
+      "C1": "C",
+      "D1": "D"
+     },
+     "listing": [
+      "A1",
+      "A2",
+      "B1",
+      "C1",
+      "D1"
+     ],
+     "vacant": [],
+     "tierStats": [
+      {
+       "tier": "common",
+       "cards": 3,
+       "distinctHolders": 3,
+       "topHolderCards": 1,
+       "companyCards": 0
+      },
+      {
+       "tier": "rare",
+       "cards": 2,
+       "distinctHolders": 0,
+       "topHolderCards": 0,
+       "companyCards": 0
+      }
+     ],
+     "liveHolderTierStats": [
+      {
+       "tier": "common",
+       "cards": 3,
+       "distinctHolders": 3,
+       "topHolderCards": 1,
+       "companyCards": 0
+      },
+      {
+       "tier": "rare",
+       "cards": 2,
+       "distinctHolders": 0,
+       "topHolderCards": 0,
+       "companyCards": 0
+      }
+     ],
+     "r1Counting": {
+      "qualifyingRemovalAccounts": [],
+      "removalsReleased": [],
+      "qualifyingAdditionAccounts": [
+       "A",
+       "B",
+       "C"
+      ],
+      "additionsReleased": [
+       "A1",
+       "A2",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "visibleChange": {
+       "leave": [],
+       "enter": [
+        "A1",
+        "A2",
+        "B1",
+        "C1",
+        "D1"
+       ]
+      }
+     }
+    },
+    {
+     "seq": 11,
+     "entryType": "daily_root",
+     "held": {
+      "A1": "A",
+      "A3": "A",
+      "B1": "B",
+      "C1": "C",
+      "D1": "D"
+     },
+     "heldPath": {
+      "A1": "pack",
+      "A3": "recipe",
+      "B1": "pack",
+      "C1": "pack",
+      "D1": "welcome"
+     },
+     "attributionBefore": {
+      "A1": "A",
+      "A2": "A",
+      "B1": "B",
+      "C1": "C",
+      "D1": "D"
+     },
+     "pendingRemovals": [
+      "A2"
+     ],
+     "qualifyingRemovalAccounts": [
+      "A"
+     ],
+     "removalsReleased": [],
+     "pendingAdditions": [
+      "A3"
+     ],
+     "qualifyingAdditionAccounts": [],
+     "additionsReleased": [],
+     "ridingAlong": [
+      "A1",
+      "B1",
+      "C1",
+      "D1"
+     ],
+     "freshAdditions": [
+      "A3"
+     ],
+     "reenteringAdditions": [],
+     "r2Counting": {
+      "qualifyingAdditionAccounts": [],
+      "additionsReleased": []
+     },
+     "attribution": {
+      "A1": "A",
+      "A2": "A",
+      "B1": "B",
+      "C1": "C",
+      "D1": "D"
+     },
+     "listing": [
+      "A1",
+      "A2",
+      "B1",
+      "C1",
+      "D1"
+     ],
+     "vacant": [
+      "A2"
+     ],
+     "tierStats": [
+      {
+       "tier": "common",
+       "cards": 3,
+       "distinctHolders": 3,
+       "topHolderCards": 1,
+       "companyCards": 0
+      },
+      {
+       "tier": "rare",
+       "cards": 2,
+       "distinctHolders": 0,
+       "topHolderCards": 0,
+       "companyCards": 0
+      }
+     ],
+     "liveHolderTierStats": [
+      {
+       "tier": "common",
+       "cards": 3,
+       "distinctHolders": 3,
+       "topHolderCards": 1,
+       "companyCards": 0
+      },
+      {
+       "tier": "rare",
+       "cards": 2,
+       "distinctHolders": 0,
+       "topHolderCards": 0,
+       "companyCards": 0
+      }
+     ],
+     "r1Counting": {
+      "qualifyingRemovalAccounts": [
+       "A"
+      ],
+      "removalsReleased": [],
+      "qualifyingAdditionAccounts": [],
+      "additionsReleased": [],
+      "visibleChange": {
+       "leave": [],
+       "enter": []
+      }
+     }
+    },
+    {
+     "seq": 12,
+     "entryType": "correction",
+     "held": {
+      "A1": "A",
+      "A3": "A",
+      "B1": "B",
+      "C1": "C",
+      "D1": "D"
+     },
+     "heldPath": {
+      "A1": "pack",
+      "A3": "recipe",
+      "B1": "pack",
+      "C1": "pack",
+      "D1": "welcome"
+     },
+     "attributionBefore": {
+      "A1": "A",
+      "A2": "A",
+      "B1": "B",
+      "C1": "C",
+      "D1": "D"
+     },
+     "pendingRemovals": [
+      "A2"
+     ],
+     "qualifyingRemovalAccounts": [
+      "A"
+     ],
+     "removalsReleased": [],
+     "pendingAdditions": [
+      "A3"
+     ],
+     "qualifyingAdditionAccounts": [],
+     "additionsReleased": [],
+     "ridingAlong": [
+      "A1",
+      "B1",
+      "C1",
+      "D1"
+     ],
+     "freshAdditions": [
+      "A3"
+     ],
+     "reenteringAdditions": [],
+     "r2Counting": {
+      "qualifyingAdditionAccounts": [],
+      "additionsReleased": []
+     },
+     "attribution": {
+      "A1": "A",
+      "A2": "A",
+      "B1": "B",
+      "C1": "C",
+      "D1": "D"
+     },
+     "listing": [
+      "A1",
+      "A2",
+      "B1",
+      "C1",
+      "D1"
+     ],
+     "vacant": [
+      "A2"
+     ],
+     "tierStats": [
+      {
+       "tier": "common",
+       "cards": 3,
+       "distinctHolders": 3,
+       "topHolderCards": 1,
+       "companyCards": 0
+      },
+      {
+       "tier": "rare",
+       "cards": 2,
+       "distinctHolders": 0,
+       "topHolderCards": 0,
+       "companyCards": 0
+      }
+     ],
+     "liveHolderTierStats": [
+      {
+       "tier": "common",
+       "cards": 3,
+       "distinctHolders": 3,
+       "topHolderCards": 1,
+       "companyCards": 0
+      },
+      {
+       "tier": "rare",
+       "cards": 2,
+       "distinctHolders": 0,
+       "topHolderCards": 0,
+       "companyCards": 0
+      }
+     ],
+     "r1Counting": {
+      "qualifyingRemovalAccounts": [
+       "A"
+      ],
+      "removalsReleased": [],
+      "qualifyingAdditionAccounts": [],
+      "additionsReleased": [],
+      "visibleChange": {
+       "leave": [],
+       "enter": []
+      }
+     }
+    },
+    {
+     "seq": 13,
+     "entryType": "daily_root",
+     "held": {
+      "A1": "A",
+      "A3": "A",
+      "D1": "D"
+     },
+     "heldPath": {
+      "A1": "pack",
+      "A3": "recipe",
+      "D1": "welcome"
+     },
+     "attributionBefore": {
+      "A1": "A",
+      "A2": "A",
+      "B1": "B",
+      "C1": "C",
+      "D1": "D"
+     },
+     "pendingRemovals": [
+      "A2",
+      "B1",
+      "C1"
+     ],
+     "qualifyingRemovalAccounts": [
+      "A",
+      "B",
+      "C"
+     ],
+     "removalsReleased": [
+      "A2",
+      "B1",
+      "C1"
+     ],
+     "pendingAdditions": [
+      "A3"
+     ],
+     "qualifyingAdditionAccounts": [],
+     "additionsReleased": [],
+     "ridingAlong": [
+      "A1",
+      "D1"
+     ],
+     "freshAdditions": [
+      "A3"
+     ],
+     "reenteringAdditions": [],
+     "r2Counting": {
+      "qualifyingAdditionAccounts": [],
+      "additionsReleased": []
+     },
+     "attribution": {
+      "A1": "A",
+      "D1": "D"
+     },
+     "listing": [
+      "A1",
+      "D1"
+     ],
+     "vacant": [],
+     "tierStats": [
+      {
+       "tier": "common",
+       "cards": 2,
+       "distinctHolders": 0,
+       "topHolderCards": 0,
+       "companyCards": 0
+      }
+     ],
+     "liveHolderTierStats": [
+      {
+       "tier": "common",
+       "cards": 2,
+       "distinctHolders": 0,
+       "topHolderCards": 0,
+       "companyCards": 0
+      }
+     ],
+     "r1Counting": {
+      "qualifyingRemovalAccounts": [
+       "A",
+       "B",
+       "C"
+      ],
+      "removalsReleased": [
+       "A2",
+       "B1",
+       "C1"
+      ],
+      "qualifyingAdditionAccounts": [],
+      "additionsReleased": [],
+      "visibleChange": {
+       "leave": [
+        "A2",
+        "B1",
+        "C1"
+       ],
+       "enter": []
+      }
+     }
+    }
+   ],
+   "entries": [
+    {
+     "seq": 1,
+     "formatVersion": 3,
+     "entryType": "daily_root",
+     "entryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+     "merkleRoot": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "salt": "101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f",
+     "publishedAt": 1791936000000,
+     "leafCount": 0
+    },
+    {
+     "seq": 2,
+     "formatVersion": 5,
+     "entryType": "card_issuance",
+     "entryHash": "ab04061132fd437a584f34d9988a1037752b06ffb8a5c763191986124c82e18f",
+     "merkleRoot": "f7a30acd8165a00328e2447203aee1e8ed2c4ec248d68171c072de8ca22e8986",
+     "salt": "2122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f40",
+     "publishedAt": 1794268800102,
+     "leafCount": 1
+    },
+    {
+     "seq": 3,
+     "formatVersion": 5,
+     "entryType": "card_issuance",
+     "entryHash": "0094a1b71a73d8e234722417b60928f22f078461ea09ac92916018dd4ac3c883",
+     "merkleRoot": "ca637a164027f9fa0471e6717e340a3aa743c2b3e78f909a29bdfd8f133c4f03",
+     "salt": "4142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f60",
+     "publishedAt": 1794268800103,
+     "leafCount": 1
+    },
+    {
+     "seq": 4,
+     "formatVersion": 5,
+     "entryType": "daily_root",
+     "entryHash": "7951504995b8c992e221a5f08b370fc3fc117acd6869f997ecd16a47c8a639e3",
+     "merkleRoot": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "salt": "6162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f80",
+     "publishedAt": 1794355200000,
+     "leafCount": 0
+    },
+    {
+     "seq": 5,
+     "formatVersion": 5,
+     "entryType": "card_issuance",
+     "entryHash": "bde76805d64b2e11d5a8f6bf2edc228fbe712f7bc77643ab84595b2b8aad0adf",
+     "merkleRoot": "d20ca75d7c7d71873b429d24ec9784992c940ded876d1fb0c0997de3115f7e8e",
+     "salt": "8182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0",
+     "publishedAt": 1794358800201,
+     "leafCount": 1
+    },
+    {
+     "seq": 6,
+     "formatVersion": 5,
+     "entryType": "card_issuance",
+     "entryHash": "97973ea095922a7ae97893dc0c18f62eaffac9b8d288f6c223d723873a66b3b0",
+     "merkleRoot": "ad32596e2067ea1f401b4ce3b226177ab50b64fe43f41512f03fa199f8dfaed2",
+     "salt": "9192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0",
+     "publishedAt": 1794358800301,
+     "leafCount": 1
+    },
+    {
+     "seq": 7,
+     "formatVersion": 5,
+     "entryType": "daily_root",
+     "entryHash": "f99e01a284cac9e11f4632bb04ff1db8ef6419d61cc68354f8f66517f2c80f26",
+     "merkleRoot": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "salt": "a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0",
+     "publishedAt": 1794441600000,
+     "leafCount": 0
+    },
+    {
+     "seq": 8,
+     "formatVersion": 5,
+     "entryType": "card_issuance",
+     "entryHash": "1e127d536478a79b866bccabb11bca54efd65c82429056ef0f7a5ad1bd69dee2",
+     "merkleRoot": "f9aceaf618901c8c7f6d7b9769b69acf912a797ebde1877b5a43c8df5aabdd33",
+     "salt": "b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0",
+     "publishedAt": 1794446600401,
+     "leafCount": 1
+    },
+    {
+     "seq": 9,
+     "formatVersion": 5,
+     "entryType": "daily_root",
+     "entryHash": "1cd77f15ec5b20ebd242bb6b34db92d65de19a9fc7d178f227152db1d01b5e75",
+     "merkleRoot": "aae328d475bb844ef8bfbf6d517bdcb13f8c0c172b2f549175e19536d7b2e763",
+     "salt": "c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0",
+     "publishedAt": 1794528000000,
+     "leafCount": 5
+    },
+    {
+     "seq": 10,
+     "formatVersion": 5,
+     "entryType": "card_issuance",
+     "entryHash": "da775066cb2a7074fac12bf023828b47bccbff894e404d8938a04ef3243f7c89",
+     "merkleRoot": "6892b671b6953833eacee571ca83d61ea7355769769a5200def7c3d57e03f91e",
+     "salt": "d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0",
+     "publishedAt": 1794535000501,
+     "leafCount": 1
+    },
+    {
+     "seq": 11,
+     "formatVersion": 5,
+     "entryType": "daily_root",
+     "entryHash": "11147745916774ddad459affc27cc120e64ca56a23b607006f1819b3745cf81f",
+     "merkleRoot": "5f0fe411a2d60cf960e12000239b3cc9c0ca3549558949459c9a027f1fecdd07",
+     "salt": "05060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f2021222324",
+     "publishedAt": 1794614400000,
+     "leafCount": 5
+    },
+    {
+     "seq": 12,
+     "formatVersion": 5,
+     "entryType": "correction",
+     "entryHash": "e681381144e8908c12f0f660ba8e8528b484dd102a6ba2abf31051c8fc4e5593",
+     "merkleRoot": "1582015a49dfcbb2a30e182671ab604c281d4307fba4c83f55ab69fecfc327a9",
+     "salt": "15161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f3031323334",
+     "publishedAt": 1794618000000,
+     "leafCount": 5
+    },
+    {
+     "seq": 13,
+     "formatVersion": 5,
+     "entryType": "daily_root",
+     "entryHash": "5131b154f3df10838fc2c8adf069a94962ae16698a436593f86fce351bebbda7",
+     "merkleRoot": "b87650ea907ceaac1a9c3224c5287f080cea5de963e40fe6e9486a609c8f317a",
+     "salt": "25262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f4041424344",
+     "publishedAt": 1794700800000,
+     "leafCount": 2
+    }
+   ],
+   "vacancies": [
+    {
+     "chain": "C",
+     "seq": 11,
+     "card": "A2",
+     "holderCommitment": "34fba186a6e12388fed36639ce3a2289a432b466225a0f810a19f62fd3de148a",
+     "attributedTo": "A",
+     "heldBy": null
+    },
+    {
+     "chain": "C",
+     "seq": 12,
+     "card": "A2",
+     "holderCommitment": "f6b722657446c68e9b8b285d89467389a397bae0bb72301850da0e59fd9e450a",
+     "attributedTo": "A",
+     "heldBy": null
+    }
+   ],
+   "issuanceInstants": {
+    "A1": 1794268800100,
+    "A2": 1794268800100,
+    "B1": 1794358800200,
+    "D1": 1794358800300,
+    "C1": 1794446600400,
+    "A3": 1794535000500
+   }
+  },
+  "D": {
+   "plan": [
+    [
+     2,
+     "issue",
+     "A1",
+     "A",
+     "pack",
+     "A1",
+     1794268800100
+    ],
+    [
+     3,
+     "issue",
+     "A2",
+     "A",
+     "pack",
+     "A2",
+     1794268800100
+    ],
+    [
+     4,
+     "listing",
+     null,
+     null,
+     null,
+     null,
+     1794355200000
+    ],
+    [
+     5,
+     "issue",
+     "B1",
+     "B",
+     "pack",
+     "B1",
+     1794358800200
+    ],
+    [
+     6,
+     "issue",
+     "D1",
+     "D",
+     "welcome",
+     "D1",
+     1794358800300
+    ],
+    [
+     7,
+     "listing",
+     null,
+     null,
+     null,
+     null,
+     1794441600000
+    ],
+    [
+     8,
+     "issue",
+     "C1",
+     "C",
+     "pack",
+     "C1",
+     1794446600400
+    ],
+    [
+     9,
+     "listing",
+     null,
+     null,
+     null,
+     null,
+     1794528000000
+    ],
+    [
+     "leave",
+     "B1"
+    ],
+    [
+     10,
+     "issue",
+     "E1",
+     "E",
+     "pack",
+     "E1",
+     1794534000100
+    ],
+    [
+     11,
+     "listing",
+     null,
+     null,
+     null,
+     null,
+     1794614400000
+    ],
+    [
+     12,
+     "issue",
+     "B1",
+     "A",
+     "pack",
+     "B1-2",
+     1794616400600
+    ],
+    [
+     13,
+     "listing",
+     null,
+     null,
+     null,
+     null,
+     1794700800000
+    ],
+    [
+     "leave",
+     "A2"
+    ],
+    [
+     "leave",
+     "C1"
+    ],
+    [
+     14,
+     "listing",
+     null,
+     null,
+     null,
+     null,
+     1794787200000
+    ],
+    [
+     15,
+     "issue",
+     "G1",
+     "G",
+     "pack",
+     "G1",
+     1794791200700
+    ],
+    [
+     16,
+     "issue",
+     "J1",
+     "J",
+     "pack",
+     "J1",
+     1794792200800
+    ],
+    [
+     17,
+     "listing",
+     null,
+     null,
+     null,
+     null,
+     1794873600000
+    ],
+    [
+     "leave",
+     "E1"
+    ],
+    [
+     18,
+     "listing",
+     null,
+     null,
+     null,
+     null,
+     1794960000000
+    ],
+    [
+     19,
+     "issue",
+     "C1",
+     "K",
+     "pack",
+     "C1-2",
+     1794963000900
+    ],
+    [
+     20,
+     "listing",
+     null,
+     null,
+     null,
+     null,
+     1795046400000
+    ]
+   ],
+   "listingTrace": [
+    {
+     "seq": 4,
+     "entryType": "daily_root",
+     "held": {
+      "A1": "A",
+      "A2": "A"
+     },
+     "heldPath": {
+      "A1": "pack",
+      "A2": "pack"
+     },
+     "attributionBefore": {},
+     "pendingRemovals": [],
+     "qualifyingRemovalAccounts": [],
+     "removalsReleased": [],
+     "pendingAdditions": [
+      "A1",
+      "A2"
+     ],
+     "qualifyingAdditionAccounts": [
+      "A"
+     ],
+     "additionsReleased": [],
+     "ridingAlong": [],
+     "freshAdditions": [
+      "A1",
+      "A2"
+     ],
+     "reenteringAdditions": [],
+     "r2Counting": {
+      "qualifyingAdditionAccounts": [
+       "A"
+      ],
+      "additionsReleased": []
+     },
+     "attribution": {},
+     "listing": [],
+     "vacant": [],
+     "tierStats": [],
+     "liveHolderTierStats": [],
+     "r1Counting": {
+      "qualifyingRemovalAccounts": [],
+      "removalsReleased": [],
+      "qualifyingAdditionAccounts": [
+       "A"
+      ],
+      "additionsReleased": [],
+      "visibleChange": {
+       "leave": [],
+       "enter": []
+      }
+     }
+    },
+    {
+     "seq": 7,
+     "entryType": "daily_root",
+     "held": {
+      "A1": "A",
+      "A2": "A",
+      "B1": "B",
+      "D1": "D"
+     },
+     "heldPath": {
+      "A1": "pack",
+      "A2": "pack",
+      "B1": "pack",
+      "D1": "welcome"
+     },
+     "attributionBefore": {},
+     "pendingRemovals": [],
+     "qualifyingRemovalAccounts": [],
+     "removalsReleased": [],
+     "pendingAdditions": [
+      "A1",
+      "A2",
+      "B1",
+      "D1"
+     ],
+     "qualifyingAdditionAccounts": [
+      "A",
+      "B"
+     ],
+     "additionsReleased": [],
+     "ridingAlong": [],
+     "freshAdditions": [
+      "A1",
+      "A2",
+      "B1",
+      "D1"
+     ],
+     "reenteringAdditions": [],
+     "r2Counting": {
+      "qualifyingAdditionAccounts": [
+       "A",
+       "B"
+      ],
+      "additionsReleased": []
+     },
+     "attribution": {},
+     "listing": [],
+     "vacant": [],
+     "tierStats": [],
+     "liveHolderTierStats": [],
+     "r1Counting": {
+      "qualifyingRemovalAccounts": [],
+      "removalsReleased": [],
+      "qualifyingAdditionAccounts": [
+       "A",
+       "B"
+      ],
+      "additionsReleased": [],
+      "visibleChange": {
+       "leave": [],
+       "enter": []
+      }
+     }
+    },
+    {
+     "seq": 9,
+     "entryType": "daily_root",
+     "held": {
+      "A1": "A",
+      "A2": "A",
+      "B1": "B",
+      "C1": "C",
+      "D1": "D"
+     },
+     "heldPath": {
+      "A1": "pack",
+      "A2": "pack",
+      "B1": "pack",
+      "C1": "pack",
+      "D1": "welcome"
+     },
+     "attributionBefore": {},
+     "pendingRemovals": [],
+     "qualifyingRemovalAccounts": [],
+     "removalsReleased": [],
+     "pendingAdditions": [
+      "A1",
+      "A2",
+      "B1",
+      "C1",
+      "D1"
+     ],
+     "qualifyingAdditionAccounts": [
+      "A",
+      "B",
+      "C"
+     ],
+     "additionsReleased": [
+      "A1",
+      "A2",
+      "B1",
+      "C1",
+      "D1"
+     ],
+     "ridingAlong": [],
+     "freshAdditions": [
+      "A1",
+      "A2",
+      "B1",
+      "C1",
+      "D1"
+     ],
+     "reenteringAdditions": [],
+     "r2Counting": {
+      "qualifyingAdditionAccounts": [
+       "A",
+       "B",
+       "C"
+      ],
+      "additionsReleased": [
+       "A1",
+       "A2",
+       "B1",
+       "C1",
+       "D1"
+      ]
+     },
+     "attribution": {
+      "A1": "A",
+      "A2": "A",
+      "B1": "B",
+      "C1": "C",
+      "D1": "D"
+     },
+     "listing": [
+      "A1",
+      "A2",
+      "B1",
+      "C1",
+      "D1"
+     ],
+     "vacant": [],
+     "tierStats": [
+      {
+       "tier": "common",
+       "cards": 3,
+       "distinctHolders": 3,
+       "topHolderCards": 1,
+       "companyCards": 0
+      },
+      {
+       "tier": "rare",
+       "cards": 2,
+       "distinctHolders": 0,
+       "topHolderCards": 0,
+       "companyCards": 0
+      }
+     ],
+     "liveHolderTierStats": [
+      {
+       "tier": "common",
+       "cards": 3,
+       "distinctHolders": 3,
+       "topHolderCards": 1,
+       "companyCards": 0
+      },
+      {
+       "tier": "rare",
+       "cards": 2,
+       "distinctHolders": 0,
+       "topHolderCards": 0,
+       "companyCards": 0
+      }
+     ],
+     "r1Counting": {
+      "qualifyingRemovalAccounts": [],
+      "removalsReleased": [],
+      "qualifyingAdditionAccounts": [
+       "A",
+       "B",
+       "C"
+      ],
+      "additionsReleased": [
+       "A1",
+       "A2",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "visibleChange": {
+       "leave": [],
+       "enter": [
+        "A1",
+        "A2",
+        "B1",
+        "C1",
+        "D1"
+       ]
+      }
+     }
+    },
+    {
+     "seq": 11,
+     "entryType": "daily_root",
+     "held": {
+      "A1": "A",
+      "A2": "A",
+      "C1": "C",
+      "D1": "D",
+      "E1": "E"
+     },
+     "heldPath": {
+      "A1": "pack",
+      "A2": "pack",
+      "C1": "pack",
+      "D1": "welcome",
+      "E1": "pack"
+     },
+     "attributionBefore": {
+      "A1": "A",
+      "A2": "A",
+      "B1": "B",
+      "C1": "C",
+      "D1": "D"
+     },
+     "pendingRemovals": [
+      "B1"
+     ],
+     "qualifyingRemovalAccounts": [
+      "B"
+     ],
+     "removalsReleased": [],
+     "pendingAdditions": [
+      "E1"
+     ],
+     "qualifyingAdditionAccounts": [
+      "E"
+     ],
+     "additionsReleased": [],
+     "ridingAlong": [
+      "A1",
+      "A2",
+      "C1",
+      "D1"
+     ],
+     "freshAdditions": [
+      "E1"
+     ],
+     "reenteringAdditions": [],
+     "r2Counting": {
+      "qualifyingAdditionAccounts": [
+       "E"
+      ],
+      "additionsReleased": []
+     },
+     "attribution": {
+      "A1": "A",
+      "A2": "A",
+      "B1": "B",
+      "C1": "C",
+      "D1": "D"
+     },
+     "listing": [
+      "A1",
+      "A2",
+      "B1",
+      "C1",
+      "D1"
+     ],
+     "vacant": [
+      "B1"
+     ],
+     "tierStats": [
+      {
+       "tier": "common",
+       "cards": 3,
+       "distinctHolders": 3,
+       "topHolderCards": 1,
+       "companyCards": 0
+      },
+      {
+       "tier": "rare",
+       "cards": 2,
+       "distinctHolders": 0,
+       "topHolderCards": 0,
+       "companyCards": 0
+      }
+     ],
+     "liveHolderTierStats": [
+      {
+       "tier": "common",
+       "cards": 3,
+       "distinctHolders": 0,
+       "topHolderCards": 0,
+       "companyCards": 0
+      },
+      {
+       "tier": "rare",
+       "cards": 2,
+       "distinctHolders": 0,
+       "topHolderCards": 0,
+       "companyCards": 0
+      }
+     ],
+     "r1Counting": {
+      "qualifyingRemovalAccounts": [
+       "B"
+      ],
+      "removalsReleased": [],
+      "qualifyingAdditionAccounts": [
+       "E"
+      ],
+      "additionsReleased": [],
+      "visibleChange": {
+       "leave": [],
+       "enter": []
+      }
+     }
+    },
+    {
+     "seq": 13,
+     "entryType": "daily_root",
+     "held": {
+      "A1": "A",
+      "A2": "A",
+      "B1": "A",
+      "C1": "C",
+      "D1": "D",
+      "E1": "E"
+     },
+     "heldPath": {
+      "A1": "pack",
+      "A2": "pack",
+      "B1": "pack",
+      "C1": "pack",
+      "D1": "welcome",
+      "E1": "pack"
+     },
+     "attributionBefore": {
+      "A1": "A",
+      "A2": "A",
+      "B1": "B",
+      "C1": "C",
+      "D1": "D"
+     },
+     "pendingRemovals": [],
+     "qualifyingRemovalAccounts": [],
+     "removalsReleased": [],
+     "pendingAdditions": [
+      "E1"
+     ],
+     "qualifyingAdditionAccounts": [
+      "E"
+     ],
+     "additionsReleased": [],
+     "ridingAlong": [
+      "A1",
+      "A2",
+      "B1",
+      "C1",
+      "D1"
+     ],
+     "freshAdditions": [
+      "E1"
+     ],
+     "reenteringAdditions": [],
+     "r2Counting": {
+      "qualifyingAdditionAccounts": [
+       "E"
+      ],
+      "additionsReleased": []
+     },
+     "attribution": {
+      "A1": "A",
+      "A2": "A",
+      "B1": "A",
+      "C1": "C",
+      "D1": "D"
+     },
+     "listing": [
+      "A1",
+      "A2",
+      "B1",
+      "C1",
+      "D1"
+     ],
+     "vacant": [],
+     "tierStats": [
+      {
+       "tier": "common",
+       "cards": 3,
+       "distinctHolders": 0,
+       "topHolderCards": 0,
+       "companyCards": 0
+      },
+      {
+       "tier": "rare",
+       "cards": 2,
+       "distinctHolders": 0,
+       "topHolderCards": 0,
+       "companyCards": 0
+      }
+     ],
+     "liveHolderTierStats": [
+      {
+       "tier": "common",
+       "cards": 3,
+       "distinctHolders": 0,
+       "topHolderCards": 0,
+       "companyCards": 0
+      },
+      {
+       "tier": "rare",
+       "cards": 2,
+       "distinctHolders": 0,
+       "topHolderCards": 0,
+       "companyCards": 0
+      }
+     ],
+     "r1Counting": {
+      "qualifyingRemovalAccounts": [
+       "B"
+      ],
+      "removalsReleased": [],
+      "qualifyingAdditionAccounts": [
+       "E"
+      ],
+      "additionsReleased": [],
+      "visibleChange": {
+       "leave": [],
+       "enter": []
+      }
+     }
+    },
+    {
+     "seq": 14,
+     "entryType": "daily_root",
+     "held": {
+      "A1": "A",
+      "B1": "A",
+      "D1": "D",
+      "E1": "E"
+     },
+     "heldPath": {
+      "A1": "pack",
+      "B1": "pack",
+      "D1": "welcome",
+      "E1": "pack"
+     },
+     "attributionBefore": {
+      "A1": "A",
+      "A2": "A",
+      "B1": "A",
+      "C1": "C",
+      "D1": "D"
+     },
+     "pendingRemovals": [
+      "A2",
+      "C1"
+     ],
+     "qualifyingRemovalAccounts": [
+      "A",
+      "C"
+     ],
+     "removalsReleased": [],
+     "pendingAdditions": [
+      "E1"
+     ],
+     "qualifyingAdditionAccounts": [
+      "E"
+     ],
+     "additionsReleased": [],
+     "ridingAlong": [
+      "A1",
+      "B1",
+      "D1"
+     ],
+     "freshAdditions": [
+      "E1"
+     ],
+     "reenteringAdditions": [],
+     "r2Counting": {
+      "qualifyingAdditionAccounts": [
+       "E"
+      ],
+      "additionsReleased": []
+     },
+     "attribution": {
+      "A1": "A",
+      "A2": "A",
+      "B1": "A",
+      "C1": "C",
+      "D1": "D"
+     },
+     "listing": [
+      "A1",
+      "A2",
+      "B1",
+      "C1",
+      "D1"
+     ],
+     "vacant": [
+      "A2",
+      "C1"
+     ],
+     "tierStats": [
+      {
+       "tier": "common",
+       "cards": 3,
+       "distinctHolders": 0,
+       "topHolderCards": 0,
+       "companyCards": 0
+      },
+      {
+       "tier": "rare",
+       "cards": 2,
+       "distinctHolders": 0,
+       "topHolderCards": 0,
+       "companyCards": 0
+      }
+     ],
+     "liveHolderTierStats": [
+      {
+       "tier": "common",
+       "cards": 3,
+       "distinctHolders": 0,
+       "topHolderCards": 0,
+       "companyCards": 0
+      },
+      {
+       "tier": "rare",
+       "cards": 2,
+       "distinctHolders": 0,
+       "topHolderCards": 0,
+       "companyCards": 0
+      }
+     ],
+     "r1Counting": {
+      "qualifyingRemovalAccounts": [
+       "A",
+       "C"
+      ],
+      "removalsReleased": [],
+      "qualifyingAdditionAccounts": [
+       "E"
+      ],
+      "additionsReleased": [],
+      "visibleChange": {
+       "leave": [],
+       "enter": []
+      }
+     }
+    },
+    {
+     "seq": 17,
+     "entryType": "daily_root",
+     "held": {
+      "A1": "A",
+      "B1": "A",
+      "D1": "D",
+      "E1": "E",
+      "G1": "G",
+      "J1": "J"
+     },
+     "heldPath": {
+      "A1": "pack",
+      "B1": "pack",
+      "D1": "welcome",
+      "E1": "pack",
+      "G1": "pack",
+      "J1": "pack"
+     },
+     "attributionBefore": {
+      "A1": "A",
+      "A2": "A",
+      "B1": "A",
+      "C1": "C",
+      "D1": "D"
+     },
+     "pendingRemovals": [
+      "A2",
+      "C1"
+     ],
+     "qualifyingRemovalAccounts": [
+      "A",
+      "C"
+     ],
+     "removalsReleased": [],
+     "pendingAdditions": [
+      "E1",
+      "G1",
+      "J1"
+     ],
+     "qualifyingAdditionAccounts": [
+      "E",
+      "G",
+      "J"
+     ],
+     "additionsReleased": [
+      "E1",
+      "G1",
+      "J1"
+     ],
+     "ridingAlong": [
+      "A1",
+      "B1",
+      "D1"
+     ],
+     "freshAdditions": [
+      "E1",
+      "G1",
+      "J1"
+     ],
+     "reenteringAdditions": [],
+     "r2Counting": {
+      "qualifyingAdditionAccounts": [
+       "E",
+       "G",
+       "J"
+      ],
+      "additionsReleased": [
+       "E1",
+       "G1",
+       "J1"
+      ]
+     },
+     "attribution": {
+      "A1": "A",
+      "A2": "A",
+      "B1": "A",
+      "C1": "C",
+      "D1": "D",
+      "E1": "E",
+      "G1": "G",
+      "J1": "J"
+     },
+     "listing": [
+      "A1",
+      "A2",
+      "B1",
+      "C1",
+      "D1",
+      "E1",
+      "G1",
+      "J1"
+     ],
+     "vacant": [
+      "A2",
+      "C1"
+     ],
+     "tierStats": [
+      {
+       "tier": "common",
+       "cards": 5,
+       "distinctHolders": 4,
+       "topHolderCards": 2,
+       "companyCards": 0
+      },
+      {
+       "tier": "rare",
+       "cards": 3,
+       "distinctHolders": 3,
+       "topHolderCards": 1,
+       "companyCards": 0
+      }
+     ],
+     "liveHolderTierStats": [
+      {
+       "tier": "common",
+       "cards": 5,
+       "distinctHolders": 4,
+       "topHolderCards": 2,
+       "companyCards": 0
+      },
+      {
+       "tier": "rare",
+       "cards": 3,
+       "distinctHolders": 0,
+       "topHolderCards": 0,
+       "companyCards": 0
+      }
+     ],
+     "r1Counting": {
+      "qualifyingRemovalAccounts": [
+       "A",
+       "C"
+      ],
+      "removalsReleased": [],
+      "qualifyingAdditionAccounts": [
+       "E",
+       "G",
+       "J"
+      ],
+      "additionsReleased": [
+       "E1",
+       "G1",
+       "J1"
+      ],
+      "visibleChange": {
+       "leave": [],
+       "enter": [
+        "E1",
+        "G1",
+        "J1"
+       ]
+      }
+     }
+    },
+    {
+     "seq": 18,
+     "entryType": "daily_root",
+     "held": {
+      "A1": "A",
+      "B1": "A",
+      "D1": "D",
+      "G1": "G",
+      "J1": "J"
+     },
+     "heldPath": {
+      "A1": "pack",
+      "B1": "pack",
+      "D1": "welcome",
+      "G1": "pack",
+      "J1": "pack"
+     },
+     "attributionBefore": {
+      "A1": "A",
+      "A2": "A",
+      "B1": "A",
+      "C1": "C",
+      "D1": "D",
+      "E1": "E",
+      "G1": "G",
+      "J1": "J"
+     },
+     "pendingRemovals": [
+      "A2",
+      "C1",
+      "E1"
+     ],
+     "qualifyingRemovalAccounts": [
+      "A",
+      "C",
+      "E"
+     ],
+     "removalsReleased": [
+      "A2",
+      "C1",
+      "E1"
+     ],
+     "pendingAdditions": [],
+     "qualifyingAdditionAccounts": [],
+     "additionsReleased": [],
+     "ridingAlong": [
+      "A1",
+      "B1",
+      "D1",
+      "G1",
+      "J1"
+     ],
+     "freshAdditions": [],
+     "reenteringAdditions": [],
+     "r2Counting": {
+      "qualifyingAdditionAccounts": [],
+      "additionsReleased": []
+     },
+     "attribution": {
+      "A1": "A",
+      "B1": "A",
+      "D1": "D",
+      "G1": "G",
+      "J1": "J"
+     },
+     "listing": [
+      "A1",
+      "B1",
+      "D1",
+      "G1",
+      "J1"
+     ],
+     "vacant": [],
+     "tierStats": [
+      {
+       "tier": "common",
+       "cards": 4,
+       "distinctHolders": 3,
+       "topHolderCards": 2,
+       "companyCards": 0
+      },
+      {
+       "tier": "rare",
+       "cards": 1,
+       "distinctHolders": 0,
+       "topHolderCards": 0,
+       "companyCards": 0
+      }
+     ],
+     "liveHolderTierStats": [
+      {
+       "tier": "common",
+       "cards": 4,
+       "distinctHolders": 3,
+       "topHolderCards": 2,
+       "companyCards": 0
+      },
+      {
+       "tier": "rare",
+       "cards": 1,
+       "distinctHolders": 0,
+       "topHolderCards": 0,
+       "companyCards": 0
+      }
+     ],
+     "r1Counting": {
+      "qualifyingRemovalAccounts": [
+       "A",
+       "C",
+       "E"
+      ],
+      "removalsReleased": [
+       "A2",
+       "C1",
+       "E1"
+      ],
+      "qualifyingAdditionAccounts": [],
+      "additionsReleased": [],
+      "visibleChange": {
+       "leave": [
+        "A2",
+        "C1",
+        "E1"
+       ],
+       "enter": []
+      }
+     }
+    },
+    {
+     "seq": 20,
+     "entryType": "daily_root",
+     "held": {
+      "A1": "A",
+      "B1": "A",
+      "C1": "K",
+      "D1": "D",
+      "G1": "G",
+      "J1": "J"
+     },
+     "heldPath": {
+      "A1": "pack",
+      "B1": "pack",
+      "C1": "pack",
+      "D1": "welcome",
+      "G1": "pack",
+      "J1": "pack"
+     },
+     "attributionBefore": {
+      "A1": "A",
+      "B1": "A",
+      "D1": "D",
+      "G1": "G",
+      "J1": "J"
+     },
+     "pendingRemovals": [],
+     "qualifyingRemovalAccounts": [],
+     "removalsReleased": [],
+     "pendingAdditions": [
+      "C1"
+     ],
+     "qualifyingAdditionAccounts": [],
+     "additionsReleased": [],
+     "ridingAlong": [
+      "A1",
+      "B1",
+      "D1",
+      "G1",
+      "J1"
+     ],
+     "freshAdditions": [],
+     "reenteringAdditions": [
+      "C1"
+     ],
+     "r2Counting": {
+      "qualifyingAdditionAccounts": [
+       "K"
+      ],
+      "additionsReleased": []
+     },
+     "attribution": {
+      "A1": "A",
+      "B1": "A",
+      "D1": "D",
+      "G1": "G",
+      "J1": "J"
+     },
+     "listing": [
+      "A1",
+      "B1",
+      "D1",
+      "G1",
+      "J1"
+     ],
+     "vacant": [],
+     "tierStats": [
+      {
+       "tier": "common",
+       "cards": 4,
+       "distinctHolders": 3,
+       "topHolderCards": 2,
+       "companyCards": 0
+      },
+      {
+       "tier": "rare",
+       "cards": 1,
+       "distinctHolders": 0,
+       "topHolderCards": 0,
+       "companyCards": 0
+      }
+     ],
+     "liveHolderTierStats": [
+      {
+       "tier": "common",
+       "cards": 4,
+       "distinctHolders": 3,
+       "topHolderCards": 2,
+       "companyCards": 0
+      },
+      {
+       "tier": "rare",
+       "cards": 1,
+       "distinctHolders": 0,
+       "topHolderCards": 0,
+       "companyCards": 0
+      }
+     ],
+     "r1Counting": {
+      "qualifyingRemovalAccounts": [],
+      "removalsReleased": [],
+      "qualifyingAdditionAccounts": [
+       "K"
+      ],
+      "additionsReleased": [],
+      "visibleChange": {
+       "leave": [],
+       "enter": []
+      }
+     }
+    }
+   ],
+   "entries": [
+    {
+     "seq": 1,
+     "formatVersion": 3,
+     "entryType": "daily_root",
+     "entryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+     "merkleRoot": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "salt": "101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f",
+     "publishedAt": 1791936000000,
+     "leafCount": 0
+    },
+    {
+     "seq": 2,
+     "formatVersion": 5,
+     "entryType": "card_issuance",
+     "entryHash": "ab04061132fd437a584f34d9988a1037752b06ffb8a5c763191986124c82e18f",
+     "merkleRoot": "f7a30acd8165a00328e2447203aee1e8ed2c4ec248d68171c072de8ca22e8986",
+     "salt": "2122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f40",
+     "publishedAt": 1794268800102,
+     "leafCount": 1
+    },
+    {
+     "seq": 3,
+     "formatVersion": 5,
+     "entryType": "card_issuance",
+     "entryHash": "0094a1b71a73d8e234722417b60928f22f078461ea09ac92916018dd4ac3c883",
+     "merkleRoot": "ca637a164027f9fa0471e6717e340a3aa743c2b3e78f909a29bdfd8f133c4f03",
+     "salt": "4142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f60",
+     "publishedAt": 1794268800103,
+     "leafCount": 1
+    },
+    {
+     "seq": 4,
+     "formatVersion": 5,
+     "entryType": "daily_root",
+     "entryHash": "7951504995b8c992e221a5f08b370fc3fc117acd6869f997ecd16a47c8a639e3",
+     "merkleRoot": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "salt": "6162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f80",
+     "publishedAt": 1794355200000,
+     "leafCount": 0
+    },
+    {
+     "seq": 5,
+     "formatVersion": 5,
+     "entryType": "card_issuance",
+     "entryHash": "bde76805d64b2e11d5a8f6bf2edc228fbe712f7bc77643ab84595b2b8aad0adf",
+     "merkleRoot": "d20ca75d7c7d71873b429d24ec9784992c940ded876d1fb0c0997de3115f7e8e",
+     "salt": "8182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0",
+     "publishedAt": 1794358800201,
+     "leafCount": 1
+    },
+    {
+     "seq": 6,
+     "formatVersion": 5,
+     "entryType": "card_issuance",
+     "entryHash": "97973ea095922a7ae97893dc0c18f62eaffac9b8d288f6c223d723873a66b3b0",
+     "merkleRoot": "ad32596e2067ea1f401b4ce3b226177ab50b64fe43f41512f03fa199f8dfaed2",
+     "salt": "9192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0",
+     "publishedAt": 1794358800301,
+     "leafCount": 1
+    },
+    {
+     "seq": 7,
+     "formatVersion": 5,
+     "entryType": "daily_root",
+     "entryHash": "f99e01a284cac9e11f4632bb04ff1db8ef6419d61cc68354f8f66517f2c80f26",
+     "merkleRoot": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "salt": "a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0",
+     "publishedAt": 1794441600000,
+     "leafCount": 0
+    },
+    {
+     "seq": 8,
+     "formatVersion": 5,
+     "entryType": "card_issuance",
+     "entryHash": "1e127d536478a79b866bccabb11bca54efd65c82429056ef0f7a5ad1bd69dee2",
+     "merkleRoot": "f9aceaf618901c8c7f6d7b9769b69acf912a797ebde1877b5a43c8df5aabdd33",
+     "salt": "b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0",
+     "publishedAt": 1794446600401,
+     "leafCount": 1
+    },
+    {
+     "seq": 9,
+     "formatVersion": 5,
+     "entryType": "daily_root",
+     "entryHash": "1cd77f15ec5b20ebd242bb6b34db92d65de19a9fc7d178f227152db1d01b5e75",
+     "merkleRoot": "aae328d475bb844ef8bfbf6d517bdcb13f8c0c172b2f549175e19536d7b2e763",
+     "salt": "c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0",
+     "publishedAt": 1794528000000,
+     "leafCount": 5
+    },
+    {
+     "seq": 10,
+     "formatVersion": 5,
+     "entryType": "card_issuance",
+     "entryHash": "f3806af4582147a9445ca37689db312e7eea05b4377b36a60d6539c7fa759471",
+     "merkleRoot": "02ed1d83ce4154ac2a04ff1bca3783783484571d6c66b96743e8ec04c19f95d3",
+     "salt": "d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0",
+     "publishedAt": 1794534000101,
+     "leafCount": 1
+    },
+    {
+     "seq": 11,
+     "formatVersion": 5,
+     "entryType": "daily_root",
+     "entryHash": "5efb6bad3e2e9463d5876e549666337e2bbb259b07710cf0b511821d90eddf4b",
+     "merkleRoot": "09166de1f1c73d8b56c0372eaf18b03a06cd884b009a25339698ad305356a688",
+     "salt": "05060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f2021222324",
+     "publishedAt": 1794614400000,
+     "leafCount": 5
+    },
+    {
+     "seq": 12,
+     "formatVersion": 5,
+     "entryType": "card_issuance",
+     "entryHash": "f7f559f00bf04f34e354b46fdeba0d51e9396a018ca87fdeb97b3bbdf4d0db27",
+     "merkleRoot": "ea455522890aeb194755976385e88deaffa7f459bddad31aaec529e5618b0a31",
+     "salt": "15161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f3031323334",
+     "publishedAt": 1794616400601,
+     "leafCount": 1
+    },
+    {
+     "seq": 13,
+     "formatVersion": 5,
+     "entryType": "daily_root",
+     "entryHash": "cbd3835038136ad795bf505e7cabbcb1554c9bde66b5bfd9beba869bda8af7f5",
+     "merkleRoot": "70139bc88d25e47bef009fecc67362741e226997ea5c1540bf0349d5a85793ac",
+     "salt": "25262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f4041424344",
+     "publishedAt": 1794700800000,
+     "leafCount": 5
+    },
+    {
+     "seq": 14,
+     "formatVersion": 5,
+     "entryType": "daily_root",
+     "entryHash": "cc0531ac7759ee9502f95720d8b09d19326978c1d5b75593ceba82e820ef9501",
+     "merkleRoot": "0f682f1b0f0e4b4aa281dca01c4d5dadf6f2bccf54b3dbd18f92fc5b6a055119",
+     "salt": "35363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f5051525354",
+     "publishedAt": 1794787200000,
+     "leafCount": 5
+    },
+    {
+     "seq": 15,
+     "formatVersion": 5,
+     "entryType": "card_issuance",
+     "entryHash": "80877479faa32c5e94f98845929d1124f72d2b5124b58173e5a76e52db067aa2",
+     "merkleRoot": "31e1590042fc905497b1ab77543c043ca8a7a0d24271c3cbf54990f328756cbf",
+     "salt": "45464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f6061626364",
+     "publishedAt": 1794791200701,
+     "leafCount": 1
+    },
+    {
+     "seq": 16,
+     "formatVersion": 5,
+     "entryType": "card_issuance",
+     "entryHash": "50da3fd1dc3a2355fe80a1dba767a33a0690855efc62b8e0af3c7c99b55d0757",
+     "merkleRoot": "8de90dff68839267351d5bfb1e593e7d229cd2010fe56853c38de6a6fc837630",
+     "salt": "55565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f7071727374",
+     "publishedAt": 1794792200801,
+     "leafCount": 1
+    },
+    {
+     "seq": 17,
+     "formatVersion": 5,
+     "entryType": "daily_root",
+     "entryHash": "002452b62730d3d85783085a07345b8b171fee7954a53d7e2d3aa612e0fc61fb",
+     "merkleRoot": "879c8daead980746cf69071913ef4867d783859d6f986712c75ebc76b58a0cee",
+     "salt": "65666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f8081828384",
+     "publishedAt": 1794873600000,
+     "leafCount": 8
+    },
+    {
+     "seq": 18,
+     "formatVersion": 5,
+     "entryType": "daily_root",
+     "entryHash": "b527c4c9643450192457fff6f20c15e388ad33ba79564e05fad96442628e942e",
+     "merkleRoot": "f9be48d42029937e7bf47869b4ca32bdbff8d7da71e2d9784608bedf0143a4de",
+     "salt": "75767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f9091929394",
+     "publishedAt": 1794960000000,
+     "leafCount": 5
+    },
+    {
+     "seq": 19,
+     "formatVersion": 5,
+     "entryType": "card_issuance",
+     "entryHash": "a6964fc24c5a736680fefc95e54b4484810296c3947e383af2916bf966e7315e",
+     "merkleRoot": "b81cb9e99891f37a4f38162dc27718969f12de9a25f6fdb2706415e310a376ca",
+     "salt": "85868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4",
+     "publishedAt": 1794963000901,
+     "leafCount": 1
+    },
+    {
+     "seq": 20,
+     "formatVersion": 5,
+     "entryType": "daily_root",
+     "entryHash": "2f1995025a67a438ae809311c6c5a46ce061fdf852c4eec407c9d701ac174c21",
+     "merkleRoot": "147cc65f6f349f5db03ae81fef840c748c02f7ca2e1049456e6128545f6514a0",
+     "salt": "95969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4",
+     "publishedAt": 1795046400000,
+     "leafCount": 5
+    }
+   ],
+   "vacancies": [
+    {
+     "chain": "D",
+     "seq": 11,
+     "card": "B1",
+     "holderCommitment": "d347365e4d4fadc52c231050529927ab84c0614c075c37efeb9b6a642d11a0d2",
+     "attributedTo": "B",
+     "heldBy": null
+    },
+    {
+     "chain": "D",
+     "seq": 14,
+     "card": "A2",
+     "holderCommitment": "a47075e2f657432b647877a7e2e71e9dbde2d7751f7422688c1852d5487980ed",
+     "attributedTo": "A",
+     "heldBy": null
+    },
+    {
+     "chain": "D",
+     "seq": 14,
+     "card": "C1",
+     "holderCommitment": "9fa25d2ca93477a8013e1506cc91b049b040e4f2cbf9eec75411b7141f2882be",
+     "attributedTo": "C",
+     "heldBy": null
+    },
+    {
+     "chain": "D",
+     "seq": 17,
+     "card": "A2",
+     "holderCommitment": "12efb204496079202f70c581bd2c8b4a122a0f2a1ab9d20b0433db62478616d4",
+     "attributedTo": "A",
+     "heldBy": null
+    },
+    {
+     "chain": "D",
+     "seq": 17,
+     "card": "C1",
+     "holderCommitment": "6423a001a57d9083aef3b2ef18831a4aa38e5661171e5d1fe33a5c354da238ef",
+     "attributedTo": "C",
+     "heldBy": null
+    }
+   ],
+   "issuanceInstants": {
+    "A1": 1794268800100,
+    "A2": 1794268800100,
+    "B1": 1794358800200,
+    "D1": 1794358800300,
+    "C1": 1794446600400,
+    "E1": 1794534000100,
+    "B1-2": 1794616400600,
+    "G1": 1794791200700,
+    "J1": 1794792200800,
+    "C1-2": 1794963000900
+   }
+  },
+  "P": {
+   "plan": [
+    [
+     2,
+     "issue",
+     "X",
+     "B",
+     "pack",
+     "P-X",
+     1794268800050
+    ],
+    [
+     3,
+     "issue",
+     "Y",
+     "D",
+     "pack",
+     "P-Y",
+     1794268800060
+    ],
+    [
+     4,
+     "issue",
+     "Q1",
+     "C",
+     "pack",
+     "P-Q1",
+     1794268800070
+    ],
+    [
+     5,
+     "issue",
+     "Q2",
+     "C",
+     "pack",
+     "P-Q2",
+     1794268800070
+    ],
+    [
+     6,
+     "issue",
+     "Z",
+     "E",
+     "pack",
+     "P-Z",
+     1794268800080
+    ],
+    [
+     7,
+     "listing",
+     null,
+     null,
+     null,
+     null,
+     1794355200000
+    ],
+    [
+     "leave",
+     "X"
+    ],
+    [
+     "leave",
+     "Y"
+    ],
+    [
+     8,
+     "listing",
+     null,
+     null,
+     null,
+     null,
+     1794441600000
+    ],
+    [
+     9,
+     "issue",
+     "X",
+     "A",
+     "pack",
+     "P-X2",
+     1794442600000
+    ],
+    [
+     10,
+     "issue",
+     "Y",
+     "G",
+     "pack",
+     "P-Y2",
+     1794443600000
+    ],
+    [
+     "leave",
+     "Q1"
+    ],
+    [
+     "leave",
+     "Q2"
+    ],
+    [
+     11,
+     "issue",
+     "R1",
+     "E",
+     "pack",
+     "P-R1",
+     1794444600000
+    ],
+    [
+     12,
+     "issue",
+     "R2",
+     "E",
+     "pack",
+     "P-R2",
+     1794444600000
+    ],
+    [
+     13,
+     "listing",
+     null,
+     null,
+     null,
+     null,
+     1794528000000
+    ]
+   ],
+   "listingTrace": [
+    {
+     "seq": 7,
+     "entryType": "daily_root",
+     "held": {
+      "Q1": "C",
+      "Q2": "C",
+      "X": "B",
+      "Y": "D",
+      "Z": "E"
+     },
+     "heldPath": {
+      "Q1": "pack",
+      "Q2": "pack",
+      "X": "pack",
+      "Y": "pack",
+      "Z": "pack"
+     },
+     "attributionBefore": {},
+     "pendingRemovals": [],
+     "qualifyingRemovalAccounts": [],
+     "removalsReleased": [],
+     "pendingAdditions": [
+      "Q1",
+      "Q2",
+      "X",
+      "Y",
+      "Z"
+     ],
+     "qualifyingAdditionAccounts": [
+      "B",
+      "C",
+      "D",
+      "E"
+     ],
+     "additionsReleased": [
+      "Q1",
+      "Q2",
+      "X",
+      "Y",
+      "Z"
+     ],
+     "ridingAlong": [],
+     "freshAdditions": [
+      "Q1",
+      "Q2",
+      "X",
+      "Y",
+      "Z"
+     ],
+     "reenteringAdditions": [],
+     "r2Counting": {
+      "qualifyingAdditionAccounts": [
+       "B",
+       "C",
+       "D",
+       "E"
+      ],
+      "additionsReleased": [
+       "Q1",
+       "Q2",
+       "X",
+       "Y",
+       "Z"
+      ]
+     },
+     "attribution": {
+      "Q1": "C",
+      "Q2": "C",
+      "X": "B",
+      "Y": "D",
+      "Z": "E"
+     },
+     "listing": [
+      "X",
+      "Y",
+      "Z",
+      "Q1",
+      "Q2"
+     ],
+     "vacant": [],
+     "tierStats": [
+      {
+       "tier": "common",
+       "cards": 3,
+       "distinctHolders": 3,
+       "topHolderCards": 1,
+       "companyCards": 0
+      },
+      {
+       "tier": "rare",
+       "cards": 2,
+       "distinctHolders": 0,
+       "topHolderCards": 0,
+       "companyCards": 0
+      }
+     ],
+     "liveHolderTierStats": [
+      {
+       "tier": "common",
+       "cards": 3,
+       "distinctHolders": 3,
+       "topHolderCards": 1,
+       "companyCards": 0
+      },
+      {
+       "tier": "rare",
+       "cards": 2,
+       "distinctHolders": 0,
+       "topHolderCards": 0,
+       "companyCards": 0
+      }
+     ],
+     "r1Counting": {
+      "qualifyingRemovalAccounts": [],
+      "removalsReleased": [],
+      "qualifyingAdditionAccounts": [
+       "B",
+       "C",
+       "D",
+       "E"
+      ],
+      "additionsReleased": [
+       "Q1",
+       "Q2",
+       "X",
+       "Y",
+       "Z"
+      ],
+      "visibleChange": {
+       "leave": [],
+       "enter": [
+        "Q1",
+        "Q2",
+        "X",
+        "Y",
+        "Z"
+       ]
+      }
+     }
+    },
+    {
+     "seq": 8,
+     "entryType": "daily_root",
+     "held": {
+      "Q1": "C",
+      "Q2": "C",
+      "Z": "E"
+     },
+     "heldPath": {
+      "Q1": "pack",
+      "Q2": "pack",
+      "Z": "pack"
+     },
+     "attributionBefore": {
+      "Q1": "C",
+      "Q2": "C",
+      "X": "B",
+      "Y": "D",
+      "Z": "E"
+     },
+     "pendingRemovals": [
+      "X",
+      "Y"
+     ],
+     "qualifyingRemovalAccounts": [
+      "B",
+      "D"
+     ],
+     "removalsReleased": [],
+     "pendingAdditions": [],
+     "qualifyingAdditionAccounts": [],
+     "additionsReleased": [],
+     "ridingAlong": [
+      "Q1",
+      "Q2",
+      "Z"
+     ],
+     "freshAdditions": [],
+     "reenteringAdditions": [],
+     "r2Counting": {
+      "qualifyingAdditionAccounts": [],
+      "additionsReleased": []
+     },
+     "attribution": {
+      "Q1": "C",
+      "Q2": "C",
+      "X": "B",
+      "Y": "D",
+      "Z": "E"
+     },
+     "listing": [
+      "X",
+      "Y",
+      "Z",
+      "Q1",
+      "Q2"
+     ],
+     "vacant": [
+      "X",
+      "Y"
+     ],
+     "tierStats": [
+      {
+       "tier": "common",
+       "cards": 3,
+       "distinctHolders": 3,
+       "topHolderCards": 1,
+       "companyCards": 0
+      },
+      {
+       "tier": "rare",
+       "cards": 2,
+       "distinctHolders": 0,
+       "topHolderCards": 0,
+       "companyCards": 0
+      }
+     ],
+     "liveHolderTierStats": [
+      {
+       "tier": "common",
+       "cards": 3,
+       "distinctHolders": 0,
+       "topHolderCards": 0,
+       "companyCards": 0
+      },
+      {
+       "tier": "rare",
+       "cards": 2,
+       "distinctHolders": 0,
+       "topHolderCards": 0,
+       "companyCards": 0
+      }
+     ],
+     "r1Counting": {
+      "qualifyingRemovalAccounts": [
+       "B",
+       "D"
+      ],
+      "removalsReleased": [],
+      "qualifyingAdditionAccounts": [],
+      "additionsReleased": [],
+      "visibleChange": {
+       "leave": [],
+       "enter": []
+      }
+     }
+    },
+    {
+     "seq": 13,
+     "entryType": "daily_root",
+     "held": {
+      "R1": "E",
+      "R2": "E",
+      "X": "A",
+      "Y": "G",
+      "Z": "E"
+     },
+     "heldPath": {
+      "R1": "pack",
+      "R2": "pack",
+      "X": "pack",
+      "Y": "pack",
+      "Z": "pack"
+     },
+     "attributionBefore": {
+      "Q1": "C",
+      "Q2": "C",
+      "X": "B",
+      "Y": "D",
+      "Z": "E"
+     },
+     "pendingRemovals": [
+      "Q1",
+      "Q2"
+     ],
+     "qualifyingRemovalAccounts": [
+      "C"
+     ],
+     "removalsReleased": [],
+     "pendingAdditions": [
+      "R1",
+      "R2"
+     ],
+     "qualifyingAdditionAccounts": [
+      "E"
+     ],
+     "additionsReleased": [],
+     "ridingAlong": [
+      "X",
+      "Y",
+      "Z"
+     ],
+     "freshAdditions": [
+      "R1",
+      "R2"
+     ],
+     "reenteringAdditions": [],
+     "r2Counting": {
+      "qualifyingAdditionAccounts": [
+       "E"
+      ],
+      "additionsReleased": []
+     },
+     "attribution": {
+      "Q1": "C",
+      "Q2": "C",
+      "X": "A",
+      "Y": "G",
+      "Z": "E"
+     },
+     "listing": [
+      "X",
+      "Y",
+      "Z",
+      "Q1",
+      "Q2"
+     ],
+     "vacant": [
+      "Q1",
+      "Q2"
+     ],
+     "tierStats": [
+      {
+       "tier": "common",
+       "cards": 3,
+       "distinctHolders": 3,
+       "topHolderCards": 1,
+       "companyCards": 0
+      },
+      {
+       "tier": "rare",
+       "cards": 2,
+       "distinctHolders": 0,
+       "topHolderCards": 0,
+       "companyCards": 0
+      }
+     ],
+     "liveHolderTierStats": [
+      {
+       "tier": "common",
+       "cards": 3,
+       "distinctHolders": 0,
+       "topHolderCards": 0,
+       "companyCards": 0
+      },
+      {
+       "tier": "rare",
+       "cards": 2,
+       "distinctHolders": 0,
+       "topHolderCards": 0,
+       "companyCards": 0
+      }
+     ],
+     "r1Counting": {
+      "qualifyingRemovalAccounts": [
+       "B",
+       "C",
+       "D"
+      ],
+      "removalsReleased": [
+       "Q1",
+       "Q2",
+       "X",
+       "Y"
+      ],
+      "qualifyingAdditionAccounts": [
+       "A",
+       "E",
+       "G"
+      ],
+      "additionsReleased": [
+       "R1",
+       "R2",
+       "X",
+       "Y"
+      ],
+      "visibleChange": {
+       "leave": [
+        "Q1",
+        "Q2"
+       ],
+       "enter": [
+        "R1",
+        "R2"
+       ]
+      }
+     }
+    }
+   ],
+   "entries": [
+    {
+     "seq": 1,
+     "formatVersion": 3,
+     "entryType": "daily_root",
+     "entryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+     "merkleRoot": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "salt": "101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f",
+     "publishedAt": 1791936000000,
+     "leafCount": 0
+    },
+    {
+     "seq": 2,
+     "formatVersion": 5,
+     "entryType": "card_issuance",
+     "entryHash": "153f5c27839c521c6eb58ebad5127017a83d22c11cb11915b5fa8826a0bfb9d9",
+     "merkleRoot": "1d3617e0eee5cf9800c733a5eb3915b835f7c693d54aa55c4ec2a3a5a666323e",
+     "salt": "2122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f40",
+     "publishedAt": 1794268800051,
+     "leafCount": 1
+    },
+    {
+     "seq": 3,
+     "formatVersion": 5,
+     "entryType": "card_issuance",
+     "entryHash": "4eadb8fab6d8ef7c39d4c5392b4f3149bb4bfea9d5894bcbee3e2ba7c6637b38",
+     "merkleRoot": "05d3f92598350fb8814973190b4b5ed4c413dc357fe125b9891b9d764febeecd",
+     "salt": "4142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f60",
+     "publishedAt": 1794268800061,
+     "leafCount": 1
+    },
+    {
+     "seq": 4,
+     "formatVersion": 5,
+     "entryType": "card_issuance",
+     "entryHash": "23165fa0ab03d40435b7429859da791c3d899211531c1f539dc4f48fcbe48e39",
+     "merkleRoot": "e4279dc26539e294934dbc6ed30a69d9609fe82f70d4f4044ae48bd2c4d329ba",
+     "salt": "6162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f80",
+     "publishedAt": 1794268800071,
+     "leafCount": 1
+    },
+    {
+     "seq": 5,
+     "formatVersion": 5,
+     "entryType": "card_issuance",
+     "entryHash": "adb7e7fa8f180eb5b6c59ddbb406a65042c86ae4ec4ec140c5724900bbe3a37f",
+     "merkleRoot": "400be474f6325efdd4effb7dd046ff2ed7373e96b534bd43e7e8072bb09de7b6",
+     "salt": "8182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0",
+     "publishedAt": 1794268800071,
+     "leafCount": 1
+    },
+    {
+     "seq": 6,
+     "formatVersion": 5,
+     "entryType": "card_issuance",
+     "entryHash": "23b57682308a726a3f4b7f8fdea808a75f993b610b6f8a9509c6fd1dd39ff407",
+     "merkleRoot": "0c24b7696ba7a2cc0ba529bdc53f169bd1e2d03803a532482be29bcb2b0ed2ce",
+     "salt": "9192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0",
+     "publishedAt": 1794268800081,
+     "leafCount": 1
+    },
+    {
+     "seq": 7,
+     "formatVersion": 5,
+     "entryType": "daily_root",
+     "entryHash": "3c214bdd998b1ff37d82441cdd5b3cee08bb5dcf0c06009df8044d616aa0c416",
+     "merkleRoot": "684dbe290b1292b1b3d7f7fe1d281be87023e73f32956d508af2c25da84d35ce",
+     "salt": "a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0",
+     "publishedAt": 1794355200000,
+     "leafCount": 5
+    },
+    {
+     "seq": 8,
+     "formatVersion": 5,
+     "entryType": "daily_root",
+     "entryHash": "ab2f3dd445df812dc179947709c0165af6373ab236a876c75a0a347a18796e1a",
+     "merkleRoot": "74e3396b2e96777a448edb3968bda3a880ea707e7e6175d807fc4de3b0f9abc9",
+     "salt": "b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0",
+     "publishedAt": 1794441600000,
+     "leafCount": 5
+    },
+    {
+     "seq": 9,
+     "formatVersion": 5,
+     "entryType": "card_issuance",
+     "entryHash": "dea4762076a8e9bd9fff8612b48e6a6cdc6a7c2421904970e82a09afcf776e14",
+     "merkleRoot": "09b1e8b5047854ade3c8538c1b2c994d13d21cd490233023939120c6917d37a3",
+     "salt": "c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0",
+     "publishedAt": 1794442600001,
+     "leafCount": 1
+    },
+    {
+     "seq": 10,
+     "formatVersion": 5,
+     "entryType": "card_issuance",
+     "entryHash": "401692d5477eafc64a1e2b3a4796ab93531cca82b27bfcd03ee4c6617c7db218",
+     "merkleRoot": "9ca75d4412f96d923c6a4dac7bda496751060709bfb4ff984c62e6bc9785404c",
+     "salt": "d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0",
+     "publishedAt": 1794443600001,
+     "leafCount": 1
+    },
+    {
+     "seq": 11,
+     "formatVersion": 5,
+     "entryType": "card_issuance",
+     "entryHash": "d40b2cdc3f44cea8601e34a7874304fa79590fee0d4a516776d74d2a0e3f585d",
+     "merkleRoot": "0501c06f313e18a3dd1bd6e30f8a18ae5f460301f9c953c22531f83cf8d89d68",
+     "salt": "05060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f2021222324",
+     "publishedAt": 1794444600001,
+     "leafCount": 1
+    },
+    {
+     "seq": 12,
+     "formatVersion": 5,
+     "entryType": "card_issuance",
+     "entryHash": "0ba328bb8591eb9d6ce9f19ac0b66fbdcd9a997b4750a7a50193f0f688413125",
+     "merkleRoot": "b0db4e7b1c0ff29a3e47b40b15487c159298afbc41981e8ffe04b4eee878e55c",
+     "salt": "15161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f3031323334",
+     "publishedAt": 1794444600001,
+     "leafCount": 1
+    },
+    {
+     "seq": 13,
+     "formatVersion": 5,
+     "entryType": "daily_root",
+     "entryHash": "a69e3d5640c0a97e885012abc5a347d0e4d900655b92bd0493ff7de781a5cf99",
+     "merkleRoot": "506e2acf27842250581fa4564a59be6b255fcb29738e96421d04bb95fd24e4dd",
+     "salt": "25262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f4041424344",
+     "publishedAt": 1794528000000,
+     "leafCount": 5
+    }
+   ],
+   "vacancies": [
+    {
+     "chain": "P",
+     "seq": 8,
+     "card": "X",
+     "holderCommitment": "e672202791e441eb74063571d3b1d5557cef02e76989362ef9e33f315a41f3ff",
+     "attributedTo": "B",
+     "heldBy": null
+    },
+    {
+     "chain": "P",
+     "seq": 8,
+     "card": "Y",
+     "holderCommitment": "0db0ae48e765a8ded99b141d9e5821a961bae3d93c11728791ec9907cfef545c",
+     "attributedTo": "D",
+     "heldBy": null
+    },
+    {
+     "chain": "P",
+     "seq": 13,
+     "card": "Q1",
+     "holderCommitment": "7daa2240f04e9ce3d9de73aed43a227c26e1a19d40033bb713d8c11d9a0345a2",
+     "attributedTo": "C",
+     "heldBy": null
+    },
+    {
+     "chain": "P",
+     "seq": 13,
+     "card": "Q2",
+     "holderCommitment": "92fae6bdaa8e35d16e8f7c27af6457e2040f8689801f5692b06a8230bc701e76",
+     "attributedTo": "C",
+     "heldBy": null
+    }
+   ],
+   "issuanceInstants": {
+    "P-X": 1794268800050,
+    "P-Y": 1794268800060,
+    "P-Q1": 1794268800070,
+    "P-Q2": 1794268800070,
+    "P-Z": 1794268800080,
+    "P-X2": 1794442600000,
+    "P-Y2": 1794443600000,
+    "P-R1": 1794444600000,
+    "P-R2": 1794444600000
+   }
+  },
+  "R": {
+   "plan": [
+    [
+     2,
+     "issue",
+     "S1",
+     "A",
+     "pack",
+     "R-S1",
+     1794268800010
+    ],
+    [
+     3,
+     "issue",
+     "T1",
+     "B",
+     "pack",
+     "R-T1",
+     1794268800020
+    ],
+    [
+     4,
+     "issue",
+     "U1",
+     "D",
+     "pack",
+     "R-U1",
+     1794268800030
+    ],
+    [
+     5,
+     "listing",
+     null,
+     null,
+     null,
+     null,
+     1794355200000
+    ],
+    [
+     "leave",
+     "S1"
+    ],
+    [
+     "leave",
+     "T1"
+    ],
+    [
+     "leave",
+     "U1"
+    ],
+    [
+     6,
+     "listing",
+     null,
+     null,
+     null,
+     null,
+     1794441600000
+    ],
+    [
+     7,
+     "issue",
+     "S1",
+     "A",
+     "pack",
+     "R-S1b",
+     1794442600000
+    ],
+    [
+     8,
+     "issue",
+     "T1",
+     "B",
+     "pack",
+     "R-T1b",
+     1794443600000
+    ],
+    [
+     9,
+     "issue",
+     "W1",
+     "C",
+     "pack",
+     "R-W1",
+     1794444600000
+    ],
+    [
+     10,
+     "issue",
+     "W2",
+     "C",
+     "pack",
+     "R-W2",
+     1794444600000
+    ],
+    [
+     11,
+     "issue",
+     "V1",
+     "D",
+     "welcome",
+     "R-V1",
+     1794445600000
+    ],
+    [
+     12,
+     "issue",
+     "O1",
+     "M",
+     "recipe",
+     "R-O1",
+     1794446600000
+    ],
+    [
+     13,
+     "listing",
+     null,
+     null,
+     null,
+     null,
+     1794528000000
+    ],
+    [
+     14,
+     "issue",
+     "X1",
+     "E",
+     "pack",
+     "R-X1",
+     1794529000000
+    ],
+    [
+     15,
+     "issue",
+     "Y1",
+     "G",
+     "pack",
+     "R-Y1",
+     1794530000000
+    ],
+    [
+     16,
+     "listing",
+     null,
+     null,
+     null,
+     null,
+     1794614400000
+    ]
+   ],
+   "listingTrace": [
+    {
+     "seq": 5,
+     "entryType": "daily_root",
+     "held": {
+      "S1": "A",
+      "T1": "B",
+      "U1": "D"
+     },
+     "heldPath": {
+      "S1": "pack",
+      "T1": "pack",
+      "U1": "pack"
+     },
+     "attributionBefore": {},
+     "pendingRemovals": [],
+     "qualifyingRemovalAccounts": [],
+     "removalsReleased": [],
+     "pendingAdditions": [
+      "S1",
+      "T1",
+      "U1"
+     ],
+     "qualifyingAdditionAccounts": [
+      "A",
+      "B",
+      "D"
+     ],
+     "additionsReleased": [
+      "S1",
+      "T1",
+      "U1"
+     ],
+     "ridingAlong": [],
+     "freshAdditions": [
+      "S1",
+      "T1",
+      "U1"
+     ],
+     "reenteringAdditions": [],
+     "r2Counting": {
+      "qualifyingAdditionAccounts": [
+       "A",
+       "B",
+       "D"
+      ],
+      "additionsReleased": [
+       "S1",
+       "T1",
+       "U1"
+      ]
+     },
+     "attribution": {
+      "S1": "A",
+      "T1": "B",
+      "U1": "D"
+     },
+     "listing": [
+      "S1",
+      "T1",
+      "U1"
+     ],
+     "vacant": [],
+     "tierStats": [
+      {
+       "tier": "common",
+       "cards": 2,
+       "distinctHolders": 0,
+       "topHolderCards": 0,
+       "companyCards": 0
+      },
+      {
+       "tier": "rare",
+       "cards": 1,
+       "distinctHolders": 0,
+       "topHolderCards": 0,
+       "companyCards": 0
+      }
+     ],
+     "liveHolderTierStats": [
+      {
+       "tier": "common",
+       "cards": 2,
+       "distinctHolders": 0,
+       "topHolderCards": 0,
+       "companyCards": 0
+      },
+      {
+       "tier": "rare",
+       "cards": 1,
+       "distinctHolders": 0,
+       "topHolderCards": 0,
+       "companyCards": 0
+      }
+     ],
+     "r1Counting": {
+      "qualifyingRemovalAccounts": [],
+      "removalsReleased": [],
+      "qualifyingAdditionAccounts": [
+       "A",
+       "B",
+       "D"
+      ],
+      "additionsReleased": [
+       "S1",
+       "T1",
+       "U1"
+      ],
+      "visibleChange": {
+       "leave": [],
+       "enter": [
+        "S1",
+        "T1",
+        "U1"
+       ]
+      }
+     }
+    },
+    {
+     "seq": 6,
+     "entryType": "daily_root",
+     "held": {},
+     "heldPath": {},
+     "attributionBefore": {
+      "S1": "A",
+      "T1": "B",
+      "U1": "D"
+     },
+     "pendingRemovals": [
+      "S1",
+      "T1",
+      "U1"
+     ],
+     "qualifyingRemovalAccounts": [
+      "A",
+      "B",
+      "D"
+     ],
+     "removalsReleased": [
+      "S1",
+      "T1",
+      "U1"
+     ],
+     "pendingAdditions": [],
+     "qualifyingAdditionAccounts": [],
+     "additionsReleased": [],
+     "ridingAlong": [],
+     "freshAdditions": [],
+     "reenteringAdditions": [],
+     "r2Counting": {
+      "qualifyingAdditionAccounts": [],
+      "additionsReleased": []
+     },
+     "attribution": {},
+     "listing": [],
+     "vacant": [],
+     "tierStats": [],
+     "liveHolderTierStats": [],
+     "r1Counting": {
+      "qualifyingRemovalAccounts": [
+       "A",
+       "B",
+       "D"
+      ],
+      "removalsReleased": [
+       "S1",
+       "T1",
+       "U1"
+      ],
+      "qualifyingAdditionAccounts": [],
+      "additionsReleased": [],
+      "visibleChange": {
+       "leave": [
+        "S1",
+        "T1",
+        "U1"
+       ],
+       "enter": []
+      }
+     }
+    },
+    {
+     "seq": 13,
+     "entryType": "daily_root",
+     "held": {
+      "O1": "M",
+      "S1": "A",
+      "T1": "B",
+      "V1": "D",
+      "W1": "C",
+      "W2": "C"
+     },
+     "heldPath": {
+      "O1": "recipe",
+      "S1": "pack",
+      "T1": "pack",
+      "V1": "welcome",
+      "W1": "pack",
+      "W2": "pack"
+     },
+     "attributionBefore": {},
+     "pendingRemovals": [],
+     "qualifyingRemovalAccounts": [],
+     "removalsReleased": [],
+     "pendingAdditions": [
+      "O1",
+      "S1",
+      "T1",
+      "V1",
+      "W1",
+      "W2"
+     ],
+     "qualifyingAdditionAccounts": [
+      "C"
+     ],
+     "additionsReleased": [],
+     "ridingAlong": [],
+     "freshAdditions": [
+      "O1",
+      "V1",
+      "W1",
+      "W2"
+     ],
+     "reenteringAdditions": [
+      "S1",
+      "T1"
+     ],
+     "r2Counting": {
+      "qualifyingAdditionAccounts": [
+       "A",
+       "B",
+       "C"
+      ],
+      "additionsReleased": [
+       "O1",
+       "S1",
+       "T1",
+       "V1",
+       "W1",
+       "W2"
+      ]
+     },
+     "attribution": {},
+     "listing": [],
+     "vacant": [],
+     "tierStats": [],
+     "liveHolderTierStats": [],
+     "r1Counting": {
+      "qualifyingRemovalAccounts": [],
+      "removalsReleased": [],
+      "qualifyingAdditionAccounts": [
+       "A",
+       "B",
+       "C"
+      ],
+      "additionsReleased": [
+       "O1",
+       "S1",
+       "T1",
+       "V1",
+       "W1",
+       "W2"
+      ],
+      "visibleChange": {
+       "leave": [],
+       "enter": [
+        "O1",
+        "S1",
+        "T1",
+        "V1",
+        "W1",
+        "W2"
+       ]
+      }
+     }
+    },
+    {
+     "seq": 16,
+     "entryType": "daily_root",
+     "held": {
+      "O1": "M",
+      "S1": "A",
+      "T1": "B",
+      "V1": "D",
+      "W1": "C",
+      "W2": "C",
+      "X1": "E",
+      "Y1": "G"
+     },
+     "heldPath": {
+      "O1": "recipe",
+      "S1": "pack",
+      "T1": "pack",
+      "V1": "welcome",
+      "W1": "pack",
+      "W2": "pack",
+      "X1": "pack",
+      "Y1": "pack"
+     },
+     "attributionBefore": {},
+     "pendingRemovals": [],
+     "qualifyingRemovalAccounts": [],
+     "removalsReleased": [],
+     "pendingAdditions": [
+      "O1",
+      "S1",
+      "T1",
+      "V1",
+      "W1",
+      "W2",
+      "X1",
+      "Y1"
+     ],
+     "qualifyingAdditionAccounts": [
+      "C",
+      "E",
+      "G"
+     ],
+     "additionsReleased": [
+      "O1",
+      "S1",
+      "T1",
+      "V1",
+      "W1",
+      "W2",
+      "X1",
+      "Y1"
+     ],
+     "ridingAlong": [],
+     "freshAdditions": [
+      "O1",
+      "V1",
+      "W1",
+      "W2",
+      "X1",
+      "Y1"
+     ],
+     "reenteringAdditions": [
+      "S1",
+      "T1"
+     ],
+     "r2Counting": {
+      "qualifyingAdditionAccounts": [
+       "A",
+       "B",
+       "C",
+       "E",
+       "G"
+      ],
+      "additionsReleased": [
+       "O1",
+       "S1",
+       "T1",
+       "V1",
+       "W1",
+       "W2",
+       "X1",
+       "Y1"
+      ]
+     },
+     "attribution": {
+      "O1": "M",
+      "S1": "A",
+      "T1": "B",
+      "V1": "D",
+      "W1": "C",
+      "W2": "C",
+      "X1": "E",
+      "Y1": "G"
+     },
+     "listing": [
+      "S1",
+      "T1",
+      "W1",
+      "W2",
+      "V1",
+      "O1",
+      "X1",
+      "Y1"
+     ],
+     "vacant": [],
+     "tierStats": [
+      {
+       "tier": "common",
+       "cards": 5,
+       "distinctHolders": 5,
+       "topHolderCards": 1,
+       "companyCards": 0
+      },
+      {
+       "tier": "rare",
+       "cards": 2,
+       "distinctHolders": 0,
+       "topHolderCards": 0,
+       "companyCards": 0
+      },
+      {
+       "tier": "epic",
+       "cards": 1,
+       "distinctHolders": 0,
+       "topHolderCards": 0,
+       "companyCards": 0
+      }
+     ],
+     "liveHolderTierStats": [
+      {
+       "tier": "common",
+       "cards": 5,
+       "distinctHolders": 5,
+       "topHolderCards": 1,
+       "companyCards": 0
+      },
+      {
+       "tier": "rare",
+       "cards": 2,
+       "distinctHolders": 0,
+       "topHolderCards": 0,
+       "companyCards": 0
+      },
+      {
+       "tier": "epic",
+       "cards": 1,
+       "distinctHolders": 0,
+       "topHolderCards": 0,
+       "companyCards": 0
+      }
+     ],
+     "r1Counting": {
+      "qualifyingRemovalAccounts": [],
+      "removalsReleased": [],
+      "qualifyingAdditionAccounts": [
+       "A",
+       "B",
+       "C",
+       "E",
+       "G"
+      ],
+      "additionsReleased": [
+       "O1",
+       "S1",
+       "T1",
+       "V1",
+       "W1",
+       "W2",
+       "X1",
+       "Y1"
+      ],
+      "visibleChange": {
+       "leave": [],
+       "enter": [
+        "O1",
+        "S1",
+        "T1",
+        "V1",
+        "W1",
+        "W2",
+        "X1",
+        "Y1"
+       ]
+      }
+     }
+    }
+   ],
+   "entries": [
+    {
+     "seq": 1,
+     "formatVersion": 3,
+     "entryType": "daily_root",
+     "entryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+     "merkleRoot": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "salt": "101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f",
+     "publishedAt": 1791936000000,
+     "leafCount": 0
+    },
+    {
+     "seq": 2,
+     "formatVersion": 5,
+     "entryType": "card_issuance",
+     "entryHash": "674a54c0cd08d50d9281be12a6ddd6c006fd4b44ec26ef3bd863cb6e6ae8df6e",
+     "merkleRoot": "e59e8ebb359a8d194530552a810a4db838b3a9ae318b44cc0574976e5d0ac02b",
+     "salt": "2122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f40",
+     "publishedAt": 1794268800011,
+     "leafCount": 1
+    },
+    {
+     "seq": 3,
+     "formatVersion": 5,
+     "entryType": "card_issuance",
+     "entryHash": "8d5ecdc81e22ad5afb325d0c730b1ef4dc258fbb374ca274e66f70283642e432",
+     "merkleRoot": "7cfb35795d19c00c55b2ca501aa68cc08fc583a2ccb0bc685c43bf3813d48673",
+     "salt": "4142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f60",
+     "publishedAt": 1794268800021,
+     "leafCount": 1
+    },
+    {
+     "seq": 4,
+     "formatVersion": 5,
+     "entryType": "card_issuance",
+     "entryHash": "92a9dad430511da054736b902b4155da1dd963fcd70cc46cf16aea37a64c99f4",
+     "merkleRoot": "415c6a7ef989cf75d9e57c0a5bb78738c04643f685e606051b1915176438e1e9",
+     "salt": "6162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f80",
+     "publishedAt": 1794268800031,
+     "leafCount": 1
+    },
+    {
+     "seq": 5,
+     "formatVersion": 5,
+     "entryType": "daily_root",
+     "entryHash": "526e0f9ac5eae18790fcf15e790bba2f5fd727624a04eb4ac781bc6477523767",
+     "merkleRoot": "fe03b6c6dddf381cdf9eff891e95dd6e618e5505bfe122c19f7c02002ace9b48",
+     "salt": "8182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0",
+     "publishedAt": 1794355200000,
+     "leafCount": 3
+    },
+    {
+     "seq": 6,
+     "formatVersion": 5,
+     "entryType": "daily_root",
+     "entryHash": "c1fd897564811e6e4ec8aea1ef74e95f553793022941fd3b506c153ede97c41d",
+     "merkleRoot": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "salt": "9192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0",
+     "publishedAt": 1794441600000,
+     "leafCount": 0
+    },
+    {
+     "seq": 7,
+     "formatVersion": 5,
+     "entryType": "card_issuance",
+     "entryHash": "e701e9a7ea28b958ba3bba96011de522ac906e014c387ba3b49ea3f3a062c87f",
+     "merkleRoot": "6b6feaa66a296128f0b2e73e7e97a051e76e5065bec47b04701f420b9e985e91",
+     "salt": "a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0",
+     "publishedAt": 1794442600001,
+     "leafCount": 1
+    },
+    {
+     "seq": 8,
+     "formatVersion": 5,
+     "entryType": "card_issuance",
+     "entryHash": "ba302792ec42a0f8bf5d844cea61fed83fbbc1c2c59e6413a28a3ff40b2e122e",
+     "merkleRoot": "ebb69374dbbebde88701ad2266aa58ec89732bd887bd23c7e62d477371c0f740",
+     "salt": "b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0",
+     "publishedAt": 1794443600001,
+     "leafCount": 1
+    },
+    {
+     "seq": 9,
+     "formatVersion": 5,
+     "entryType": "card_issuance",
+     "entryHash": "5854872d7fea76a36ce1d5167f0ec11e6cf1affd78df5cb23efb10e40f069d44",
+     "merkleRoot": "bcbdbf1b5696579beed71a04902ced5a3d8eb58802d16c13af39877a814cbdc8",
+     "salt": "c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0",
+     "publishedAt": 1794444600001,
+     "leafCount": 1
+    },
+    {
+     "seq": 10,
+     "formatVersion": 5,
+     "entryType": "card_issuance",
+     "entryHash": "8cb045a2e6353a75c7b3a15f7c5f64848a56d877159c70c933d28e5400806bc7",
+     "merkleRoot": "db467d04c030d5db11d68ea2fc5e5a06aba6810bf88b7bc4f129f5e9059b7ccf",
+     "salt": "d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0",
+     "publishedAt": 1794444600001,
+     "leafCount": 1
+    },
+    {
+     "seq": 11,
+     "formatVersion": 5,
+     "entryType": "card_issuance",
+     "entryHash": "839ba841a98fc3c5cd64b3f1caef89a8abc3e0ad2e00fa4cbdafba138e9c543d",
+     "merkleRoot": "b53590c962c3b145750b0c868ba99645522bed05802e4689731edc5fa94a2266",
+     "salt": "05060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f2021222324",
+     "publishedAt": 1794445600001,
+     "leafCount": 1
+    },
+    {
+     "seq": 12,
+     "formatVersion": 5,
+     "entryType": "card_issuance",
+     "entryHash": "240bf449a421607915979f1938de2780706f65d8d8b7bf622c848e16ec104ec8",
+     "merkleRoot": "667f9dfb517d310f57b7c24945d463d5b7d7e01fd1ca73d5dab8fec40c44c845",
+     "salt": "15161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f3031323334",
+     "publishedAt": 1794446600001,
+     "leafCount": 1
+    },
+    {
+     "seq": 13,
+     "formatVersion": 5,
+     "entryType": "daily_root",
+     "entryHash": "a4fee7d380d968ab603ba36c31c589f8bb57792ec8395ab2a032e1904888c329",
+     "merkleRoot": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "salt": "25262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f4041424344",
+     "publishedAt": 1794528000000,
+     "leafCount": 0
+    },
+    {
+     "seq": 14,
+     "formatVersion": 5,
+     "entryType": "card_issuance",
+     "entryHash": "6d8a17288ed35ed0f1d26b9267e147ccbf257658187b2a1f5c2ce6561f562479",
+     "merkleRoot": "4ee30cae719a49bc73d0b5d7ba2afcafbb7c7fb5cddac2dc5014a7155f95fc9c",
+     "salt": "35363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f5051525354",
+     "publishedAt": 1794529000001,
+     "leafCount": 1
+    },
+    {
+     "seq": 15,
+     "formatVersion": 5,
+     "entryType": "card_issuance",
+     "entryHash": "d75baa6c7fa2768021315a73c33f4384bdef01c3c1da6fad0db78cbd44b94bf6",
+     "merkleRoot": "8d92c3cccc95065d61700094a024ffba249f2aae0226048eb15da89f5f1dc126",
+     "salt": "45464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f6061626364",
+     "publishedAt": 1794530000001,
+     "leafCount": 1
+    },
+    {
+     "seq": 16,
+     "formatVersion": 5,
+     "entryType": "daily_root",
+     "entryHash": "b32f48854e811af0b6d855a046e8707c99b908ba2554fc8f63b187c2a8aef570",
+     "merkleRoot": "60574a60f7c497931df1614abf4b1955d3e680b3feee776a9508b9dc1230d570",
+     "salt": "55565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f7071727374",
+     "publishedAt": 1794614400000,
+     "leafCount": 8
+    }
+   ],
+   "vacancies": [],
+   "issuanceInstants": {
+    "R-S1": 1794268800010,
+    "R-T1": 1794268800020,
+    "R-U1": 1794268800030,
+    "R-S1b": 1794442600000,
+    "R-T1b": 1794443600000,
+    "R-W1": 1794444600000,
+    "R-W2": 1794444600000,
+    "R-V1": 1794445600000,
+    "R-O1": 1794446600000,
+    "R-X1": 1794529000000,
+    "R-Y1": 1794530000000
+   }
+  }
+ },
+ "hashVectors": [
+  {
+   "name": "leaf-B1-at-9",
+   "leafFormat": 5,
+   "segments": [
+    [
+     "u32(leafFormat)",
+     "00000005"
+    ],
+    [
+     "lp(editionId)",
+     "0000002431613262336334642d303030332d346130302d383030302d303030303030303030303061"
+    ],
+    [
+     "u64(serialNo)",
+     "0000000000000003"
+    ],
+    [
+     "lp(artworkContentHash)",
+     "00000020a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3"
+    ],
+    [
+     "lp(metadataContentHash)",
+     "00000020b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3"
+    ],
+    [
+     "lp(holderCommitment)",
+     "00000020ea0445643f14c15abbc8889355ca2ff53359204d7a9a5258a0baf4aaa4a8010a"
+    ]
+   ],
+   "bytes": 160,
+   "leafHash": "4aca2acf1a3feda2ad76aca69e3c8eadde35dd5abed62cc83ca1b1eeee1aa3ba"
+  },
+  {
+   "name": "leaf-B1-at-9-mistaken-with-issuedAt-at-leaf-format-5",
+   "note": "u32(5) and format 3's seven fields: the wrong leaf",
+   "leafHash": "6381f98050af51076d7c867a56626762674f9781e25f300b4cea274a06f83b80"
+  },
+  {
+   "name": "entry-9",
+   "segments": [
+    [
+     "\"scorch:entry:v1\"",
+     "73636f7263683a656e7472793a7631"
+    ],
+    [
+     "prevEntryHash",
+     "1e127d536478a79b866bccabb11bca54efd65c82429056ef0f7a5ad1bd69dee2"
+    ],
+    [
+     "merkleRoot",
+     "aae328d475bb844ef8bfbf6d517bdcb13f8c0c172b2f549175e19536d7b2e763"
+    ],
+    [
+     "u64(seq)",
+     "0000000000000009"
+    ],
+    [
+     "u64(publishedAt)",
+     "000001a1d2343800"
+    ],
+    [
+     "u64(leafCount)",
+     "0000000000000005"
+    ],
+    [
+     "u32(formatVersion)",
+     "00000005"
+    ],
+    [
+     "u8(entryType)",
+     "00"
+    ],
+    [
+     "u64(correctsSeq)",
+     "0000000000000000"
+    ],
+    [
+     "lp(correctionReason)",
+     "00000000"
+    ],
+    [
+     "lp(salt)",
+     "00000020c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0"
+    ],
+    [
+     "tierStats tail",
+     "0000000200000006636f6d6d6f6e000000000000000300000000000000030000000000000001000000000000000000000004726172650000000000000002000000000000000000000000000000000000000000000000"
+    ],
+    [
+     "u64(drawOpenSeq)",
+     "0000000000000000"
+    ]
+   ],
+   "entryHash": "1cd77f15ec5b20ebd242bb6b34db92d65de19a9fc7d178f227152db1d01b5e75"
+  },
+  {
+   "name": "entry-9-as-format-3",
+   "note": "the same members hashed with u32(3) and no drawOpenSeq",
+   "entryHash": "9aefef2d65715d872777eba0fb9870091d285af923c5c55d2c433a80ed96ec1f"
+  },
+  {
+   "name": "chain-D-entry-11",
+   "segments": [
+    [
+     "\"scorch:entry:v1\"",
+     "73636f7263683a656e7472793a7631"
+    ],
+    [
+     "prevEntryHash",
+     "f3806af4582147a9445ca37689db312e7eea05b4377b36a60d6539c7fa759471"
+    ],
+    [
+     "merkleRoot",
+     "09166de1f1c73d8b56c0372eaf18b03a06cd884b009a25339698ad305356a688"
+    ],
+    [
+     "u64(seq)",
+     "000000000000000b"
+    ],
+    [
+     "u64(publishedAt)",
+     "000001a1d75a9400"
+    ],
+    [
+     "u64(leafCount)",
+     "0000000000000005"
+    ],
+    [
+     "u32(formatVersion)",
+     "00000005"
+    ],
+    [
+     "u8(entryType)",
+     "00"
+    ],
+    [
+     "u64(correctsSeq)",
+     "0000000000000000"
+    ],
+    [
+     "lp(correctionReason)",
+     "00000000"
+    ],
+    [
+     "lp(salt)",
+     "0000002005060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f2021222324"
+    ],
+    [
+     "tierStats tail",
+     "0000000200000006636f6d6d6f6e000000000000000300000000000000030000000000000001000000000000000000000004726172650000000000000002000000000000000000000000000000000000000000000000"
+    ],
+    [
+     "u64(drawOpenSeq)",
+     "0000000000000000"
+    ]
+   ],
+   "entryHash": "5efb6bad3e2e9463d5876e549666337e2bbb259b07710cf0b511821d90eddf4b"
+  },
+  {
+   "name": "chain-D-entry-11-with-live-holder-statistics",
+   "note": "the R0 rule: entry 11's members with tierStats computed from live holders (B1 vacant counted in no holder count) — the leak a review found",
+   "tierStats": [
+    {
+     "tier": "common",
+     "cards": 3,
+     "distinctHolders": 0,
+     "topHolderCards": 0,
+     "companyCards": 0
+    },
+    {
+     "tier": "rare",
+     "cards": 2,
+     "distinctHolders": 0,
+     "topHolderCards": 0,
+     "companyCards": 0
+    }
+   ],
+   "entryHash": "04cc8fdf8168a8074acf21fe970cd9036743a536b9ee3ed3906cf86bb59737ea"
+  }
+ ],
+ "vectors": [
+  {
+   "id": "L01",
+   "dir": "l01-listing-valid",
+   "title": "chain C's walk, its six format-5 listings' leaf sets and two public listing proofs; no card_issuance document",
+   "files": {
+    "entries-1.json": "3fa54b22691ff14a80c18a454ef4ec3b854d88dbf317c15d1c4ecda012fbc622",
+    "entries-2.json": "812ec328b22834a3d27b4addbd9d035c463c7ca56921d686b69ad638fa88016a",
+    "entries-3.json": "f9f48f1c027f7094387a2d4ec2af5f187eb8326b95fc50b1df8f0ba74a059555",
+    "leaf-set-1.json": "c3ccfec7d77f78f8d73227f77f767c858314d3fe5d936c523dd9d04d0890263c",
+    "leaf-set-4.json": "0c4eb9277ae69c378ec6bee3576cf4b32d829fffa25bf041406332cf467d95af",
+    "leaf-set-7.json": "f3efc5a9b2af53251f1ed52f72ae1439f0eef2331986f8133dc634ef8bd65e61",
+    "leaf-set-9.json": "44752f66ad5c6f4ff7c203b78f8db76c856b2e2a1da3cf8631548b6e36f21cca",
+    "leaf-set-11.json": "2c5f0137dd6a79a45bb5ed528397252255fe92ea429de4db0999ad79545669d3",
+    "leaf-set-12.json": "f36fbac83d991859184f6ddffa4f17ba37147ff5179ad394d2b53871a42cb1fc",
+    "leaf-set-13.json": "484d7d9fcbcc0e9d07f3fb97a43ce9ca3af5784382e95a82fe6b3569506d6f25",
+    "proof-b1-at-9.json": "f1e28b2350a69339944a5675d3a58f1144ee372bf5991f5694cf9f0d36404ac6",
+    "proof-a2-at-11.json": "b1705c9df5a61e6d9210d445b26cb4c9e7d06f3e54cc236532369e295df5306e"
+   },
+   "expect": {
+    "verdict": "VERIFIED",
+    "chainIntegrityProblems": 0,
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES",
+      "leafFormat": 3
+     },
+     {
+      "seq": 2,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES",
+      "leafFormat": 4
+     },
+     {
+      "seq": 3,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES",
+      "leafFormat": 4
+     },
+     {
+      "seq": 4,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES",
+      "leafFormat": 5
+     },
+     {
+      "seq": 5,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES",
+      "leafFormat": 4
+     },
+     {
+      "seq": 6,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES",
+      "leafFormat": 4
+     },
+     {
+      "seq": 7,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES",
+      "leafFormat": 5
+     },
+     {
+      "seq": 8,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES",
+      "leafFormat": 4
+     },
+     {
+      "seq": 9,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES",
+      "leafFormat": 5
+     },
+     {
+      "seq": 10,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES",
+      "leafFormat": 4
+     },
+     {
+      "seq": 11,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES",
+      "leafFormat": 5
+     },
+     {
+      "seq": 12,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES",
+      "leafFormat": 5
+     },
+     {
+      "seq": 13,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES",
+      "leafFormat": 5
+     }
+    ],
+    "leafSets": [
+     {
+      "file": "leaf-set-1.json",
+      "outcome": "BOUND",
+      "leafFormat": 3
+     },
+     {
+      "file": "leaf-set-4.json",
+      "outcome": "BOUND",
+      "leafFormat": 5
+     },
+     {
+      "file": "leaf-set-7.json",
+      "outcome": "BOUND",
+      "leafFormat": 5
+     },
+     {
+      "file": "leaf-set-9.json",
+      "outcome": "BOUND",
+      "leafFormat": 5
+     },
+     {
+      "file": "leaf-set-11.json",
+      "outcome": "BOUND",
+      "leafFormat": 5
+     },
+     {
+      "file": "leaf-set-12.json",
+      "outcome": "BOUND",
+      "leafFormat": 5
+     },
+     {
+      "file": "leaf-set-13.json",
+      "outcome": "BOUND",
+      "leafFormat": 5
+     }
+    ],
+    "proofs": [
+     {
+      "file": "proof-b1-at-9.json",
+      "cls": "VERIFIED"
+     },
+     {
+      "file": "proof-a2-at-11.json",
+      "cls": "VERIFIED"
+     }
+    ],
+    "sealedIssuances": [
+     2,
+     3,
+     5,
+     6,
+     8,
+     10
+    ]
+   },
+   "spec118Witness": {
+    "verdict": "INCOMPLETE",
+    "exit": 2,
+    "integrity": 0,
+    "capability": 14,
+    "availability": 0
+   }
+  },
+  {
+   "id": "L02",
+   "dir": "l02-holder-evidence",
+   "title": "the public walk alone, byte for byte L01's, and holder A's sealed issuance evidence: A1's leaf set and A2's proof",
+   "files": {
+    "entries-1.json": "3fa54b22691ff14a80c18a454ef4ec3b854d88dbf317c15d1c4ecda012fbc622",
+    "entries-2.json": "812ec328b22834a3d27b4addbd9d035c463c7ca56921d686b69ad638fa88016a",
+    "entries-3.json": "f9f48f1c027f7094387a2d4ec2af5f187eb8326b95fc50b1df8f0ba74a059555",
+    "leaf-set-2.json": "bf10e577023bf2bfd9eac3793cb5513fcac8e5f01581307055783bc22373b97a",
+    "proof-card-a2.json": "38b94aca01b5a89b8daf3b2b5f98afd43ebd468bcba29a193d58f8d5e6b1a11f"
+   },
+   "expect": {
+    "verdict": "VERIFIED",
+    "chainIntegrityProblems": 0,
+    "leafSets": [
+     {
+      "file": "leaf-set-2.json",
+      "outcome": "BOUND",
+      "leafFormat": 4
+     }
+    ],
+    "proofs": [
+     {
+      "file": "proof-card-a2.json",
+      "cls": "VERIFIED"
+     }
+    ],
+    "sameBytesAs": {
+     "entries-1.json": "fixtures/spec-1.19/l01-listing-valid/entries-1.json",
+     "entries-2.json": "fixtures/spec-1.19/l01-listing-valid/entries-2.json",
+     "entries-3.json": "fixtures/spec-1.19/l01-listing-valid/entries-3.json"
+    }
+   },
+   "spec118Witness": {
+    "verdict": "INCOMPLETE",
+    "exit": 2,
+    "integrity": 0,
+    "capability": 6,
+    "availability": 0
+   }
+  },
+  {
+   "id": "L03a",
+   "dir": "l03a-holder-leaf-set-tampered",
+   "title": "L02's walk and A1's leaf set with its serialNo moved by one, nothing recomputed",
+   "files": {
+    "entries-1.json": "3fa54b22691ff14a80c18a454ef4ec3b854d88dbf317c15d1c4ecda012fbc622",
+    "entries-2.json": "812ec328b22834a3d27b4addbd9d035c463c7ca56921d686b69ad638fa88016a",
+    "entries-3.json": "f9f48f1c027f7094387a2d4ec2af5f187eb8326b95fc50b1df8f0ba74a059555",
+    "leaf-set-2.json": "cf46bdef4e4ee1a3cf454c29821891e70e230eed262fc7f3f193cc82c3604867"
+   },
+   "expect": {
+    "verdict": "FAILED",
+    "chainIntegrityProblems": 0,
+    "leafSets": [
+     {
+      "file": "leaf-set-2.json",
+      "outcome": "FAILED"
+     }
+    ]
+   },
+   "spec118Witness": {
+    "verdict": "FAILED",
+    "exit": 1,
+    "integrity": 2,
+    "capability": 6,
+    "availability": 0
+   }
+  },
+  {
+   "id": "L03b",
+   "dir": "l03b-holder-proof-tampered",
+   "title": "L02's walk and A2's proof with its leaf's issuedAt moved 1 ms, its leafHash kept",
+   "files": {
+    "entries-1.json": "3fa54b22691ff14a80c18a454ef4ec3b854d88dbf317c15d1c4ecda012fbc622",
+    "entries-2.json": "812ec328b22834a3d27b4addbd9d035c463c7ca56921d686b69ad638fa88016a",
+    "entries-3.json": "f9f48f1c027f7094387a2d4ec2af5f187eb8326b95fc50b1df8f0ba74a059555",
+    "proof-card-a2.json": "cb1214e3fbe2d1d9b6ad1ad91ea346292c380b888a792aa08981fb1f69407a9c"
+   },
+   "expect": {
+    "verdict": "FAILED",
+    "chainIntegrityProblems": 0,
+    "proofs": [
+     {
+      "file": "proof-card-a2.json",
+      "cls": "FAILED"
+     }
+    ]
+   },
+   "spec118Witness": {
+    "verdict": "FAILED",
+    "exit": 1,
+    "integrity": 2,
+    "capability": 6,
+    "availability": 0
+   }
+  },
+  {
+   "id": "L04",
+   "dir": "l04-issued-at-on-the-listing",
+   "title": "L01's walk and seq 9's listing with every leaf's issuance instant added as issuedAt; the root, which leaf format 5 does not compute over it, unchanged",
+   "files": {
+    "entries-1.json": "3fa54b22691ff14a80c18a454ef4ec3b854d88dbf317c15d1c4ecda012fbc622",
+    "entries-2.json": "812ec328b22834a3d27b4addbd9d035c463c7ca56921d686b69ad638fa88016a",
+    "entries-3.json": "f9f48f1c027f7094387a2d4ec2af5f187eb8326b95fc50b1df8f0ba74a059555",
+    "leaf-set-9.json": "4b689e64acf728c6b9b227780e4b6c6af77f8504f2865d50f086836347f30c74"
+   },
+   "expect": {
+    "verdict": "FAILED",
+    "chainIntegrityProblems": 0,
+    "leafSets": [
+     {
+      "file": "leaf-set-9.json",
+      "outcome": "MALFORMED"
+     }
+    ]
+   },
+   "spec118Witness": {
+    "verdict": "INCOMPLETE",
+    "exit": 2,
+    "integrity": 0,
+    "capability": 7,
+    "availability": 0
+   }
+  },
+  {
+   "id": "L05",
+   "dir": "l05-listing-at-leaf-format-3",
+   "title": "L01's walk and seq 9's listing served at leaf format 3, issuedAt in every leaf and the root recomputed at leaf format 3",
+   "files": {
+    "entries-1.json": "3fa54b22691ff14a80c18a454ef4ec3b854d88dbf317c15d1c4ecda012fbc622",
+    "entries-2.json": "812ec328b22834a3d27b4addbd9d035c463c7ca56921d686b69ad638fa88016a",
+    "entries-3.json": "f9f48f1c027f7094387a2d4ec2af5f187eb8326b95fc50b1df8f0ba74a059555",
+    "leaf-set-9.json": "7bb9b1a29e8987799ba5d6615171eb099b537e2153dfa89f84b558a3329ecdd8"
+   },
+   "expect": {
+    "verdict": "FAILED",
+    "chainIntegrityProblems": 0,
+    "leafSets": [
+     {
+      "file": "leaf-set-9.json",
+      "outcome": "FAILED",
+      "leafFormat": 3,
+      "recomputedRoot": "8b558c4a41ee2722160cfed3f2a8b42283764640e8af2a74006ed30747054619"
+     }
+    ]
+   },
+   "spec118Witness": {
+    "verdict": "INCOMPLETE",
+    "exit": 2,
+    "integrity": 0,
+    "capability": 7,
+    "availability": 0
+   }
+  },
+  {
+   "id": "L06",
+   "dir": "l06-listing-without-draw-open-seq",
+   "title": "L01's walk with seq 4's drawOpenSeq removed, its stored hash kept",
+   "files": {
+    "entries-1.json": "c2fc10f8bc0dc368ac0afb403d11676421eba9f4fc224b24896111c305eb499d",
+    "entries-2.json": "812ec328b22834a3d27b4addbd9d035c463c7ca56921d686b69ad638fa88016a",
+    "entries-3.json": "f9f48f1c027f7094387a2d4ec2af5f187eb8326b95fc50b1df8f0ba74a059555"
+   },
+   "expect": {
+    "verdict": "FAILED",
+    "chainIntegrityProblems": 1,
+    "chainProblems": [
+     "malformed"
+    ],
+    "entries": [
+     {
+      "seq": 4,
+      "cls": "MALFORMED"
+     }
+    ]
+   },
+   "spec118Witness": {
+    "verdict": "INCOMPLETE",
+    "exit": 2,
+    "integrity": 0,
+    "capability": 6,
+    "availability": 0
+   }
+  },
+  {
+   "id": "L07",
+   "dir": "l07-listing-restated-as-format-3",
+   "title": "L01's walk with seq 9's formatVersion restated as 3 and its drawOpenSeq dropped, its stored hash kept",
+   "files": {
+    "entries-1.json": "3fa54b22691ff14a80c18a454ef4ec3b854d88dbf317c15d1c4ecda012fbc622",
+    "entries-2.json": "a7aae0219f59d7986c569b4d9895dc8f7bf97cc3e4d4ac824bec1949c2f0d960",
+    "entries-3.json": "f9f48f1c027f7094387a2d4ec2af5f187eb8326b95fc50b1df8f0ba74a059555"
+   },
+   "expect": {
+    "verdict": "FAILED",
+    "chainIntegrityProblems": 1,
+    "chainProblems": [
+     "v3 preimage"
+    ],
+    "entries": [
+     {
+      "seq": 9,
+      "cls": "SUPPORTED"
+     }
+    ]
+   },
+   "spec118Witness": {
+    "verdict": "FAILED",
+    "exit": 1,
+    "integrity": 1,
+    "capability": 5,
+    "availability": 0
+   }
+  },
+  {
+   "id": "L08",
+   "dir": "l08-withheld-deltas",
+   "title": "chain D's walk: listing 9 as L01's; B's one-card pack reversed alone, withheld (11); B1 issued again to A before its removal released, riding along (13); two removals waiting (14); three additions admitted (17); three removals released (18); C1, publicly removed, issued again to K, a true addition, withheld (20); every listing's leaf set and A2's proof against listing 14, where it is vacant",
+   "files": {
+    "entries-1.json": "dec87c4432d35cc1c6d5f30f772e6dd210cd94682797299e567b2e7f8107a8df",
+    "entries-2.json": "d3393b7758c47da255eff87e91a32b31d8f7204489743b9878fa10f1db715ac9",
+    "entries-3.json": "aa4181ca7e4a9bb9b794b926b9baad1cf5d5f036a1a66baa1bb8f923ab11f26d",
+    "entries-4.json": "87c9ff72483da65ed6744e465583d8b214f1753cc1ec228926ee4bd0dabfe3c2",
+    "leaf-set-1.json": "c3ccfec7d77f78f8d73227f77f767c858314d3fe5d936c523dd9d04d0890263c",
+    "leaf-set-4.json": "0c4eb9277ae69c378ec6bee3576cf4b32d829fffa25bf041406332cf467d95af",
+    "leaf-set-7.json": "f3efc5a9b2af53251f1ed52f72ae1439f0eef2331986f8133dc634ef8bd65e61",
+    "leaf-set-9.json": "44752f66ad5c6f4ff7c203b78f8db76c856b2e2a1da3cf8631548b6e36f21cca",
+    "leaf-set-11.json": "57cdd472ae541f26824029df46b0244226a2c3aae2c5df60299e6379cdcfbefb",
+    "leaf-set-13.json": "1e06f5881b5866b57bf6c90302cd420ce3e82bf8d60444bf8792d03d881e8a8d",
+    "leaf-set-14.json": "f63766ec2540606f7b1290dcf47d7c18d5138d043d878714f648fc9e615b3899",
+    "leaf-set-17.json": "d7b3b9e376f1c19b6bcf843a6f2ff2558d04cf049a852a37e3eeae6b9bf9ca8f",
+    "leaf-set-18.json": "815ac3d11389c20c2b3035fbf49b011921ac937078042a8e92dbcb5fc5de7f18",
+    "leaf-set-20.json": "9d5e0ce5b7891bf675bb2de14a6be7ce4992fb7e76b9cf3bb20186347e39dfc5",
+    "proof-a2-at-14.json": "efddb518711dcc235984e6e1f14f856aecab68a91b2264580e3c781ee61219c6"
+   },
+   "expect": {
+    "verdict": "VERIFIED",
+    "chainIntegrityProblems": 0,
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES",
+      "leafFormat": 3
+     },
+     {
+      "seq": 2,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES",
+      "leafFormat": 4
+     },
+     {
+      "seq": 3,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES",
+      "leafFormat": 4
+     },
+     {
+      "seq": 4,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES",
+      "leafFormat": 5
+     },
+     {
+      "seq": 5,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES",
+      "leafFormat": 4
+     },
+     {
+      "seq": 6,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES",
+      "leafFormat": 4
+     },
+     {
+      "seq": 7,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES",
+      "leafFormat": 5
+     },
+     {
+      "seq": 8,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES",
+      "leafFormat": 4
+     },
+     {
+      "seq": 9,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES",
+      "leafFormat": 5
+     },
+     {
+      "seq": 10,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES",
+      "leafFormat": 4
+     },
+     {
+      "seq": 11,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES",
+      "leafFormat": 5
+     },
+     {
+      "seq": 12,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES",
+      "leafFormat": 4
+     },
+     {
+      "seq": 13,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES",
+      "leafFormat": 5
+     },
+     {
+      "seq": 14,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES",
+      "leafFormat": 5
+     },
+     {
+      "seq": 15,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES",
+      "leafFormat": 4
+     },
+     {
+      "seq": 16,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES",
+      "leafFormat": 4
+     },
+     {
+      "seq": 17,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES",
+      "leafFormat": 5
+     },
+     {
+      "seq": 18,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES",
+      "leafFormat": 5
+     },
+     {
+      "seq": 19,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES",
+      "leafFormat": 4
+     },
+     {
+      "seq": 20,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES",
+      "leafFormat": 5
+     }
+    ],
+    "leafSets": [
+     {
+      "file": "leaf-set-1.json",
+      "outcome": "BOUND",
+      "leafFormat": 3
+     },
+     {
+      "file": "leaf-set-4.json",
+      "outcome": "BOUND",
+      "leafFormat": 5
+     },
+     {
+      "file": "leaf-set-7.json",
+      "outcome": "BOUND",
+      "leafFormat": 5
+     },
+     {
+      "file": "leaf-set-9.json",
+      "outcome": "BOUND",
+      "leafFormat": 5
+     },
+     {
+      "file": "leaf-set-11.json",
+      "outcome": "BOUND",
+      "leafFormat": 5
+     },
+     {
+      "file": "leaf-set-13.json",
+      "outcome": "BOUND",
+      "leafFormat": 5
+     },
+     {
+      "file": "leaf-set-14.json",
+      "outcome": "BOUND",
+      "leafFormat": 5
+     },
+     {
+      "file": "leaf-set-17.json",
+      "outcome": "BOUND",
+      "leafFormat": 5
+     },
+     {
+      "file": "leaf-set-18.json",
+      "outcome": "BOUND",
+      "leafFormat": 5
+     },
+     {
+      "file": "leaf-set-20.json",
+      "outcome": "BOUND",
+      "leafFormat": 5
+     }
+    ],
+    "proofs": [
+     {
+      "file": "proof-a2-at-14.json",
+      "cls": "VERIFIED"
+     }
+    ],
+    "sealedIssuances": [
+     2,
+     3,
+     5,
+     6,
+     8,
+     10,
+     12,
+     15,
+     16,
+     19
+    ],
+    "sameBytesAs": {
+     "leaf-set-1.json": "fixtures/spec-1.19/l01-listing-valid/leaf-set-1.json",
+     "leaf-set-4.json": "fixtures/spec-1.19/l01-listing-valid/leaf-set-4.json",
+     "leaf-set-7.json": "fixtures/spec-1.19/l01-listing-valid/leaf-set-7.json",
+     "leaf-set-9.json": "fixtures/spec-1.19/l01-listing-valid/leaf-set-9.json"
+    }
+   },
+   "spec118Witness": {
+    "verdict": "INCOMPLETE",
+    "exit": 2,
+    "integrity": 0,
+    "capability": 19,
+    "availability": 0
+   }
+  },
+  {
+   "id": "L09",
+   "dir": "l09-two-episodes-holder-evidence",
+   "title": "chain D's walk, byte for byte L08's, and two holders' sealed evidence for one serial: A's leaf set for B1's second episode (seq 12) and B's proof for its first (seq 5)",
+   "files": {
+    "entries-1.json": "dec87c4432d35cc1c6d5f30f772e6dd210cd94682797299e567b2e7f8107a8df",
+    "entries-2.json": "d3393b7758c47da255eff87e91a32b31d8f7204489743b9878fa10f1db715ac9",
+    "entries-3.json": "aa4181ca7e4a9bb9b794b926b9baad1cf5d5f036a1a66baa1bb8f923ab11f26d",
+    "entries-4.json": "87c9ff72483da65ed6744e465583d8b214f1753cc1ec228926ee4bd0dabfe3c2",
+    "leaf-set-12.json": "73b1829bcc19bb7fd4f355648862b5aca383e775c481962246a78c8df51dfe01",
+    "proof-card-b1-episode-1.json": "0730395edd135f112d021085fcdfc65c88414dbfb5f66dcb236d148dde4cb107"
+   },
+   "expect": {
+    "verdict": "VERIFIED",
+    "chainIntegrityProblems": 0,
+    "leafSets": [
+     {
+      "file": "leaf-set-12.json",
+      "outcome": "BOUND",
+      "leafFormat": 4
+     }
+    ],
+    "proofs": [
+     {
+      "file": "proof-card-b1-episode-1.json",
+      "cls": "VERIFIED"
+     }
+    ],
+    "sameBytesAs": {
+     "entries-1.json": "fixtures/spec-1.19/l08-withheld-deltas/entries-1.json",
+     "entries-2.json": "fixtures/spec-1.19/l08-withheld-deltas/entries-2.json",
+     "entries-3.json": "fixtures/spec-1.19/l08-withheld-deltas/entries-3.json",
+     "entries-4.json": "fixtures/spec-1.19/l08-withheld-deltas/entries-4.json"
+    }
+   },
+   "spec118Witness": {
+    "verdict": "INCOMPLETE",
+    "exit": 2,
+    "integrity": 0,
+    "capability": 9,
+    "availability": 0
+   }
+  },
+  {
+   "id": "L11",
+   "dir": "l11-re-entries-are-no-cover",
+   "title": "chain R's walk and its listings' leaf sets: S1 and T1, listed at 5 and removed at 6, issued again to A and B beside C's fresh pack W, a welcome card and a Recipe output — at 13 only C votes, withheld; with E's and G's fresh packs, C, E and G vote at 16 and everything enters, the re-entries riding along",
+   "files": {
+    "entries-1.json": "7ab81a927ef53c2e7d6ea3fe9607faceb6d853aff627715d2e5638b5f3d36e13",
+    "entries-2.json": "e911fa7c4d6363440a7efa10bade9c6658e99f406963ea570014d75560a3e2be",
+    "entries-3.json": "e7157d2bcad853cdac0ac0aa4702e63640f367402ca3a25f81c89087da136c91",
+    "entries-4.json": "9f513eab05256d608af453fd246fe07ae9f0822d878896020118617f22843666",
+    "leaf-set-1.json": "c3ccfec7d77f78f8d73227f77f767c858314d3fe5d936c523dd9d04d0890263c",
+    "leaf-set-5.json": "2123464f65d2755d783077029df2c16ec2509fa84409c56fe53ba9f574e2ad00",
+    "leaf-set-6.json": "b81f0fefb835ca4a8d9ffe541b38fcecb20080d3fe97a4920abdb8e3de89c971",
+    "leaf-set-13.json": "531cb4b9662cb8303158ccfd92c565541b8c3cba15fbd811e7fc8253ce4d19a4",
+    "leaf-set-16.json": "54bf5aec8e13f053c1a45b107ea3b7320f29d4cc78ed3d17d745977c1fca0b22"
+   },
+   "expect": {
+    "verdict": "VERIFIED",
+    "chainIntegrityProblems": 0,
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES",
+      "leafFormat": 3
+     },
+     {
+      "seq": 2,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES",
+      "leafFormat": 4
+     },
+     {
+      "seq": 3,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES",
+      "leafFormat": 4
+     },
+     {
+      "seq": 4,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES",
+      "leafFormat": 4
+     },
+     {
+      "seq": 5,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES",
+      "leafFormat": 5
+     },
+     {
+      "seq": 6,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES",
+      "leafFormat": 5
+     },
+     {
+      "seq": 7,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES",
+      "leafFormat": 4
+     },
+     {
+      "seq": 8,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES",
+      "leafFormat": 4
+     },
+     {
+      "seq": 9,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES",
+      "leafFormat": 4
+     },
+     {
+      "seq": 10,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES",
+      "leafFormat": 4
+     },
+     {
+      "seq": 11,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES",
+      "leafFormat": 4
+     },
+     {
+      "seq": 12,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES",
+      "leafFormat": 4
+     },
+     {
+      "seq": 13,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES",
+      "leafFormat": 5
+     },
+     {
+      "seq": 14,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES",
+      "leafFormat": 4
+     },
+     {
+      "seq": 15,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES",
+      "leafFormat": 4
+     },
+     {
+      "seq": 16,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES",
+      "leafFormat": 5
+     }
+    ],
+    "leafSets": [
+     {
+      "file": "leaf-set-1.json",
+      "outcome": "BOUND",
+      "leafFormat": 3
+     },
+     {
+      "file": "leaf-set-5.json",
+      "outcome": "BOUND",
+      "leafFormat": 5
+     },
+     {
+      "file": "leaf-set-6.json",
+      "outcome": "BOUND",
+      "leafFormat": 5
+     },
+     {
+      "file": "leaf-set-13.json",
+      "outcome": "BOUND",
+      "leafFormat": 5
+     },
+     {
+      "file": "leaf-set-16.json",
+      "outcome": "BOUND",
+      "leafFormat": 5
+     }
+    ],
+    "sealedIssuances": [
+     2,
+     3,
+     4,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     14,
+     15
+    ]
+   },
+   "spec118Witness": {
+    "verdict": "INCOMPLETE",
+    "exit": 2,
+    "integrity": 0,
+    "capability": 8,
+    "availability": 0
+   }
+  },
+  {
+   "id": "L10",
+   "dir": "l10-holder-changes-do-not-pad-a-cohort",
+   "title": "chain P's walk and its listings' leaf sets: X and Y issued again to other accounts while staying listed, C's pack Q reversed and E's pack R bought — at 13 only C votes for removal and only E for addition, so neither pack moves",
+   "files": {
+    "entries-1.json": "9204d7ef7cba9aaf52e4f2d9666aecc6316a8551452baf47df0b8377be5eac12",
+    "entries-2.json": "1694bd51fa632d644f940a9bf881a8b3d032509b0e0eed9656382938bfca7e3d",
+    "entries-3.json": "c7ec02de7199a138e5d7b1e0a8cffff062607e8ffd4d5625dcd5ff6110feca40",
+    "leaf-set-1.json": "c3ccfec7d77f78f8d73227f77f767c858314d3fe5d936c523dd9d04d0890263c",
+    "leaf-set-7.json": "6ea6337ae008bd8014231689ffc3b702427e019edace3b5ed54408f86b140edd",
+    "leaf-set-8.json": "9154310edbba05da976fd5b8fdaa6bd68a28959a078ac67c6f0cf725c78aff65",
+    "leaf-set-13.json": "fa27d71e005b6b2d58c3f0c8254c86d45ca08b39508bab1ab16db355684dd8fb"
+   },
+   "expect": {
+    "verdict": "VERIFIED",
+    "chainIntegrityProblems": 0,
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES",
+      "leafFormat": 3
+     },
+     {
+      "seq": 2,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES",
+      "leafFormat": 4
+     },
+     {
+      "seq": 3,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES",
+      "leafFormat": 4
+     },
+     {
+      "seq": 4,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES",
+      "leafFormat": 4
+     },
+     {
+      "seq": 5,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES",
+      "leafFormat": 4
+     },
+     {
+      "seq": 6,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES",
+      "leafFormat": 4
+     },
+     {
+      "seq": 7,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES",
+      "leafFormat": 5
+     },
+     {
+      "seq": 8,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES",
+      "leafFormat": 5
+     },
+     {
+      "seq": 9,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES",
+      "leafFormat": 4
+     },
+     {
+      "seq": 10,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES",
+      "leafFormat": 4
+     },
+     {
+      "seq": 11,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES",
+      "leafFormat": 4
+     },
+     {
+      "seq": 12,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES",
+      "leafFormat": 4
+     },
+     {
+      "seq": 13,
+      "cls": "SUPPORTED",
+      "hash": "REPRODUCES",
+      "leafFormat": 5
+     }
+    ],
+    "leafSets": [
+     {
+      "file": "leaf-set-1.json",
+      "outcome": "BOUND",
+      "leafFormat": 3
+     },
+     {
+      "file": "leaf-set-7.json",
+      "outcome": "BOUND",
+      "leafFormat": 5
+     },
+     {
+      "file": "leaf-set-8.json",
+      "outcome": "BOUND",
+      "leafFormat": 5
+     },
+     {
+      "file": "leaf-set-13.json",
+      "outcome": "BOUND",
+      "leafFormat": 5
+     }
+    ],
+    "sealedIssuances": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     9,
+     10,
+     11,
+     12
+    ]
+   },
+   "spec118Witness": {
+    "verdict": "INCOMPLETE",
+    "exit": 2,
+    "integrity": 0,
+    "capability": 6,
+    "availability": 0
+   }
+  }
+ ],
+ "spec118Witness": "Each vector's spec118Witness is what the SPEC 1.18 verifier, unchanged and run from its own checkout, reported for that directory: its verdict, exit code and finding counts by kind. It is a measurement, recorded once, and this repository's suite does not re-run it."
+}

@@ -1,0 +1,724 @@
+{
+  "manifest": "scorch-verifier SPEC 1.8 normative vectors: draw_open and its commitment document",
+  "manifestVersion": 1,
+  "spec": "SPEC.md version 1.8",
+  "derivation": "Every document was serialized, and every entry hash computed, by the publisher's own code: its canonicalize over the object drawOpenDocument builds, its promotionTermsFrom shape check, and its entryHash and entryPreimage; its own verifyChain accepts D07's four-entry run. The tampered documents (byteChanged, nonCanonical, noRulesHash, version2) and the drawOpenSeq edits of D04a and D04b were made by hand or by the same script and have no publisher witness as honest records, by their nature. NOT the independent-implementer exercise that produced §13.1-§13.7.",
+  "omissionRule": "A key this manifest omits from an expect block is NOT SPECIFIED by that vector — never zero, never false. Every key listed is asserted.",
+  "vocabulary": {
+    "commitmentOutcome": {
+      "BOUND": "the bytes hash to the entry's slot and satisfy §6.2f",
+      "FAILED": "INTEGRITY: the bytes do not hash to the slot; or they do and the committed document breaks §6.2f; or a document is offered for an entry whose type commits none",
+      "INCOMPLETE": "CAPABILITY: a documentVersion this build does not implement; or an entry it does not support. For a MALFORMED entry, nothing is compared and the chain's finding is the one problem",
+      "UNAVAILABLE": "AVAILABILITY: not obtained, or nothing to bind against"
+    },
+    "slot": "the entry's merkleRoot: on a draw_open the SHA-256 of its commitment document"
+  },
+  "rulesContentHash": {
+    "value": "sha256:2a2f1590eedf074d5b94b0f746b48e42a63a088c3e08a39093b1f4bef9eaf037",
+    "construction": "informative, the publisher's: 'sha256:' + hex(SHA-256(utf8(body) || 0x0a || utf8(SCJ(terms))))",
+    "body": "Official Rules (SPEC 1.8 test vector)."
+  },
+  "documents": {
+    "honest": {
+      "length": 308,
+      "sha256": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+      "text": "{\"commitment\":\"draw_open\",\"documentVersion\":1,\"rulesContentHash\":\"sha256:2a2f1590eedf074d5b94b0f746b48e42a63a088c3e08a39093b1f4bef9eaf037\",\"terms\":{\"entriesCloseAtMs\":1792627200000,\"mailReceiptDeadlineAtMs\":1793232000000,\"prizeArvCents\":\"12999\",\"prizeDescription\":\"One sealed display box — Café edition\"}}"
+    },
+    "byteChanged": {
+      "length": 308,
+      "sha256": "faf9a64199aa46e4ca57e70c116e725371ec9b2f4de52666a092583b33b1839e",
+      "text": "{\"commitment\":\"draw_open\",\"documentVersion\":1,\"rulesContentHash\":\"sha256:2a2f1590eedf074d5b94b0f746b48e42a63a088c3e08a39093b1f4bef9eaf037\",\"terms\":{\"entriesCloseAtMs\":1792627200000,\"mailReceiptDeadlineAtMs\":1793232000000,\"prizeArvCents\":\"12998\",\"prizeDescription\":\"One sealed display box — Café edition\"}}"
+    },
+    "alternative": {
+      "length": 308,
+      "sha256": "86a298da633e0a4688a0966e6f90678dc9e491031036914e7c04eec1fd37aa33",
+      "text": "{\"commitment\":\"draw_open\",\"documentVersion\":1,\"rulesContentHash\":\"sha256:2a2f1590eedf074d5b94b0f746b48e42a63a088c3e08a39093b1f4bef9eaf037\",\"terms\":{\"entriesCloseAtMs\":1792627200000,\"mailReceiptDeadlineAtMs\":1793232000000,\"prizeArvCents\":\"13999\",\"prizeDescription\":\"One sealed display box — Café edition\"}}"
+    },
+    "version2": {
+      "length": 308,
+      "sha256": "2f418eb3ca6f87e69c98cd1a3a215ba09d022c9513f496ce32a52510a2b79af1",
+      "text": "{\"commitment\":\"draw_open\",\"documentVersion\":2,\"rulesContentHash\":\"sha256:2a2f1590eedf074d5b94b0f746b48e42a63a088c3e08a39093b1f4bef9eaf037\",\"terms\":{\"entriesCloseAtMs\":1792627200000,\"mailReceiptDeadlineAtMs\":1793232000000,\"prizeArvCents\":\"12999\",\"prizeDescription\":\"One sealed display box — Café edition\"}}"
+    },
+    "noRulesHash": {
+      "length": 215,
+      "sha256": "6549ee0192b143fbbf1e88a2df874b8cd17be6e23e437b62f18f04d30f6dd286",
+      "text": "{\"commitment\":\"draw_open\",\"documentVersion\":1,\"terms\":{\"entriesCloseAtMs\":1792627200000,\"mailReceiptDeadlineAtMs\":1793232000000,\"prizeArvCents\":\"12999\",\"prizeDescription\":\"One sealed display box — Café edition\"}}"
+    },
+    "nonCanonical": {
+      "length": 308,
+      "sha256": "bda10114f04470352c2df98265de469681d88c23a56a9acdd5e0b51c4f713206",
+      "text": "{\"commitment\":\"draw_open\",\"documentVersion\":1,\"terms\":{\"prizeDescription\":\"One sealed display box — Café edition\",\"prizeArvCents\":\"12999\",\"entriesCloseAtMs\":1792627200000,\"mailReceiptDeadlineAtMs\":1793232000000},\"rulesContentHash\":\"sha256:2a2f1590eedf074d5b94b0f746b48e42a63a088c3e08a39093b1f4bef9eaf037\"}"
+    }
+  },
+  "hashVectors": [
+    {
+      "id": "H-draw-open",
+      "title": "D01's draw_open entry, every byte",
+      "spec": [
+        "§6.3",
+        "§6.2f"
+      ],
+      "fields": {
+        "seq": 2,
+        "entryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+        "prevEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+        "merkleRoot": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+        "leafCount": 0,
+        "salt": "505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f",
+        "publishedAt": 1792022400123,
+        "formatVersion": 4,
+        "entryType": "draw_open",
+        "correctsSeq": 0,
+        "correctionReason": "",
+        "tierStats": [],
+        "drawOpenSeq": 0
+      },
+      "segments": [
+        [
+          "utf8(\"scorch:entry:v1\")",
+          "73636f7263683a656e7472793a7631"
+        ],
+        [
+          "prevEntryHash",
+          "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+        ],
+        [
+          "merkleRoot",
+          "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28"
+        ],
+        [
+          "u64(seq)",
+          "0000000000000002"
+        ],
+        [
+          "u64(publishedAt)",
+          "000001a13cdbcc7b"
+        ],
+        [
+          "u64(leafCount)",
+          "0000000000000000"
+        ],
+        [
+          "u32(formatVersion)",
+          "00000004"
+        ],
+        [
+          "u8(entryType) draw_open",
+          "02"
+        ],
+        [
+          "u64(correctsSeq)",
+          "0000000000000000"
+        ],
+        [
+          "u32(len(utf8(correctionReason)))",
+          "00000000"
+        ],
+        [
+          "u32(len(salt))",
+          "00000020"
+        ],
+        [
+          "salt (raw bytes)",
+          "505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f"
+        ],
+        [
+          "u32(tierCount)",
+          "00000000"
+        ],
+        [
+          "u64(drawOpenSeq)",
+          "0000000000000000"
+        ]
+      ],
+      "length": 168,
+      "sha256": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c"
+    }
+  ],
+  "supersedes": {
+    "note": "SPEC 1.8 implements draw_open, so two SPEC 1.7 records describe a verifier of an earlier revision. fixtures/spec-1.7/ is unchanged, byte for byte; these replace what a 1.8 verifier is expected to SAY about it.",
+    "vectors": {
+      "V09b": {
+        "entries": [
+          {
+            "seq": 1,
+            "cls": "SUPPORTED",
+            "hash": "REPRODUCES",
+            "layout": "v3",
+            "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+            "recomputedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+          },
+          {
+            "seq": 2,
+            "cls": "SUPPORTED",
+            "hash": "REPRODUCES",
+            "layout": "v4",
+            "publishedEntryHash": "fa076df816c63af5f28548ae60074581a5c7f9f922ec3ae80ef2978eea8b0f64",
+            "recomputedEntryHash": "fa076df816c63af5f28548ae60074581a5c7f9f922ec3ae80ef2978eea8b0f64"
+          },
+          {
+            "seq": 3,
+            "cls": "SUPPORTED",
+            "hash": "REPRODUCES",
+            "layout": "v3",
+            "publishedEntryHash": "39d41c3000ef128d8ce61b42abcb1985676983e1b9b64354b89ba8c99fbf895d",
+            "recomputedEntryHash": "39d41c3000ef128d8ce61b42abcb1985676983e1b9b64354b89ba8c99fbf895d"
+          }
+        ],
+        "chainProblems": [],
+        "chainIntegrityProblems": 0,
+        "integrity": false,
+        "capability": false,
+        "availability": true,
+        "referenceVerdict": "INCOMPLETE",
+        "why": "draw_open is implemented; the entry reproduces under the v4 preimage (the hash SPEC 1.7 recorded as publisherHash), and its commitment document is not in the directory, which is availability."
+      }
+    },
+    "hashVectors": {
+      "H-v4-draw-open": {
+        "cls": "SUPPORTED",
+        "why": "draw_open is implemented, so a 1.8 verifier hashes it; it reproduces the publisher-witnessed value SPEC 1.7 recorded."
+      }
+    }
+  },
+  "vectors": [
+    {
+      "id": "D01",
+      "dir": "d01-draw-open-bound",
+      "title": "An honest draw_open and its committed document",
+      "spec": [
+        "§6.2f",
+        "§9.6"
+      ],
+      "files": {
+        "entries.json": "3d291d164a3d3285138865b2a267cfd11534bb158682d6fe773020091b1f786e",
+        "commitment-2.json": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28"
+      },
+      "expect": {
+        "entries": [
+          {
+            "seq": 1,
+            "cls": "SUPPORTED",
+            "formatVersion": 3,
+            "entryType": "daily_root",
+            "hash": "REPRODUCES",
+            "recomputedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+            "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+            "publisherHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+          },
+          {
+            "seq": 2,
+            "cls": "SUPPORTED",
+            "formatVersion": 4,
+            "entryType": "draw_open",
+            "hash": "REPRODUCES",
+            "recomputedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+            "publishedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+            "publisherHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c"
+          }
+        ],
+        "chainIntegrityProblems": 0,
+        "commitments": [
+          {
+            "seq": 2,
+            "outcome": "BOUND",
+            "file": "commitment-2.json",
+            "documentSha256": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+            "slot": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28"
+          }
+        ],
+        "integrity": false,
+        "capability": false,
+        "availability": false,
+        "referenceVerdict": "VERIFIED"
+      },
+      "notes": []
+    },
+    {
+      "id": "D02",
+      "dir": "d02-document-byte-changed",
+      "title": "The served document with one byte changed ('12999' to '12998')",
+      "spec": [
+        "§6.2f",
+        "§9.6"
+      ],
+      "files": {
+        "entries.json": "3d291d164a3d3285138865b2a267cfd11534bb158682d6fe773020091b1f786e",
+        "commitment-2.json": "faf9a64199aa46e4ca57e70c116e725371ec9b2f4de52666a092583b33b1839e"
+      },
+      "expect": {
+        "entries": [
+          {
+            "seq": 1,
+            "cls": "SUPPORTED",
+            "formatVersion": 3,
+            "entryType": "daily_root",
+            "hash": "REPRODUCES",
+            "recomputedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+            "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+          },
+          {
+            "seq": 2,
+            "cls": "SUPPORTED",
+            "formatVersion": 4,
+            "entryType": "draw_open",
+            "hash": "REPRODUCES",
+            "recomputedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+            "publishedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+            "publisherHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c"
+          }
+        ],
+        "chainIntegrityProblems": 0,
+        "commitments": [
+          {
+            "seq": 2,
+            "outcome": "FAILED",
+            "file": "commitment-2.json",
+            "documentSha256": "faf9a64199aa46e4ca57e70c116e725371ec9b2f4de52666a092583b33b1839e",
+            "slot": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28"
+          }
+        ],
+        "integrity": true,
+        "capability": false,
+        "availability": false,
+        "referenceVerdict": "FAILED"
+      },
+      "notes": [
+        "Still valid JSON and still SCJ: only the digest catches it, and it is asked first."
+      ]
+    },
+    {
+      "id": "D03",
+      "dir": "d03-document-member-omitted",
+      "title": "A committed document without rulesContentHash, its digest in the slot",
+      "spec": [
+        "§6.2f"
+      ],
+      "files": {
+        "entries.json": "9ce308fd5b7c445d78dfb93a9b777d94c4aaf6e2daebf5694cb89f396b7daf0e",
+        "commitment-2.json": "6549ee0192b143fbbf1e88a2df874b8cd17be6e23e437b62f18f04d30f6dd286"
+      },
+      "expect": {
+        "entries": [
+          {
+            "seq": 1,
+            "cls": "SUPPORTED",
+            "formatVersion": 3,
+            "entryType": "daily_root",
+            "hash": "REPRODUCES",
+            "recomputedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+            "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+          },
+          {
+            "seq": 2,
+            "cls": "SUPPORTED",
+            "formatVersion": 4,
+            "entryType": "draw_open",
+            "hash": "REPRODUCES",
+            "recomputedEntryHash": "523b81d9f6e9ec054cfa6f445639a13ddef392c35c8c98f12542ff0fa5f14d1a",
+            "publishedEntryHash": "523b81d9f6e9ec054cfa6f445639a13ddef392c35c8c98f12542ff0fa5f14d1a",
+            "publisherHash": "523b81d9f6e9ec054cfa6f445639a13ddef392c35c8c98f12542ff0fa5f14d1a"
+          }
+        ],
+        "chainIntegrityProblems": 0,
+        "commitments": [
+          {
+            "seq": 2,
+            "outcome": "FAILED",
+            "file": "commitment-2.json",
+            "documentSha256": "6549ee0192b143fbbf1e88a2df874b8cd17be6e23e437b62f18f04d30f6dd286",
+            "slot": "6549ee0192b143fbbf1e88a2df874b8cd17be6e23e437b62f18f04d30f6dd286"
+          }
+        ],
+        "integrity": true,
+        "capability": false,
+        "availability": false,
+        "referenceVerdict": "FAILED"
+      },
+      "notes": [
+        "The digest holds, so these ARE the committed bytes; the committed document breaks §6.2f. The entry itself is coherent and reproduces under the publisher's encoder."
+      ]
+    },
+    {
+      "id": "D04a",
+      "dir": "d04a-draw-open-seq-1",
+      "title": "A draw_open publishing drawOpenSeq 1, its stored hash the honest one",
+      "spec": [
+        "§6.2e",
+        "§6.2f"
+      ],
+      "files": {
+        "entries.json": "8977af22341152a7352d1a4b980534a26992edc3b777d12b2f7cee76a50ba33b",
+        "commitment-2.json": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28"
+      },
+      "expect": {
+        "entries": [
+          {
+            "seq": 1,
+            "cls": "SUPPORTED",
+            "formatVersion": 3,
+            "entryType": "daily_root",
+            "hash": "REPRODUCES",
+            "recomputedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+            "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+          },
+          {
+            "seq": 2,
+            "cls": "MALFORMED",
+            "formatVersion": 4,
+            "entryType": "draw_open",
+            "recomputedEntryHash": null,
+            "publishedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c"
+          }
+        ],
+        "chainIntegrityProblems": 1,
+        "commitments": [
+          {
+            "seq": 2,
+            "outcome": "INCOMPLETE",
+            "file": "commitment-2.json"
+          }
+        ],
+        "integrity": true,
+        "capability": false,
+        "availability": false,
+        "referenceVerdict": "FAILED"
+      },
+      "notes": [
+        "The entry is malformed, so it owes nothing: the document offered for it is not compared, and the chain's finding is the one problem."
+      ]
+    },
+    {
+      "id": "D04b",
+      "dir": "d04b-draw-open-seq-absent",
+      "title": "A draw_open published without drawOpenSeq",
+      "spec": [
+        "§6.2e",
+        "§6.2f"
+      ],
+      "files": {
+        "entries.json": "2da4fabd5076a976fb8ecdcc5c2c2f35a6d89b9f99cda8dbe2db892c148e8769",
+        "commitment-2.json": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28"
+      },
+      "expect": {
+        "entries": [
+          {
+            "seq": 1,
+            "cls": "SUPPORTED",
+            "formatVersion": 3,
+            "entryType": "daily_root",
+            "hash": "REPRODUCES",
+            "recomputedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+            "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+          },
+          {
+            "seq": 2,
+            "cls": "MALFORMED",
+            "formatVersion": 4,
+            "entryType": "draw_open",
+            "recomputedEntryHash": null,
+            "publishedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c"
+          }
+        ],
+        "chainIntegrityProblems": 1,
+        "commitments": [
+          {
+            "seq": 2,
+            "outcome": "INCOMPLETE",
+            "file": "commitment-2.json"
+          }
+        ],
+        "integrity": true,
+        "capability": false,
+        "availability": false,
+        "referenceVerdict": "FAILED"
+      },
+      "notes": [
+        "Required, not derived (§6.2e): unlike a card_issuance, whose absent drawOpenSeq is a publisher conformance note."
+      ]
+    },
+    {
+      "id": "D05",
+      "dir": "d05-wrong-digest",
+      "title": "A self-consistent draw_open whose slot commits a different document",
+      "spec": [
+        "§6.2f"
+      ],
+      "files": {
+        "entries.json": "bfab5947264479eec3bee11f3c0333c70d6e5cd5bfe54bd2e2daa963ad7e3e6f",
+        "commitment-2.json": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28"
+      },
+      "expect": {
+        "entries": [
+          {
+            "seq": 1,
+            "cls": "SUPPORTED",
+            "formatVersion": 3,
+            "entryType": "daily_root",
+            "hash": "REPRODUCES",
+            "recomputedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+            "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+          },
+          {
+            "seq": 2,
+            "cls": "SUPPORTED",
+            "formatVersion": 4,
+            "entryType": "draw_open",
+            "hash": "REPRODUCES",
+            "recomputedEntryHash": "074c34dc101b7964b64b960764f90ec059a0bf0fc0d2d09ed61d8222dea5c44b",
+            "publishedEntryHash": "074c34dc101b7964b64b960764f90ec059a0bf0fc0d2d09ed61d8222dea5c44b",
+            "publisherHash": "074c34dc101b7964b64b960764f90ec059a0bf0fc0d2d09ed61d8222dea5c44b"
+          }
+        ],
+        "chainIntegrityProblems": 0,
+        "commitments": [
+          {
+            "seq": 2,
+            "outcome": "FAILED",
+            "file": "commitment-2.json",
+            "documentSha256": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+            "slot": "86a298da633e0a4688a0966e6f90678dc9e491031036914e7c04eec1fd37aa33"
+          }
+        ],
+        "integrity": true,
+        "capability": false,
+        "availability": false,
+        "referenceVerdict": "FAILED"
+      },
+      "notes": [
+        "The entry reproduces (its slot is the digest of the same terms with prizeArvCents 13999), so only the commitment binding catches it."
+      ]
+    },
+    {
+      "id": "D06",
+      "dir": "d06-document-unavailable",
+      "title": "An honest draw_open, its document not supplied",
+      "spec": [
+        "§6.2f",
+        "§9.6"
+      ],
+      "files": {
+        "entries.json": "3d291d164a3d3285138865b2a267cfd11534bb158682d6fe773020091b1f786e"
+      },
+      "expect": {
+        "entries": [
+          {
+            "seq": 1,
+            "cls": "SUPPORTED",
+            "formatVersion": 3,
+            "entryType": "daily_root",
+            "hash": "REPRODUCES",
+            "recomputedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+            "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+          },
+          {
+            "seq": 2,
+            "cls": "SUPPORTED",
+            "formatVersion": 4,
+            "entryType": "draw_open",
+            "hash": "REPRODUCES",
+            "recomputedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+            "publishedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+            "publisherHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c"
+          }
+        ],
+        "chainIntegrityProblems": 0,
+        "commitments": [
+          {
+            "seq": 2,
+            "outcome": "UNAVAILABLE"
+          }
+        ],
+        "integrity": false,
+        "capability": false,
+        "availability": true,
+        "referenceVerdict": "INCOMPLETE"
+      },
+      "notes": [
+        "Availability, never integrity: the publisher does not serve §9.6 today."
+      ]
+    },
+    {
+      "id": "D07",
+      "dir": "d07-close-and-snapshot-unsupported",
+      "title": "An honest open, close and snapshot; a document offered for the close",
+      "spec": [
+        "§6.2c",
+        "§6.2f"
+      ],
+      "files": {
+        "entries.json": "f02ed40a37add69c6daf425da174c99f1293d3a078e445a6f955ed6e76648f50",
+        "commitment-2.json": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+        "commitment-3.json": "86a298da633e0a4688a0966e6f90678dc9e491031036914e7c04eec1fd37aa33"
+      },
+      "expect": {
+        "entries": [
+          {
+            "seq": 1,
+            "cls": "SUPPORTED",
+            "formatVersion": 3,
+            "entryType": "daily_root",
+            "hash": "REPRODUCES",
+            "recomputedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+            "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+          },
+          {
+            "seq": 2,
+            "cls": "SUPPORTED",
+            "formatVersion": 4,
+            "entryType": "draw_open",
+            "hash": "REPRODUCES",
+            "recomputedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+            "publishedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+            "publisherHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c"
+          },
+          {
+            "seq": 3,
+            "cls": "UNSUPPORTED_TYPE",
+            "formatVersion": 4,
+            "entryType": "draw_digital_close",
+            "recomputedEntryHash": null,
+            "publishedEntryHash": "d540c189dddce8c3036a6c045478c6142fdbcd77a5c334dbddf289d63b809049",
+            "publisherHash": "d540c189dddce8c3036a6c045478c6142fdbcd77a5c334dbddf289d63b809049",
+            "registered": true
+          },
+          {
+            "seq": 4,
+            "cls": "UNSUPPORTED_TYPE",
+            "formatVersion": 4,
+            "entryType": "draw_snapshot",
+            "recomputedEntryHash": null,
+            "publishedEntryHash": "e51bd5a33deae61a4c9fc97b080289eb483da77fab8d7004e7bdbb29bf3d56f5",
+            "publisherHash": "e51bd5a33deae61a4c9fc97b080289eb483da77fab8d7004e7bdbb29bf3d56f5",
+            "registered": true
+          }
+        ],
+        "chainIntegrityProblems": 0,
+        "commitments": [
+          {
+            "seq": 2,
+            "outcome": "BOUND",
+            "file": "commitment-2.json",
+            "documentSha256": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+            "slot": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28"
+          },
+          {
+            "seq": 3,
+            "outcome": "INCOMPLETE",
+            "file": "commitment-3.json"
+          }
+        ],
+        "integrity": false,
+        "capability": true,
+        "availability": false,
+        "referenceVerdict": "INCOMPLETE"
+      },
+      "notes": [
+        "The close and snapshot hash under the publisher's encoder and its own chain check accepts the run; a SPEC 1.8 verifier MUST NOT compute either, and compares nothing against the close's slot — the document offered for it does not hash to it, and that is not a finding."
+      ]
+    },
+    {
+      "id": "D08",
+      "dir": "d08-document-not-canonical",
+      "title": "A committed document whose bytes are not SCJ (members in insertion order)",
+      "spec": [
+        "§1",
+        "§6.2f"
+      ],
+      "files": {
+        "entries.json": "959bf629b63c05b0e8460f965fe32199d612c10c2f411d63fc061833968f5cc7",
+        "commitment-2.json": "bda10114f04470352c2df98265de469681d88c23a56a9acdd5e0b51c4f713206"
+      },
+      "expect": {
+        "entries": [
+          {
+            "seq": 1,
+            "cls": "SUPPORTED",
+            "formatVersion": 3,
+            "entryType": "daily_root",
+            "hash": "REPRODUCES",
+            "recomputedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+            "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+          },
+          {
+            "seq": 2,
+            "cls": "SUPPORTED",
+            "formatVersion": 4,
+            "entryType": "draw_open",
+            "hash": "REPRODUCES",
+            "recomputedEntryHash": "2816c6d426f90d53789eb0f2d98265d68c1ae6419375225e44a34ae504c9627f",
+            "publishedEntryHash": "2816c6d426f90d53789eb0f2d98265d68c1ae6419375225e44a34ae504c9627f",
+            "publisherHash": "2816c6d426f90d53789eb0f2d98265d68c1ae6419375225e44a34ae504c9627f"
+          }
+        ],
+        "chainIntegrityProblems": 0,
+        "commitments": [
+          {
+            "seq": 2,
+            "outcome": "FAILED",
+            "file": "commitment-2.json",
+            "documentSha256": "bda10114f04470352c2df98265de469681d88c23a56a9acdd5e0b51c4f713206",
+            "slot": "bda10114f04470352c2df98265de469681d88c23a56a9acdd5e0b51c4f713206"
+          }
+        ],
+        "integrity": true,
+        "capability": false,
+        "availability": false,
+        "referenceVerdict": "FAILED"
+      },
+      "notes": []
+    },
+    {
+      "id": "D09",
+      "dir": "d09-document-version-2",
+      "title": "A committed document declaring documentVersion 2",
+      "spec": [
+        "§6.2f"
+      ],
+      "files": {
+        "entries.json": "7fdf6c1d653dba0d1fc8c51ad157f3d839a25d0137b02fc20eb76252709b6b9a",
+        "commitment-2.json": "2f418eb3ca6f87e69c98cd1a3a215ba09d022c9513f496ce32a52510a2b79af1"
+      },
+      "expect": {
+        "entries": [
+          {
+            "seq": 1,
+            "cls": "SUPPORTED",
+            "formatVersion": 3,
+            "entryType": "daily_root",
+            "hash": "REPRODUCES",
+            "recomputedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+            "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+          },
+          {
+            "seq": 2,
+            "cls": "SUPPORTED",
+            "formatVersion": 4,
+            "entryType": "draw_open",
+            "hash": "REPRODUCES",
+            "recomputedEntryHash": "cdcbd5a1fcfb2c00fa65b09a746f4293f4104abb0428586953539c0e15cc1be4",
+            "publishedEntryHash": "cdcbd5a1fcfb2c00fa65b09a746f4293f4104abb0428586953539c0e15cc1be4",
+            "publisherHash": "cdcbd5a1fcfb2c00fa65b09a746f4293f4104abb0428586953539c0e15cc1be4"
+          }
+        ],
+        "chainIntegrityProblems": 0,
+        "commitments": [
+          {
+            "seq": 2,
+            "outcome": "INCOMPLETE",
+            "file": "commitment-2.json",
+            "documentSha256": "2f418eb3ca6f87e69c98cd1a3a215ba09d022c9513f496ce32a52510a2b79af1",
+            "slot": "2f418eb3ca6f87e69c98cd1a3a215ba09d022c9513f496ce32a52510a2b79af1"
+          }
+        ],
+        "integrity": false,
+        "capability": true,
+        "availability": false,
+        "referenceVerdict": "INCOMPLETE"
+      },
+      "notes": [
+        "The digest holds, so it is the committed document; this build cannot read version 2. Capability, never integrity."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2440 @@
+{
+ "manifest": "scorch-verifier SPEC 1.24 normative vectors: the draw's ranking (C18) and entrant inclusion (C19)",
+ "manifestVersion": 1,
+ "spec": "SPEC.md version 1.24",
+ "derivation": "Every value here was built from SPEC 1.24's prose alone — §6.3's preimage, §6.2f to §6.2k and §6.2o's documents, §6.2g's digest, §6.2j's and §6.2l's identifiers, §9.7's page and §6.2v's ranking — in Python with hashlib, struct and json, by generate.py beside this file, which imports neither this repository's verifier or quicknet packages nor the publisher's code, and which first rebuilds SPEC 1.14's P01 byte for byte as a positive control. Every outcome was written from §6.2v, §6.2w, §10.5 and §12's C18 and C19, never by running a verifier. The four beacons are drand's own, recorded from its public HTTP API (README.md); generate.py checks only that each randomness is SHA-256 of its signature. Synthetic data only: no entry id here names an entrant.",
+ "omissionRule": "A key this manifest omits from an expect block is NOT SPECIFIED by that vector — never zero, never false. Every key listed is asserted.",
+ "vocabulary": {
+  "rankings.outcome": "RECOMPUTED, FAILED, INCOMPLETE, NO_BEACON, VOID or EMPTY — C18's outcome for that supported draw_snapshot (§6.2v)",
+  "rankings.why": {
+   "notEstablished": "question 1: the run does not establish the promotion's round in force and frozen set — its verdict, apart from C18's and C19's own findings, is not VERIFIED",
+   "void": "question 2: a draw_void of the open is in the run",
+   "empty": "question 3: the snapshot froze no entry",
+   "noBeacon": "question 4: no record supplied names the round in force",
+   "beaconRoundUnreadable": "question 4: the one record supplied has no readable round, so it names none; it is refused as malformed",
+   "beaconMalformed": "question 5: the record naming the round in force is not a well-formed beacon record",
+   "beaconDoesNotVerify": "question 5: its signature is not Quicknet's for that round",
+   "beaconRandomnessMismatch": "question 5: it states a randomness that is not SHA-256 of its signature",
+   "beaconRefused": "question 5: refused, for a reason §10.5 names and this vector does not specify"
+  },
+  "rankings.ranks": "the public entry identifiers in rank order, rank 1 first — the whole order",
+  "rankings.namedBySeq": "the entry that names the round in force: the snapshot, or the last reschedule of its open",
+  "beaconsNotUsed.why": "what became of a VERIFIED record that ranked nothing: superseded — its round was superseded by a reschedule; void or empty — the promotion naming its round is; notEstablished — the run establishes no round in force; besideARefusedRecord — another record of the same round did not verify; other — no promotion in the run draws on its round",
+  "rankStatements.outcome": "AGREES, DIFFERS (integrity, of the statement), or NOT_COMPARED (no ranking was recomputed)",
+  "inclusion.outcome": "INCLUDED, NOT_INCLUDED, NOT_FROZEN, MALFORMED, INCOMPLETE or UNAVAILABLE — C19's outcome for that query (§6.2w)",
+  "inclusion.why": {
+   "reference": "question 1: the reference has neither accepted form",
+   "notAnOpen": "question 3: the seq named is a supported entry that is not a draw_open",
+   "chainIntegrity": "question 2: §6.4 found an integrity problem in the run",
+   "openNotInRun": "question 3: no element of the run has that seq",
+   "unreadAfterOpen": "question 4: no snapshot of the open was read, and an element after the open is unsupported",
+   "documentNotObtained": "question 5: the snapshot's document was not obtained",
+   "documentNotBound": "question 5: the snapshot's document did not bind; C11's finding counts",
+   "setNotObtained": "question 6: the snapshot's set was not obtained whole",
+   "setNotRecomputed": "question 6: the set was walked and is not the committed set; C12's finding counts"
+  },
+  "inclusion.reference": "the reference exactly as the operator supplied it; where it is an entry id, the report names publicEntryId and never the entry id",
+  "inclusionDistinctEntries": "how many distinct public identifiers the well-formed references name",
+  "c18 / c19": "the conformance status of that requirement for the run"
+ },
+ "constructions": {
+  "ranking": {
+   "tag": "scorch:draw-candidate-ranking:drand-quicknet:v1",
+   "tagLength": 47
+  },
+  "stream": {
+   "tag": "scorch:pack-selection:v1",
+   "tagLength": 24,
+   "blockPreimageLength": 61,
+   "wordsPerBlock": 8
+  }
+ },
+ "beacons": {
+  "chain": "52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971",
+  "rounds": [
+   {
+    "round": 33477412,
+    "scheduledAtMs": 1793235600000,
+    "signature": "861a2d212c3c9c89fc3adff7fdd1d82edde9ce9296a8bc91401497f8a0382c6ee198654959c2cbec6cb5d724c7820f7b",
+    "randomness": "6c21b3a727df356f96c6edb607947e4e75b0b5fbf632c03122b13c1f32a82b1a"
+   },
+   {
+    "round": 33478517,
+    "scheduledAtMs": 1793238915000,
+    "signature": "ab3255a0381b3cfbc581032db1bdeba2879520eb42c062ffb0bc6c6f8569dcae17cd43141f711b40a5dfb9b6314be2ca",
+    "randomness": "6322c4c853a522fd599b81632ed1f6c5df01244725cff8b624059beefd47f51d"
+   },
+   {
+    "round": 33479619,
+    "scheduledAtMs": 1793242221000,
+    "signature": "938adc064fc59e1473706746b6bc25813fad3de601a8c7c5c63e8711f2cbf97e38ecf521e2557488501dc139e448bff2",
+    "randomness": "6756a1fcafbb0a30abd20ef7585fc8c60646b3fc75a0270690f3e0b1ee4c0c51"
+   },
+   {
+    "round": 33480720,
+    "scheduledAtMs": 1793245524000,
+    "signature": "95f117839eb7a1ca002ff5581c270c41ec5b906d5b1d27ca48f898911ca954578705a60fc33121c6b55945848d367bbe",
+    "randomness": "14593744810cb8f4a07026c5c478d24744d49a1683dae77430a2e421237e6eda"
+   }
+  ],
+  "note": "Recorded from drand's public HTTP API on 2026-12-11; see README.md."
+ },
+ "identifiers": {
+  "entryIds": {
+   "chainA": [
+    "0192f0a0-1234-7abc-8def-0000000000d1",
+    "0192f0a0-1234-7abc-8def-0000000000d2",
+    "0192f0a0-1234-7abc-8def-0000000000d3",
+    "0192f0a0-1234-7abc-8def-0000000000a1"
+   ],
+   "notInAnySet": [
+    "0192f0a0-1234-7abc-8def-0000000000d4"
+   ],
+   "chainL": [
+    "0192f0a0-5678-7abc-8def-000000000101",
+    "0192f0a0-5678-7abc-8def-000000000102",
+    "0192f0a0-5678-7abc-8def-000000000103",
+    "0192f0a0-5678-7abc-8def-000000000104",
+    "0192f0a0-5678-7abc-8def-000000000105",
+    "0192f0a0-5678-7abc-8def-000000000106",
+    "0192f0a0-5678-7abc-8def-000000000107",
+    "0192f0a0-5678-7abc-8def-000000000108",
+    "0192f0a0-5678-7abc-8def-000000000109",
+    "0192f0a0-5678-7abc-8def-00000000010a",
+    "0192f0a0-5678-7abc-8def-00000000010b",
+    "0192f0a0-5678-7abc-8def-00000000010c",
+    "0192f0a0-5678-7abc-8def-00000000010d",
+    "0192f0a0-5678-7abc-8def-00000000010e",
+    "0192f0a0-5678-7abc-8def-00000000010f",
+    "0192f0a0-5678-7abc-8def-000000000110",
+    "0192f0a0-5678-7abc-8def-000000000111",
+    "0192f0a0-5678-7abc-8def-000000000112",
+    "0192f0a0-5678-7abc-8def-000000000113",
+    "0192f0a0-5678-7abc-8def-000000000114",
+    "0192f0a0-5678-7abc-8def-000000000115",
+    "0192f0a0-5678-7abc-8def-000000000116",
+    "0192f0a0-5678-7abc-8def-000000000117",
+    "0192f0a0-5678-7abc-8def-000000000118",
+    "0192f0a0-5678-7abc-8def-000000000119",
+    "0192f0a0-5678-7abc-8def-00000000011a",
+    "0192f0a0-5678-7abc-8def-00000000011b",
+    "0192f0a0-5678-7abc-8def-00000000011c",
+    "0192f0a0-5678-7abc-8def-00000000011d",
+    "0192f0a0-5678-7abc-8def-00000000011e",
+    "0192f0a0-5678-7abc-8def-00000000011f",
+    "0192f0a0-5678-7abc-8def-000000000120",
+    "0192f0a0-5678-7abc-8def-000000000121",
+    "0192f0a0-5678-7abc-8def-000000000122",
+    "0192f0a0-5678-7abc-8def-000000000123",
+    "0192f0a0-5678-7abc-8def-000000000124",
+    "0192f0a0-5678-7abc-8def-000000000125",
+    "0192f0a0-5678-7abc-8def-000000000201",
+    "0192f0a0-5678-7abc-8def-000000000202",
+    "0192f0a0-5678-7abc-8def-000000000203"
+   ],
+   "chainTSecond": [
+    "0192f0a0-9abc-7abc-8def-000000000301",
+    "0192f0a0-9abc-7abc-8def-000000000302",
+    "0192f0a0-9abc-7abc-8def-000000000303",
+    "0192f0a0-9abc-7abc-8def-000000000304",
+    "0192f0a0-9abc-7abc-8def-000000000401"
+   ]
+  },
+  "public": [
+   {
+    "entryId": "0192f0a0-1234-7abc-8def-0000000000d1",
+    "publicEntryId": "ebfe81f7ec33887ede3201c2f76099c7c2887cdc2d32e02625dae4d69f670cfc"
+   },
+   {
+    "entryId": "0192f0a0-1234-7abc-8def-0000000000d2",
+    "publicEntryId": "9874b197eba00e97d48d05b52c63a4dd7652d2c2f667ed18031d94d6ba92e781"
+   },
+   {
+    "entryId": "0192f0a0-1234-7abc-8def-0000000000d3",
+    "publicEntryId": "6d5bede36d465be1aa6681ca8829e114dbe449a467c6f33bd0f51ab3b5c92ab5"
+   },
+   {
+    "entryId": "0192f0a0-1234-7abc-8def-0000000000a1",
+    "publicEntryId": "9a099a9a89c0e91ac4ad41c4347525e0f1932fa03ef0b30c3032dcabdedc9071"
+   },
+   {
+    "entryId": "0192f0a0-1234-7abc-8def-0000000000d4",
+    "publicEntryId": "8a307ffae6cf25204b465a0aade30b283dec437f6cd4950c4a2e122313a602c7"
+   }
+  ],
+  "note": "Synthetic. Which entries came by mail is in generate.py for the reader of these vectors and in no file a verifier is handed."
+ },
+ "rankingVectors": {
+  "A01": {
+   "entrySetHash": "sha256:84027660b28b8bfc193ab304ae3229cc3f4a07c945368f61d2a5e810431b0a71",
+   "round": 33477412,
+   "randomness": "6c21b3a727df356f96c6edb607947e4e75b0b5fbf632c03122b13c1f32a82b1a",
+   "seedPreimage": [
+    {
+     "name": "utf8(\"scorch:draw-candidate-ranking:drand-quicknet:v1\")",
+     "length": 47,
+     "hex": "73636f7263683a647261772d63616e6469646174652d72616e6b696e673a6472616e642d717569636b6e65743a7631"
+    },
+    {
+     "name": "0x00",
+     "length": 1,
+     "hex": "00"
+    },
+    {
+     "name": "D: the 32 bytes of the snapshot's entrySetHash",
+     "length": 32,
+     "hex": "84027660b28b8bfc193ab304ae3229cc3f4a07c945368f61d2a5e810431b0a71"
+    },
+    {
+     "name": "R: the 32 bytes of the round's randomness",
+     "length": 32,
+     "hex": "6c21b3a727df356f96c6edb607947e4e75b0b5fbf632c03122b13c1f32a82b1a"
+    }
+   ],
+   "seedPreimageLength": 112,
+   "seed": "ebe326b7a8446e3dcaea9275c2571f6b9af8e39de2be1c990a5917bd8f9f1696",
+   "streamBlock0Preimage": "73636f7263683a7061636b2d73656c656374696f6e3a763100ebe326b7a8446e3dcaea9275c2571f6b9af8e39de2be1c990a5917bd8f9f169600000000",
+   "streamBlock0": "f96636f6e124f54ed6f6fcea307def4dee75f3a4efc47bf45c773510812d8616",
+   "streamBlock1": "23bc0153c969333526ace246e7ae55668b7764abed3951364ec256804e077921",
+   "identifiersInSetOrder": [
+    "6d5bede36d465be1aa6681ca8829e114dbe449a467c6f33bd0f51ab3b5c92ab5",
+    "9874b197eba00e97d48d05b52c63a4dd7652d2c2f667ed18031d94d6ba92e781",
+    "9a099a9a89c0e91ac4ad41c4347525e0f1932fa03ef0b30c3032dcabdedc9071",
+    "ebfe81f7ec33887ede3201c2f76099c7c2887cdc2d32e02625dae4d69f670cfc"
+   ],
+   "wordsTaken": [
+    4184225526,
+    3777295694,
+    3606510826,
+    813559629
+   ],
+   "wordsDiscarded": 0,
+   "positions": [
+    2,
+    3,
+    0,
+    1
+   ],
+   "ranks": [
+    "9a099a9a89c0e91ac4ad41c4347525e0f1932fa03ef0b30c3032dcabdedc9071",
+    "ebfe81f7ec33887ede3201c2f76099c7c2887cdc2d32e02625dae4d69f670cfc",
+    "6d5bede36d465be1aa6681ca8829e114dbe449a467c6f33bd0f51ab3b5c92ab5",
+    "9874b197eba00e97d48d05b52c63a4dd7652d2c2f667ed18031d94d6ba92e781"
+   ]
+  },
+  "sameSetAnotherRound": {
+   "note": "A02: A01's identifiers and entrySetHash under round 33478517.",
+   "seed": "8256ac4d4e30676d15bcb599e93f41606f992354d06272a93e8aee5eddb703cd",
+   "ranks": [
+    "6d5bede36d465be1aa6681ca8829e114dbe449a467c6f33bd0f51ab3b5c92ab5",
+    "ebfe81f7ec33887ede3201c2f76099c7c2887cdc2d32e02625dae4d69f670cfc",
+    "9874b197eba00e97d48d05b52c63a4dd7652d2c2f667ed18031d94d6ba92e781",
+    "9a099a9a89c0e91ac4ad41c4347525e0f1932fa03ef0b30c3032dcabdedc9071"
+   ]
+  },
+  "sameRoundAnotherDigest": {
+   "note": "A01's identifiers and randomness under another snapshot's entrySetHash — A05's second promotion's. Not a run: it shows that D is in the seed.",
+   "entrySetHash": "sha256:8a9393f21738790c19b6df4c7cae6148792a38877821c79e940d2e690d2b6185",
+   "seed": "39346a6e780b42e6b44686752e146d3505bb809091f269ad5e4ea7697681cb1f",
+   "ranks": [
+    "ebfe81f7ec33887ede3201c2f76099c7c2887cdc2d32e02625dae4d69f670cfc",
+    "9874b197eba00e97d48d05b52c63a4dd7652d2c2f667ed18031d94d6ba92e781",
+    "6d5bede36d465be1aa6681ca8829e114dbe449a467c6f33bd0f51ab3b5c92ab5",
+    "9a099a9a89c0e91ac4ad41c4347525e0f1932fa03ef0b30c3032dcabdedc9071"
+   ]
+  },
+  "uniform": [
+   {
+    "n": 1,
+    "limit": 4294967296,
+    "words": [
+     4294967295
+    ],
+    "choice": 0,
+    "wordsDiscarded": 0
+   },
+   {
+    "n": 2,
+    "limit": 4294967296,
+    "words": [
+     4294967295
+    ],
+    "choice": 1,
+    "wordsDiscarded": 0
+   },
+   {
+    "n": 3,
+    "limit": 4294967295,
+    "words": [
+     4294967294
+    ],
+    "choice": 2,
+    "wordsDiscarded": 0
+   },
+   {
+    "n": 3,
+    "limit": 4294967295,
+    "words": [
+     4294967295,
+     5
+    ],
+    "choice": 2,
+    "wordsDiscarded": 1
+   },
+   {
+    "n": 6,
+    "limit": 4294967292,
+    "words": [
+     4294967292,
+     4294967293,
+     4294967294,
+     4294967295,
+     4294967291
+    ],
+    "choice": 5,
+    "wordsDiscarded": 4
+   },
+   {
+    "n": 2147483649,
+    "limit": 2147483649,
+    "words": [
+     2147483649,
+     2147483648
+    ],
+    "choice": 2147483648,
+    "wordsDiscarded": 1
+   },
+   {
+    "n": 4294967296,
+    "limit": 4294967296,
+    "words": [
+     4294967295
+    ],
+    "choice": 4294967295,
+    "wordsDiscarded": 0
+   }
+  ],
+  "scriptedPositions": [
+   {
+    "count": 1,
+    "words": [
+     7
+    ],
+    "positions": [
+     0
+    ],
+    "wordsTaken": 1,
+    "wordsDiscarded": 0
+   },
+   {
+    "count": 3,
+    "words": [
+     4294967295,
+     0,
+     5,
+     7
+    ],
+    "positions": [
+     0,
+     2,
+     1
+    ],
+    "wordsTaken": 4,
+    "wordsDiscarded": 1
+   },
+   {
+    "count": 5,
+    "words": [
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "positions": [
+     2,
+     3,
+     4,
+     1,
+     0
+    ],
+    "wordsTaken": 5,
+    "wordsDiscarded": 0
+   },
+   {
+    "count": 4,
+    "words": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "positions": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "wordsTaken": 4,
+    "wordsDiscarded": 0
+   },
+   {
+    "count": 4,
+    "words": [
+     3,
+     2,
+     1,
+     0
+    ],
+    "positions": [
+     3,
+     0,
+     1,
+     2
+    ],
+    "wordsTaken": 4,
+    "wordsDiscarded": 0
+   }
+  ],
+  "fortyEntries": {
+   "note": "A04's ranking: how much of the stream it reads.",
+   "wordsTaken": 40,
+   "wordsDiscarded": 0,
+   "blocksRead": 5,
+   "positions": [
+    28,
+    26,
+    31,
+    19,
+    14,
+    23,
+    2,
+    35,
+    24,
+    1,
+    27,
+    22,
+    34,
+    29,
+    25,
+    10,
+    37,
+    17,
+    5,
+    7,
+    21,
+    15,
+    13,
+    39,
+    6,
+    36,
+    12,
+    11,
+    32,
+    33,
+    3,
+    30,
+    4,
+    20,
+    0,
+    8,
+    9,
+    38,
+    18,
+    16
+   ]
+  }
+ },
+ "baseline": {
+  "note": "What this repository's SPEC 1.23 verifier, unchanged at 0de91a62738ab71a1b8bc47ba187fd077361a33b, says of each directory: a beacon record is a file it does not recognise (a note), it ranks nothing and it answers no query, so its verdict is the run's own — VERIFIED for B01 to B04d and B09, whose only defect is in material 1.23 does not read, and for H04 to H06, whose queries it is never handed. Recorded, not asserted against `expect`.",
+  "verdicts": {
+   "A01": "VERIFIED",
+   "A02": "VERIFIED",
+   "A03": "VERIFIED",
+   "A04": "VERIFIED",
+   "A05": "VERIFIED",
+   "A06": "VERIFIED",
+   "A07": "VERIFIED",
+   "A08": "VERIFIED",
+   "A09": "VERIFIED",
+   "A10": "VERIFIED",
+   "B01": "VERIFIED",
+   "B02": "VERIFIED",
+   "B03": "VERIFIED",
+   "B04a": "VERIFIED",
+   "B04b": "VERIFIED",
+   "B04c": "VERIFIED",
+   "B04d": "VERIFIED",
+   "B09": "VERIFIED",
+   "H01": "VERIFIED",
+   "H02": "VERIFIED",
+   "H03": "VERIFIED",
+   "H04": "VERIFIED",
+   "H05": "VERIFIED",
+   "H06": "VERIFIED",
+   "H07": "VERIFIED",
+   "B05": "FAILED",
+   "B07": "FAILED",
+   "B08": "FAILED",
+   "B11": "FAILED",
+   "B06": "INCOMPLETE",
+   "B10": "INCOMPLETE",
+   "B12": "INCOMPLETE",
+   "B13": "INCOMPLETE",
+   "H08": "INCOMPLETE"
+  }
+ },
+ "publisherWitness": {
+  "at": "the publisher's source, read only",
+  "how": "The four files it is in, byte for byte, copied outside both repositories and run under Node 24's type stripping with a loader that resolves the publisher's import alias and nothing else; its configuration reduced to the two drand constants the code imports, copied verbatim; @noble/curves 2.3.0, the version its lockfile pins. No database, no deployment, and no write to the publisher's repository.",
+  "construction": "scorch:draw-candidate-ranking:drand-quicknet:v1",
+  "streamDomain": "scorch:pack-selection:v1",
+  "rankings": "rankDrawCandidates, over the identifiers read from each vector's pages, the digest those pages state and the round's signature and randomness, gave the seed and the whole order `expect` states for all nine recomputed rankings: A01, A02, A03, A04 (forty entries), A05 (both promotions), A06, A10 and B09.",
+  "uniform": "uniformIndex gave the choice and the number of words discarded in all seven rows of rankingVectors.uniform.",
+  "scriptedPositions": "rankPositions gave the positions and took the number of words stated in all five rows of rankingVectors.scriptedPositions.",
+  "identifiers": "publicEntryId gave the public identifier of all five entry ids of identifiers.public, in lower and in upper case.",
+  "refuses": [
+   "another round's genuine signature under this round's number (B01's record): BeaconInvalidError",
+   "the round's genuine signature beside another randomness (B02's record): BeaconInvalidError",
+   "a beacon of a round other than the one it was told the draw committed: BeaconInvalidError",
+   "an identifier listed twice: TypeError"
+  ],
+  "notRun": "Its draw writer, its draw verifier's witness, its selection functions and its database: no draw has been run, and none of them is a published artifact. So this witnesses the construction, not a draw.",
+  "note": "Run after the vectors and expectations were written and the verifier implemented; nothing in `expect` came from it."
+ },
+ "vectors": [
+  {
+   "id": "A01",
+   "dir": "a01-ranking-recomputed",
+   "title": "SPEC 1.14's P01, byte for byte, and its round's beacon: the ranking of four entries",
+   "spec": [
+    "§6.2v",
+    "§10.5",
+    "C18"
+   ],
+   "files": {
+    "beacon-33477412.json": "463317a0725c022673d287e6b96691aceb4780e6456d0dd5046e7e5870a63c99",
+    "commitment-2.json": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+    "commitment-3.json": "83fb8a496f4c0ea271015a365b495d5221a13eb155fa9d7874dc5c484d431203",
+    "commitment-4.json": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b",
+    "entries.json": "212bd326e373c5849da61e5982888c141167f7e1326962eef4a56e07a0c639e8",
+    "entry-set-4-1.json": "f50a7f00c644e687f4e7e86cbcd60ef098e3febc97be02b77dce2a6585ba0023",
+    "entry-set-4-2.json": "e9dd1faa47a897e7cc116b27de6f7831a6742dc6909df3249848a14208628d16"
+   },
+   "queries": {},
+   "expect": {
+    "referenceVerdict": "VERIFIED",
+    "integrity": false,
+    "capability": false,
+    "availability": false,
+    "rankings": [
+     {
+      "drawOpenSeq": 2,
+      "snapshotSeq": 4,
+      "outcome": "RECOMPUTED",
+      "roundInForce": 33477412,
+      "namedBySeq": 4,
+      "entryCount": 4,
+      "randomness": "6c21b3a727df356f96c6edb607947e4e75b0b5fbf632c03122b13c1f32a82b1a",
+      "seed": "ebe326b7a8446e3dcaea9275c2571f6b9af8e39de2be1c990a5917bd8f9f1696",
+      "ranks": [
+       "9a099a9a89c0e91ac4ad41c4347525e0f1932fa03ef0b30c3032dcabdedc9071",
+       "ebfe81f7ec33887ede3201c2f76099c7c2887cdc2d32e02625dae4d69f670cfc",
+       "6d5bede36d465be1aa6681ca8829e114dbe449a467c6f33bd0f51ab3b5c92ab5",
+       "9874b197eba00e97d48d05b52c63a4dd7652d2c2f667ed18031d94d6ba92e781"
+      ]
+     }
+    ],
+    "c18": "CHECKED"
+   },
+   "notes": [
+    "Every earlier check of the run is P01's, unchanged. The ranking is over the snapshot's four identifiers in §6.2g's order, seeded by its entrySetHash and the randomness of round 33477412, which the snapshot itself names: no reschedule.",
+    "MANIFEST.json's rankingVectors gives this ranking's seed segment by segment, its first stream block and every word it takes."
+   ]
+  },
+  {
+   "id": "A02",
+   "dir": "a02-reschedule-round-in-force",
+   "title": "A reschedule supersedes the snapshot's round: the ranking is the round in force's, and the superseded round's beacon ranks nothing",
+   "spec": [
+    "§6.2o",
+    "§6.2v",
+    "C15",
+    "C18"
+   ],
+   "files": {
+    "beacon-33477412.json": "463317a0725c022673d287e6b96691aceb4780e6456d0dd5046e7e5870a63c99",
+    "beacon-33478517.json": "9d64a584f4ee982a6c340f33fa392e189409595a537115595550b60b94a8a458",
+    "commitment-2.json": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+    "commitment-3.json": "83fb8a496f4c0ea271015a365b495d5221a13eb155fa9d7874dc5c484d431203",
+    "commitment-4.json": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b",
+    "commitment-5.json": "5168b106f2d06c80442f287a97b62e9b8dc6730c2e0b384044bfef905ae79e91",
+    "entries.json": "8df458d2ce6a74d29ae6afca4b7fb3fc146b0d5079575c94bc0a36d76b5a764d",
+    "entry-set-4-1.json": "f50a7f00c644e687f4e7e86cbcd60ef098e3febc97be02b77dce2a6585ba0023",
+    "entry-set-4-2.json": "e9dd1faa47a897e7cc116b27de6f7831a6742dc6909df3249848a14208628d16"
+   },
+   "queries": {},
+   "expect": {
+    "referenceVerdict": "VERIFIED",
+    "integrity": false,
+    "capability": false,
+    "availability": false,
+    "rankings": [
+     {
+      "drawOpenSeq": 2,
+      "snapshotSeq": 4,
+      "outcome": "RECOMPUTED",
+      "roundInForce": 33478517,
+      "namedBySeq": 5,
+      "entryCount": 4,
+      "randomness": "6322c4c853a522fd599b81632ed1f6c5df01244725cff8b624059beefd47f51d",
+      "seed": "8256ac4d4e30676d15bcb599e93f41606f992354d06272a93e8aee5eddb703cd",
+      "ranks": [
+       "6d5bede36d465be1aa6681ca8829e114dbe449a467c6f33bd0f51ab3b5c92ab5",
+       "ebfe81f7ec33887ede3201c2f76099c7c2887cdc2d32e02625dae4d69f670cfc",
+       "9874b197eba00e97d48d05b52c63a4dd7652d2c2f667ed18031d94d6ba92e781",
+       "9a099a9a89c0e91ac4ad41c4347525e0f1932fa03ef0b30c3032dcabdedc9071"
+      ]
+     }
+    ],
+    "beaconsNotUsed": [
+     {
+      "round": 33477412,
+      "why": "superseded"
+     }
+    ],
+    "c18": "CHECKED"
+   },
+   "notes": [
+    "The same four identifiers and the same entrySetHash as A01, under another round's randomness: another seed and another order. A result computed on round 33477412 is not this draw's result (§6.2o)."
+   ]
+  },
+  {
+   "id": "A03",
+   "dir": "a03-two-reschedules",
+   "title": "Two reschedules: the ranking is on the round the second names",
+   "spec": [
+    "§6.2o",
+    "§6.2v",
+    "C18"
+   ],
+   "files": {
+    "beacon-33479619.json": "3e68f3dd183ecdaed2c1c2876b38c10ce74279aa4a16f676edc4db7ef391331e",
+    "commitment-2.json": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+    "commitment-3.json": "83fb8a496f4c0ea271015a365b495d5221a13eb155fa9d7874dc5c484d431203",
+    "commitment-4.json": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b",
+    "commitment-5.json": "5168b106f2d06c80442f287a97b62e9b8dc6730c2e0b384044bfef905ae79e91",
+    "commitment-6.json": "6be99176f5eed687e790b8cef98b02d4e1a7fd03e9cb0ec9e63eef605655d841",
+    "entries.json": "61472d8322e611816cf5306a905124299c8e46f98d1709d4fd645eeca30ad6cd",
+    "entry-set-4-1.json": "f50a7f00c644e687f4e7e86cbcd60ef098e3febc97be02b77dce2a6585ba0023",
+    "entry-set-4-2.json": "e9dd1faa47a897e7cc116b27de6f7831a6742dc6909df3249848a14208628d16"
+   },
+   "queries": {},
+   "expect": {
+    "referenceVerdict": "VERIFIED",
+    "integrity": false,
+    "capability": false,
+    "availability": false,
+    "rankings": [
+     {
+      "drawOpenSeq": 2,
+      "snapshotSeq": 4,
+      "outcome": "RECOMPUTED",
+      "roundInForce": 33479619,
+      "namedBySeq": 6,
+      "entryCount": 4,
+      "randomness": "6756a1fcafbb0a30abd20ef7585fc8c60646b3fc75a0270690f3e0b1ee4c0c51",
+      "seed": "97f13a482222ae04462d94d4239cf98e51b6ed22ba8c9e386874efbf15e06ff7",
+      "ranks": [
+       "ebfe81f7ec33887ede3201c2f76099c7c2887cdc2d32e02625dae4d69f670cfc",
+       "6d5bede36d465be1aa6681ca8829e114dbe449a467c6f33bd0f51ab3b5c92ab5",
+       "9a099a9a89c0e91ac4ad41c4347525e0f1932fa03ef0b30c3032dcabdedc9071",
+       "9874b197eba00e97d48d05b52c63a4dd7652d2c2f667ed18031d94d6ba92e781"
+      ]
+     }
+    ],
+    "c18": "CHECKED"
+   },
+   "notes": []
+  },
+  {
+   "id": "A04",
+   "dir": "a04-forty-entries-three-pages",
+   "title": "Forty entries published in three pages: a ranking that reads five stream blocks",
+   "spec": [
+    "§6.2v",
+    "§9.7",
+    "C18"
+   ],
+   "files": {
+    "beacon-33480720.json": "4e62f48b3f453a71edf4cb643dcd0a96ac2fbdf530a8a5f959a69d02ffc0f743",
+    "commitment-2.json": "6c1b0ee844bc8015ea385ed20b82cbc0d848cfee3a830f44cde1bce009281df5",
+    "commitment-3.json": "7ac2a1679aa042dad35adaf807d2e04ed846e37f28295cf8a34bb0d2b4ebb3db",
+    "commitment-4.json": "11788ed72e9e8a2a1f5f55ba398f448b4a205b3b5928172eae23ed82c4f31673",
+    "entries.json": "fc8ef0d18e2972d9eda52a31e583c42351f22c08588c0888b8ffb2c5995fb1a0",
+    "entry-set-4-1.json": "478671bc0be1370a29a6210787ff34b02acbe932afc71252c3ab1f3d931740c8",
+    "entry-set-4-2.json": "16b03b34d3323f69181cbcf03b6fc5434ba5cb8f8ec70d3c7fea914d07cef225",
+    "entry-set-4-3.json": "7b305e3785de362874239d0c50d6d8df53823113627bace9c0b02908aeae3bce"
+   },
+   "queries": {},
+   "expect": {
+    "referenceVerdict": "VERIFIED",
+    "integrity": false,
+    "capability": false,
+    "availability": false,
+    "rankings": [
+     {
+      "drawOpenSeq": 2,
+      "snapshotSeq": 4,
+      "outcome": "RECOMPUTED",
+      "roundInForce": 33480720,
+      "namedBySeq": 4,
+      "entryCount": 40,
+      "randomness": "14593744810cb8f4a07026c5c478d24744d49a1683dae77430a2e421237e6eda",
+      "seed": "ddbdfbc4792d3e1fa81c1c0c40ac4f110b7c622068cf2d3bfa31b31d3dca7b9e",
+      "ranks": [
+       "b04132411275f6abcae70f16782019ac45c9b807a96c29855dc4b330d487b881",
+       "9fd8e50b086da5d66783cba03c71a30ca153b2e65e445753ed61eaae74a46a2f",
+       "c937b903525743a7e9207d09cd7f10d10050673e8a9c9bbd4178ec3518636365",
+       "4f0f386f35203ec11014f71cf24020b3609a7f847c326de61ad56f626f2d1916",
+       "431723b0fa939a9871071bdeffa2c53b2ed912db60ef615743a8137454dc8f0c",
+       "793fe46fb37976b10c644ef43a8595df6b0e0515c05a4dae1da9aa40c68b84ba",
+       "0b91d6f84fa1d62ee1323b7fa02fea0c1a2168a0e2f0ea7d5ec50dbc6b28bd83",
+       "e0ba8e5a9202aeaa433f5bff65ec99ff749721cdb827e0c89944ca7bbda4a9d7",
+       "7d4fa68b76c1ffcd75d72776b96729e5d346e94e46ccaa6c6a5e52bd0bfff6ac",
+       "056be25781d8bd85c8017d0a85e6cc45ae3fe46d5b28043ed971197518ffbd17",
+       "a615bfc7c1cfbf58bbf6724ad4bcb8b8d48bb20b8177e7722b3a7748e7bc8de2",
+       "6da8f3f8ddb36f2ff499d600efb5be623c25a0d7c5ad1bb8752bfaf8acbcf9a1",
+       "dc8216abf3fcc1fe00faa95f02d7ac96edae7ded235a5ef47459cb4ec8d6c739",
+       "bbfb3d1a84d4f0ff8b442d6f142d1182f7f52584f0f9c62dd3cc5cc3103c7de8",
+       "96feb7c7ee1077a93907c12b9db357108b8f90a145d23726fe3bbbef5b35969e",
+       "2f691f509ba4ad151c4fbc16b9a04b8a4a8cdab33c77be8180e4aa9b5eb60c1a",
+       "eab03459ab238db3783d67052c45a91821f66d6ee22a65cbc7357149db7782c4",
+       "49796c132524cfd6be92b7c6d10f826b6cd3cfaa8506d1c8c1b0a2506616c58f",
+       "15f18c5c685fa42c53e34042ebb5fca34bae5838aa60984e7a5b1168f8fb8f7e",
+       "1eceb603c0e0f05b629b09c223d9a16abe8cb1dc1e16ed659a7f75036a7f3772",
+       "5de7979e50755372fb11406cdc905f0b7ac7d1e02c5f588bc9ea94d29fe4b1d9",
+       "47ed3e0248b4b4ff18f4dfcf913f34f16e11c340a1e16d5fd9639def2ac735ac",
+       "3b336ae4342ecd2fb828ea6b3ae5b26c8c6e30210fcfecf1deebae4b234dd94b",
+       "fc24c41fa5b82dd88c079f28c39ef6caa2ca508b4afe92ee2a74b4784283ed79",
+       "17e4896d3be4b16625ba67479b2addce37a1b8047157aff81525b8ae882f3037",
+       "e723814a3fa6513fe52fd3cf52384673f28c0e65a6be37c7eae392126999bafd",
+       "39b9284b3d38bbdf09dc4c1dfaf062acdbefabb369d5e03ad9d09451b30c38ad",
+       "2fcf4241a5b4bf45b6d50c92158f8934efe42ef82cfcd086b2898370f105e986",
+       "cd21626df19674440b6ab6ae8190aeddd5776ce8a07cae13919c1226bc33909a",
+       "d9fc7d0578da83cafba7f14b439ff6e0afe1ffe89f1d2d8a758af1dd029d9548",
+       "0c48079482999f6428565b4c8364db1b63b5336728c4d1d09d16a30a5a0779e1",
+       "c8e031c519ed3d261066eee7e47d1313c0b5315292a0ee77cede2bd73f84d811",
+       "13539261776ffb8d07b81c806d9e93d22eb2d60e29725e928f44ed62181f5299",
+       "5c1536c7188a20af495a1950b91818283aa0b8847e6a70afac67dd01b134cb9f",
+       "021c0f942f3db947a37fbcc4e95e9b4927617b28fe1e25aa5f3804aeddca2c9a",
+       "2c32af8cc28f100753310048a338eecdb2c711a7c3b9be895bf8f77b6fb60465",
+       "2e7abb4417f6514995f0517d4e77a2bcc8b2baa7eb72d5d6059dedf5827df63b",
+       "f879aec0ae31008a63dea5b9009359f7df3445e1e2c471999c6dcf86bbd99d4f",
+       "49e80c56a6a923df5749c0f99e9dd8e9b115638bbc96b261ff7ccbd187ad6eec",
+       "481a6bcee0281b5f538c8d8aa0fa10953e3989adf8df6be1d72f1982db6ecb19"
+      ]
+     }
+    ],
+    "c18": "CHECKED"
+   },
+   "notes": [
+    "Forty choices take at least forty words, eight to a block: an implementation that reads one block, restarts the stream for each rank, or reads its words little-endian fails here and not at A01."
+   ]
+  },
+  {
+   "id": "A05",
+   "dir": "a05-two-promotions-one-round",
+   "title": "Two promotions whose snapshots commit the same round: two rankings, from one beacon",
+   "spec": [
+    "§6.2v",
+    "C18"
+   ],
+   "files": {
+    "beacon-33477412.json": "463317a0725c022673d287e6b96691aceb4780e6456d0dd5046e7e5870a63c99",
+    "commitment-2.json": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+    "commitment-3.json": "6c1b0ee844bc8015ea385ed20b82cbc0d848cfee3a830f44cde1bce009281df5",
+    "commitment-4.json": "83fb8a496f4c0ea271015a365b495d5221a13eb155fa9d7874dc5c484d431203",
+    "commitment-5.json": "f1abee0f17df6e1e441cc10dff4e9483d6707956e891399117e6286e46743506",
+    "commitment-6.json": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b",
+    "commitment-7.json": "fbcf1ac13804252312b18341a77bf14c3e6dc5b2d781e2dd306ae9d67db54cb4",
+    "entries.json": "d40625d3b21425f28de1e69e13ad0bb9e9aa54a75ce4f30c48a7fe9d64a570d5",
+    "entry-set-6-1.json": "99bc87bd7a1740c956d9e585e951edee3a2c97c1b1edd7299345f2dd7c5f66f3",
+    "entry-set-7-1.json": "2d989e55a5fd80bf1829c625197c76930bdf544ca676c95c193d74a24434dfed"
+   },
+   "queries": {
+    "inclusion": [
+     {
+      "drawOpenSeq": 2,
+      "reference": "ebfe81f7ec33887ede3201c2f76099c7c2887cdc2d32e02625dae4d69f670cfc"
+     },
+     {
+      "drawOpenSeq": 3,
+      "reference": "ebfe81f7ec33887ede3201c2f76099c7c2887cdc2d32e02625dae4d69f670cfc"
+     },
+     {
+      "drawOpenSeq": 3,
+      "reference": "0192f0a0-9abc-7abc-8def-000000000401"
+     }
+    ]
+   },
+   "expect": {
+    "referenceVerdict": "VERIFIED",
+    "integrity": false,
+    "capability": false,
+    "availability": false,
+    "rankings": [
+     {
+      "drawOpenSeq": 2,
+      "snapshotSeq": 6,
+      "outcome": "RECOMPUTED",
+      "roundInForce": 33477412,
+      "namedBySeq": 6,
+      "entryCount": 4,
+      "randomness": "6c21b3a727df356f96c6edb607947e4e75b0b5fbf632c03122b13c1f32a82b1a",
+      "seed": "ebe326b7a8446e3dcaea9275c2571f6b9af8e39de2be1c990a5917bd8f9f1696",
+      "ranks": [
+       "9a099a9a89c0e91ac4ad41c4347525e0f1932fa03ef0b30c3032dcabdedc9071",
+       "ebfe81f7ec33887ede3201c2f76099c7c2887cdc2d32e02625dae4d69f670cfc",
+       "6d5bede36d465be1aa6681ca8829e114dbe449a467c6f33bd0f51ab3b5c92ab5",
+       "9874b197eba00e97d48d05b52c63a4dd7652d2c2f667ed18031d94d6ba92e781"
+      ]
+     },
+     {
+      "drawOpenSeq": 3,
+      "snapshotSeq": 7,
+      "outcome": "RECOMPUTED",
+      "roundInForce": 33477412,
+      "namedBySeq": 7,
+      "entryCount": 5,
+      "randomness": "6c21b3a727df356f96c6edb607947e4e75b0b5fbf632c03122b13c1f32a82b1a",
+      "seed": "39346a6e780b42e6b44686752e146d3505bb809091f269ad5e4ea7697681cb1f",
+      "ranks": [
+       "84b88a54f2edcf9b5fe5d4302cdc6b0f091ad0b969c7b3ba92290ad3a8d7323e",
+       "05d535a7b6725aadc89da112af4cafb1ccd4665a2407cc05cd5e9bd7b658e6bd",
+       "25e894318cfeca994b01145253a5feefa7fd89bb6848b7bd70135ba5b840c0aa",
+       "ebdbb2bce9c2ecaf7b3da45d3df2a2268d2fe1ec5bbd9ea34cce10670ee9271d",
+       "1f65de38ed9eb17e2ab9b5623fa9960fb51c49d8820a2f243a687fb129781728"
+      ]
+     }
+    ],
+    "c18": "CHECKED",
+    "inclusion": [
+     {
+      "drawOpenSeq": 2,
+      "reference": "ebfe81f7ec33887ede3201c2f76099c7c2887cdc2d32e02625dae4d69f670cfc",
+      "outcome": "INCLUDED",
+      "publicEntryId": "ebfe81f7ec33887ede3201c2f76099c7c2887cdc2d32e02625dae4d69f670cfc",
+      "snapshotSeq": 6,
+      "entryCount": 4
+     },
+     {
+      "drawOpenSeq": 3,
+      "reference": "ebfe81f7ec33887ede3201c2f76099c7c2887cdc2d32e02625dae4d69f670cfc",
+      "outcome": "NOT_INCLUDED",
+      "snapshotSeq": 7,
+      "entryCount": 5
+     },
+     {
+      "drawOpenSeq": 3,
+      "reference": "0192f0a0-9abc-7abc-8def-000000000401",
+      "outcome": "INCLUDED",
+      "publicEntryId": "ebdbb2bce9c2ecaf7b3da45d3df2a2268d2fe1ec5bbd9ea34cce10670ee9271d",
+      "snapshotSeq": 7,
+      "entryCount": 5
+     }
+    ],
+    "c19": "CHECKED"
+   },
+   "notes": [
+    "The first promotion's set, count, open and round are A01's, so its entrySetHash, its seed and its order are A01's exactly: a ranking depends on nothing else. The second promotion's digest differs, so one round gives it another seed.",
+    "An entry of one promotion is not included in another's frozen set."
+   ]
+  },
+  {
+   "id": "A06",
+   "dir": "a06-one-entry",
+   "title": "A frozen set of one entry: one rank, and one word of the stream taken for it",
+   "spec": [
+    "§6.2v",
+    "C18"
+   ],
+   "files": {
+    "beacon-33477412.json": "463317a0725c022673d287e6b96691aceb4780e6456d0dd5046e7e5870a63c99",
+    "commitment-2.json": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+    "commitment-3.json": "1de519b234cdfc0488549f7c94cf58da376d9e30ca6edf6bce7b9819b5bbc2cb",
+    "commitment-4.json": "09b42729e84c52351999d58611b45aac830cb4dd9a8803fb6018454a03405103",
+    "entries.json": "1547b4ce450be70d30ea1ee65dda5c612d8426f0f923cec660e2d17838eb4fe5",
+    "entry-set-4-1.json": "db1c6f30de56e5e3e229c078e4b67354c87b3185a1951b9c35e8384ccb3a6422"
+   },
+   "queries": {},
+   "expect": {
+    "referenceVerdict": "VERIFIED",
+    "integrity": false,
+    "capability": false,
+    "availability": false,
+    "rankings": [
+     {
+      "drawOpenSeq": 2,
+      "snapshotSeq": 4,
+      "outcome": "RECOMPUTED",
+      "roundInForce": 33477412,
+      "namedBySeq": 4,
+      "entryCount": 1,
+      "randomness": "6c21b3a727df356f96c6edb607947e4e75b0b5fbf632c03122b13c1f32a82b1a",
+      "seed": "8bc03f6a31aae8068585da6eca8f40d16395b458c5a5a2a7fbd99cdf8ebf5c56",
+      "ranks": [
+       "9a099a9a89c0e91ac4ad41c4347525e0f1932fa03ef0b30c3032dcabdedc9071"
+      ]
+     }
+    ],
+    "c18": "CHECKED"
+   },
+   "notes": []
+  },
+  {
+   "id": "A07",
+   "dir": "a07-void-promotion",
+   "title": "A voided promotion and its round's beacon: no ranking; its frozen set still holds its entries",
+   "spec": [
+    "§6.2k",
+    "§6.2v",
+    "§6.2w",
+    "C18",
+    "C19"
+   ],
+   "files": {
+    "beacon-33477412.json": "463317a0725c022673d287e6b96691aceb4780e6456d0dd5046e7e5870a63c99",
+    "commitment-2.json": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+    "commitment-3.json": "83fb8a496f4c0ea271015a365b495d5221a13eb155fa9d7874dc5c484d431203",
+    "commitment-4.json": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b",
+    "commitment-5.json": "4849072477039b78bf8cdb9b8fb2277aae657c6face555fea908bd382b6795e1",
+    "entries.json": "fef54848ac2949f725c1b8e6040f259b6abb8189367bff6b842dd60a99392a37",
+    "entry-set-4-1.json": "f50a7f00c644e687f4e7e86cbcd60ef098e3febc97be02b77dce2a6585ba0023",
+    "entry-set-4-2.json": "e9dd1faa47a897e7cc116b27de6f7831a6742dc6909df3249848a14208628d16"
+   },
+   "queries": {
+    "inclusion": [
+     {
+      "drawOpenSeq": 2,
+      "reference": "ebfe81f7ec33887ede3201c2f76099c7c2887cdc2d32e02625dae4d69f670cfc"
+     }
+    ]
+   },
+   "expect": {
+    "referenceVerdict": "VERIFIED",
+    "integrity": false,
+    "capability": false,
+    "availability": false,
+    "rankings": [
+     {
+      "drawOpenSeq": 2,
+      "snapshotSeq": 4,
+      "outcome": "VOID",
+      "why": "void"
+     }
+    ],
+    "c18": "NOT_EXERCISED",
+    "inclusion": [
+     {
+      "drawOpenSeq": 2,
+      "reference": "ebfe81f7ec33887ede3201c2f76099c7c2887cdc2d32e02625dae4d69f670cfc",
+      "outcome": "INCLUDED",
+      "publicEntryId": "ebfe81f7ec33887ede3201c2f76099c7c2887cdc2d32e02625dae4d69f670cfc",
+      "snapshotSeq": 4,
+      "entryCount": 4,
+      "voidSeq": 5
+     }
+    ],
+    "c19": "CHECKED"
+   },
+   "notes": [
+    "A void promotion is not drawn (§6.2k), so there is no ranking to recompute, whatever beacon is supplied. Inclusion is a fact about the frozen set, which a void does not change: the outcome is INCLUDED, and it names the void."
+   ]
+  },
+  {
+   "id": "A08",
+   "dir": "a08-empty-snapshot",
+   "title": "A snapshot that froze no entry: nothing to rank, and no reference is included",
+   "spec": [
+    "§6.2v",
+    "§6.2w",
+    "C18",
+    "C19"
+   ],
+   "files": {
+    "beacon-33477412.json": "463317a0725c022673d287e6b96691aceb4780e6456d0dd5046e7e5870a63c99",
+    "commitment-2.json": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+    "commitment-3.json": "1de519b234cdfc0488549f7c94cf58da376d9e30ca6edf6bce7b9819b5bbc2cb",
+    "commitment-4.json": "5db35a3944a3b59dd600f586622d56676f04b299a7b2b4945948fcade99fc00e",
+    "entries.json": "cb647f57df890ea6dc3aa778773f63e32db5ff352dea6ab0235e2a9ee792bffc",
+    "entry-set-4-1.json": "02d71dec7ef73c326acbe387082f14c4a1a8cbf9d8bbf426c679c10a94afaa34"
+   },
+   "queries": {
+    "inclusion": [
+     {
+      "drawOpenSeq": 2,
+      "reference": "ebfe81f7ec33887ede3201c2f76099c7c2887cdc2d32e02625dae4d69f670cfc"
+     }
+    ]
+   },
+   "expect": {
+    "referenceVerdict": "VERIFIED",
+    "integrity": false,
+    "capability": false,
+    "availability": false,
+    "rankings": [
+     {
+      "drawOpenSeq": 2,
+      "snapshotSeq": 4,
+      "outcome": "EMPTY",
+      "why": "empty"
+     }
+    ],
+    "c18": "NOT_EXERCISED",
+    "inclusion": [
+     {
+      "drawOpenSeq": 2,
+      "reference": "ebfe81f7ec33887ede3201c2f76099c7c2887cdc2d32e02625dae4d69f670cfc",
+      "outcome": "NOT_INCLUDED",
+      "snapshotSeq": 4,
+      "entryCount": 0
+     }
+    ],
+    "c19": "CHECKED"
+   },
+   "notes": []
+  },
+  {
+   "id": "A09",
+   "dir": "a09-superseded-round-only",
+   "title": "The round in force has no beacon here; the superseded round's beacon is supplied",
+   "spec": [
+    "§6.2o",
+    "§6.2v",
+    "C18"
+   ],
+   "files": {
+    "beacon-33477412.json": "463317a0725c022673d287e6b96691aceb4780e6456d0dd5046e7e5870a63c99",
+    "commitment-2.json": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+    "commitment-3.json": "83fb8a496f4c0ea271015a365b495d5221a13eb155fa9d7874dc5c484d431203",
+    "commitment-4.json": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b",
+    "commitment-5.json": "5168b106f2d06c80442f287a97b62e9b8dc6730c2e0b384044bfef905ae79e91",
+    "entries.json": "8df458d2ce6a74d29ae6afca4b7fb3fc146b0d5079575c94bc0a36d76b5a764d",
+    "entry-set-4-1.json": "f50a7f00c644e687f4e7e86cbcd60ef098e3febc97be02b77dce2a6585ba0023",
+    "entry-set-4-2.json": "e9dd1faa47a897e7cc116b27de6f7831a6742dc6909df3249848a14208628d16"
+   },
+   "queries": {},
+   "expect": {
+    "referenceVerdict": "VERIFIED",
+    "integrity": false,
+    "capability": false,
+    "availability": false,
+    "rankings": [
+     {
+      "drawOpenSeq": 2,
+      "snapshotSeq": 4,
+      "outcome": "NO_BEACON",
+      "why": "noBeacon"
+     }
+    ],
+    "beaconsNotUsed": [
+     {
+      "round": 33477412,
+      "why": "superseded"
+     }
+    ],
+    "c18": "NOT_EXERCISED"
+   },
+   "notes": [
+    "Round 33477412's beacon is genuine, and it is not this draw's round: a verifier that ranked with it would publish the result a reschedule exists to rule out. No beacon for the round in force is no finding of any class."
+   ]
+  },
+  {
+   "id": "A10",
+   "dir": "a10-rank-statements-agree",
+   "title": "Rank statements an operator supplies, each agreeing with the recomputed ranking",
+   "spec": [
+    "§6.2v",
+    "C18"
+   ],
+   "files": {
+    "beacon-33477412.json": "463317a0725c022673d287e6b96691aceb4780e6456d0dd5046e7e5870a63c99",
+    "commitment-2.json": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+    "commitment-3.json": "83fb8a496f4c0ea271015a365b495d5221a13eb155fa9d7874dc5c484d431203",
+    "commitment-4.json": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b",
+    "entries.json": "212bd326e373c5849da61e5982888c141167f7e1326962eef4a56e07a0c639e8",
+    "entry-set-4-1.json": "f50a7f00c644e687f4e7e86cbcd60ef098e3febc97be02b77dce2a6585ba0023",
+    "entry-set-4-2.json": "e9dd1faa47a897e7cc116b27de6f7831a6742dc6909df3249848a14208628d16"
+   },
+   "queries": {
+    "rankStatements": [
+     {
+      "drawOpenSeq": 2,
+      "rank": 1,
+      "reference": "9a099a9a89c0e91ac4ad41c4347525e0f1932fa03ef0b30c3032dcabdedc9071"
+     },
+     {
+      "drawOpenSeq": 2,
+      "rank": 3,
+      "reference": "0192F0A0-1234-7ABC-8DEF-0000000000D3"
+     },
+     {
+      "drawOpenSeq": 2,
+      "rank": 4,
+      "reference": "9874b197eba00e97d48d05b52c63a4dd7652d2c2f667ed18031d94d6ba92e781"
+     }
+    ]
+   },
+   "expect": {
+    "referenceVerdict": "VERIFIED",
+    "integrity": false,
+    "capability": false,
+    "availability": false,
+    "rankings": [
+     {
+      "drawOpenSeq": 2,
+      "snapshotSeq": 4,
+      "outcome": "RECOMPUTED",
+      "roundInForce": 33477412,
+      "namedBySeq": 4,
+      "entryCount": 4,
+      "randomness": "6c21b3a727df356f96c6edb607947e4e75b0b5fbf632c03122b13c1f32a82b1a",
+      "seed": "ebe326b7a8446e3dcaea9275c2571f6b9af8e39de2be1c990a5917bd8f9f1696",
+      "ranks": [
+       "9a099a9a89c0e91ac4ad41c4347525e0f1932fa03ef0b30c3032dcabdedc9071",
+       "ebfe81f7ec33887ede3201c2f76099c7c2887cdc2d32e02625dae4d69f670cfc",
+       "6d5bede36d465be1aa6681ca8829e114dbe449a467c6f33bd0f51ab3b5c92ab5",
+       "9874b197eba00e97d48d05b52c63a4dd7652d2c2f667ed18031d94d6ba92e781"
+      ]
+     }
+    ],
+    "c18": "CHECKED",
+    "rankStatements": [
+     {
+      "drawOpenSeq": 2,
+      "rank": 1,
+      "reference": "9a099a9a89c0e91ac4ad41c4347525e0f1932fa03ef0b30c3032dcabdedc9071",
+      "outcome": "AGREES",
+      "publicEntryId": "9a099a9a89c0e91ac4ad41c4347525e0f1932fa03ef0b30c3032dcabdedc9071"
+     },
+     {
+      "drawOpenSeq": 2,
+      "rank": 3,
+      "reference": "0192F0A0-1234-7ABC-8DEF-0000000000D3",
+      "outcome": "AGREES",
+      "publicEntryId": "6d5bede36d465be1aa6681ca8829e114dbe449a467c6f33bd0f51ab3b5c92ab5"
+     },
+     {
+      "drawOpenSeq": 2,
+      "rank": 4,
+      "reference": "9874b197eba00e97d48d05b52c63a4dd7652d2c2f667ed18031d94d6ba92e781",
+      "outcome": "AGREES",
+      "publicEntryId": "9874b197eba00e97d48d05b52c63a4dd7652d2c2f667ed18031d94d6ba92e781"
+     }
+    ]
+   },
+   "notes": [
+    "The second statement names its entry by entry id, in upper case: one UUID is one byte string (§6.2j), and the report names the derived public identifier only.",
+    "AGREES says the identifier holds that rank. It names no winner, no alternate and no prize, and says nothing of any other rank's standing."
+   ]
+  },
+  {
+   "id": "B01",
+   "dir": "b01-beacon-signature-of-another-round",
+   "title": "A record naming the round in force and carrying another round's genuine signature",
+   "spec": [
+    "§10.5",
+    "§6.2v",
+    "C18"
+   ],
+   "files": {
+    "beacon-33477412.json": "8dacab59f99e63e3517d0872b72f06ed36346146667547f18f6e755d626825b9",
+    "commitment-2.json": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+    "commitment-3.json": "83fb8a496f4c0ea271015a365b495d5221a13eb155fa9d7874dc5c484d431203",
+    "commitment-4.json": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b",
+    "entries.json": "212bd326e373c5849da61e5982888c141167f7e1326962eef4a56e07a0c639e8",
+    "entry-set-4-1.json": "f50a7f00c644e687f4e7e86cbcd60ef098e3febc97be02b77dce2a6585ba0023",
+    "entry-set-4-2.json": "e9dd1faa47a897e7cc116b27de6f7831a6742dc6909df3249848a14208628d16"
+   },
+   "queries": {},
+   "expect": {
+    "referenceVerdict": "FAILED",
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "rankings": [
+     {
+      "drawOpenSeq": 2,
+      "snapshotSeq": 4,
+      "outcome": "FAILED",
+      "why": "beaconDoesNotVerify"
+     }
+    ],
+    "c18": "FAILED"
+   },
+   "notes": [
+    "The signature is a valid point and a genuine Quicknet beacon — of round 33478517. Under round 33477412's message the pairing does not hold. No ranking is reported, and SHA-256 of these bytes is nobody's randomness for this round."
+   ]
+  },
+  {
+   "id": "B02",
+   "dir": "b02-beacon-randomness-restated",
+   "title": "The round's genuine signature beside another value as its randomness",
+   "spec": [
+    "§10.5",
+    "§6.2v",
+    "C18"
+   ],
+   "files": {
+    "beacon-33477412.json": "92ac7aaa993bc2b23b194b474588681170e6fc4e7a3b34cc7a66e8dfc82de192",
+    "commitment-2.json": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+    "commitment-3.json": "83fb8a496f4c0ea271015a365b495d5221a13eb155fa9d7874dc5c484d431203",
+    "commitment-4.json": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b",
+    "entries.json": "212bd326e373c5849da61e5982888c141167f7e1326962eef4a56e07a0c639e8",
+    "entry-set-4-1.json": "f50a7f00c644e687f4e7e86cbcd60ef098e3febc97be02b77dce2a6585ba0023",
+    "entry-set-4-2.json": "e9dd1faa47a897e7cc116b27de6f7831a6742dc6909df3249848a14208628d16"
+   },
+   "queries": {},
+   "expect": {
+    "referenceVerdict": "FAILED",
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "rankings": [
+     {
+      "drawOpenSeq": 2,
+      "snapshotSeq": 4,
+      "outcome": "FAILED",
+      "why": "beaconRandomnessMismatch"
+     }
+    ],
+    "c18": "FAILED"
+   },
+   "notes": [
+    "The randomness a ranking uses is derived from the signature and never read from the record; a record that states another is refused whole rather than corrected."
+   ]
+  },
+  {
+   "id": "B03",
+   "dir": "b03-beacon-signature-altered",
+   "title": "The round's signature with its last hex digit changed",
+   "spec": [
+    "§10.5",
+    "C18"
+   ],
+   "files": {
+    "beacon-33477412.json": "fce0bf367ed8d630d3948ce815e2fe24a612a76b592803a433c06137695e36a7",
+    "commitment-2.json": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+    "commitment-3.json": "83fb8a496f4c0ea271015a365b495d5221a13eb155fa9d7874dc5c484d431203",
+    "commitment-4.json": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b",
+    "entries.json": "212bd326e373c5849da61e5982888c141167f7e1326962eef4a56e07a0c639e8",
+    "entry-set-4-1.json": "f50a7f00c644e687f4e7e86cbcd60ef098e3febc97be02b77dce2a6585ba0023",
+    "entry-set-4-2.json": "e9dd1faa47a897e7cc116b27de6f7831a6742dc6909df3249848a14208628d16"
+   },
+   "queries": {},
+   "expect": {
+    "referenceVerdict": "FAILED",
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "rankings": [
+     {
+      "drawOpenSeq": 2,
+      "snapshotSeq": 4,
+      "outcome": "FAILED",
+      "why": "beaconRefused"
+     }
+    ],
+    "c18": "FAILED"
+   },
+   "notes": [
+    "Whether the altered bytes are no point of the curve or a point that is not the round's signature is §10.5's to say; either way the record is refused."
+   ]
+  },
+  {
+   "id": "B04a",
+   "dir": "b04a-beacon-uppercase-signature",
+   "title": "A malformed beacon record: signature in upper-case hex",
+   "spec": [
+    "§10.5",
+    "C18"
+   ],
+   "files": {
+    "beacon-33477412.json": "ef0274c92ad0938fb7e34310b41043f4759127fb141218cfe6dfd9cc36f28a58",
+    "commitment-2.json": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+    "commitment-3.json": "83fb8a496f4c0ea271015a365b495d5221a13eb155fa9d7874dc5c484d431203",
+    "commitment-4.json": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b",
+    "entries.json": "212bd326e373c5849da61e5982888c141167f7e1326962eef4a56e07a0c639e8",
+    "entry-set-4-1.json": "f50a7f00c644e687f4e7e86cbcd60ef098e3febc97be02b77dce2a6585ba0023",
+    "entry-set-4-2.json": "e9dd1faa47a897e7cc116b27de6f7831a6742dc6909df3249848a14208628d16"
+   },
+   "queries": {},
+   "expect": {
+    "referenceVerdict": "FAILED",
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "rankings": [
+     {
+      "drawOpenSeq": 2,
+      "snapshotSeq": 4,
+      "outcome": "FAILED",
+      "why": "beaconMalformed"
+     }
+    ],
+    "c18": "FAILED"
+   },
+   "notes": []
+  },
+  {
+   "id": "B04b",
+   "dir": "b04b-beacon-round-a-string",
+   "title": "A malformed beacon record: round spelled as a string",
+   "spec": [
+    "§10.5",
+    "C18"
+   ],
+   "files": {
+    "beacon-33477412.json": "5b09edb06b2cda936ee1de0735677d33e8de7056506798a74d62908e9f115ed7",
+    "commitment-2.json": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+    "commitment-3.json": "83fb8a496f4c0ea271015a365b495d5221a13eb155fa9d7874dc5c484d431203",
+    "commitment-4.json": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b",
+    "entries.json": "212bd326e373c5849da61e5982888c141167f7e1326962eef4a56e07a0c639e8",
+    "entry-set-4-1.json": "f50a7f00c644e687f4e7e86cbcd60ef098e3febc97be02b77dce2a6585ba0023",
+    "entry-set-4-2.json": "e9dd1faa47a897e7cc116b27de6f7831a6742dc6909df3249848a14208628d16"
+   },
+   "queries": {},
+   "expect": {
+    "referenceVerdict": "FAILED",
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "rankings": [
+     {
+      "drawOpenSeq": 2,
+      "snapshotSeq": 4,
+      "outcome": "NO_BEACON",
+      "why": "beaconRoundUnreadable"
+     }
+    ],
+    "c18": "FAILED"
+   },
+   "notes": [
+    "A record whose round cannot be read names no round, so it is not the round in force's beacon: it is refused as malformed — the record's own defect — and the promotion has no beacon."
+   ]
+  },
+  {
+   "id": "B04c",
+   "dir": "b04c-beacon-undefined-member",
+   "title": "A malformed beacon record: a member drand's unchained scheme does not define",
+   "spec": [
+    "§10.5",
+    "C18"
+   ],
+   "files": {
+    "beacon-33477412.json": "56bfc59111eae0e7c775b42b38a1c40d409983e281d77f7c1108467306834541",
+    "commitment-2.json": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+    "commitment-3.json": "83fb8a496f4c0ea271015a365b495d5221a13eb155fa9d7874dc5c484d431203",
+    "commitment-4.json": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b",
+    "entries.json": "212bd326e373c5849da61e5982888c141167f7e1326962eef4a56e07a0c639e8",
+    "entry-set-4-1.json": "f50a7f00c644e687f4e7e86cbcd60ef098e3febc97be02b77dce2a6585ba0023",
+    "entry-set-4-2.json": "e9dd1faa47a897e7cc116b27de6f7831a6742dc6909df3249848a14208628d16"
+   },
+   "queries": {},
+   "expect": {
+    "referenceVerdict": "FAILED",
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "rankings": [
+     {
+      "drawOpenSeq": 2,
+      "snapshotSeq": 4,
+      "outcome": "FAILED",
+      "why": "beaconMalformed"
+     }
+    ],
+    "c18": "FAILED"
+   },
+   "notes": []
+  },
+  {
+   "id": "B04d",
+   "dir": "b04d-beacon-short-randomness",
+   "title": "A malformed beacon record: randomness of 31 bytes",
+   "spec": [
+    "§10.5",
+    "C18"
+   ],
+   "files": {
+    "beacon-33477412.json": "d6a616c520af22d79b4a8085dd427f33fb3d526935d9e319e0f66b73a28a6d35",
+    "commitment-2.json": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+    "commitment-3.json": "83fb8a496f4c0ea271015a365b495d5221a13eb155fa9d7874dc5c484d431203",
+    "commitment-4.json": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b",
+    "entries.json": "212bd326e373c5849da61e5982888c141167f7e1326962eef4a56e07a0c639e8",
+    "entry-set-4-1.json": "f50a7f00c644e687f4e7e86cbcd60ef098e3febc97be02b77dce2a6585ba0023",
+    "entry-set-4-2.json": "e9dd1faa47a897e7cc116b27de6f7831a6742dc6909df3249848a14208628d16"
+   },
+   "queries": {},
+   "expect": {
+    "referenceVerdict": "FAILED",
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "rankings": [
+     {
+      "drawOpenSeq": 2,
+      "snapshotSeq": 4,
+      "outcome": "FAILED",
+      "why": "beaconMalformed"
+     }
+    ],
+    "c18": "FAILED"
+   },
+   "notes": []
+  },
+  {
+   "id": "B05",
+   "dir": "b05-snapshot-set-altered",
+   "title": "One identifier of the published set changed: the set is not the committed one",
+   "spec": [
+    "§9.7",
+    "§6.2v",
+    "§6.2w",
+    "C12",
+    "C18",
+    "C19"
+   ],
+   "files": {
+    "beacon-33477412.json": "463317a0725c022673d287e6b96691aceb4780e6456d0dd5046e7e5870a63c99",
+    "commitment-2.json": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+    "commitment-3.json": "83fb8a496f4c0ea271015a365b495d5221a13eb155fa9d7874dc5c484d431203",
+    "commitment-4.json": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b",
+    "entries.json": "212bd326e373c5849da61e5982888c141167f7e1326962eef4a56e07a0c639e8",
+    "entry-set-4-1.json": "f50a7f00c644e687f4e7e86cbcd60ef098e3febc97be02b77dce2a6585ba0023",
+    "entry-set-4-2.json": "67d02894daa0692b09d3e50993b56ffed535eb67793cd249ba5f68b9d3b17b01"
+   },
+   "queries": {
+    "inclusion": [
+     {
+      "drawOpenSeq": 2,
+      "reference": "ebfe81f7ec33887ede3201c2f76099c7c2887cdc2d32e02625dae4d69f670cfc"
+     },
+     {
+      "drawOpenSeq": 2,
+      "reference": "ebfe81f7ec33887ede3201c2f76099c7c2887cdc2d32e02625dae4d69f670cfd"
+     }
+    ]
+   },
+   "expect": {
+    "referenceVerdict": "FAILED",
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "rankings": [
+     {
+      "drawOpenSeq": 2,
+      "snapshotSeq": 4,
+      "outcome": "INCOMPLETE",
+      "why": "notEstablished"
+     }
+    ],
+    "c18": "NOT_EXERCISED",
+    "inclusion": [
+     {
+      "drawOpenSeq": 2,
+      "reference": "ebfe81f7ec33887ede3201c2f76099c7c2887cdc2d32e02625dae4d69f670cfc",
+      "outcome": "INCOMPLETE",
+      "why": "setNotRecomputed"
+     },
+     {
+      "drawOpenSeq": 2,
+      "reference": "ebfe81f7ec33887ede3201c2f76099c7c2887cdc2d32e02625dae4d69f670cfd",
+      "outcome": "INCOMPLETE",
+      "why": "setNotRecomputed"
+     }
+    ],
+    "c19": "NOT_EXERCISED"
+   },
+   "notes": [
+    "C12's finding is the one that counts. A list that is not the committed set ranks nothing and includes nobody — not the identifier that was put there, and not the three that are genuine."
+   ]
+  },
+  {
+   "id": "B06",
+   "dir": "b06-snapshot-set-not-obtained",
+   "title": "The snapshot's set was not obtained",
+   "spec": [
+    "§9.7",
+    "§6.2v",
+    "§6.2w",
+    "C18",
+    "C19"
+   ],
+   "files": {
+    "beacon-33477412.json": "463317a0725c022673d287e6b96691aceb4780e6456d0dd5046e7e5870a63c99",
+    "commitment-2.json": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+    "commitment-3.json": "83fb8a496f4c0ea271015a365b495d5221a13eb155fa9d7874dc5c484d431203",
+    "commitment-4.json": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b",
+    "entries.json": "212bd326e373c5849da61e5982888c141167f7e1326962eef4a56e07a0c639e8"
+   },
+   "queries": {
+    "inclusion": [
+     {
+      "drawOpenSeq": 2,
+      "reference": "ebfe81f7ec33887ede3201c2f76099c7c2887cdc2d32e02625dae4d69f670cfc"
+     }
+    ]
+   },
+   "expect": {
+    "referenceVerdict": "INCOMPLETE",
+    "integrity": false,
+    "capability": false,
+    "availability": true,
+    "rankings": [
+     {
+      "drawOpenSeq": 2,
+      "snapshotSeq": 4,
+      "outcome": "INCOMPLETE",
+      "why": "notEstablished"
+     }
+    ],
+    "c18": "NOT_EXERCISED",
+    "inclusion": [
+     {
+      "drawOpenSeq": 2,
+      "reference": "ebfe81f7ec33887ede3201c2f76099c7c2887cdc2d32e02625dae4d69f670cfc",
+      "outcome": "UNAVAILABLE",
+      "why": "setNotObtained"
+     }
+    ],
+    "c19": "NOT_EXERCISED"
+   },
+   "notes": []
+  },
+  {
+   "id": "B07",
+   "dir": "b07-snapshot-document-names-another-round",
+   "title": "A snapshot document restated to name another round, and that round's genuine beacon",
+   "spec": [
+    "§6.2f",
+    "§6.2i",
+    "§6.2v",
+    "C11",
+    "C18"
+   ],
+   "files": {
+    "beacon-33478517.json": "9d64a584f4ee982a6c340f33fa392e189409595a537115595550b60b94a8a458",
+    "commitment-2.json": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+    "commitment-3.json": "83fb8a496f4c0ea271015a365b495d5221a13eb155fa9d7874dc5c484d431203",
+    "commitment-4.json": "7e9e7fd2c1eb303332dd7d63765fe23f0788075ebf16b4b7e5355536703f4c69",
+    "entries.json": "212bd326e373c5849da61e5982888c141167f7e1326962eef4a56e07a0c639e8",
+    "entry-set-4-1.json": "f50a7f00c644e687f4e7e86cbcd60ef098e3febc97be02b77dce2a6585ba0023",
+    "entry-set-4-2.json": "e9dd1faa47a897e7cc116b27de6f7831a6742dc6909df3249848a14208628d16"
+   },
+   "queries": {
+    "inclusion": [
+     {
+      "drawOpenSeq": 2,
+      "reference": "ebfe81f7ec33887ede3201c2f76099c7c2887cdc2d32e02625dae4d69f670cfc"
+     }
+    ]
+   },
+   "expect": {
+    "referenceVerdict": "FAILED",
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "rankings": [
+     {
+      "drawOpenSeq": 2,
+      "snapshotSeq": 4,
+      "outcome": "INCOMPLETE",
+      "why": "notEstablished"
+     }
+    ],
+    "c18": "NOT_EXERCISED",
+    "inclusion": [
+     {
+      "drawOpenSeq": 2,
+      "reference": "ebfe81f7ec33887ede3201c2f76099c7c2887cdc2d32e02625dae4d69f670cfc",
+      "outcome": "INCOMPLETE",
+      "why": "documentNotBound"
+     }
+    ],
+    "c19": "NOT_EXERCISED"
+   },
+   "notes": [
+    "The restated bytes do not hash to the snapshot's slot (§6.2f step 2), so nothing in them is read: the round they name is nobody's commitment, and a genuine beacon for it ranks nothing."
+   ]
+  },
+  {
+   "id": "B08",
+   "dir": "b08-second-snapshot",
+   "title": "A second snapshot of one open, with another set and another round",
+   "spec": [
+    "§6.4",
+    "§6.2v",
+    "§6.2w",
+    "C18",
+    "C19"
+   ],
+   "files": {
+    "beacon-33477412.json": "463317a0725c022673d287e6b96691aceb4780e6456d0dd5046e7e5870a63c99",
+    "beacon-33478517.json": "9d64a584f4ee982a6c340f33fa392e189409595a537115595550b60b94a8a458",
+    "commitment-2.json": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+    "commitment-3.json": "83fb8a496f4c0ea271015a365b495d5221a13eb155fa9d7874dc5c484d431203",
+    "commitment-4.json": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b",
+    "commitment-5.json": "ab12b29743897a8c097fb26bb8779a6929b732ea453ef85f5be6af393fa34189",
+    "entries.json": "c3ef5512d5e1a25c72d6a2309450d13bddabf2d607376c6d497aaf2460fd8b2a",
+    "entry-set-4-1.json": "f50a7f00c644e687f4e7e86cbcd60ef098e3febc97be02b77dce2a6585ba0023",
+    "entry-set-4-2.json": "e9dd1faa47a897e7cc116b27de6f7831a6742dc6909df3249848a14208628d16",
+    "entry-set-5-1.json": "c7982e3bd307da17ea0dd0472313e45031f9371b755646039dfc5369e8358944"
+   },
+   "queries": {
+    "inclusion": [
+     {
+      "drawOpenSeq": 2,
+      "reference": "9a099a9a89c0e91ac4ad41c4347525e0f1932fa03ef0b30c3032dcabdedc9071"
+     }
+    ]
+   },
+   "expect": {
+    "referenceVerdict": "FAILED",
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "rankings": [
+     {
+      "drawOpenSeq": 2,
+      "snapshotSeq": 4,
+      "outcome": "INCOMPLETE",
+      "why": "notEstablished"
+     },
+     {
+      "drawOpenSeq": 2,
+      "snapshotSeq": 5,
+      "outcome": "INCOMPLETE",
+      "why": "notEstablished"
+     }
+    ],
+    "c18": "NOT_EXERCISED",
+    "inclusion": [
+     {
+      "drawOpenSeq": 2,
+      "reference": "9a099a9a89c0e91ac4ad41c4347525e0f1932fa03ef0b30c3032dcabdedc9071",
+      "outcome": "INCOMPLETE",
+      "why": "chainIntegrity"
+     }
+    ],
+    "c19": "NOT_EXERCISED"
+   },
+   "notes": [
+    "A frozen set is never restated. §6.4's fourth pass refuses the second snapshot; a run that holds two shows nothing about which the draw is ranked over, and the entry the second leaves out is neither included nor not included."
+   ]
+  },
+  {
+   "id": "B09",
+   "dir": "b09-rank-statements-differ",
+   "title": "Rank statements that are not what the ranking gives",
+   "spec": [
+    "§6.2v",
+    "C18"
+   ],
+   "files": {
+    "beacon-33477412.json": "463317a0725c022673d287e6b96691aceb4780e6456d0dd5046e7e5870a63c99",
+    "commitment-2.json": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+    "commitment-3.json": "83fb8a496f4c0ea271015a365b495d5221a13eb155fa9d7874dc5c484d431203",
+    "commitment-4.json": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b",
+    "entries.json": "212bd326e373c5849da61e5982888c141167f7e1326962eef4a56e07a0c639e8",
+    "entry-set-4-1.json": "f50a7f00c644e687f4e7e86cbcd60ef098e3febc97be02b77dce2a6585ba0023",
+    "entry-set-4-2.json": "e9dd1faa47a897e7cc116b27de6f7831a6742dc6909df3249848a14208628d16"
+   },
+   "queries": {
+    "rankStatements": [
+     {
+      "drawOpenSeq": 2,
+      "rank": 1,
+      "reference": "ebfe81f7ec33887ede3201c2f76099c7c2887cdc2d32e02625dae4d69f670cfc"
+     },
+     {
+      "drawOpenSeq": 2,
+      "rank": 2,
+      "reference": "8a307ffae6cf25204b465a0aade30b283dec437f6cd4950c4a2e122313a602c7"
+     },
+     {
+      "drawOpenSeq": 2,
+      "rank": 5,
+      "reference": "9a099a9a89c0e91ac4ad41c4347525e0f1932fa03ef0b30c3032dcabdedc9071"
+     }
+    ]
+   },
+   "expect": {
+    "referenceVerdict": "FAILED",
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "rankings": [
+     {
+      "drawOpenSeq": 2,
+      "snapshotSeq": 4,
+      "outcome": "RECOMPUTED",
+      "roundInForce": 33477412,
+      "namedBySeq": 4,
+      "entryCount": 4,
+      "randomness": "6c21b3a727df356f96c6edb607947e4e75b0b5fbf632c03122b13c1f32a82b1a",
+      "seed": "ebe326b7a8446e3dcaea9275c2571f6b9af8e39de2be1c990a5917bd8f9f1696",
+      "ranks": [
+       "9a099a9a89c0e91ac4ad41c4347525e0f1932fa03ef0b30c3032dcabdedc9071",
+       "ebfe81f7ec33887ede3201c2f76099c7c2887cdc2d32e02625dae4d69f670cfc",
+       "6d5bede36d465be1aa6681ca8829e114dbe449a467c6f33bd0f51ab3b5c92ab5",
+       "9874b197eba00e97d48d05b52c63a4dd7652d2c2f667ed18031d94d6ba92e781"
+      ]
+     }
+    ],
+    "c18": "FAILED",
+    "rankStatements": [
+     {
+      "drawOpenSeq": 2,
+      "rank": 1,
+      "reference": "ebfe81f7ec33887ede3201c2f76099c7c2887cdc2d32e02625dae4d69f670cfc",
+      "outcome": "DIFFERS",
+      "why": "holdsAnotherRank",
+      "holdsRank": 2
+     },
+     {
+      "drawOpenSeq": 2,
+      "rank": 2,
+      "reference": "8a307ffae6cf25204b465a0aade30b283dec437f6cd4950c4a2e122313a602c7",
+      "outcome": "DIFFERS",
+      "why": "notAMember"
+     },
+     {
+      "drawOpenSeq": 2,
+      "rank": 5,
+      "reference": "9a099a9a89c0e91ac4ad41c4347525e0f1932fa03ef0b30c3032dcabdedc9071",
+      "outcome": "DIFFERS",
+      "why": "noSuchRank",
+      "holdsRank": 1
+     }
+    ]
+   },
+   "notes": [
+    "Each is an integrity finding of the statement — the pairing an operator supplied — and no finding about the chain. The ranking itself is recomputed and reported."
+   ]
+  },
+  {
+   "id": "B10",
+   "dir": "b10-unread-element-after-snapshot",
+   "title": "An element this document cannot read follows the snapshot",
+   "spec": [
+    "§6.2c",
+    "§6.2o",
+    "§6.2v",
+    "§6.2w",
+    "C18",
+    "C19"
+   ],
+   "files": {
+    "beacon-33477412.json": "463317a0725c022673d287e6b96691aceb4780e6456d0dd5046e7e5870a63c99",
+    "commitment-2.json": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+    "commitment-3.json": "83fb8a496f4c0ea271015a365b495d5221a13eb155fa9d7874dc5c484d431203",
+    "commitment-4.json": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b",
+    "entries.json": "3343bba9bfe7b8f9ca5f3d4cc52dbd3f5492edc1d012deb53752d018868a1373",
+    "entry-set-4-1.json": "f50a7f00c644e687f4e7e86cbcd60ef098e3febc97be02b77dce2a6585ba0023",
+    "entry-set-4-2.json": "e9dd1faa47a897e7cc116b27de6f7831a6742dc6909df3249848a14208628d16"
+   },
+   "queries": {
+    "inclusion": [
+     {
+      "drawOpenSeq": 2,
+      "reference": "ebfe81f7ec33887ede3201c2f76099c7c2887cdc2d32e02625dae4d69f670cfc"
+     }
+    ]
+   },
+   "expect": {
+    "referenceVerdict": "INCOMPLETE",
+    "integrity": false,
+    "capability": true,
+    "availability": false,
+    "rankings": [
+     {
+      "drawOpenSeq": 2,
+      "snapshotSeq": 4,
+      "outcome": "INCOMPLETE",
+      "why": "notEstablished"
+     }
+    ],
+    "c18": "NOT_EXERCISED",
+    "inclusion": [
+     {
+      "drawOpenSeq": 2,
+      "reference": "ebfe81f7ec33887ede3201c2f76099c7c2887cdc2d32e02625dae4d69f670cfc",
+      "outcome": "INCLUDED",
+      "publicEntryId": "ebfe81f7ec33887ede3201c2f76099c7c2887cdc2d32e02625dae4d69f670cfc",
+      "snapshotSeq": 4,
+      "entryCount": 4
+     }
+    ],
+    "c19": "CHECKED"
+   },
+   "notes": [
+    "The unread element may be a reschedule or a voiding of this open in a later revision's type, so the round in force is not established and nothing is ranked (§6.2o). The frozen set is the snapshot's whatever follows it, so inclusion is answered — relative to this run, as every answer is."
+   ]
+  },
+  {
+   "id": "B11",
+   "dir": "b11-page-discloses-entry-ids",
+   "title": "A page that carries entry ids beside the public identifiers",
+   "spec": [
+    "§9.7",
+    "§6.2w",
+    "C12",
+    "C19"
+   ],
+   "files": {
+    "beacon-33477412.json": "463317a0725c022673d287e6b96691aceb4780e6456d0dd5046e7e5870a63c99",
+    "commitment-2.json": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+    "commitment-3.json": "83fb8a496f4c0ea271015a365b495d5221a13eb155fa9d7874dc5c484d431203",
+    "commitment-4.json": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b",
+    "entries.json": "212bd326e373c5849da61e5982888c141167f7e1326962eef4a56e07a0c639e8",
+    "entry-set-4-1.json": "686f7645e7101dd0f98b1e68abdaaff8980edf154658e09257838ee4f65d495b",
+    "entry-set-4-2.json": "e9dd1faa47a897e7cc116b27de6f7831a6742dc6909df3249848a14208628d16"
+   },
+   "queries": {
+    "inclusion": [
+     {
+      "drawOpenSeq": 2,
+      "reference": "0192f0a0-1234-7abc-8def-0000000000d1"
+     }
+    ]
+   },
+   "expect": {
+    "referenceVerdict": "FAILED",
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "rankings": [
+     {
+      "drawOpenSeq": 2,
+      "snapshotSeq": 4,
+      "outcome": "INCOMPLETE",
+      "why": "notEstablished"
+     }
+    ],
+    "c18": "NOT_EXERCISED",
+    "inclusion": [
+     {
+      "drawOpenSeq": 2,
+      "reference": "0192f0a0-1234-7abc-8def-0000000000d1",
+      "outcome": "INCOMPLETE",
+      "why": "setNotRecomputed"
+     }
+    ],
+    "c19": "NOT_EXERCISED"
+   },
+   "notes": [
+    "§9.7's page has ten members and no other; one carrying an eleventh is malformed, whatever it holds. A verifier does not read, use or print the member — these are synthetic ids, and a real page that carried one would publish the millisecond a UUIDv7 holds (§6.2j)."
+   ]
+  },
+  {
+   "id": "B12",
+   "dir": "b12-snapshot-document-not-obtained",
+   "title": "The snapshot's commitment document was not obtained",
+   "spec": [
+    "§6.2f",
+    "§6.2v",
+    "§6.2w",
+    "C11",
+    "C18",
+    "C19"
+   ],
+   "files": {
+    "beacon-33477412.json": "463317a0725c022673d287e6b96691aceb4780e6456d0dd5046e7e5870a63c99",
+    "commitment-2.json": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+    "commitment-3.json": "83fb8a496f4c0ea271015a365b495d5221a13eb155fa9d7874dc5c484d431203",
+    "entries.json": "212bd326e373c5849da61e5982888c141167f7e1326962eef4a56e07a0c639e8",
+    "entry-set-4-1.json": "f50a7f00c644e687f4e7e86cbcd60ef098e3febc97be02b77dce2a6585ba0023",
+    "entry-set-4-2.json": "e9dd1faa47a897e7cc116b27de6f7831a6742dc6909df3249848a14208628d16"
+   },
+   "queries": {
+    "inclusion": [
+     {
+      "drawOpenSeq": 2,
+      "reference": "ebfe81f7ec33887ede3201c2f76099c7c2887cdc2d32e02625dae4d69f670cfc"
+     }
+    ]
+   },
+   "expect": {
+    "referenceVerdict": "INCOMPLETE",
+    "integrity": false,
+    "capability": false,
+    "availability": true,
+    "rankings": [
+     {
+      "drawOpenSeq": 2,
+      "snapshotSeq": 4,
+      "outcome": "INCOMPLETE",
+      "why": "notEstablished"
+     }
+    ],
+    "c18": "NOT_EXERCISED",
+    "inclusion": [
+     {
+      "drawOpenSeq": 2,
+      "reference": "ebfe81f7ec33887ede3201c2f76099c7c2887cdc2d32e02625dae4d69f670cfc",
+      "outcome": "UNAVAILABLE",
+      "why": "documentNotObtained"
+     }
+    ],
+    "c19": "NOT_EXERCISED"
+   },
+   "notes": [
+    "The pages state a count and a digest, and a verifier holds a set to the committed document, never to what its pages say (§9.7)."
+   ]
+  },
+  {
+   "id": "B13",
+   "dir": "b13-reschedule-document-not-obtained",
+   "title": "A reschedule whose document was not obtained, and both rounds' beacons",
+   "spec": [
+    "§6.2o",
+    "§6.2v",
+    "§6.2w",
+    "C15",
+    "C18",
+    "C19"
+   ],
+   "files": {
+    "beacon-33477412.json": "463317a0725c022673d287e6b96691aceb4780e6456d0dd5046e7e5870a63c99",
+    "beacon-33478517.json": "9d64a584f4ee982a6c340f33fa392e189409595a537115595550b60b94a8a458",
+    "commitment-2.json": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+    "commitment-3.json": "83fb8a496f4c0ea271015a365b495d5221a13eb155fa9d7874dc5c484d431203",
+    "commitment-4.json": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b",
+    "entries.json": "8df458d2ce6a74d29ae6afca4b7fb3fc146b0d5079575c94bc0a36d76b5a764d",
+    "entry-set-4-1.json": "f50a7f00c644e687f4e7e86cbcd60ef098e3febc97be02b77dce2a6585ba0023",
+    "entry-set-4-2.json": "e9dd1faa47a897e7cc116b27de6f7831a6742dc6909df3249848a14208628d16"
+   },
+   "queries": {
+    "inclusion": [
+     {
+      "drawOpenSeq": 2,
+      "reference": "9874b197eba00e97d48d05b52c63a4dd7652d2c2f667ed18031d94d6ba92e781"
+     }
+    ]
+   },
+   "expect": {
+    "referenceVerdict": "INCOMPLETE",
+    "integrity": false,
+    "capability": false,
+    "availability": true,
+    "rankings": [
+     {
+      "drawOpenSeq": 2,
+      "snapshotSeq": 4,
+      "outcome": "INCOMPLETE",
+      "why": "notEstablished"
+     }
+    ],
+    "c18": "NOT_EXERCISED",
+    "inclusion": [
+     {
+      "drawOpenSeq": 2,
+      "reference": "9874b197eba00e97d48d05b52c63a4dd7652d2c2f667ed18031d94d6ba92e781",
+      "outcome": "INCLUDED",
+      "publicEntryId": "9874b197eba00e97d48d05b52c63a4dd7652d2c2f667ed18031d94d6ba92e781",
+      "snapshotSeq": 4,
+      "entryCount": 4
+     }
+    ],
+    "c19": "CHECKED"
+   },
+   "notes": [
+    "Which round the reschedule names is in a document this run does not hold, so the round in force is not established. A verifier MUST NOT fall back to the snapshot's round, or rank with whichever beacon it was handed.",
+    "A reschedule never restates the frozen set (§6.2o), so inclusion is answered."
+   ]
+  },
+  {
+   "id": "H01",
+   "dir": "h01-included",
+   "title": "Four references to three entries of the frozen set, by public identifier and by entry id",
+   "spec": [
+    "§6.2j",
+    "§6.2w",
+    "C19"
+   ],
+   "files": {
+    "commitment-2.json": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+    "commitment-3.json": "83fb8a496f4c0ea271015a365b495d5221a13eb155fa9d7874dc5c484d431203",
+    "commitment-4.json": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b",
+    "entries.json": "212bd326e373c5849da61e5982888c141167f7e1326962eef4a56e07a0c639e8",
+    "entry-set-4-1.json": "f50a7f00c644e687f4e7e86cbcd60ef098e3febc97be02b77dce2a6585ba0023",
+    "entry-set-4-2.json": "e9dd1faa47a897e7cc116b27de6f7831a6742dc6909df3249848a14208628d16"
+   },
+   "queries": {
+    "inclusion": [
+     {
+      "drawOpenSeq": 2,
+      "reference": "ebfe81f7ec33887ede3201c2f76099c7c2887cdc2d32e02625dae4d69f670cfc"
+     },
+     {
+      "drawOpenSeq": 2,
+      "reference": "0192f0a0-1234-7abc-8def-0000000000d2"
+     },
+     {
+      "drawOpenSeq": 2,
+      "reference": "0192F0A0-1234-7ABC-8DEF-0000000000A1"
+     },
+     {
+      "drawOpenSeq": 2,
+      "reference": "0192f0a0-1234-7abc-8def-0000000000d1"
+     }
+    ]
+   },
+   "expect": {
+    "referenceVerdict": "VERIFIED",
+    "integrity": false,
+    "capability": false,
+    "availability": false,
+    "rankings": [
+     {
+      "drawOpenSeq": 2,
+      "snapshotSeq": 4,
+      "outcome": "NO_BEACON",
+      "why": "noBeacon"
+     }
+    ],
+    "c18": "NOT_EXERCISED",
+    "inclusion": [
+     {
+      "drawOpenSeq": 2,
+      "reference": "ebfe81f7ec33887ede3201c2f76099c7c2887cdc2d32e02625dae4d69f670cfc",
+      "outcome": "INCLUDED",
+      "publicEntryId": "ebfe81f7ec33887ede3201c2f76099c7c2887cdc2d32e02625dae4d69f670cfc",
+      "snapshotSeq": 4,
+      "entryCount": 4
+     },
+     {
+      "drawOpenSeq": 2,
+      "reference": "0192f0a0-1234-7abc-8def-0000000000d2",
+      "outcome": "INCLUDED",
+      "publicEntryId": "9874b197eba00e97d48d05b52c63a4dd7652d2c2f667ed18031d94d6ba92e781",
+      "snapshotSeq": 4,
+      "entryCount": 4
+     },
+     {
+      "drawOpenSeq": 2,
+      "reference": "0192F0A0-1234-7ABC-8DEF-0000000000A1",
+      "outcome": "INCLUDED",
+      "publicEntryId": "9a099a9a89c0e91ac4ad41c4347525e0f1932fa03ef0b30c3032dcabdedc9071",
+      "snapshotSeq": 4,
+      "entryCount": 4
+     },
+     {
+      "drawOpenSeq": 2,
+      "reference": "0192f0a0-1234-7abc-8def-0000000000d1",
+      "outcome": "INCLUDED",
+      "publicEntryId": "ebfe81f7ec33887ede3201c2f76099c7c2887cdc2d32e02625dae4d69f670cfc",
+      "snapshotSeq": 4,
+      "entryCount": 4
+     }
+    ],
+    "inclusionDistinctEntries": 3,
+    "c19": "CHECKED"
+   },
+   "notes": [
+    "The first and the last reference name one entry, in two forms: one entry, counted once. Nothing in any outcome says which entry came by mail: the third did, and no published artifact and no word of the report shows it.",
+    "No beacon is needed, and none is here: inclusion is a fact about the frozen set."
+   ]
+  },
+  {
+   "id": "H02",
+   "dir": "h02-not-included",
+   "title": "A well-formed reference to an entry that is not in the frozen set",
+   "spec": [
+    "§6.2w",
+    "C19"
+   ],
+   "files": {
+    "commitment-2.json": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+    "commitment-3.json": "83fb8a496f4c0ea271015a365b495d5221a13eb155fa9d7874dc5c484d431203",
+    "commitment-4.json": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b",
+    "entries.json": "212bd326e373c5849da61e5982888c141167f7e1326962eef4a56e07a0c639e8",
+    "entry-set-4-1.json": "f50a7f00c644e687f4e7e86cbcd60ef098e3febc97be02b77dce2a6585ba0023",
+    "entry-set-4-2.json": "e9dd1faa47a897e7cc116b27de6f7831a6742dc6909df3249848a14208628d16"
+   },
+   "queries": {
+    "inclusion": [
+     {
+      "drawOpenSeq": 2,
+      "reference": "8a307ffae6cf25204b465a0aade30b283dec437f6cd4950c4a2e122313a602c7"
+     },
+     {
+      "drawOpenSeq": 2,
+      "reference": "0192f0a0-1234-7abc-8def-0000000000d4"
+     }
+    ]
+   },
+   "expect": {
+    "referenceVerdict": "VERIFIED",
+    "integrity": false,
+    "capability": false,
+    "availability": false,
+    "inclusion": [
+     {
+      "drawOpenSeq": 2,
+      "reference": "8a307ffae6cf25204b465a0aade30b283dec437f6cd4950c4a2e122313a602c7",
+      "outcome": "NOT_INCLUDED",
+      "snapshotSeq": 4,
+      "entryCount": 4
+     },
+     {
+      "drawOpenSeq": 2,
+      "reference": "0192f0a0-1234-7abc-8def-0000000000d4",
+      "outcome": "NOT_INCLUDED",
+      "snapshotSeq": 4,
+      "entryCount": 4
+     }
+    ],
+    "inclusionDistinctEntries": 1,
+    "c19": "CHECKED"
+   },
+   "notes": [
+    "Receipt and acceptance are not inclusion. In this synthetic promotion the entry was received and acknowledged and is not in the final frozen set. NOT_INCLUDED is an answer about the set, never a finding, and it says nothing of why: not that the entry was invalid, cancelled, late or never received."
+   ]
+  },
+  {
+   "id": "H03",
+   "dir": "h03-not-frozen",
+   "title": "A promotion with an open and a close and no snapshot yet",
+   "spec": [
+    "§6.2w",
+    "C19"
+   ],
+   "files": {
+    "commitment-2.json": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+    "commitment-3.json": "83fb8a496f4c0ea271015a365b495d5221a13eb155fa9d7874dc5c484d431203",
+    "entries.json": "93174bb33dc1571c95c0b22d56024f9763f64d8da7b29cfe2e1b55500edc0630"
+   },
+   "queries": {
+    "inclusion": [
+     {
+      "drawOpenSeq": 2,
+      "reference": "ebfe81f7ec33887ede3201c2f76099c7c2887cdc2d32e02625dae4d69f670cfc"
+     }
+    ]
+   },
+   "expect": {
+    "referenceVerdict": "VERIFIED",
+    "integrity": false,
+    "capability": false,
+    "availability": false,
+    "inclusion": [
+     {
+      "drawOpenSeq": 2,
+      "reference": "ebfe81f7ec33887ede3201c2f76099c7c2887cdc2d32e02625dae4d69f670cfc",
+      "outcome": "NOT_FROZEN"
+     }
+    ],
+    "c19": "NOT_EXERCISED"
+   },
+   "notes": [
+    "NOT_FROZEN is not NOT_INCLUDED: no final frozen set exists in this run, so there is nothing to be a member of. The close is sealed and is never consulted (§6.2h): this entry is one of its three, and nothing published can show it."
+   ]
+  },
+  {
+   "id": "H04",
+   "dir": "h04-malformed-reference",
+   "title": "References that have neither accepted form",
+   "spec": [
+    "§6.2w",
+    "C19"
+   ],
+   "files": {
+    "commitment-2.json": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+    "commitment-3.json": "83fb8a496f4c0ea271015a365b495d5221a13eb155fa9d7874dc5c484d431203",
+    "commitment-4.json": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b",
+    "entries.json": "212bd326e373c5849da61e5982888c141167f7e1326962eef4a56e07a0c639e8",
+    "entry-set-4-1.json": "f50a7f00c644e687f4e7e86cbcd60ef098e3febc97be02b77dce2a6585ba0023",
+    "entry-set-4-2.json": "e9dd1faa47a897e7cc116b27de6f7831a6742dc6909df3249848a14208628d16"
+   },
+   "queries": {
+    "inclusion": [
+     {
+      "drawOpenSeq": 2,
+      "reference": "ebfe81f7ec33887ede3201c2f76099c7c2887cdc2d32e02625dae4d69f670cf"
+     },
+     {
+      "drawOpenSeq": 2,
+      "reference": "EBFE81F7EC33887EDE3201C2F76099C7C2887CDC2D32E02625DAE4D69F670CFC"
+     },
+     {
+      "drawOpenSeq": 2,
+      "reference": "ebfe81f7ec33887ede3201c2f76099c7c2887cdc2d32e02625dae4d69f670cfc0"
+     },
+     {
+      "drawOpenSeq": 2,
+      "reference": "0192f0a012347abc8def0000000000d1"
+     },
+     {
+      "drawOpenSeq": 2,
+      "reference": "0192f0a0-1234-7abc-8def-0000000000g1"
+     },
+     {
+      "drawOpenSeq": 2,
+      "reference": "entrant@example.test"
+     },
+     {
+      "drawOpenSeq": 2,
+      "reference": ""
+     }
+    ]
+   },
+   "expect": {
+    "referenceVerdict": "USAGE ERROR",
+    "integrity": false,
+    "capability": false,
+    "availability": false,
+    "inclusion": [
+     {
+      "drawOpenSeq": 2,
+      "reference": "ebfe81f7ec33887ede3201c2f76099c7c2887cdc2d32e02625dae4d69f670cf",
+      "outcome": "MALFORMED",
+      "why": "reference"
+     },
+     {
+      "drawOpenSeq": 2,
+      "reference": "EBFE81F7EC33887EDE3201C2F76099C7C2887CDC2D32E02625DAE4D69F670CFC",
+      "outcome": "MALFORMED",
+      "why": "reference"
+     },
+     {
+      "drawOpenSeq": 2,
+      "reference": "ebfe81f7ec33887ede3201c2f76099c7c2887cdc2d32e02625dae4d69f670cfc0",
+      "outcome": "MALFORMED",
+      "why": "reference"
+     },
+     {
+      "drawOpenSeq": 2,
+      "reference": "0192f0a012347abc8def0000000000d1",
+      "outcome": "MALFORMED",
+      "why": "reference"
+     },
+     {
+      "drawOpenSeq": 2,
+      "reference": "0192f0a0-1234-7abc-8def-0000000000g1",
+      "outcome": "MALFORMED",
+      "why": "reference"
+     },
+     {
+      "drawOpenSeq": 2,
+      "reference": "entrant@example.test",
+      "outcome": "MALFORMED",
+      "why": "reference"
+     },
+     {
+      "drawOpenSeq": 2,
+      "reference": "",
+      "outcome": "MALFORMED",
+      "why": "reference"
+     }
+    ],
+    "c19": "NOT_EXERCISED"
+   },
+   "notes": [
+    "Each is the query's own defect, reported as a usage error and never as a finding about the log. Nothing is asked of the run for one: no set is searched for a near match, no case is folded, and an email address is looked up nowhere."
+   ]
+  },
+  {
+   "id": "H05",
+   "dir": "h05-promotion-named-is-not-an-open",
+   "title": "Queries that name a snapshot, a close and a daily root as the promotion",
+   "spec": [
+    "§6.2w",
+    "C19"
+   ],
+   "files": {
+    "commitment-2.json": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+    "commitment-3.json": "83fb8a496f4c0ea271015a365b495d5221a13eb155fa9d7874dc5c484d431203",
+    "commitment-4.json": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b",
+    "entries.json": "212bd326e373c5849da61e5982888c141167f7e1326962eef4a56e07a0c639e8",
+    "entry-set-4-1.json": "f50a7f00c644e687f4e7e86cbcd60ef098e3febc97be02b77dce2a6585ba0023",
+    "entry-set-4-2.json": "e9dd1faa47a897e7cc116b27de6f7831a6742dc6909df3249848a14208628d16"
+   },
+   "queries": {
+    "inclusion": [
+     {
+      "drawOpenSeq": 4,
+      "reference": "ebfe81f7ec33887ede3201c2f76099c7c2887cdc2d32e02625dae4d69f670cfc"
+     },
+     {
+      "drawOpenSeq": 3,
+      "reference": "ebfe81f7ec33887ede3201c2f76099c7c2887cdc2d32e02625dae4d69f670cfc"
+     },
+     {
+      "drawOpenSeq": 1,
+      "reference": "ebfe81f7ec33887ede3201c2f76099c7c2887cdc2d32e02625dae4d69f670cfc"
+     }
+    ]
+   },
+   "expect": {
+    "referenceVerdict": "USAGE ERROR",
+    "integrity": false,
+    "capability": false,
+    "availability": false,
+    "inclusion": [
+     {
+      "drawOpenSeq": 4,
+      "reference": "ebfe81f7ec33887ede3201c2f76099c7c2887cdc2d32e02625dae4d69f670cfc",
+      "outcome": "MALFORMED",
+      "why": "notAnOpen"
+     },
+     {
+      "drawOpenSeq": 3,
+      "reference": "ebfe81f7ec33887ede3201c2f76099c7c2887cdc2d32e02625dae4d69f670cfc",
+      "outcome": "MALFORMED",
+      "why": "notAnOpen"
+     },
+     {
+      "drawOpenSeq": 1,
+      "reference": "ebfe81f7ec33887ede3201c2f76099c7c2887cdc2d32e02625dae4d69f670cfc",
+      "outcome": "MALFORMED",
+      "why": "notAnOpen"
+     }
+    ],
+    "c19": "NOT_EXERCISED"
+   },
+   "notes": []
+  },
+  {
+   "id": "H06",
+   "dir": "h06-open-not-in-run",
+   "title": "A query naming a seq beyond the run's head",
+   "spec": [
+    "§6.2w",
+    "C19"
+   ],
+   "files": {
+    "commitment-2.json": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+    "commitment-3.json": "83fb8a496f4c0ea271015a365b495d5221a13eb155fa9d7874dc5c484d431203",
+    "commitment-4.json": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b",
+    "entries.json": "212bd326e373c5849da61e5982888c141167f7e1326962eef4a56e07a0c639e8",
+    "entry-set-4-1.json": "f50a7f00c644e687f4e7e86cbcd60ef098e3febc97be02b77dce2a6585ba0023",
+    "entry-set-4-2.json": "e9dd1faa47a897e7cc116b27de6f7831a6742dc6909df3249848a14208628d16"
+   },
+   "queries": {
+    "inclusion": [
+     {
+      "drawOpenSeq": 9,
+      "reference": "ebfe81f7ec33887ede3201c2f76099c7c2887cdc2d32e02625dae4d69f670cfc"
+     }
+    ]
+   },
+   "expect": {
+    "referenceVerdict": "INCOMPLETE",
+    "integrity": false,
+    "capability": false,
+    "availability": true,
+    "inclusion": [
+     {
+      "drawOpenSeq": 9,
+      "reference": "ebfe81f7ec33887ede3201c2f76099c7c2887cdc2d32e02625dae4d69f670cfc",
+      "outcome": "UNAVAILABLE",
+      "why": "openNotInRun"
+     }
+    ],
+    "c19": "NOT_EXERCISED"
+   },
+   "notes": []
+  },
+  {
+   "id": "H07",
+   "dir": "h07-rescheduled-promotion",
+   "title": "Inclusion in a promotion whose round was superseded twice",
+   "spec": [
+    "§6.2o",
+    "§6.2w",
+    "C19"
+   ],
+   "files": {
+    "commitment-2.json": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+    "commitment-3.json": "83fb8a496f4c0ea271015a365b495d5221a13eb155fa9d7874dc5c484d431203",
+    "commitment-4.json": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b",
+    "commitment-5.json": "5168b106f2d06c80442f287a97b62e9b8dc6730c2e0b384044bfef905ae79e91",
+    "commitment-6.json": "6be99176f5eed687e790b8cef98b02d4e1a7fd03e9cb0ec9e63eef605655d841",
+    "entries.json": "61472d8322e611816cf5306a905124299c8e46f98d1709d4fd645eeca30ad6cd",
+    "entry-set-4-1.json": "f50a7f00c644e687f4e7e86cbcd60ef098e3febc97be02b77dce2a6585ba0023",
+    "entry-set-4-2.json": "e9dd1faa47a897e7cc116b27de6f7831a6742dc6909df3249848a14208628d16"
+   },
+   "queries": {
+    "inclusion": [
+     {
+      "drawOpenSeq": 2,
+      "reference": "0192f0a0-1234-7abc-8def-0000000000a1"
+     }
+    ]
+   },
+   "expect": {
+    "referenceVerdict": "VERIFIED",
+    "integrity": false,
+    "capability": false,
+    "availability": false,
+    "inclusion": [
+     {
+      "drawOpenSeq": 2,
+      "reference": "0192f0a0-1234-7abc-8def-0000000000a1",
+      "outcome": "INCLUDED",
+      "publicEntryId": "9a099a9a89c0e91ac4ad41c4347525e0f1932fa03ef0b30c3032dcabdedc9071",
+      "snapshotSeq": 4,
+      "entryCount": 4
+     }
+    ],
+    "c19": "CHECKED"
+   },
+   "notes": [
+    "No number of reschedules changes the frozen set or anyone's inclusion in it."
+   ]
+  },
+  {
+   "id": "H08",
+   "dir": "h08-no-snapshot-and-an-unread-element",
+   "title": "No snapshot in the run, and an element after the open that cannot be read",
+   "spec": [
+    "§6.2w",
+    "C19"
+   ],
+   "files": {
+    "commitment-2.json": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+    "commitment-3.json": "83fb8a496f4c0ea271015a365b495d5221a13eb155fa9d7874dc5c484d431203",
+    "entries.json": "3714cd5309c290f377269537ddbbc4767089f3eda351c8462a4c8ea7a75346e7"
+   },
+   "queries": {
+    "inclusion": [
+     {
+      "drawOpenSeq": 2,
+      "reference": "ebfe81f7ec33887ede3201c2f76099c7c2887cdc2d32e02625dae4d69f670cfc"
+     }
+    ]
+   },
+   "expect": {
+    "referenceVerdict": "INCOMPLETE",
+    "integrity": false,
+    "capability": true,
+    "availability": false,
+    "inclusion": [
+     {
+      "drawOpenSeq": 2,
+      "reference": "ebfe81f7ec33887ede3201c2f76099c7c2887cdc2d32e02625dae4d69f670cfc",
+      "outcome": "INCOMPLETE",
+      "why": "unreadAfterOpen"
+     }
+    ],
+    "c19": "NOT_EXERCISED"
+   },
+   "notes": [
+    "NOT_FROZEN is said only of a run every element of which, from the open on, was read: an element this verifier cannot read may be the snapshot."
+   ]
+  }
+ ]
+}

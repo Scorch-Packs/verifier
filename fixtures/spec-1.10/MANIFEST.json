@@ -1,0 +1,1290 @@
+{
+  "manifest": "scorch-verifier SPEC 1.10 normative vectors: the Genesis rarity ladder",
+  "manifestVersion": 1,
+  "spec": "SPEC.md version 1.10",
+  "derivation": "The ledger below was run through the publisher's own publish-path functions, read-only: leavesFrom built the leaves and their holder commitments, tierStatsFrom and coarsenTierStats built and ordered the tier statistics from rows deliberately listed out of tier order, merkleRoot and canonicalLeafHashes the root, entryHash every entry hash, encodeLeafSet the leaf set's bytes, buildEntriesDocument every entries document, and buildInclusionProof with proofToJson both proofs, served as its proof route serves them ({found: true, ...}). Independently, every leaf hash, holder commitment, the root, the tier statistics and each entry preimage were rebuilt from SPEC 1.10's prose in Python with hashlib and struct alone, and agree byte for byte. R02's and R03's statistics were handed to the publisher's entryHash as given: it hashes a tier array without checking its order or its names. Holders, editions, hashes and the salt are synthetic; nothing here is a measurement of a published chain.",
+  "omissionRule": "A key this manifest omits from an expect block is NOT SPECIFIED by that vector — never zero, never false. Every key listed is asserted.",
+  "ladder": {
+    "order": [
+      "common",
+      "uncommon",
+      "rare",
+      "epic",
+      "legend",
+      "ignition"
+    ],
+    "meaning": "encoding order; §6.2a's order, and the order tier names enter §6.3's preimage — not a ranking by rarity",
+    "publisherEnum": [
+      "common",
+      "uncommon",
+      "rare",
+      "epic",
+      "legend",
+      "ignition"
+    ],
+    "publisherEnumSource": "the list the publisher's own code takes its tier order from",
+    "retired": [
+      "ultra",
+      "chase",
+      "one_of_one"
+    ],
+    "retiredWhy": "The publisher's earlier names, which it renamed epic, legend and ignition in that order. Measured before it did: production held no transparency entry and dev's two were formatVersion 1, which commits no tierStats. No published entry ever committed a retired name, so 1.10 keeps no compatibility reading for them: each is a name outside the ladder like any other (§6.2a)."
+  },
+  "salt": "606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f",
+  "publishedAt": 1792382400321,
+  "ledger": [
+    {
+      "editionId": "5e5a1c7e-6b1d-4c1a-9f00-000000000006",
+      "serialNo": 1,
+      "issuedAt": 1792335600000,
+      "rarity": "ignition",
+      "artworkContentHash": "a0109b20e8bb316c38227c255680806e476d527e10dd7a5539dbb3b582b2ed09",
+      "metadataContentHash": "541f790497f1f7e7ce228e8c09c5fcab5ae2f1aa239ce137326ac8e57bfa2cd4",
+      "verificationId": "a0000000-0000-4000-8000-00000000000a",
+      "disclosedHolder": false
+    },
+    {
+      "editionId": "2e5a1c7e-6b1d-4c1a-9f00-000000000003",
+      "serialNo": 1,
+      "issuedAt": 1792335660000,
+      "rarity": "rare",
+      "artworkContentHash": "7ab023a10af411ed9a1a54401638e53c38c30ecb1dab29cd337fdbe64d9c18a8",
+      "metadataContentHash": "8779cebbe8a4bca8d4b7350424e43f7c5d62495df04094089ac492cecd14ce9c",
+      "verificationId": "a0000000-0000-4000-8000-00000000000a",
+      "disclosedHolder": false
+    },
+    {
+      "editionId": "2e5a1c7e-6b1d-4c1a-9f00-000000000003",
+      "serialNo": 2,
+      "issuedAt": 1792335720000,
+      "rarity": "rare",
+      "artworkContentHash": "7ab023a10af411ed9a1a54401638e53c38c30ecb1dab29cd337fdbe64d9c18a8",
+      "metadataContentHash": "8779cebbe8a4bca8d4b7350424e43f7c5d62495df04094089ac492cecd14ce9c",
+      "verificationId": "a0000000-0000-4000-8000-00000000000a",
+      "disclosedHolder": false
+    },
+    {
+      "editionId": "2e5a1c7e-6b1d-4c1a-9f00-000000000003",
+      "serialNo": 3,
+      "issuedAt": 1792335780000,
+      "rarity": "rare",
+      "artworkContentHash": "7ab023a10af411ed9a1a54401638e53c38c30ecb1dab29cd337fdbe64d9c18a8",
+      "metadataContentHash": "8779cebbe8a4bca8d4b7350424e43f7c5d62495df04094089ac492cecd14ce9c",
+      "verificationId": "f0000000-0000-4000-8000-0000000000ff",
+      "disclosedHolder": true
+    },
+    {
+      "editionId": "0e5a1c7e-6b1d-4c1a-9f00-000000000001",
+      "serialNo": 1,
+      "issuedAt": 1792335840000,
+      "rarity": "common",
+      "artworkContentHash": "61da9889a1a92ab7ee3ad171e762443050c86353ab94eb0d2dd66d606524b8d6",
+      "metadataContentHash": "cbe807662cb7db7bcec47f72acf7e22455807805e9385f58526b5e6550aa80ea",
+      "verificationId": "a0000000-0000-4000-8000-00000000000a",
+      "disclosedHolder": false
+    },
+    {
+      "editionId": "0e5a1c7e-6b1d-4c1a-9f00-000000000001",
+      "serialNo": 2,
+      "issuedAt": 1792335900000,
+      "rarity": "common",
+      "artworkContentHash": "61da9889a1a92ab7ee3ad171e762443050c86353ab94eb0d2dd66d606524b8d6",
+      "metadataContentHash": "cbe807662cb7db7bcec47f72acf7e22455807805e9385f58526b5e6550aa80ea",
+      "verificationId": "a0000000-0000-4000-8000-00000000000a",
+      "disclosedHolder": false
+    },
+    {
+      "editionId": "0e5a1c7e-6b1d-4c1a-9f00-000000000001",
+      "serialNo": 3,
+      "issuedAt": 1792335960000,
+      "rarity": "common",
+      "artworkContentHash": "61da9889a1a92ab7ee3ad171e762443050c86353ab94eb0d2dd66d606524b8d6",
+      "metadataContentHash": "cbe807662cb7db7bcec47f72acf7e22455807805e9385f58526b5e6550aa80ea",
+      "verificationId": "b0000000-0000-4000-8000-00000000000b",
+      "disclosedHolder": false
+    },
+    {
+      "editionId": "0e5a1c7e-6b1d-4c1a-9f00-000000000001",
+      "serialNo": 4,
+      "issuedAt": 1792336020000,
+      "rarity": "common",
+      "artworkContentHash": "61da9889a1a92ab7ee3ad171e762443050c86353ab94eb0d2dd66d606524b8d6",
+      "metadataContentHash": "cbe807662cb7db7bcec47f72acf7e22455807805e9385f58526b5e6550aa80ea",
+      "verificationId": "c0000000-0000-4000-8000-00000000000c",
+      "disclosedHolder": false
+    },
+    {
+      "editionId": "0e5a1c7e-6b1d-4c1a-9f00-000000000001",
+      "serialNo": 5,
+      "issuedAt": 1792336080000,
+      "rarity": "common",
+      "artworkContentHash": "61da9889a1a92ab7ee3ad171e762443050c86353ab94eb0d2dd66d606524b8d6",
+      "metadataContentHash": "cbe807662cb7db7bcec47f72acf7e22455807805e9385f58526b5e6550aa80ea",
+      "verificationId": "d0000000-0000-4000-8000-00000000000d",
+      "disclosedHolder": false
+    },
+    {
+      "editionId": "4e5a1c7e-6b1d-4c1a-9f00-000000000005",
+      "serialNo": 1,
+      "issuedAt": 1792336140000,
+      "rarity": "legend",
+      "artworkContentHash": "46526a8d8cf32228720ca4a0fdbbc03ea8c1b0b7aa5755fda8378a3c349f9d79",
+      "metadataContentHash": "47b6089ade801eb443d64182af46da0dda4fc87f2f0d6dbc24d812da5b8fadee",
+      "verificationId": "d0000000-0000-4000-8000-00000000000d",
+      "disclosedHolder": false
+    },
+    {
+      "editionId": "1e5a1c7e-6b1d-4c1a-9f00-000000000002",
+      "serialNo": 1,
+      "issuedAt": 1792336200000,
+      "rarity": "uncommon",
+      "artworkContentHash": "fde85f08a8274def6d392d8d9ce0cdf53dc95b45771667353e192a159f81bd7f",
+      "metadataContentHash": "6935dd4f32fd8a94cf1160e07ae6ab331b2c529fd9926c0fae474b2ac166429c",
+      "verificationId": "a0000000-0000-4000-8000-00000000000a",
+      "disclosedHolder": false
+    },
+    {
+      "editionId": "1e5a1c7e-6b1d-4c1a-9f00-000000000002",
+      "serialNo": 2,
+      "issuedAt": 1792336260000,
+      "rarity": "uncommon",
+      "artworkContentHash": "fde85f08a8274def6d392d8d9ce0cdf53dc95b45771667353e192a159f81bd7f",
+      "metadataContentHash": "6935dd4f32fd8a94cf1160e07ae6ab331b2c529fd9926c0fae474b2ac166429c",
+      "verificationId": "b0000000-0000-4000-8000-00000000000b",
+      "disclosedHolder": false
+    },
+    {
+      "editionId": "1e5a1c7e-6b1d-4c1a-9f00-000000000002",
+      "serialNo": 3,
+      "issuedAt": 1792336320000,
+      "rarity": "uncommon",
+      "artworkContentHash": "fde85f08a8274def6d392d8d9ce0cdf53dc95b45771667353e192a159f81bd7f",
+      "metadataContentHash": "6935dd4f32fd8a94cf1160e07ae6ab331b2c529fd9926c0fae474b2ac166429c",
+      "verificationId": "c0000000-0000-4000-8000-00000000000c",
+      "disclosedHolder": false
+    },
+    {
+      "editionId": "1e5a1c7e-6b1d-4c1a-9f00-000000000002",
+      "serialNo": 4,
+      "issuedAt": 1792336380000,
+      "rarity": "uncommon",
+      "artworkContentHash": "fde85f08a8274def6d392d8d9ce0cdf53dc95b45771667353e192a159f81bd7f",
+      "metadataContentHash": "6935dd4f32fd8a94cf1160e07ae6ab331b2c529fd9926c0fae474b2ac166429c",
+      "verificationId": "f0000000-0000-4000-8000-0000000000ff",
+      "disclosedHolder": true
+    },
+    {
+      "editionId": "3e5a1c7e-6b1d-4c1a-9f00-000000000004",
+      "serialNo": 1,
+      "issuedAt": 1792336440000,
+      "rarity": "epic",
+      "artworkContentHash": "3da922e97937709c48637da44dafbe6a7a1f3f7fb4c74351d0c18d9ae5336708",
+      "metadataContentHash": "3bb6b734a800bf7a4667f4569ef8293bd430362f014ef2dec1a083e1afcc3ba1",
+      "verificationId": "b0000000-0000-4000-8000-00000000000b",
+      "disclosedHolder": false
+    },
+    {
+      "editionId": "3e5a1c7e-6b1d-4c1a-9f00-000000000004",
+      "serialNo": 2,
+      "issuedAt": 1792336500000,
+      "rarity": "epic",
+      "artworkContentHash": "3da922e97937709c48637da44dafbe6a7a1f3f7fb4c74351d0c18d9ae5336708",
+      "metadataContentHash": "3bb6b734a800bf7a4667f4569ef8293bd430362f014ef2dec1a083e1afcc3ba1",
+      "verificationId": "c0000000-0000-4000-8000-00000000000c",
+      "disclosedHolder": false
+    }
+  ],
+  "leaves": [
+    {
+      "editionId": "0e5a1c7e-6b1d-4c1a-9f00-000000000001",
+      "serialNo": 1,
+      "rarity": "common",
+      "leafHash": "05e1ab26a8f2537d1ae23669e91a757ce52c983110e5af76018ee21a7e2ce9c0",
+      "holderCommitment": "83da680d5b3095e125d6ecfd382e0b168adc7a283d0083780c2430f43e07227b"
+    },
+    {
+      "editionId": "0e5a1c7e-6b1d-4c1a-9f00-000000000001",
+      "serialNo": 2,
+      "rarity": "common",
+      "leafHash": "f1ea0cbfc0070431e0448a9de1ebeab82dab0ffbe619df44c1d651ae35d36adf",
+      "holderCommitment": "35550c7c501968e6f08c1cca7e4a85713c50669c88c724dfabf6ce618baae52d"
+    },
+    {
+      "editionId": "0e5a1c7e-6b1d-4c1a-9f00-000000000001",
+      "serialNo": 3,
+      "rarity": "common",
+      "leafHash": "5edca254d97fd8735e15d8b2b035e296088cca8aa3591ca183c977897bc53c36",
+      "holderCommitment": "bf6c0465a4d1e85b734b0f71e0dde5f0b1c5b69cbecf11061da4e7dc50a62176"
+    },
+    {
+      "editionId": "0e5a1c7e-6b1d-4c1a-9f00-000000000001",
+      "serialNo": 4,
+      "rarity": "common",
+      "leafHash": "7ba99df247396f4f9f13212b26afccdd5a4b95708855183ebacc3ae9979268e3",
+      "holderCommitment": "60abe0b7f41d0874fcb5c4c005fa1d0eee3d405d32fc422852dcc321e473c097"
+    },
+    {
+      "editionId": "0e5a1c7e-6b1d-4c1a-9f00-000000000001",
+      "serialNo": 5,
+      "rarity": "common",
+      "leafHash": "8022648300426ab2db08e895c730b65f68878d9eadc4d09d56c51ab582a07c32",
+      "holderCommitment": "551c3e4034d1a6e78c43f584b759a7a00b00e4a002c2329c9446cdbb292dbf52"
+    },
+    {
+      "editionId": "1e5a1c7e-6b1d-4c1a-9f00-000000000002",
+      "serialNo": 1,
+      "rarity": "uncommon",
+      "leafHash": "646b0639856d0e1e29ed1ef1f9329b04cbb7aaefeb627ddb3b45500c4951432d",
+      "holderCommitment": "53e3c5935d0b52f401f79ba9ffdf1dda4228668389304012606f35df0bbd6545"
+    },
+    {
+      "editionId": "1e5a1c7e-6b1d-4c1a-9f00-000000000002",
+      "serialNo": 2,
+      "rarity": "uncommon",
+      "leafHash": "226445e4d9f597a16121acd063b47722c9841a0187630db39ab6acd7b6b12d7b",
+      "holderCommitment": "ef7577ee67d560ef5c69a7869e886c414a5b6012f9d86e04a9d7ff2a855b2e0a"
+    },
+    {
+      "editionId": "1e5a1c7e-6b1d-4c1a-9f00-000000000002",
+      "serialNo": 3,
+      "rarity": "uncommon",
+      "leafHash": "639a505a12a4fc7ebb320c346f703764cd6cf492a24bdf037b73a77b25adf204",
+      "holderCommitment": "2bb4b8dfb4f1120d9eac31d5d1201e85eae609d0e5f692cd6d6b5bfd4a65be52"
+    },
+    {
+      "editionId": "1e5a1c7e-6b1d-4c1a-9f00-000000000002",
+      "serialNo": 4,
+      "rarity": "uncommon",
+      "leafHash": "237e61b496d9b72633d95807e42fb229d7252f26e3fd2112ce9908571705e977",
+      "holderCommitment": "8396945ee60dd9831da2864ebd283da92c5bca2d6513b58fb7511a0795138a34"
+    },
+    {
+      "editionId": "2e5a1c7e-6b1d-4c1a-9f00-000000000003",
+      "serialNo": 1,
+      "rarity": "rare",
+      "leafHash": "b3468e418d4f601289cdab7f31cc5565033f916afa276ae6963eb02136325565",
+      "holderCommitment": "df7771d1acfe8e745a6c3aaa8ee3c00f7765e52ae5cfef9c6f7a4bb652dfa0cc"
+    },
+    {
+      "editionId": "2e5a1c7e-6b1d-4c1a-9f00-000000000003",
+      "serialNo": 2,
+      "rarity": "rare",
+      "leafHash": "7e88a2ca7d88806b8689d41a7fbe153aa43b4195c8d212842fb668903a8d9447",
+      "holderCommitment": "140ebde8679123e3cd9ae8385283c45b23a88358312d571951316704c21b3478"
+    },
+    {
+      "editionId": "2e5a1c7e-6b1d-4c1a-9f00-000000000003",
+      "serialNo": 3,
+      "rarity": "rare",
+      "leafHash": "b5b96acb62492f13bfed5d2072bc91772fd0f13f855756c058dc7b04f3cd550f",
+      "holderCommitment": "5a390d7fca685f19f73194f5f7c59cf36021b7a1d4ba854130b8acba6acc8f67"
+    },
+    {
+      "editionId": "3e5a1c7e-6b1d-4c1a-9f00-000000000004",
+      "serialNo": 1,
+      "rarity": "epic",
+      "leafHash": "5bf9abbdee157971cbf9cc06893e5aa3857226720d33a031e6ddf055f2ad4696",
+      "holderCommitment": "d04aa4d0794cff9abf8d925eaf6cb2858e953915d0765cc3b9f2c266a3620322"
+    },
+    {
+      "editionId": "3e5a1c7e-6b1d-4c1a-9f00-000000000004",
+      "serialNo": 2,
+      "rarity": "epic",
+      "leafHash": "4e23810bdd5630cde8360eb81ec4814b1531fb33318768253ba479862a790520",
+      "holderCommitment": "a9a2c34f3ec6de7ffd6456cdc8c5fd24bb3242b491fb16f36e4b7221642c9625"
+    },
+    {
+      "editionId": "4e5a1c7e-6b1d-4c1a-9f00-000000000005",
+      "serialNo": 1,
+      "rarity": "legend",
+      "leafHash": "407a8455d0fdcbb006bc8cdaa8c45606b79f803c685858746929d1b2e0334d25",
+      "holderCommitment": "8cff719f00e7f6bfc82261c4a11be2b1a7fb96696227672b4c0d6b7457090d7c"
+    },
+    {
+      "editionId": "5e5a1c7e-6b1d-4c1a-9f00-000000000006",
+      "serialNo": 1,
+      "rarity": "ignition",
+      "leafHash": "0fac0ad5a1133d291eebcc1430ddd10f44225c2abaff05b201f1df61ce4237e9",
+      "holderCommitment": "ff2636d50758975e40d88a1dafd9180a242f2d8bdee9fb49f2b5f12943313874"
+    }
+  ],
+  "merkleRoot": "c69a4b1127a1201cd40c2fe9d206715abe17ca19258fa4ed17efee9312af30f8",
+  "hashVectors": [
+    {
+      "id": "H-ladder",
+      "title": "formatVersion 3 daily root over the whole ladder (R01)",
+      "spec": [
+        "§6.2a",
+        "§6.2b",
+        "§6.3"
+      ],
+      "tierStats": [
+        {
+          "tier": "common",
+          "cards": 5,
+          "distinctHolders": 4,
+          "topHolderCards": 2,
+          "companyCards": 0
+        },
+        {
+          "tier": "uncommon",
+          "cards": 4,
+          "distinctHolders": 4,
+          "topHolderCards": 1,
+          "companyCards": 1
+        },
+        {
+          "tier": "rare",
+          "cards": 3,
+          "distinctHolders": 0,
+          "topHolderCards": 0,
+          "companyCards": 1
+        },
+        {
+          "tier": "epic",
+          "cards": 2,
+          "distinctHolders": 0,
+          "topHolderCards": 0,
+          "companyCards": 0
+        },
+        {
+          "tier": "legend",
+          "cards": 1,
+          "distinctHolders": 0,
+          "topHolderCards": 0,
+          "companyCards": 0
+        },
+        {
+          "tier": "ignition",
+          "cards": 1,
+          "distinctHolders": 0,
+          "topHolderCards": 0,
+          "companyCards": 0
+        }
+      ],
+      "segments": [
+        [
+          "utf8(\"scorch:entry:v1\")",
+          "73636f7263683a656e7472793a7631"
+        ],
+        [
+          "prevEntryHash (null -> 32 zero bytes)",
+          "0000000000000000000000000000000000000000000000000000000000000000"
+        ],
+        [
+          "merkleRoot",
+          "c69a4b1127a1201cd40c2fe9d206715abe17ca19258fa4ed17efee9312af30f8"
+        ],
+        [
+          "u64(seq)",
+          "0000000000000001"
+        ],
+        [
+          "u64(publishedAt)",
+          "000001a15250f741"
+        ],
+        [
+          "u64(leafCount)",
+          "0000000000000010"
+        ],
+        [
+          "u32(formatVersion)",
+          "00000003"
+        ],
+        [
+          "u8(entryType) daily_root",
+          "00"
+        ],
+        [
+          "u64(correctsSeq)",
+          "0000000000000000"
+        ],
+        [
+          "u32(len(utf8(correctionReason)))",
+          "00000000"
+        ],
+        [
+          "u32(len(salt))",
+          "00000020"
+        ],
+        [
+          "salt (raw bytes)",
+          "606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f"
+        ],
+        [
+          "u32(tierCount)",
+          "00000006"
+        ],
+        [
+          "tierStats[0] u32(len(utf8(tier)))",
+          "00000006"
+        ],
+        [
+          "tierStats[0] utf8(tier) common",
+          "636f6d6d6f6e"
+        ],
+        [
+          "tierStats[0] u64(cards)",
+          "0000000000000005"
+        ],
+        [
+          "tierStats[0] u64(distinctHolders)",
+          "0000000000000004"
+        ],
+        [
+          "tierStats[0] u64(topHolderCards)",
+          "0000000000000002"
+        ],
+        [
+          "tierStats[0] u64(companyCards)",
+          "0000000000000000"
+        ],
+        [
+          "tierStats[1] u32(len(utf8(tier)))",
+          "00000008"
+        ],
+        [
+          "tierStats[1] utf8(tier) uncommon",
+          "756e636f6d6d6f6e"
+        ],
+        [
+          "tierStats[1] u64(cards)",
+          "0000000000000004"
+        ],
+        [
+          "tierStats[1] u64(distinctHolders)",
+          "0000000000000004"
+        ],
+        [
+          "tierStats[1] u64(topHolderCards)",
+          "0000000000000001"
+        ],
+        [
+          "tierStats[1] u64(companyCards)",
+          "0000000000000001"
+        ],
+        [
+          "tierStats[2] u32(len(utf8(tier)))",
+          "00000004"
+        ],
+        [
+          "tierStats[2] utf8(tier) rare",
+          "72617265"
+        ],
+        [
+          "tierStats[2] u64(cards)",
+          "0000000000000003"
+        ],
+        [
+          "tierStats[2] u64(distinctHolders)",
+          "0000000000000000"
+        ],
+        [
+          "tierStats[2] u64(topHolderCards)",
+          "0000000000000000"
+        ],
+        [
+          "tierStats[2] u64(companyCards)",
+          "0000000000000001"
+        ],
+        [
+          "tierStats[3] u32(len(utf8(tier)))",
+          "00000004"
+        ],
+        [
+          "tierStats[3] utf8(tier) epic",
+          "65706963"
+        ],
+        [
+          "tierStats[3] u64(cards)",
+          "0000000000000002"
+        ],
+        [
+          "tierStats[3] u64(distinctHolders)",
+          "0000000000000000"
+        ],
+        [
+          "tierStats[3] u64(topHolderCards)",
+          "0000000000000000"
+        ],
+        [
+          "tierStats[3] u64(companyCards)",
+          "0000000000000000"
+        ],
+        [
+          "tierStats[4] u32(len(utf8(tier)))",
+          "00000006"
+        ],
+        [
+          "tierStats[4] utf8(tier) legend",
+          "6c6567656e64"
+        ],
+        [
+          "tierStats[4] u64(cards)",
+          "0000000000000001"
+        ],
+        [
+          "tierStats[4] u64(distinctHolders)",
+          "0000000000000000"
+        ],
+        [
+          "tierStats[4] u64(topHolderCards)",
+          "0000000000000000"
+        ],
+        [
+          "tierStats[4] u64(companyCards)",
+          "0000000000000000"
+        ],
+        [
+          "tierStats[5] u32(len(utf8(tier)))",
+          "00000008"
+        ],
+        [
+          "tierStats[5] utf8(tier) ignition",
+          "69676e6974696f6e"
+        ],
+        [
+          "tierStats[5] u64(cards)",
+          "0000000000000001"
+        ],
+        [
+          "tierStats[5] u64(distinctHolders)",
+          "0000000000000000"
+        ],
+        [
+          "tierStats[5] u64(topHolderCards)",
+          "0000000000000000"
+        ],
+        [
+          "tierStats[5] u64(companyCards)",
+          "0000000000000000"
+        ]
+      ],
+      "length": 412,
+      "sha256": "543c8149d7d0aa79e3847af99373e731e4bbc81b84b77ed7ace885622df6a36c"
+    },
+    {
+      "id": "H-ladder-epic-legend-exchanged",
+      "title": "R01's statistics with epic and legend exchanged (R02)",
+      "spec": [
+        "§6.2a",
+        "§6.3"
+      ],
+      "tierStats": [
+        {
+          "tier": "common",
+          "cards": 5,
+          "distinctHolders": 4,
+          "topHolderCards": 2,
+          "companyCards": 0
+        },
+        {
+          "tier": "uncommon",
+          "cards": 4,
+          "distinctHolders": 4,
+          "topHolderCards": 1,
+          "companyCards": 1
+        },
+        {
+          "tier": "rare",
+          "cards": 3,
+          "distinctHolders": 0,
+          "topHolderCards": 0,
+          "companyCards": 1
+        },
+        {
+          "tier": "legend",
+          "cards": 1,
+          "distinctHolders": 0,
+          "topHolderCards": 0,
+          "companyCards": 0
+        },
+        {
+          "tier": "epic",
+          "cards": 2,
+          "distinctHolders": 0,
+          "topHolderCards": 0,
+          "companyCards": 0
+        },
+        {
+          "tier": "ignition",
+          "cards": 1,
+          "distinctHolders": 0,
+          "topHolderCards": 0,
+          "companyCards": 0
+        }
+      ],
+      "segments": [
+        [
+          "utf8(\"scorch:entry:v1\")",
+          "73636f7263683a656e7472793a7631"
+        ],
+        [
+          "prevEntryHash (null -> 32 zero bytes)",
+          "0000000000000000000000000000000000000000000000000000000000000000"
+        ],
+        [
+          "merkleRoot",
+          "c69a4b1127a1201cd40c2fe9d206715abe17ca19258fa4ed17efee9312af30f8"
+        ],
+        [
+          "u64(seq)",
+          "0000000000000001"
+        ],
+        [
+          "u64(publishedAt)",
+          "000001a15250f741"
+        ],
+        [
+          "u64(leafCount)",
+          "0000000000000010"
+        ],
+        [
+          "u32(formatVersion)",
+          "00000003"
+        ],
+        [
+          "u8(entryType) daily_root",
+          "00"
+        ],
+        [
+          "u64(correctsSeq)",
+          "0000000000000000"
+        ],
+        [
+          "u32(len(utf8(correctionReason)))",
+          "00000000"
+        ],
+        [
+          "u32(len(salt))",
+          "00000020"
+        ],
+        [
+          "salt (raw bytes)",
+          "606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f"
+        ],
+        [
+          "u32(tierCount)",
+          "00000006"
+        ],
+        [
+          "tierStats[0] u32(len(utf8(tier)))",
+          "00000006"
+        ],
+        [
+          "tierStats[0] utf8(tier) common",
+          "636f6d6d6f6e"
+        ],
+        [
+          "tierStats[0] u64(cards)",
+          "0000000000000005"
+        ],
+        [
+          "tierStats[0] u64(distinctHolders)",
+          "0000000000000004"
+        ],
+        [
+          "tierStats[0] u64(topHolderCards)",
+          "0000000000000002"
+        ],
+        [
+          "tierStats[0] u64(companyCards)",
+          "0000000000000000"
+        ],
+        [
+          "tierStats[1] u32(len(utf8(tier)))",
+          "00000008"
+        ],
+        [
+          "tierStats[1] utf8(tier) uncommon",
+          "756e636f6d6d6f6e"
+        ],
+        [
+          "tierStats[1] u64(cards)",
+          "0000000000000004"
+        ],
+        [
+          "tierStats[1] u64(distinctHolders)",
+          "0000000000000004"
+        ],
+        [
+          "tierStats[1] u64(topHolderCards)",
+          "0000000000000001"
+        ],
+        [
+          "tierStats[1] u64(companyCards)",
+          "0000000000000001"
+        ],
+        [
+          "tierStats[2] u32(len(utf8(tier)))",
+          "00000004"
+        ],
+        [
+          "tierStats[2] utf8(tier) rare",
+          "72617265"
+        ],
+        [
+          "tierStats[2] u64(cards)",
+          "0000000000000003"
+        ],
+        [
+          "tierStats[2] u64(distinctHolders)",
+          "0000000000000000"
+        ],
+        [
+          "tierStats[2] u64(topHolderCards)",
+          "0000000000000000"
+        ],
+        [
+          "tierStats[2] u64(companyCards)",
+          "0000000000000001"
+        ],
+        [
+          "tierStats[3] u32(len(utf8(tier)))",
+          "00000006"
+        ],
+        [
+          "tierStats[3] utf8(tier) legend",
+          "6c6567656e64"
+        ],
+        [
+          "tierStats[3] u64(cards)",
+          "0000000000000001"
+        ],
+        [
+          "tierStats[3] u64(distinctHolders)",
+          "0000000000000000"
+        ],
+        [
+          "tierStats[3] u64(topHolderCards)",
+          "0000000000000000"
+        ],
+        [
+          "tierStats[3] u64(companyCards)",
+          "0000000000000000"
+        ],
+        [
+          "tierStats[4] u32(len(utf8(tier)))",
+          "00000004"
+        ],
+        [
+          "tierStats[4] utf8(tier) epic",
+          "65706963"
+        ],
+        [
+          "tierStats[4] u64(cards)",
+          "0000000000000002"
+        ],
+        [
+          "tierStats[4] u64(distinctHolders)",
+          "0000000000000000"
+        ],
+        [
+          "tierStats[4] u64(topHolderCards)",
+          "0000000000000000"
+        ],
+        [
+          "tierStats[4] u64(companyCards)",
+          "0000000000000000"
+        ],
+        [
+          "tierStats[5] u32(len(utf8(tier)))",
+          "00000008"
+        ],
+        [
+          "tierStats[5] utf8(tier) ignition",
+          "69676e6974696f6e"
+        ],
+        [
+          "tierStats[5] u64(cards)",
+          "0000000000000001"
+        ],
+        [
+          "tierStats[5] u64(distinctHolders)",
+          "0000000000000000"
+        ],
+        [
+          "tierStats[5] u64(topHolderCards)",
+          "0000000000000000"
+        ],
+        [
+          "tierStats[5] u64(companyCards)",
+          "0000000000000000"
+        ]
+      ],
+      "length": 412,
+      "sha256": "103e132db2dcc31163b9405bf3063a27fbc23260529d00cf8479785776ebd1b7"
+    },
+    {
+      "id": "H-ladder-unknown-tier",
+      "title": "R01's statistics with ignition renamed mythic (R03)",
+      "spec": [
+        "§6.2a",
+        "§6.3"
+      ],
+      "tierStats": [
+        {
+          "tier": "common",
+          "cards": 5,
+          "distinctHolders": 4,
+          "topHolderCards": 2,
+          "companyCards": 0
+        },
+        {
+          "tier": "uncommon",
+          "cards": 4,
+          "distinctHolders": 4,
+          "topHolderCards": 1,
+          "companyCards": 1
+        },
+        {
+          "tier": "rare",
+          "cards": 3,
+          "distinctHolders": 0,
+          "topHolderCards": 0,
+          "companyCards": 1
+        },
+        {
+          "tier": "epic",
+          "cards": 2,
+          "distinctHolders": 0,
+          "topHolderCards": 0,
+          "companyCards": 0
+        },
+        {
+          "tier": "legend",
+          "cards": 1,
+          "distinctHolders": 0,
+          "topHolderCards": 0,
+          "companyCards": 0
+        },
+        {
+          "tier": "mythic",
+          "cards": 1,
+          "distinctHolders": 0,
+          "topHolderCards": 0,
+          "companyCards": 0
+        }
+      ],
+      "segments": [
+        [
+          "utf8(\"scorch:entry:v1\")",
+          "73636f7263683a656e7472793a7631"
+        ],
+        [
+          "prevEntryHash (null -> 32 zero bytes)",
+          "0000000000000000000000000000000000000000000000000000000000000000"
+        ],
+        [
+          "merkleRoot",
+          "c69a4b1127a1201cd40c2fe9d206715abe17ca19258fa4ed17efee9312af30f8"
+        ],
+        [
+          "u64(seq)",
+          "0000000000000001"
+        ],
+        [
+          "u64(publishedAt)",
+          "000001a15250f741"
+        ],
+        [
+          "u64(leafCount)",
+          "0000000000000010"
+        ],
+        [
+          "u32(formatVersion)",
+          "00000003"
+        ],
+        [
+          "u8(entryType) daily_root",
+          "00"
+        ],
+        [
+          "u64(correctsSeq)",
+          "0000000000000000"
+        ],
+        [
+          "u32(len(utf8(correctionReason)))",
+          "00000000"
+        ],
+        [
+          "u32(len(salt))",
+          "00000020"
+        ],
+        [
+          "salt (raw bytes)",
+          "606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f"
+        ],
+        [
+          "u32(tierCount)",
+          "00000006"
+        ],
+        [
+          "tierStats[0] u32(len(utf8(tier)))",
+          "00000006"
+        ],
+        [
+          "tierStats[0] utf8(tier) common",
+          "636f6d6d6f6e"
+        ],
+        [
+          "tierStats[0] u64(cards)",
+          "0000000000000005"
+        ],
+        [
+          "tierStats[0] u64(distinctHolders)",
+          "0000000000000004"
+        ],
+        [
+          "tierStats[0] u64(topHolderCards)",
+          "0000000000000002"
+        ],
+        [
+          "tierStats[0] u64(companyCards)",
+          "0000000000000000"
+        ],
+        [
+          "tierStats[1] u32(len(utf8(tier)))",
+          "00000008"
+        ],
+        [
+          "tierStats[1] utf8(tier) uncommon",
+          "756e636f6d6d6f6e"
+        ],
+        [
+          "tierStats[1] u64(cards)",
+          "0000000000000004"
+        ],
+        [
+          "tierStats[1] u64(distinctHolders)",
+          "0000000000000004"
+        ],
+        [
+          "tierStats[1] u64(topHolderCards)",
+          "0000000000000001"
+        ],
+        [
+          "tierStats[1] u64(companyCards)",
+          "0000000000000001"
+        ],
+        [
+          "tierStats[2] u32(len(utf8(tier)))",
+          "00000004"
+        ],
+        [
+          "tierStats[2] utf8(tier) rare",
+          "72617265"
+        ],
+        [
+          "tierStats[2] u64(cards)",
+          "0000000000000003"
+        ],
+        [
+          "tierStats[2] u64(distinctHolders)",
+          "0000000000000000"
+        ],
+        [
+          "tierStats[2] u64(topHolderCards)",
+          "0000000000000000"
+        ],
+        [
+          "tierStats[2] u64(companyCards)",
+          "0000000000000001"
+        ],
+        [
+          "tierStats[3] u32(len(utf8(tier)))",
+          "00000004"
+        ],
+        [
+          "tierStats[3] utf8(tier) epic",
+          "65706963"
+        ],
+        [
+          "tierStats[3] u64(cards)",
+          "0000000000000002"
+        ],
+        [
+          "tierStats[3] u64(distinctHolders)",
+          "0000000000000000"
+        ],
+        [
+          "tierStats[3] u64(topHolderCards)",
+          "0000000000000000"
+        ],
+        [
+          "tierStats[3] u64(companyCards)",
+          "0000000000000000"
+        ],
+        [
+          "tierStats[4] u32(len(utf8(tier)))",
+          "00000006"
+        ],
+        [
+          "tierStats[4] utf8(tier) legend",
+          "6c6567656e64"
+        ],
+        [
+          "tierStats[4] u64(cards)",
+          "0000000000000001"
+        ],
+        [
+          "tierStats[4] u64(distinctHolders)",
+          "0000000000000000"
+        ],
+        [
+          "tierStats[4] u64(topHolderCards)",
+          "0000000000000000"
+        ],
+        [
+          "tierStats[4] u64(companyCards)",
+          "0000000000000000"
+        ],
+        [
+          "tierStats[5] u32(len(utf8(tier)))",
+          "00000006"
+        ],
+        [
+          "tierStats[5] utf8(tier) mythic",
+          "6d7974686963"
+        ],
+        [
+          "tierStats[5] u64(cards)",
+          "0000000000000001"
+        ],
+        [
+          "tierStats[5] u64(distinctHolders)",
+          "0000000000000000"
+        ],
+        [
+          "tierStats[5] u64(topHolderCards)",
+          "0000000000000000"
+        ],
+        [
+          "tierStats[5] u64(companyCards)",
+          "0000000000000000"
+        ]
+      ],
+      "length": 410,
+      "sha256": "73ebb84476e8a25e98b7d7fe5f2307e3b6d6bcffccd2635d45aeae3e19205575"
+    }
+  ],
+  "supersedes": {
+    "note": "SPEC 1.10 replaces the rarity ladder, so one SPEC 1.7 record describes a verifier of an earlier revision. fixtures/spec-1.7/ is unchanged, byte for byte; this replaces what a 1.10 verifier is expected to SAY about it. Its hash vectors H-v3 and H-v3-pinned keep their class and their hashes.",
+    "vectors": {
+      "V03": {
+        "entries": [
+          {
+            "seq": 1,
+            "cls": "SUPPORTED",
+            "hash": "REPRODUCES",
+            "layout": "v3",
+            "universal": [
+              "seq",
+              "entryHash",
+              "prevEntryHash",
+              "publishedAt",
+              "formatVersion"
+            ],
+            "formatSpecific": [
+              "merkleRoot",
+              "leafCount",
+              "salt",
+              "entryType",
+              "correctsSeq",
+              "correctionReason",
+              "tierStats"
+            ],
+            "publishedEntryHash": "63f0dc1020b4105e4b225c5dd6321ac1920f019307f6e835bfaeb4b9c2568e66",
+            "recomputedEntryHash": "63f0dc1020b4105e4b225c5dd6321ac1920f019307f6e835bfaeb4b9c2568e66"
+          }
+        ],
+        "chainProblems": [],
+        "chainIntegrityProblems": 0,
+        "integrity": false,
+        "capability": true,
+        "referenceVerdict": "INCOMPLETE",
+        "tierLimits": [
+          "chase"
+        ],
+        "why": "SPEC 1.10's ladder is common, uncommon, rare, epic, legend, ignition, and chase is not in it. The entry is still supported and its hash still reproduces — the preimage carries the tier as length-prefixed text — but §6.2a's ordering rule cannot place the second line, so that one check does not run: a capability limit, never integrity. 1.7 to 1.9 knew chase and said VERIFIED."
+      }
+    }
+  },
+  "vectors": [
+    {
+      "id": "R01",
+      "dir": "r01-genesis-ladder-daily-root",
+      "title": "The publisher's daily root over every Genesis tier, its leaf set, and proofs for an epic card and the ignition card",
+      "spec": [
+        "§6.2a",
+        "§6.2b",
+        "§7.3",
+        "§8"
+      ],
+      "files": {
+        "entries.json": "5d766dcd6e8df68b13440bb3750647673187edae419245bf77bcb1ac95cd7296",
+        "leaf-set-1.json": "14939a1fbeecde22761d77aaa3fe24b476ce01cc81d8a16a3590a0024e4a33d4",
+        "proof-epic.json": "793d7931e3694625b9c8d0bf98980def05e58052aca1d80c60856cee0ecc7f22",
+        "proof-ignition.json": "62b0e8264d3b0b47bd4507e3009d0df560784e0a81efd54c0bf98d16fb3d1d34"
+      },
+      "expect": {
+        "entries": [
+          {
+            "seq": 1,
+            "cls": "SUPPORTED",
+            "formatVersion": 3,
+            "entryType": "daily_root",
+            "publisherHash": "543c8149d7d0aa79e3847af99373e731e4bbc81b84b77ed7ace885622df6a36c",
+            "publishedEntryHash": "543c8149d7d0aa79e3847af99373e731e4bbc81b84b77ed7ace885622df6a36c",
+            "hash": "REPRODUCES",
+            "layout": "v3",
+            "recomputedEntryHash": "543c8149d7d0aa79e3847af99373e731e4bbc81b84b77ed7ace885622df6a36c",
+            "universal": [
+              "seq",
+              "entryHash",
+              "prevEntryHash",
+              "publishedAt",
+              "formatVersion"
+            ],
+            "formatSpecific": [
+              "merkleRoot",
+              "leafCount",
+              "salt",
+              "entryType",
+              "correctsSeq",
+              "correctionReason",
+              "tierStats"
+            ]
+          }
+        ],
+        "tierLimits": [],
+        "chainProblems": [],
+        "chainIntegrityProblems": 0,
+        "leafSets": [
+          {
+            "seq": 1,
+            "file": "leaf-set-1.json",
+            "binding": "BOUND",
+            "documentSha256": "14939a1fbeecde22761d77aaa3fe24b476ce01cc81d8a16a3590a0024e4a33d4",
+            "declaredRoot": "c69a4b1127a1201cd40c2fe9d206715abe17ca19258fa4ed17efee9312af30f8",
+            "recomputedRoot": "c69a4b1127a1201cd40c2fe9d206715abe17ca19258fa4ed17efee9312af30f8",
+            "leafCount": 16
+          }
+        ],
+        "proofs": [
+          {
+            "file": "proof-epic.json",
+            "cls": "VERIFIED",
+            "rarity": "epic",
+            "documentSha256": "793d7931e3694625b9c8d0bf98980def05e58052aca1d80c60856cee0ecc7f22",
+            "leafIndex": 12,
+            "treeSize": 16,
+            "recomputedLeafHash": "5bf9abbdee157971cbf9cc06893e5aa3857226720d33a031e6ddf055f2ad4696",
+            "recomputedEntryHash": "543c8149d7d0aa79e3847af99373e731e4bbc81b84b77ed7ace885622df6a36c",
+            "leafFormatOfEntry": 3,
+            "declaredLeafFormatVersion": 3
+          },
+          {
+            "file": "proof-ignition.json",
+            "cls": "VERIFIED",
+            "rarity": "ignition",
+            "documentSha256": "62b0e8264d3b0b47bd4507e3009d0df560784e0a81efd54c0bf98d16fb3d1d34",
+            "leafIndex": 15,
+            "treeSize": 16,
+            "recomputedLeafHash": "0fac0ad5a1133d291eebcc1430ddd10f44225c2abaff05b201f1df61ce4237e9",
+            "recomputedEntryHash": "543c8149d7d0aa79e3847af99373e731e4bbc81b84b77ed7ace885622df6a36c",
+            "leafFormatOfEntry": 3,
+            "declaredLeafFormatVersion": 3
+          }
+        ],
+        "integrity": false,
+        "capability": false,
+        "referenceVerdict": "VERIFIED",
+        "why": "Every tier is in the ladder and in its order, so §6.2a's rules all run and hold; the chain verifies from seq 1, the leaf set binds, and both proofs run §8's six steps and are bound. A 1.9 verifier says INCOMPLETE here: epic, legend and ignition were outside its enum, the chain was not verified, and both proofs were left unbound."
+      }
+    },
+    {
+      "id": "R02",
+      "dir": "r02-ladder-out-of-order",
+      "title": "R01's statistics with epic and legend exchanged, hashed as published",
+      "spec": [
+        "§6.2a"
+      ],
+      "files": {
+        "entries.json": "1c7048722508a9100fe29735d10acc94e6d811d2a4584e1b3cef2bc8ce564ca5"
+      },
+      "expect": {
+        "entries": [
+          {
+            "seq": 1,
+            "cls": "MALFORMED",
+            "formatVersion": 3,
+            "entryType": "daily_root",
+            "publisherHash": "103e132db2dcc31163b9405bf3063a27fbc23260529d00cf8479785776ebd1b7",
+            "publishedEntryHash": "103e132db2dcc31163b9405bf3063a27fbc23260529d00cf8479785776ebd1b7"
+          }
+        ],
+        "outOfOrder": [
+          "legend",
+          "epic"
+        ],
+        "chainIntegrityProblems": 1,
+        "integrity": true,
+        "capability": false,
+        "referenceVerdict": "FAILED",
+        "why": "§6.2a: an array not in the ladder's order is an integrity failure naming the first out-of-order pair — epic follows legend. The publisher's encoder hashed it as given; a verifier hashes nothing it has refused and MUST NOT sort it into a passing order."
+      }
+    },
+    {
+      "id": "R03",
+      "dir": "r03-unknown-tier",
+      "title": "R01's statistics with ignition renamed mythic",
+      "spec": [
+        "§6.2a"
+      ],
+      "files": {
+        "entries.json": "f61442a1580f24d8143cd18ddc827fd87bc5a1425c9f1025effaab52aa40c389"
+      },
+      "expect": {
+        "entries": [
+          {
+            "seq": 1,
+            "cls": "SUPPORTED",
+            "formatVersion": 3,
+            "entryType": "daily_root",
+            "publisherHash": "73ebb84476e8a25e98b7d7fe5f2307e3b6d6bcffccd2635d45aeae3e19205575",
+            "publishedEntryHash": "73ebb84476e8a25e98b7d7fe5f2307e3b6d6bcffccd2635d45aeae3e19205575",
+            "hash": "REPRODUCES",
+            "layout": "v3",
+            "recomputedEntryHash": "73ebb84476e8a25e98b7d7fe5f2307e3b6d6bcffccd2635d45aeae3e19205575",
+            "universal": [
+              "seq",
+              "entryHash",
+              "prevEntryHash",
+              "publishedAt",
+              "formatVersion"
+            ],
+            "formatSpecific": [
+              "merkleRoot",
+              "leafCount",
+              "salt",
+              "entryType",
+              "correctsSeq",
+              "correctionReason",
+              "tierStats"
+            ]
+          }
+        ],
+        "tierLimits": [
+          "mythic"
+        ],
+        "chainProblems": [],
+        "chainIntegrityProblems": 0,
+        "integrity": false,
+        "capability": true,
+        "referenceVerdict": "INCOMPLETE",
+        "why": "A name outside the ladder is a capability limit on one check of one line: the hash is rebuilt and compared and reproduces, every other §6.2a rule runs, and only the ordering comparison cannot place it."
+      }
+    }
+  ]
+}

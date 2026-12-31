@@ -1,0 +1,596 @@
+{
+ "manifest": "scorch-verifier SPEC 1.17 normative vectors: issuance episodes of one serial",
+ "manifestVersion": 1,
+ "spec": "SPEC.md version 1.17",
+ "derivation": "Built from SPEC.md 1.17's prose alone (\u00a73.2, \u00a74 v2, \u00a75.1, \u00a76.3, \u00a77) with hashlib and struct, by a script that imports neither this repository's verifier nor the publisher's code. Positive control: the same script reproduces \u00a713.9's zero-leaf entry, \u00a713.10's card_issuance and \u00a713.11's leaf set and proof byte for byte (fixtures/spec-1.7/v04-format4-card-issuance/). No publisher witness: when these were written the publisher wrote no second episode of any serial. The tampered documents of I04a and I04b have no honest witness by their nature. Holders, editions, hashes and salts are synthetic; nothing here measures a published chain.",
+ "omissionRule": "A key this manifest omits from an expect block is NOT SPECIFIED by that vector \u2014 never zero, never false. Every key listed is asserted.",
+ "serial": {
+  "editionId": "399ce242-4d3e-817c-8461-327f3f706db6",
+  "serialNo": 7,
+  "artworkContentHash": "sha256:abababababababababababababababababababababababababababababababab",
+  "metadataContentHash": "sha256:cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd"
+ },
+ "episodes": [
+  {
+   "id": "A",
+   "seq": 2,
+   "issuedAt": 1792022400121,
+   "issuedAtUtc": "2026-10-15T00:00:00.121Z",
+   "verificationId": "0198f0c1-2a3b-7c4d-8e5f-6a7b8c9d0e1f",
+   "salt": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebf",
+   "holderCommitment": "3c21887f9084f0b3f27fbc25e754684b1f93831c4e67ef8e7412d259a1cf0815",
+   "leafHash": "5ba0a160417777f4fc608d4c0ab1f955109d661c436b84da2612d52ab039b646",
+   "entryHash": "2914e3679fc2800217a3d79a5fd905f81c50e64258c702dec38ecb0f6f6b4803",
+   "source": "\u00a713.10, unchanged"
+  },
+  {
+   "id": "B",
+   "seq": 3,
+   "issuedAt": 1793232000456,
+   "issuedAtUtc": "2026-10-29T00:00:00.456Z",
+   "verificationId": "0199a2b3-c4d5-7e6f-8a9b-0c1d2e3f4a5b",
+   "salt": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedf",
+   "holderCommitment": "a97da3a8ab95e74958e9eebca1722f24a49b4a8ad68178cd4d63cba50df628a7",
+   "leafHash": "47b4da3011205e0410c587933f0b766f8d22b2c2ff45f25c02e5955933ae2fe8",
+   "entryHash": "4861b923d1538460fae7745f46a7824036effdea07feccc0a683ba17a6fe0513",
+   "publishedAt": 1793232000458
+  }
+ ],
+ "leaves": [
+  {
+   "id": "episode-B",
+   "segments": [
+    [
+     "u32(leafFormat)",
+     "00000003"
+    ],
+    [
+     "lp(editionId)",
+     "0000002433393963653234322d346433652d383137632d383436312d333237663366373036646236"
+    ],
+    [
+     "u64(serialNo)",
+     "0000000000000007"
+    ],
+    [
+     "u64(issuedAt)",
+     "000001a184f4d5c8"
+    ],
+    [
+     "lp(artworkContentHash)",
+     "00000020abababababababababababababababababababababababababababababababab"
+    ],
+    [
+     "lp(metadataContentHash)",
+     "00000020cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd"
+    ],
+    [
+     "lp(holderCommitment)",
+     "00000020a97da3a8ab95e74958e9eebca1722f24a49b4a8ad68178cd4d63cba50df628a7"
+    ]
+   ],
+   "leafHash": "47b4da3011205e0410c587933f0b766f8d22b2c2ff45f25c02e5955933ae2fe8"
+  },
+  {
+   "id": "I03-leaf-0",
+   "issuedAt": 1792022400121,
+   "verificationId": "0198f0c1-2a3b-7c4d-8e5f-6a7b8c9d0e1f",
+   "salt": "e0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff",
+   "holderCommitment": "79368a7d173e35b40cb251619a17135a33d314f0db2dfc5575a7117058735096",
+   "leafHash": "dd4ad528592423eed1ddee7902fba4de1c8fd10bd14a2f32930d4a56552e175d"
+  },
+  {
+   "id": "I03-leaf-1",
+   "issuedAt": 1793232000456,
+   "verificationId": "0199a2b3-c4d5-7e6f-8a9b-0c1d2e3f4a5b",
+   "salt": "e0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff",
+   "holderCommitment": "411a7d0eb20e4233e554a85d71df71a30162ef4963bdfcbc1a45d6ff895519e7",
+   "leafHash": "ee086a98fb628d874408bfa26dd3d0a24b26e6aebaf3b2fb78b8ad479a70045a"
+  }
+ ],
+ "hashVectors": [
+  {
+   "id": "H-episode-B",
+   "title": "entry 3: episode B's card_issuance (format 4)",
+   "segments": [
+    [
+     "utf8(\"scorch:entry:v1\")",
+     "73636f7263683a656e7472793a7631"
+    ],
+    [
+     "prevEntryHash",
+     "2914e3679fc2800217a3d79a5fd905f81c50e64258c702dec38ecb0f6f6b4803"
+    ],
+    [
+     "merkleRoot",
+     "47b4da3011205e0410c587933f0b766f8d22b2c2ff45f25c02e5955933ae2fe8"
+    ],
+    [
+     "u64(seq)",
+     "0000000000000003"
+    ],
+    [
+     "u64(publishedAt)",
+     "000001a184f4d5ca"
+    ],
+    [
+     "u64(leafCount)",
+     "0000000000000001"
+    ],
+    [
+     "u32(formatVersion)",
+     "00000004"
+    ],
+    [
+     "u8(entryType) card_issuance",
+     "05"
+    ],
+    [
+     "u64(correctsSeq)",
+     "0000000000000000"
+    ],
+    [
+     "u32(len(correctionReason))",
+     "00000000"
+    ],
+    [
+     "u32(len(salt))",
+     "00000020"
+    ],
+    [
+     "salt",
+     "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedf"
+    ],
+    [
+     "u32(tierCount)",
+     "00000000"
+    ],
+    [
+     "u64(drawOpenSeq)",
+     "0000000000000000"
+    ]
+   ],
+   "bytes": 168,
+   "entryHash": "4861b923d1538460fae7745f46a7824036effdea07feccc0a683ba17a6fe0513"
+  },
+  {
+   "id": "H-two-holdings",
+   "title": "entry 4: I03's daily root over both episodes' leaves (format 3)",
+   "segments": [
+    [
+     "utf8(\"scorch:entry:v1\")",
+     "73636f7263683a656e7472793a7631"
+    ],
+    [
+     "prevEntryHash",
+     "4861b923d1538460fae7745f46a7824036effdea07feccc0a683ba17a6fe0513"
+    ],
+    [
+     "merkleRoot",
+     "b4bac495f06254f53e04c46759e51b74c118c3743f2451e096e7a6294f3c218d"
+    ],
+    [
+     "u64(seq)",
+     "0000000000000004"
+    ],
+    [
+     "u64(publishedAt)",
+     "000001a18a1b3000"
+    ],
+    [
+     "u64(leafCount)",
+     "0000000000000002"
+    ],
+    [
+     "u32(formatVersion)",
+     "00000003"
+    ],
+    [
+     "u8(entryType) daily_root",
+     "00"
+    ],
+    [
+     "u64(correctsSeq)",
+     "0000000000000000"
+    ],
+    [
+     "u32(len(correctionReason))",
+     "00000000"
+    ],
+    [
+     "u32(len(salt))",
+     "00000020"
+    ],
+    [
+     "salt",
+     "e0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff"
+    ],
+    [
+     "u32(tierCount)",
+     "00000001"
+    ],
+    [
+     "tierStats[0] u32(len(tier))",
+     "00000006"
+    ],
+    [
+     "tierStats[0] utf8(tier) common",
+     "636f6d6d6f6e"
+    ],
+    [
+     "tierStats[0] u64(cards)",
+     "0000000000000002"
+    ],
+    [
+     "tierStats[0] u64(distinctHolders)",
+     "0000000000000000"
+    ],
+    [
+     "tierStats[0] u64(topHolderCards)",
+     "0000000000000000"
+    ],
+    [
+     "tierStats[0] u64(companyCards)",
+     "0000000000000000"
+    ]
+   ],
+   "bytes": 202,
+   "entryHash": "392e53bdb69dbdad11a4b3ff69f1a383a3bac56a824854cdc6e8880176a0e8a0",
+   "merkleRoot": "b4bac495f06254f53e04c46759e51b74c118c3743f2451e096e7a6294f3c218d"
+  }
+ ],
+ "vectors": [
+  {
+   "id": "I01",
+   "dir": "i01-later-episode",
+   "title": "Episode A and a later episode B of the same serial, each with its leaf set and proof",
+   "spec": [
+    "\u00a73.1",
+    "\u00a73.5",
+    "\u00a76.2d",
+    "\u00a79.3"
+   ],
+   "files": {
+    "entries.json": "f197f79683dc8f51724855abd7e0854ec45c5485fad88e00ee49ca571af13fbc",
+    "leaf-set-2.json": "1ea422044789b347543a02b8bb58a5d4bd6c93efaa275747ec264981127b8cf8",
+    "leaf-set-3.json": "82330e57b9b5973ec512a1ac192d4f8e3a98b4265fd2ea684ec852add867cf29",
+    "proof-episode-a.json": "5963e78feef3a1233f54ef75bbd2e7f5ec897f4e1799b19b16cde838458b815a",
+    "proof-episode-b.json": "ca16642b587cbdea584a3fe3a67f3c62a8f2e22cafb4e8be391b2842ae529b97"
+   },
+   "expect": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "SUPPORTED",
+      "formatVersion": 3,
+      "entryType": "daily_root",
+      "entryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "hash": "REPRODUCES"
+     },
+     {
+      "seq": 2,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "card_issuance",
+      "entryHash": "2914e3679fc2800217a3d79a5fd905f81c50e64258c702dec38ecb0f6f6b4803",
+      "hash": "REPRODUCES",
+      "drawOpenSeqPublished": false
+     },
+     {
+      "seq": 3,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "card_issuance",
+      "entryHash": "4861b923d1538460fae7745f46a7824036effdea07feccc0a683ba17a6fe0513",
+      "hash": "REPRODUCES",
+      "drawOpenSeqPublished": false
+     }
+    ],
+    "chainIntegrityProblems": 0,
+    "leafSets": [
+     {
+      "seq": 2,
+      "file": "leaf-set-2.json",
+      "binding": "BOUND",
+      "recomputedRoot": "5ba0a160417777f4fc608d4c0ab1f955109d661c436b84da2612d52ab039b646",
+      "issuedAt": 1792022400121
+     },
+     {
+      "seq": 3,
+      "file": "leaf-set-3.json",
+      "binding": "BOUND",
+      "recomputedRoot": "47b4da3011205e0410c587933f0b766f8d22b2c2ff45f25c02e5955933ae2fe8",
+      "issuedAt": 1793232000456
+     }
+    ],
+    "proofs": [
+     {
+      "file": "proof-episode-a.json",
+      "cls": "VERIFIED",
+      "seq": 2,
+      "issuedAt": 1792022400121
+     },
+     {
+      "file": "proof-episode-b.json",
+      "cls": "VERIFIED",
+      "seq": 3,
+      "issuedAt": 1793232000456
+     }
+    ],
+    "integrityFindings": 0,
+    "capability": false,
+    "referenceVerdict": "VERIFIED",
+    "why": "Two card_issuance entries commit one (editionId, serialNo) under two issuedAt values: two issuance episodes, expected, and not a finding (\u00a73.5, \u00a76.2d)."
+   }
+  },
+  {
+   "id": "I02",
+   "dir": "i02-earlier-episode-unchanged",
+   "title": "I01's chain, with only episode A's leaf set and proof: \u00a713.11's documents, byte for byte",
+   "spec": [
+    "\u00a76.2d",
+    "\u00a78.1"
+   ],
+   "files": {
+    "entries.json": "f197f79683dc8f51724855abd7e0854ec45c5485fad88e00ee49ca571af13fbc",
+    "leaf-set-2.json": "1ea422044789b347543a02b8bb58a5d4bd6c93efaa275747ec264981127b8cf8",
+    "proof-episode-a.json": "5963e78feef3a1233f54ef75bbd2e7f5ec897f4e1799b19b16cde838458b815a"
+   },
+   "sameBytesAs": {
+    "leaf-set-2.json": "fixtures/spec-1.7/v04-format4-card-issuance/leaf-set-2.json",
+    "proof-episode-a.json": "fixtures/spec-1.7/v04-format4-card-issuance/proof-card.json"
+   },
+   "expect": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "SUPPORTED",
+      "formatVersion": 3,
+      "entryType": "daily_root",
+      "entryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "hash": "REPRODUCES"
+     },
+     {
+      "seq": 2,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "card_issuance",
+      "entryHash": "2914e3679fc2800217a3d79a5fd905f81c50e64258c702dec38ecb0f6f6b4803",
+      "hash": "REPRODUCES",
+      "drawOpenSeqPublished": false
+     },
+     {
+      "seq": 3,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "card_issuance",
+      "entryHash": "4861b923d1538460fae7745f46a7824036effdea07feccc0a683ba17a6fe0513",
+      "hash": "REPRODUCES",
+      "drawOpenSeqPublished": false
+     }
+    ],
+    "chainIntegrityProblems": 0,
+    "leafSets": [
+     {
+      "seq": 2,
+      "file": "leaf-set-2.json",
+      "binding": "BOUND",
+      "recomputedRoot": "5ba0a160417777f4fc608d4c0ab1f955109d661c436b84da2612d52ab039b646",
+      "issuedAt": 1792022400121
+     }
+    ],
+    "proofs": [
+     {
+      "file": "proof-episode-a.json",
+      "cls": "VERIFIED",
+      "seq": 2,
+      "issuedAt": 1792022400121
+     }
+    ],
+    "integrityFindings": 0,
+    "capability": false,
+    "referenceVerdict": "VERIFIED",
+    "why": "A later episode adds an entry and rewrites nothing: episode A's leaf set and proof are V04's bytes and verify as they did there (\u00a76.2d)."
+   }
+  },
+  {
+   "id": "I03",
+   "dir": "i03-duplicate-in-one-leaf-set",
+   "title": "A whole-ledger entry whose one leaf set holds both episodes' leaves of the serial",
+   "spec": [
+    "\u00a73.5"
+   ],
+   "files": {
+    "entries.json": "751461381b3af45663806eb2ee93f4bfa075971ddff4f0b830b13969f90f3904",
+    "leaf-set-4.json": "9a9e804dba9e6c0f6e7d28d8feaa8bf0b3f06925cc567b8a6706fe1c880a82a1"
+   },
+   "expect": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "SUPPORTED",
+      "formatVersion": 3,
+      "entryType": "daily_root",
+      "entryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "hash": "REPRODUCES"
+     },
+     {
+      "seq": 2,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "card_issuance",
+      "entryHash": "2914e3679fc2800217a3d79a5fd905f81c50e64258c702dec38ecb0f6f6b4803",
+      "hash": "REPRODUCES",
+      "drawOpenSeqPublished": false
+     },
+     {
+      "seq": 3,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "card_issuance",
+      "entryHash": "4861b923d1538460fae7745f46a7824036effdea07feccc0a683ba17a6fe0513",
+      "hash": "REPRODUCES",
+      "drawOpenSeqPublished": false
+     },
+     {
+      "seq": 4,
+      "cls": "SUPPORTED",
+      "formatVersion": 3,
+      "entryType": "daily_root",
+      "entryHash": "392e53bdb69dbdad11a4b3ff69f1a383a3bac56a824854cdc6e8880176a0e8a0",
+      "hash": "REPRODUCES"
+     }
+    ],
+    "chainIntegrityProblems": 0,
+    "leafSets": [
+     {
+      "seq": 4,
+      "file": "leaf-set-4.json",
+      "binding": "FAILED",
+      "boundToChain": true,
+      "recomputedRoot": "b4bac495f06254f53e04c46759e51b74c118c3743f2451e096e7a6294f3c218d",
+      "leafCount": 2
+     }
+    ],
+    "duplicate": {
+     "identity": [
+      "399ce242-4d3e-817c-8461-327f3f706db6",
+      7
+     ],
+     "indices": [
+      0,
+      1
+     ]
+    },
+    "integrityFindings": 1,
+    "capability": false,
+    "referenceVerdict": "FAILED",
+    "why": "\u00a73.5 is per leaf set and holds whatever the leaves' issuedAt: one serial held twice in one snapshot is a duplicate."
+   }
+  },
+  {
+   "id": "I04a",
+   "dir": "i04a-committed-issued-at-altered-leaf-set",
+   "title": "Episode A's leaf set with its issuedAt restated as episode B's, nothing recomputed",
+   "spec": [
+    "\u00a73.1",
+    "\u00a77.3"
+   ],
+   "files": {
+    "entries.json": "f197f79683dc8f51724855abd7e0854ec45c5485fad88e00ee49ca571af13fbc",
+    "leaf-set-2.json": "782200c16fbacb09650feadfd5e05428336537962abedbb2473a5bf9982f93ac"
+   },
+   "expect": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "SUPPORTED",
+      "formatVersion": 3,
+      "entryType": "daily_root",
+      "entryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "hash": "REPRODUCES"
+     },
+     {
+      "seq": 2,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "card_issuance",
+      "entryHash": "2914e3679fc2800217a3d79a5fd905f81c50e64258c702dec38ecb0f6f6b4803",
+      "hash": "REPRODUCES",
+      "drawOpenSeqPublished": false
+     },
+     {
+      "seq": 3,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "card_issuance",
+      "entryHash": "4861b923d1538460fae7745f46a7824036effdea07feccc0a683ba17a6fe0513",
+      "hash": "REPRODUCES",
+      "drawOpenSeqPublished": false
+     }
+    ],
+    "chainIntegrityProblems": 0,
+    "leafSets": [
+     {
+      "seq": 2,
+      "file": "leaf-set-2.json",
+      "binding": "FAILED",
+      "recomputedRoot": "ab63df09e01e6aa792bee9310a1c1b8aee9d929026f27b9dca04702ca96aba12",
+      "declaredRoot": "5ba0a160417777f4fc608d4c0ab1f955109d661c436b84da2612d52ab039b646"
+     }
+    ],
+    "integrity": true,
+    "capability": false,
+    "referenceVerdict": "FAILED",
+    "why": "A committed leaf's issuedAt is part of its bytes: restated, the leaf no longer hashes to what entry 2 committed."
+   }
+  },
+  {
+   "id": "I04b",
+   "dir": "i04b-committed-issued-at-altered-proof",
+   "title": "Episode A's proof with leaf.issuedAt restated as episode B's, its leafHash kept",
+   "spec": [
+    "\u00a73.1",
+    "\u00a78",
+    "\u00a78.2"
+   ],
+   "files": {
+    "entries.json": "f197f79683dc8f51724855abd7e0854ec45c5485fad88e00ee49ca571af13fbc",
+    "leaf-set-2.json": "1ea422044789b347543a02b8bb58a5d4bd6c93efaa275747ec264981127b8cf8",
+    "proof-episode-a.json": "3f8fd21ac915e6cc0e87ae57f4697feb70f23e84901b8e17015ea782112cf7f0"
+   },
+   "expect": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "SUPPORTED",
+      "formatVersion": 3,
+      "entryType": "daily_root",
+      "entryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "hash": "REPRODUCES"
+     },
+     {
+      "seq": 2,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "card_issuance",
+      "entryHash": "2914e3679fc2800217a3d79a5fd905f81c50e64258c702dec38ecb0f6f6b4803",
+      "hash": "REPRODUCES",
+      "drawOpenSeqPublished": false
+     },
+     {
+      "seq": 3,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "card_issuance",
+      "entryHash": "4861b923d1538460fae7745f46a7824036effdea07feccc0a683ba17a6fe0513",
+      "hash": "REPRODUCES",
+      "drawOpenSeqPublished": false
+     }
+    ],
+    "chainIntegrityProblems": 0,
+    "leafSets": [
+     {
+      "seq": 2,
+      "file": "leaf-set-2.json",
+      "binding": "BOUND",
+      "recomputedRoot": "5ba0a160417777f4fc608d4c0ab1f955109d661c436b84da2612d52ab039b646"
+     }
+    ],
+    "proofs": [
+     {
+      "file": "proof-episode-a.json",
+      "cls": "FAILED",
+      "seq": 2,
+      "recomputedLeafHash": "ab63df09e01e6aa792bee9310a1c1b8aee9d929026f27b9dca04702ca96aba12",
+      "declaredLeafHash": "5ba0a160417777f4fc608d4c0ab1f955109d661c436b84da2612d52ab039b646"
+     }
+    ],
+    "integrity": true,
+    "capability": false,
+    "referenceVerdict": "FAILED",
+    "why": "\u00a78 step 2 recomputes the leaf hash from the six values, and the restated issuedAt changes it; step 4 then cannot reach entry 2's root."
+   }
+  }
+ ]
+}

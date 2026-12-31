@@ -1,0 +1,1 @@
+{"entry":1,"found":false,"reason":"edition 399ce242-4d3e-817c-8461-327f3f706db6 serial 999999 is not in entry 1. A card is in an entry only while it is held: it leaves when it is revoked or consumed, and it was never in an entry published before it was issued."}

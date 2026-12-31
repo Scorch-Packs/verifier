@@ -1,0 +1,119 @@
+# Using the checker
+
+`README.md` has the short version. This is the rest: checking one card, timestamps, card metadata, what a
+report's lines mean, and a giveaway's ranking.
+
+## Checking one card, and what else you can supply
+
+A holder's sealed issuance evidence — their card's leaf set or proof — is checked against the public
+chain by saving the walk's pages beside it (`entries-1.json`, `entries-2.json`, …, as §9.1 serves
+them) and running `--dir` on the folder; nothing is asked of a document endpoint:
+
+```bash
+python -m verifier --dir <the walk's pages and the holder's leaf set or proof>
+```
+
+An RFC 3161 anchor counts as an external confirmation only under a trust root **you** supply —
+none is built in, and none is taken from a token, a bundle or this machine (§10.3.6):
+
+```bash
+python -m verifier --dir <artifacts> --tsa-root <the authority's root, as a PEM or DER file>
+```
+
+Without one, the dev chain's two FreeTSA anchors read *untrusted*: checked, and not counted.
+
+**No OpenTimestamps anchor is counted as an external confirmation, whatever the publisher's `state`
+says** (§10.4.1). Counting one needs the Bitcoin block its attestation names, from a source you chose,
+and the specification defines none, so this verifier checks no block, fetches none and takes none from
+you. It reports what the proof does show: its digest is the recomputed entry hash, and it carries a
+Bitcoin attestation naming a block height — read from the file, *unverified* — or none yet
+(*pending*), or none on a row marked `confirmed` (*contradiction*, a publisher obligation note). None
+of these is a failure, and a sound run with an OpenTimestamps count of 0 is VERIFIED.
+
+No published artifact carries a card metadata object (§2.2, §12), so C6 checks only an object you
+supply. `--metadata FILE` hashes it and compares it with nothing; `--metadata-committed FILE HASH`
+also states the committed `metadataContentHash` you say is that object's, and reports one of
+§2.2's four outcomes — **match**, **mismatch**, **unsupported** or **malformed**. The value is
+yours, and the report says so: it is not read from a leaf, so a match alone does not show that the
+log committed it, and the report says whether any leaf in the leaf sets examined carries it. A match
+shows what those 32 bytes commit, not that it is true (§11.17): not that a `cardCode` is unique,
+that a `parallelOfCardCode` names a card, or that an edition's cap was kept (§11.3).
+
+```bash
+python -m verifier --dir <artifacts> --metadata-committed card.json sha256:<64 hex>
+```
+
+## Exit codes, and what a report repeats from the artifacts
+
+| Exit code | The run's verdict |
+|---|---|
+| 0 | VERIFIED |
+| 1 | FAILED: an artifact was read and its own arithmetic does not hold |
+| 2 | INCOMPLETE: something could not be read or obtained |
+| 3 | NOTHING VERIFIED |
+| 4 | USAGE ERROR: the command line asked for something impossible, a mistyped option included |
+| 5 | **none**: this program stopped on a defect of its own — the report says so, and `--json` gives `"verdict": null` — or its report could not be written, on a full disk say. It says nothing about the log. (Run with standard output closed, `>&-`, the program writes no report and gives the verdict's own code) |
+
+What a publisher, a mirror or a timestamp token wrote is not trusted to be shown as it came. A
+value a report repeats is in single quotes, cut with its full length stated — at 100 characters, or
+fewer for a name — and every character of it but printable ASCII and accented Latin letters is
+written as an escape (`\x0a`, `\u202e`), so it cannot end a line, drive a terminal, hide, or reorder
+what is beside it.
+A file's or a folder's name is quoted the same way unless it is one word of ordinary characters, and
+is cut past 400; so is an address given to `--base-url`. Every line, in text and in JSON, goes through the same rule on its way out. The text
+report wraps at 78 columns, counting two for a character outside ASCII, and **a line that continues
+one which can repeat a value begins with `|`**, before anything the value says. The program's own
+fixed text repeats none: the limits and the verdict's explanation are wrapped without the mark, and
+the report's title and each requirement of the conformance table are printed whole, past 78 columns
+where they are longer.
+So on a terminal at least that wide, nothing a value says begins a line. The one line beginning
+`VERDICT:` is the last but its explanation. Read the exit code or `--json` from a script, never the text (`verifier/display.py`, `verifier/report.py`).
+
+## A draw's ranking, and whether an entry is in the frozen set (SPEC 1.24)
+
+**Read §11.19 first, and what these do not say.** A ranking is an order of a promotion's frozen
+set. It is not a result: this program names no winner, no alternate and no prize, because who
+takes a prize is decided by determinations that are not arithmetic and that nothing published
+carries. An inclusion answer says whether one identifier is in one committed set. It is not
+identity, not eligibility, and not a right to anything; *not included* is not a reason, and
+receipt or acceptance of an entry is not inclusion. **Nothing here is a statement that a draw is
+publicly verifiable today**: when the live site was last measured, on 2026-12-31, no giveaway had
+opened, so there was no set to rank and no entry to look for (`SPEC.md` §12).
+
+A promotion's ranking (§6.2v, C18) is recomputed from the snapshot's published set, its committed
+digest and the beacon of the promotion's **round in force** — the round its snapshot named, or the
+round its last reschedule did. The beacon is drand's, not Scorch's: fetch round *n* from any drand
+relay at `/52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971/public/<n>` and give it
+to this program, which fetches nothing from drand itself, verifies the signature under a group key
+pinned in `quicknet/`, and derives the randomness — a `randomness` in the file is compared and
+never used:
+
+```bash
+python -m verifier --dir <the walk, the commitment documents, the snapshot's entry-set pages> --beacon beacon.json
+```
+
+A `beacon-<anything>.json` in the directory is read the same way. Nothing is ranked unless the run
+is VERIFIED apart from these checks' own findings — not the part of a run that could be read, and
+never on the snapshot's round when a reschedule may follow it. With no beacon for the round in
+force, nothing is ranked and that is no finding. `--rank-statement OPEN_SEQ RANK REFERENCE` checks a
+statement you hold that an entry has a rank: *agrees*, *differs* or *not compared* — never a win.
+Beside every recomputed ranking the report says whether a confirmed RFC 3161 anchor shows the
+entry naming the round existed before that round (§10.3.7); without one, nothing this program read
+shows the set and the round were fixed first.
+
+Whether one entry is in a promotion's final frozen set (§6.2w, C19) is asked with the `seq` of the
+promotion's `draw_open` and the entry's reference — its public entry identifier (64 lowercase hex)
+or its code key (a UUID):
+
+```bash
+python -m verifier --dir <the walk, the commitment documents, the snapshot's entry-set pages> --entrant-inclusion <open seq> <reference>
+```
+
+The answer is one of *included*, *not included*, *not frozen*, *malformed*, *incomplete* and
+*unavailable*, read only from a set this run obtained whole and recomputed to the committed digest.
+The reference is sent nowhere — over `--base-url` a query changes no request this program makes —
+and a code key is never printed: the report names the derived public identifier. An email address,
+a name or anything else that names a person is not a reference and is looked up nowhere. A
+reference on a command line is visible to other users of the machine and is kept in shell history,
+and a report of an answer names the identifier asked about — whoever is shown it learns which
+member of the published set is yours. Treat both as you would any private identifier.

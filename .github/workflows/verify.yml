@@ -1,0 +1,38 @@
+name: verify
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# The tests read the repository and write nothing.
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      # The verifier and its suite are stdlib-only, so there is nothing to
+      # install. Discovery runs from the repository root: that is the command a
+      # stranger types, and it used to run zero tests and exit 0.
+      - name: Run the test suite
+        run: |
+          set -o pipefail
+          python -m unittest discover -v 2>&1 | tee "$RUNNER_TEMP/tests.log"
+
+      # A suite that discovers nothing exits 0. Both of these would have passed
+      # silently before this workflow existed.
+      - name: Require a non-zero test count
+        run: grep -Eq '^Ran [1-9][0-9]* tests?' "$RUNNER_TEMP/tests.log"
+
+      - name: Require the dev-chain regression to have run
+        run: grep -q 'test_the_tracked_dev_chain_still_verifies' "$RUNNER_TEMP/tests.log"

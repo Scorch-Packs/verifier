@@ -1,0 +1,478 @@
+{
+ "vectors": "scorch-verifier SPEC 1.21: the Unicode form of hashed text",
+ "vectorsVersion": 1,
+ "spec": "SPEC.md version 1.21, sections 0, 1 (rules 8 and 9), 2.2, 6.2g and 13.26",
+ "encoding": "This file is ASCII: every character above U+007E is a JSON \\uXXXX escape, so no editor, checkout or transport can change a form in it. Read it with an ordinary JSON parser.",
+ "rule": {
+  "hashing": "No text is normalised before it is hashed, by the publisher or by a verifier. utf8Hex is the bytes of the string exactly as it is.",
+  "authoring": "Since 1.21 the publisher issues card metadata only if every string in it is well-formed Unicode in NFC, refusing anything else and converting nothing. 'authoring' and 'publisherIssues' state that verdict. A verifier never applies it.",
+  "authoringValues": {
+   "admitted": "well-formed NFC under every Unicode version",
+   "not_nfc": "well-formed, and not NFC under any Unicode version from 3.1.0",
+   "depends_on_unicode_version": "the verdict depends on the Unicode version of the tables asked; see the string's note. publisherIssues is null"
+  }
+ },
+ "strings": [
+  {
+   "id": "UT01",
+   "codePoints": [
+    "U+004A",
+    "U+006F",
+    "U+0073",
+    "U+00E9"
+   ],
+   "text": "Jos\u00e9",
+   "utf8Hex": "4a6f73c3a9",
+   "lpHex": "000000054a6f73c3a9",
+   "authoring": "admitted",
+   "note": "Jos\u00e9 with U+00E9, the precomposed letter: NFC."
+  },
+  {
+   "id": "UT02",
+   "codePoints": [
+    "U+004A",
+    "U+006F",
+    "U+0073",
+    "U+0065",
+    "U+0301"
+   ],
+   "text": "Jose\u0301",
+   "utf8Hex": "4a6f7365cc81",
+   "lpHex": "000000064a6f7365cc81",
+   "authoring": "not_nfc",
+   "note": "The same name with U+0065 U+0301. Canonically equivalent to UT01, and other bytes."
+  },
+  {
+   "id": "UT03",
+   "codePoints": [
+    "U+00C5"
+   ],
+   "text": "\u00c5",
+   "utf8Hex": "c385",
+   "lpHex": "00000002c385",
+   "authoring": "admitted",
+   "note": "U+00C5, the precomposed letter: NFC."
+  },
+  {
+   "id": "UT04",
+   "codePoints": [
+    "U+0041",
+    "U+030A"
+   ],
+   "text": "A\u030a",
+   "utf8Hex": "41cc8a",
+   "lpHex": "0000000341cc8a",
+   "authoring": "not_nfc",
+   "note": "U+0041 U+030A. Canonically equivalent to UT03."
+  },
+  {
+   "id": "UT05",
+   "codePoints": [
+    "U+212B"
+   ],
+   "text": "\u212b",
+   "utf8Hex": "e284ab",
+   "lpHex": "00000003e284ab",
+   "authoring": "not_nfc",
+   "note": "U+212B ANGSTROM SIGN, a singleton: canonically equivalent to UT03, and never NFC."
+  },
+  {
+   "id": "UT06",
+   "codePoints": [
+    "U+D55C"
+   ],
+   "text": "\ud55c",
+   "utf8Hex": "ed959c",
+   "lpHex": "00000003ed959c",
+   "authoring": "admitted",
+   "note": "U+D55C, a precomposed Hangul syllable: NFC."
+  },
+  {
+   "id": "UT07",
+   "codePoints": [
+    "U+1112",
+    "U+1161",
+    "U+11AB"
+   ],
+   "text": "\u1112\u1161\u11ab",
+   "utf8Hex": "e18492e185a1e186ab",
+   "lpHex": "00000009e18492e185a1e186ab",
+   "authoring": "not_nfc",
+   "note": "The same syllable as three conjoining jamo. Canonically equivalent to UT06."
+  },
+  {
+   "id": "UT08",
+   "codePoints": [
+    "U+0071",
+    "U+0323",
+    "U+0307"
+   ],
+   "text": "q\u0323\u0307",
+   "utf8Hex": "71cca3cc87",
+   "lpHex": "0000000571cca3cc87",
+   "authoring": "admitted",
+   "note": "q, dot below (class 220), dot above (class 230): canonical order, and no precomposed form exists. NFC."
+  },
+  {
+   "id": "UT09",
+   "codePoints": [
+    "U+0071",
+    "U+0307",
+    "U+0323"
+   ],
+   "text": "q\u0307\u0323",
+   "utf8Hex": "71cc87cca3",
+   "lpHex": "0000000571cc87cca3",
+   "authoring": "not_nfc",
+   "note": "The same two marks in the other order. Canonically equivalent to UT08."
+  },
+  {
+   "id": "UT10",
+   "codePoints": [
+    "U+0069",
+    "U+0073",
+    "U+006E",
+    "U+2019",
+    "U+0074"
+   ],
+   "text": "isn\u2019t",
+   "utf8Hex": "69736ee2809974",
+   "lpHex": "0000000769736ee2809974",
+   "authoring": "admitted",
+   "note": "U+2019, a curly apostrophe. NFC. A character, not a form of U+0027."
+  },
+  {
+   "id": "UT11",
+   "codePoints": [
+    "U+0069",
+    "U+0073",
+    "U+006E",
+    "U+0027",
+    "U+0074"
+   ],
+   "text": "isn't",
+   "utf8Hex": "69736e2774",
+   "lpHex": "0000000569736e2774",
+   "authoring": "admitted",
+   "note": "U+0027, a straight apostrophe. NFC. A different string from UT10: no normalisation form maps either to the other."
+  },
+  {
+   "id": "UT12",
+   "codePoints": [
+    "U+FB01",
+    "U+006E",
+    "U+2026",
+    "U+00A0",
+    "U+0078",
+    "U+00B2"
+   ],
+   "text": "\ufb01n\u2026\u00a0x\u00b2",
+   "utf8Hex": "efac816ee280a6c2a078c2b2",
+   "lpHex": "0000000cefac816ee280a6c2a078c2b2",
+   "authoring": "admitted",
+   "note": "U+FB01, U+2026, U+00A0, U+00B2. NFC, each unchanged. NFKC would rewrite all four (to fi, three full stops, a space, 2); it is not the form."
+  },
+  {
+   "id": "UT13",
+   "codePoints": [
+    "U+105D2",
+    "U+0307"
+   ],
+   "text": "\ud801\uddd2\u0307",
+   "utf8Hex": "f0909792cc87",
+   "lpHex": "00000006f0909792cc87",
+   "authoring": "depends_on_unicode_version",
+   "note": "U+105D2 U+0307. Unicode 16.0 assigned both U+105D2 and the letter U+105C9 it composes to: not NFC from 16.0, and left alone by any earlier version's tables."
+  },
+  {
+   "id": "UT14",
+   "codePoints": [
+    "U+105C9"
+   ],
+   "text": "\ud801\uddc9",
+   "utf8Hex": "f0909789",
+   "lpHex": "00000004f0909789",
+   "authoring": "admitted",
+   "note": "U+105C9, the precomposed letter (Unicode 16.0): NFC under every version."
+  }
+ ],
+ "canonicallyEquivalent": [
+  [
+   "UT01",
+   "UT02"
+  ],
+  [
+   "UT03",
+   "UT04",
+   "UT05"
+  ],
+  [
+   "UT06",
+   "UT07"
+  ],
+  [
+   "UT08",
+   "UT09"
+  ],
+  [
+   "UT14",
+   "UT13"
+  ]
+ ],
+ "distinctCharacters": [
+  [
+   "UT10",
+   "UT11"
+  ]
+ ],
+ "metadata": [
+  {
+   "id": "UM01",
+   "uses": "UT01",
+   "field": "name",
+   "document": {
+    "formatVersion": 1,
+    "name": "Jos\u00e9",
+    "rarity": "common",
+    "editionCap": null
+   },
+   "scjHex": "7b2265646974696f6e436170223a6e756c6c2c22666f726d617456657273696f6e223a312c226e616d65223a224a6f73c3a9222c22726172697479223a22636f6d6d6f6e227d",
+   "metadataContentHash": "sha256:cec1b1a56a4fe67924cbe7df2cbfe09cb4265f5d3369944a170298a5a99e9643",
+   "publisherIssues": true
+  },
+  {
+   "id": "UM02",
+   "uses": "UT02",
+   "field": "name",
+   "document": {
+    "formatVersion": 1,
+    "name": "Jose\u0301",
+    "rarity": "common",
+    "editionCap": null
+   },
+   "scjHex": "7b2265646974696f6e436170223a6e756c6c2c22666f726d617456657273696f6e223a312c226e616d65223a224a6f7365cc81222c22726172697479223a22636f6d6d6f6e227d",
+   "metadataContentHash": "sha256:ebb5c36eaaf46ad16d62db97d1b723eec279f4b59df62ab10f88a1d1e508c89a",
+   "publisherIssues": false
+  },
+  {
+   "id": "UM03",
+   "uses": "UT03",
+   "field": "name",
+   "document": {
+    "formatVersion": 1,
+    "name": "\u00c5",
+    "rarity": "common",
+    "editionCap": null
+   },
+   "scjHex": "7b2265646974696f6e436170223a6e756c6c2c22666f726d617456657273696f6e223a312c226e616d65223a22c385222c22726172697479223a22636f6d6d6f6e227d",
+   "metadataContentHash": "sha256:db7b3742dc2bee9a6bacd40e93c9ab0fd1b3d652e514d234263d0c8f793cc821",
+   "publisherIssues": true
+  },
+  {
+   "id": "UM04",
+   "uses": "UT04",
+   "field": "name",
+   "document": {
+    "formatVersion": 1,
+    "name": "A\u030a",
+    "rarity": "common",
+    "editionCap": null
+   },
+   "scjHex": "7b2265646974696f6e436170223a6e756c6c2c22666f726d617456657273696f6e223a312c226e616d65223a2241cc8a222c22726172697479223a22636f6d6d6f6e227d",
+   "metadataContentHash": "sha256:31e6a36bbbe1fb8082cbef349858c63b6774649c464df09e49ba71db45bd437f",
+   "publisherIssues": false
+  },
+  {
+   "id": "UM05",
+   "uses": "UT05",
+   "field": "name",
+   "document": {
+    "formatVersion": 1,
+    "name": "\u212b",
+    "rarity": "common",
+    "editionCap": null
+   },
+   "scjHex": "7b2265646974696f6e436170223a6e756c6c2c22666f726d617456657273696f6e223a312c226e616d65223a22e284ab222c22726172697479223a22636f6d6d6f6e227d",
+   "metadataContentHash": "sha256:58507d9215f932ad71c2fb3d260a124bcf95e6c8d2e9172ef7c3dc3311e3484a",
+   "publisherIssues": false
+  },
+  {
+   "id": "UM06",
+   "uses": "UT06",
+   "field": "name",
+   "document": {
+    "formatVersion": 1,
+    "name": "\ud55c",
+    "rarity": "common",
+    "editionCap": null
+   },
+   "scjHex": "7b2265646974696f6e436170223a6e756c6c2c22666f726d617456657273696f6e223a312c226e616d65223a22ed959c222c22726172697479223a22636f6d6d6f6e227d",
+   "metadataContentHash": "sha256:9567c351ae60b194d77a5f7b2c49c8ea3c55844028439cd15794a235c463978e",
+   "publisherIssues": true
+  },
+  {
+   "id": "UM07",
+   "uses": "UT07",
+   "field": "name",
+   "document": {
+    "formatVersion": 1,
+    "name": "\u1112\u1161\u11ab",
+    "rarity": "common",
+    "editionCap": null
+   },
+   "scjHex": "7b2265646974696f6e436170223a6e756c6c2c22666f726d617456657273696f6e223a312c226e616d65223a22e18492e185a1e186ab222c22726172697479223a22636f6d6d6f6e227d",
+   "metadataContentHash": "sha256:c28471889abf367aeef525bf923b74719439e6ca97fc993c9546464be087781c",
+   "publisherIssues": false
+  },
+  {
+   "id": "UM08",
+   "uses": "UT08",
+   "field": "name",
+   "document": {
+    "formatVersion": 1,
+    "name": "q\u0323\u0307",
+    "rarity": "common",
+    "editionCap": null
+   },
+   "scjHex": "7b2265646974696f6e436170223a6e756c6c2c22666f726d617456657273696f6e223a312c226e616d65223a2271cca3cc87222c22726172697479223a22636f6d6d6f6e227d",
+   "metadataContentHash": "sha256:601f7b65ae64e6b3f40441169d7f0e3be5acc3d82533b1803ddce11ebd5d6652",
+   "publisherIssues": true
+  },
+  {
+   "id": "UM09",
+   "uses": "UT09",
+   "field": "name",
+   "document": {
+    "formatVersion": 1,
+    "name": "q\u0307\u0323",
+    "rarity": "common",
+    "editionCap": null
+   },
+   "scjHex": "7b2265646974696f6e436170223a6e756c6c2c22666f726d617456657273696f6e223a312c226e616d65223a2271cc87cca3222c22726172697479223a22636f6d6d6f6e227d",
+   "metadataContentHash": "sha256:4c5c2b85f8b8e6d486e5a5c600887394001fb70f2a3510bf8f794d5ce9efe0a5",
+   "publisherIssues": false
+  },
+  {
+   "id": "UM10",
+   "uses": "UT10",
+   "field": "flavorText",
+   "document": {
+    "formatVersion": 1,
+    "name": "Vector Card",
+    "rarity": "common",
+    "editionCap": null,
+    "flavorText": "isn\u2019t"
+   },
+   "scjHex": "7b2265646974696f6e436170223a6e756c6c2c22666c61766f7254657874223a2269736ee2809974222c22666f726d617456657273696f6e223a312c226e616d65223a22566563746f722043617264222c22726172697479223a22636f6d6d6f6e227d",
+   "metadataContentHash": "sha256:022d7142c805bf09151eda3182b2bfda76c84ccc800bac36acc2acbe45391f40",
+   "publisherIssues": true
+  },
+  {
+   "id": "UM11",
+   "uses": "UT11",
+   "field": "flavorText",
+   "document": {
+    "formatVersion": 1,
+    "name": "Vector Card",
+    "rarity": "common",
+    "editionCap": null,
+    "flavorText": "isn't"
+   },
+   "scjHex": "7b2265646974696f6e436170223a6e756c6c2c22666c61766f7254657874223a2269736e2774222c22666f726d617456657273696f6e223a312c226e616d65223a22566563746f722043617264222c22726172697479223a22636f6d6d6f6e227d",
+   "metadataContentHash": "sha256:fa617acabc96fe9dc0ba581905162157c4482b466e03fad30469a2729d5a1e3f",
+   "publisherIssues": true
+  },
+  {
+   "id": "UM12",
+   "uses": "UT12",
+   "field": "flavorText",
+   "document": {
+    "formatVersion": 1,
+    "name": "Vector Card",
+    "rarity": "common",
+    "editionCap": null,
+    "flavorText": "\ufb01n\u2026\u00a0x\u00b2"
+   },
+   "scjHex": "7b2265646974696f6e436170223a6e756c6c2c22666c61766f7254657874223a22efac816ee280a6c2a078c2b2222c22666f726d617456657273696f6e223a312c226e616d65223a22566563746f722043617264222c22726172697479223a22636f6d6d6f6e227d",
+   "metadataContentHash": "sha256:63be636ebf15ada64b19f566d90a0a711ba07df28dc3a29be6cc241a6f2e6440",
+   "publisherIssues": true
+  },
+  {
+   "id": "UM13",
+   "uses": "UT13",
+   "field": "name",
+   "document": {
+    "formatVersion": 1,
+    "name": "\ud801\uddd2\u0307",
+    "rarity": "common",
+    "editionCap": null
+   },
+   "scjHex": "7b2265646974696f6e436170223a6e756c6c2c22666f726d617456657273696f6e223a312c226e616d65223a22f0909792cc87222c22726172697479223a22636f6d6d6f6e227d",
+   "metadataContentHash": "sha256:076788d34d2ebfb57f786bf254296de213e3f44fa8c94b7799ef36f2372a6bad",
+   "publisherIssues": null
+  },
+  {
+   "id": "UM14",
+   "uses": "UT14",
+   "field": "name",
+   "document": {
+    "formatVersion": 1,
+    "name": "\ud801\uddc9",
+    "rarity": "common",
+    "editionCap": null
+   },
+   "scjHex": "7b2265646974696f6e436170223a6e756c6c2c22666f726d617456657273696f6e223a312c226e616d65223a22f0909789222c22726172697479223a22636f6d6d6f6e227d",
+   "metadataContentHash": "sha256:be93c151636ceede887c8ac9e546af85765d90379dfe2475337cedf952675ff0",
+   "publisherIssues": true
+  }
+ ],
+ "scj": [
+  {
+   "id": "UK01",
+   "value": {
+    "Jos\u00e9": 2,
+    "Jose\u0301": 1
+   },
+   "scjHex": "7b224a6f7365cc81223a312c224a6f73c3a9223a327d",
+   "sha256": "311ed318e352845b02a76bf3dec6fb995c85f6aca07f95b8438c5e77c267f01e",
+   "note": "Two keys that render alike are two members. U+0065 sorts before U+00E9, so the decomposed spelling comes first."
+  }
+ ],
+ "entrySets": [
+  {
+   "id": "US01",
+   "entryType": "draw_snapshot",
+   "drawOpenSeq": 2,
+   "identifiers": [
+    "UT01"
+   ],
+   "preimageHex": "73636f7263683a647261772d656e7472792d7365743a76310400000000000000020000000000000001000000054a6f73c3a9",
+   "entrySetHash": "sha256:e5307a15b4437c4bc71686c254bea33194889d5e7724ae2e8ab9618cd3826810"
+  },
+  {
+   "id": "US02",
+   "entryType": "draw_snapshot",
+   "drawOpenSeq": 2,
+   "identifiers": [
+    "UT02"
+   ],
+   "preimageHex": "73636f7263683a647261772d656e7472792d7365743a76310400000000000000020000000000000001000000064a6f7365cc81",
+   "entrySetHash": "sha256:149cb7605a79cd5dc8907cd12bfdd9aa91db7b1d3e437f7fc8d6a7d7a4b48453"
+  },
+  {
+   "id": "US03",
+   "entryType": "draw_snapshot",
+   "drawOpenSeq": 2,
+   "identifiers": [
+    "UT02",
+    "UT01"
+   ],
+   "preimageHex": "73636f7263683a647261772d656e7472792d7365743a76310400000000000000020000000000000002000000064a6f7365cc81000000054a6f73c3a9",
+   "entrySetHash": "sha256:beace186373a9d8384ccad348ccab506fac394dc8b65d30c4ef112911ee2029b"
+  }
+ ],
+ "unpairedSurrogate": {
+  "text": "\ud800",
+  "note": "Not a string of Unicode scalar values: it has no UTF-8 encoding. SCJ rejects it (rule 8), the entry-set digest rejects it (6.2g rule 1), and the publisher refuses it at authoring. There are no bytes to give."
+ }
+}

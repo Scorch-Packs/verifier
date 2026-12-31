@@ -1,0 +1,4182 @@
+{
+ "manifest": "scorch-verifier SPEC 1.11 normative vectors: the published entry set and its recomputed digest",
+ "manifestVersion": 1,
+ "spec": "SPEC.md version 1.11",
+ "derivation": "Built by the publisher's own code, read-only and with no database: publicEntryId named every entry, entrySetHash, drawDigitalCloseDocument, drawSnapshotDocument and commitmentDigest built both commitments, entryHash hashed every entry, buildEntriesDocument the entries document, and buildEntrySetPage every honest page, walked as GET /api/transparency/entry-sets/{seq} serves it: no cursor first, then each page's nextAfter. Every adversarial page is an honest page with the one change its title names, re-serialized as the route serializes, JSON.stringify. Independently, every public identifier, entry-set digest, document, slot and entry hash was rebuilt from SPEC 1.11's prose in Python with hashlib, struct and uuid alone, and agrees byte for byte. Entries 1 and 2 and commitment-2.json are 1.9's E01, byte for byte. The entry ids are synthetic; nothing here measures a published chain.",
+ "omissionRule": "A key this manifest omits from an expect block is NOT SPECIFIED by that vector — never zero, never false. Every key listed is asserted.",
+ "vocabulary": {
+  "entrySets.outcome": "RECOMPUTED, FAILED, INCOMPLETE or UNAVAILABLE — C12's outcome for the set owed by, or offered for, that seq (§12)",
+  "entrySets.failedAt": {
+   "notAvailable": "no page of the set was offered at all",
+   "notObtained": "a page the walk asked for was not obtained",
+   "version": "a page documentVersion this verifier does not implement (capability)",
+   "structure": "a page breaks documentVersion 1's members or their shapes",
+   "request": "a page does not answer the request: another seq, another cursor, another limit",
+   "header": "a page states a different commitment from page 1 of the same set",
+   "duplicate": "an identifier equal to the one before it, across pages",
+   "order": "an identifier before the one before it, across pages",
+   "beyondCount": "more identifiers than the stated count",
+   "continuation": "a page names a next page and is not full, or names another nextAfter than its last identifier",
+   "count": "the walk ends with fewer identifiers than the stated count",
+   "binding": "the set names another entry type or another open than the chain's entry",
+   "statement": "the pages state another count or digest than the bound commitment document",
+   "digest": "the digest recomputed from the identifiers is not the committed one",
+   "stray": "a set offered for an entry whose type commits none"
+  }
+ },
+ "publicEntryIds": {
+  "construction": "hex(SHA256(utf8(\"scorch:public-entry-id:v1\") || 0x00 || uuid16(entryId)))",
+  "vectors": [
+   {
+    "entryId": "0192f0a0-1234-7abc-8def-0000000000d1",
+    "publicEntryId": "ebfe81f7ec33887ede3201c2f76099c7c2887cdc2d32e02625dae4d69f670cfc"
+   },
+   {
+    "entryId": "0192f0a0-1234-7abc-8def-0000000000d2",
+    "publicEntryId": "9874b197eba00e97d48d05b52c63a4dd7652d2c2f667ed18031d94d6ba92e781"
+   },
+   {
+    "entryId": "0192f0a0-1234-7abc-8def-0000000000d3",
+    "publicEntryId": "6d5bede36d465be1aa6681ca8829e114dbe449a467c6f33bd0f51ab3b5c92ab5"
+   },
+   {
+    "entryId": "0192f0a0-1234-7abc-8def-0000000000a1",
+    "publicEntryId": "9a099a9a89c0e91ac4ad41c4347525e0f1932fa03ef0b30c3032dcabdedc9071"
+   },
+   {
+    "entryId": "0192f0a0-1234-7abc-8def-0000000000ee",
+    "publicEntryId": "e00f638d4d01a15bc8e2171dc79d198fde048bc19c055bba43c887d75ec1dec2"
+   },
+   {
+    "entryId": "0192f0a0-1234-7abc-8def-0123456789ab",
+    "publicEntryId": "23191f9ed11bf05ac972aad7fa6794602eaed264570b26129e5f34243fb4c9aa"
+   }
+  ],
+  "note": "0192f0a0-1234-7abc-8def-0123456789ab is the publisher's own golden vector."
+ },
+ "identifiers": {
+  "digital": [
+   "0192f0a0-1234-7abc-8def-0000000000d1",
+   "0192f0a0-1234-7abc-8def-0000000000d2",
+   "0192f0a0-1234-7abc-8def-0000000000d3"
+  ],
+  "mailIn": [
+   "0192f0a0-1234-7abc-8def-0000000000a1"
+  ],
+  "stranger": "0192f0a0-1234-7abc-8def-0000000000ee",
+  "close": [
+   "6d5bede36d465be1aa6681ca8829e114dbe449a467c6f33bd0f51ab3b5c92ab5",
+   "9874b197eba00e97d48d05b52c63a4dd7652d2c2f667ed18031d94d6ba92e781",
+   "ebfe81f7ec33887ede3201c2f76099c7c2887cdc2d32e02625dae4d69f670cfc"
+  ],
+  "snapshot": [
+   "6d5bede36d465be1aa6681ca8829e114dbe449a467c6f33bd0f51ab3b5c92ab5",
+   "9874b197eba00e97d48d05b52c63a4dd7652d2c2f667ed18031d94d6ba92e781",
+   "9a099a9a89c0e91ac4ad41c4347525e0f1932fa03ef0b30c3032dcabdedc9071",
+   "ebfe81f7ec33887ede3201c2f76099c7c2887cdc2d32e02625dae4d69f670cfc"
+  ],
+  "note": "The entry ids are never published; the public identifiers are, in UTF-8 byte order."
+ },
+ "entrySetVectors": [
+  {
+   "id": "ES-public-close",
+   "type": "draw_digital_close",
+   "drawOpenSeq": 2,
+   "identifiers": [
+    "6d5bede36d465be1aa6681ca8829e114dbe449a467c6f33bd0f51ab3b5c92ab5",
+    "9874b197eba00e97d48d05b52c63a4dd7652d2c2f667ed18031d94d6ba92e781",
+    "ebfe81f7ec33887ede3201c2f76099c7c2887cdc2d32e02625dae4d69f670cfc"
+   ],
+   "length": 245,
+   "entrySetHash": "sha256:3aeb1bb3f7848fbde1ab5136eacd0958d1153f392c8bb7bd21d16dc001f8715e"
+  },
+  {
+   "id": "ES-public-snapshot",
+   "type": "draw_snapshot",
+   "drawOpenSeq": 2,
+   "identifiers": [
+    "6d5bede36d465be1aa6681ca8829e114dbe449a467c6f33bd0f51ab3b5c92ab5",
+    "9874b197eba00e97d48d05b52c63a4dd7652d2c2f667ed18031d94d6ba92e781",
+    "9a099a9a89c0e91ac4ad41c4347525e0f1932fa03ef0b30c3032dcabdedc9071",
+    "ebfe81f7ec33887ede3201c2f76099c7c2887cdc2d32e02625dae4d69f670cfc"
+   ],
+   "length": 313,
+   "entrySetHash": "sha256:84027660b28b8bfc193ab304ae3229cc3f4a07c945368f61d2a5e810431b0a71"
+  },
+  {
+   "id": "ES-public-one",
+   "type": "draw_snapshot",
+   "drawOpenSeq": 2,
+   "identifiers": [
+    "9a099a9a89c0e91ac4ad41c4347525e0f1932fa03ef0b30c3032dcabdedc9071"
+   ],
+   "length": 109,
+   "entrySetHash": "sha256:6bd561c903946c497617c1f823568c4bbab14efaca5006ef0aef923fa391f1d9"
+  },
+  {
+   "id": "ES-publisher-five",
+   "type": "draw_snapshot",
+   "drawOpenSeq": 2,
+   "identifiers": [
+    "1977ff2f6da90ac79fa6cf56bca91475fcc56b52e6d3d7c3ad2a89c206ef4853",
+    "7c714055e5e76b1806fa2265cd4908a24b58e380877009da2d1252e3eb965022",
+    "98eddaf7679ce9e62741c0835c56bb9f4d06e84997df288a2b12e0f5783fe4a5",
+    "c3cd93bdef7788951a40ec9fc9db204eca29c048140df26fcdb29947461b0ce2",
+    "e67c57549d42969d5865dbb607dcf9335806bbbce67ef9b498f89bcfe19de98e"
+   ],
+   "length": 381,
+   "entrySetHash": "sha256:5ddf0dff98c248d07a1f9a7ff7406038289de406e512e1288729838c2e6eca80",
+   "note": "The five identifiers the publisher's own entry-set page test builds."
+  }
+ ],
+ "documents": {
+  "honestClose": {
+   "text": "{\"commitment\":\"draw_digital_close\",\"documentVersion\":1,\"entryCount\":3,\"entrySetHash\":\"sha256:3aeb1bb3f7848fbde1ab5136eacd0958d1153f392c8bb7bd21d16dc001f8715e\"}",
+   "length": 159,
+   "sha256": "36418d36d50b57970bf49712675c1bad5ee748b97393430d26ce994ca05f27cd"
+  },
+  "honestSnapshot": {
+   "text": "{\"commitment\":\"draw_snapshot\",\"documentVersion\":1,\"drandRound\":33477412,\"entryCount\":4,\"entrySetHash\":\"sha256:84027660b28b8bfc193ab304ae3229cc3f4a07c945368f61d2a5e810431b0a71\"}",
+   "length": 176,
+   "sha256": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b"
+  },
+  "emptyClose": {
+   "text": "{\"commitment\":\"draw_digital_close\",\"documentVersion\":1,\"entryCount\":0,\"entrySetHash\":\"sha256:44b1a8107ca5358201b303ed881eff084443261b9e2fa0dbf195006f6256d816\"}",
+   "length": 159,
+   "sha256": "1de519b234cdfc0488549f7c94cf58da376d9e30ca6edf6bce7b9819b5bbc2cb"
+  },
+  "oneMemberSnapshot": {
+   "text": "{\"commitment\":\"draw_snapshot\",\"documentVersion\":1,\"drandRound\":33477412,\"entryCount\":1,\"entrySetHash\":\"sha256:6bd561c903946c497617c1f823568c4bbab14efaca5006ef0aef923fa391f1d9\"}",
+   "length": 176,
+   "sha256": "09b42729e84c52351999d58611b45aac830cb4dd9a8803fb6018454a03405103"
+  }
+ },
+ "supersedes": {
+  "note": "SPEC 1.11 makes a supported close and snapshot owe their published entry set (C12), so every SPEC 1.9 record describes a verifier of an earlier revision. fixtures/spec-1.9/ is unchanged, byte for byte; this replaces what a 1.11 verifier is expected to SAY about it.",
+  "vectors": {
+   "E01": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "SUPPORTED",
+      "formatVersion": 3,
+      "entryType": "daily_root",
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "publisherHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+     },
+     {
+      "seq": 2,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_open",
+      "drawOpenSeq": 0,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "publishedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "publisherHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c"
+     },
+     {
+      "seq": 3,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_digital_close",
+      "drawOpenSeq": 2,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "7627e1e277bce4161b80713a1869be89e3f7988c585a263aa7ceb196d3562428",
+      "publishedEntryHash": "7627e1e277bce4161b80713a1869be89e3f7988c585a263aa7ceb196d3562428",
+      "publisherHash": "7627e1e277bce4161b80713a1869be89e3f7988c585a263aa7ceb196d3562428"
+     },
+     {
+      "seq": 4,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_snapshot",
+      "drawOpenSeq": 2,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "10d96706b6337ba768b5439585b6bb5929aced6018b9ab8f6fab4597b936f1b5",
+      "publishedEntryHash": "10d96706b6337ba768b5439585b6bb5929aced6018b9ab8f6fab4597b936f1b5",
+      "publisherHash": "10d96706b6337ba768b5439585b6bb5929aced6018b9ab8f6fab4597b936f1b5"
+     }
+    ],
+    "chainProblems": [],
+    "chainIntegrityProblems": 0,
+    "commitments": [
+     {
+      "seq": 2,
+      "outcome": "BOUND",
+      "slot": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+      "file": "commitment-2.json",
+      "documentSha256": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28"
+     },
+     {
+      "seq": 3,
+      "outcome": "BOUND",
+      "slot": "f9bf4b47e368c5dfd439454dc5eec5a0ced4c0d10bd0c996728468cab62c2ce0",
+      "file": "commitment-3.json",
+      "documentSha256": "f9bf4b47e368c5dfd439454dc5eec5a0ced4c0d10bd0c996728468cab62c2ce0"
+     },
+     {
+      "seq": 4,
+      "outcome": "BOUND",
+      "slot": "b506c894e8ca8fe5b27cf77caf9250f30047c5b0a992de00f4ea81c5b9631e07",
+      "file": "commitment-4.json",
+      "documentSha256": "b506c894e8ca8fe5b27cf77caf9250f30047c5b0a992de00f4ea81c5b9631e07",
+      "drandRound": 33477412
+     }
+    ],
+    "integrity": false,
+    "capability": false,
+    "availability": true,
+    "referenceVerdict": "INCOMPLETE",
+    "entrySets": [
+     {
+      "seq": 3,
+      "outcome": "UNAVAILABLE",
+      "failedAt": "notAvailable"
+     },
+     {
+      "seq": 4,
+      "outcome": "UNAVAILABLE",
+      "failedAt": "notAvailable"
+     }
+    ],
+    "why": "SPEC 1.11 makes every supported draw_digital_close and draw_snapshot owe its entry set (§9.7, C12), and no 1.9 directory holds one — 1.9 defined none, and its illustrative identifiers are not §6.2j's form, so no conforming page could carry them. Both sets are therefore not obtained: availability, beside whatever 1.9 found. The verdict moves from VERIFIED to INCOMPLETE: a run that recomputed neither digest is not a pass."
+   },
+   "E02": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "SUPPORTED",
+      "formatVersion": 3,
+      "entryType": "daily_root",
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "publisherHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+     },
+     {
+      "seq": 2,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_open",
+      "drawOpenSeq": 0,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "publishedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "publisherHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c"
+     },
+     {
+      "seq": 3,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_digital_close",
+      "drawOpenSeq": 2,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "7627e1e277bce4161b80713a1869be89e3f7988c585a263aa7ceb196d3562428",
+      "publishedEntryHash": "7627e1e277bce4161b80713a1869be89e3f7988c585a263aa7ceb196d3562428",
+      "publisherHash": "7627e1e277bce4161b80713a1869be89e3f7988c585a263aa7ceb196d3562428"
+     },
+     {
+      "seq": 4,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_snapshot",
+      "drawOpenSeq": 2,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "10d96706b6337ba768b5439585b6bb5929aced6018b9ab8f6fab4597b936f1b5",
+      "publishedEntryHash": "10d96706b6337ba768b5439585b6bb5929aced6018b9ab8f6fab4597b936f1b5",
+      "publisherHash": "10d96706b6337ba768b5439585b6bb5929aced6018b9ab8f6fab4597b936f1b5"
+     }
+    ],
+    "chainProblems": [],
+    "chainIntegrityProblems": 0,
+    "commitments": [
+     {
+      "seq": 2,
+      "outcome": "BOUND",
+      "slot": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+      "file": "commitment-2.json",
+      "documentSha256": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28"
+     },
+     {
+      "seq": 3,
+      "outcome": "UNAVAILABLE",
+      "slot": "f9bf4b47e368c5dfd439454dc5eec5a0ced4c0d10bd0c996728468cab62c2ce0"
+     },
+     {
+      "seq": 4,
+      "outcome": "BOUND",
+      "slot": "b506c894e8ca8fe5b27cf77caf9250f30047c5b0a992de00f4ea81c5b9631e07",
+      "file": "commitment-4.json",
+      "documentSha256": "b506c894e8ca8fe5b27cf77caf9250f30047c5b0a992de00f4ea81c5b9631e07",
+      "drandRound": 33477412
+     }
+    ],
+    "integrity": false,
+    "capability": false,
+    "availability": true,
+    "referenceVerdict": "INCOMPLETE",
+    "entrySets": [
+     {
+      "seq": 3,
+      "outcome": "UNAVAILABLE",
+      "failedAt": "notAvailable"
+     },
+     {
+      "seq": 4,
+      "outcome": "UNAVAILABLE",
+      "failedAt": "notAvailable"
+     }
+    ],
+    "why": "SPEC 1.11 makes every supported draw_digital_close and draw_snapshot owe its entry set (§9.7, C12), and no 1.9 directory holds one — 1.9 defined none, and its illustrative identifiers are not §6.2j's form, so no conforming page could carry them. Both sets are therefore not obtained: availability, beside whatever 1.9 found. The verdict is unchanged: INCOMPLETE already outranks it."
+   },
+   "E03": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "SUPPORTED",
+      "formatVersion": 3,
+      "entryType": "daily_root",
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "publisherHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+     },
+     {
+      "seq": 2,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_open",
+      "drawOpenSeq": 0,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "publishedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "publisherHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c"
+     },
+     {
+      "seq": 3,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_digital_close",
+      "drawOpenSeq": 2,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "7627e1e277bce4161b80713a1869be89e3f7988c585a263aa7ceb196d3562428",
+      "publishedEntryHash": "7627e1e277bce4161b80713a1869be89e3f7988c585a263aa7ceb196d3562428",
+      "publisherHash": "7627e1e277bce4161b80713a1869be89e3f7988c585a263aa7ceb196d3562428"
+     },
+     {
+      "seq": 4,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_snapshot",
+      "drawOpenSeq": 2,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "10d96706b6337ba768b5439585b6bb5929aced6018b9ab8f6fab4597b936f1b5",
+      "publishedEntryHash": "10d96706b6337ba768b5439585b6bb5929aced6018b9ab8f6fab4597b936f1b5",
+      "publisherHash": "10d96706b6337ba768b5439585b6bb5929aced6018b9ab8f6fab4597b936f1b5"
+     }
+    ],
+    "chainProblems": [],
+    "chainIntegrityProblems": 0,
+    "commitments": [
+     {
+      "seq": 2,
+      "outcome": "BOUND",
+      "slot": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+      "file": "commitment-2.json",
+      "documentSha256": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28"
+     },
+     {
+      "seq": 3,
+      "outcome": "BOUND",
+      "slot": "f9bf4b47e368c5dfd439454dc5eec5a0ced4c0d10bd0c996728468cab62c2ce0",
+      "file": "commitment-3.json",
+      "documentSha256": "f9bf4b47e368c5dfd439454dc5eec5a0ced4c0d10bd0c996728468cab62c2ce0"
+     },
+     {
+      "seq": 4,
+      "outcome": "FAILED",
+      "slot": "b506c894e8ca8fe5b27cf77caf9250f30047c5b0a992de00f4ea81c5b9631e07",
+      "file": "commitment-4.json",
+      "documentSha256": "50b3a97e9ff299e4cd00cfb91aa28b56c7a3ce305491c423c4d0c0e6ea54c28c",
+      "failedAt": "digest"
+     }
+    ],
+    "integrity": true,
+    "capability": false,
+    "availability": true,
+    "referenceVerdict": "FAILED",
+    "entrySets": [
+     {
+      "seq": 3,
+      "outcome": "UNAVAILABLE",
+      "failedAt": "notAvailable"
+     },
+     {
+      "seq": 4,
+      "outcome": "UNAVAILABLE",
+      "failedAt": "notAvailable"
+     }
+    ],
+    "why": "SPEC 1.11 makes every supported draw_digital_close and draw_snapshot owe its entry set (§9.7, C12), and no 1.9 directory holds one — 1.9 defined none, and its illustrative identifiers are not §6.2j's form, so no conforming page could carry them. Both sets are therefore not obtained: availability, beside whatever 1.9 found. The verdict is unchanged: FAILED already outranks it."
+   },
+   "E04": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "SUPPORTED",
+      "formatVersion": 3,
+      "entryType": "daily_root",
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "publisherHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+     },
+     {
+      "seq": 2,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_open",
+      "drawOpenSeq": 0,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "publishedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "publisherHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c"
+     },
+     {
+      "seq": 3,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_digital_close",
+      "drawOpenSeq": 2,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "7627e1e277bce4161b80713a1869be89e3f7988c585a263aa7ceb196d3562428",
+      "publishedEntryHash": "7627e1e277bce4161b80713a1869be89e3f7988c585a263aa7ceb196d3562428",
+      "publisherHash": "7627e1e277bce4161b80713a1869be89e3f7988c585a263aa7ceb196d3562428"
+     },
+     {
+      "seq": 4,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_snapshot",
+      "drawOpenSeq": 2,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "63c1e7c98dec17c051e55e0fdd352edf05331a1816c690774a32387abba7da21",
+      "publishedEntryHash": "63c1e7c98dec17c051e55e0fdd352edf05331a1816c690774a32387abba7da21",
+      "publisherHash": "63c1e7c98dec17c051e55e0fdd352edf05331a1816c690774a32387abba7da21"
+     }
+    ],
+    "chainProblems": [],
+    "chainIntegrityProblems": 0,
+    "commitments": [
+     {
+      "seq": 2,
+      "outcome": "BOUND",
+      "slot": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+      "file": "commitment-2.json",
+      "documentSha256": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28"
+     },
+     {
+      "seq": 3,
+      "outcome": "BOUND",
+      "slot": "f9bf4b47e368c5dfd439454dc5eec5a0ced4c0d10bd0c996728468cab62c2ce0",
+      "file": "commitment-3.json",
+      "documentSha256": "f9bf4b47e368c5dfd439454dc5eec5a0ced4c0d10bd0c996728468cab62c2ce0"
+     },
+     {
+      "seq": 4,
+      "outcome": "FAILED",
+      "slot": "ea0cffaf75664a94914818b96dc5c0501ff444763868f4e29bc5a1d153dd1ebe",
+      "file": "commitment-4.json",
+      "documentSha256": "ea0cffaf75664a94914818b96dc5c0501ff444763868f4e29bc5a1d153dd1ebe",
+      "failedAt": "scj"
+     }
+    ],
+    "integrity": true,
+    "capability": false,
+    "availability": true,
+    "referenceVerdict": "FAILED",
+    "entrySets": [
+     {
+      "seq": 3,
+      "outcome": "UNAVAILABLE",
+      "failedAt": "notAvailable"
+     },
+     {
+      "seq": 4,
+      "outcome": "UNAVAILABLE",
+      "failedAt": "notAvailable"
+     }
+    ],
+    "why": "SPEC 1.11 makes every supported draw_digital_close and draw_snapshot owe its entry set (§9.7, C12), and no 1.9 directory holds one — 1.9 defined none, and its illustrative identifiers are not §6.2j's form, so no conforming page could carry them. Both sets are therefore not obtained: availability, beside whatever 1.9 found. The verdict is unchanged: FAILED already outranks it."
+   },
+   "E05": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "SUPPORTED",
+      "formatVersion": 3,
+      "entryType": "daily_root",
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "publisherHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+     },
+     {
+      "seq": 2,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_open",
+      "drawOpenSeq": 0,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "publishedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "publisherHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c"
+     },
+     {
+      "seq": 3,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_digital_close",
+      "drawOpenSeq": 2,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "7627e1e277bce4161b80713a1869be89e3f7988c585a263aa7ceb196d3562428",
+      "publishedEntryHash": "7627e1e277bce4161b80713a1869be89e3f7988c585a263aa7ceb196d3562428",
+      "publisherHash": "7627e1e277bce4161b80713a1869be89e3f7988c585a263aa7ceb196d3562428"
+     },
+     {
+      "seq": 4,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_snapshot",
+      "drawOpenSeq": 2,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "54f0fa9fe7e69e4c8e49c5432c07850168b6705e7cd3a7653abf6ed3d409be9a",
+      "publishedEntryHash": "54f0fa9fe7e69e4c8e49c5432c07850168b6705e7cd3a7653abf6ed3d409be9a",
+      "publisherHash": "54f0fa9fe7e69e4c8e49c5432c07850168b6705e7cd3a7653abf6ed3d409be9a"
+     }
+    ],
+    "chainProblems": [],
+    "chainIntegrityProblems": 0,
+    "commitments": [
+     {
+      "seq": 2,
+      "outcome": "BOUND",
+      "slot": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+      "file": "commitment-2.json",
+      "documentSha256": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28"
+     },
+     {
+      "seq": 3,
+      "outcome": "BOUND",
+      "slot": "f9bf4b47e368c5dfd439454dc5eec5a0ced4c0d10bd0c996728468cab62c2ce0",
+      "file": "commitment-3.json",
+      "documentSha256": "f9bf4b47e368c5dfd439454dc5eec5a0ced4c0d10bd0c996728468cab62c2ce0"
+     },
+     {
+      "seq": 4,
+      "outcome": "FAILED",
+      "slot": "f9bf4b47e368c5dfd439454dc5eec5a0ced4c0d10bd0c996728468cab62c2ce0",
+      "file": "commitment-4.json",
+      "documentSha256": "f9bf4b47e368c5dfd439454dc5eec5a0ced4c0d10bd0c996728468cab62c2ce0",
+      "failedAt": "envelope"
+     }
+    ],
+    "integrity": true,
+    "capability": false,
+    "availability": true,
+    "referenceVerdict": "FAILED",
+    "entrySets": [
+     {
+      "seq": 3,
+      "outcome": "UNAVAILABLE",
+      "failedAt": "notAvailable"
+     },
+     {
+      "seq": 4,
+      "outcome": "UNAVAILABLE",
+      "failedAt": "notAvailable"
+     }
+    ],
+    "why": "SPEC 1.11 makes every supported draw_digital_close and draw_snapshot owe its entry set (§9.7, C12), and no 1.9 directory holds one — 1.9 defined none, and its illustrative identifiers are not §6.2j's form, so no conforming page could carry them. Both sets are therefore not obtained: availability, beside whatever 1.9 found. The verdict is unchanged: FAILED already outranks it."
+   },
+   "E06": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "SUPPORTED",
+      "formatVersion": 3,
+      "entryType": "daily_root",
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "publisherHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+     },
+     {
+      "seq": 2,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_open",
+      "drawOpenSeq": 0,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "publishedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "publisherHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c"
+     },
+     {
+      "seq": 3,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_digital_close",
+      "drawOpenSeq": 2,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "7627e1e277bce4161b80713a1869be89e3f7988c585a263aa7ceb196d3562428",
+      "publishedEntryHash": "7627e1e277bce4161b80713a1869be89e3f7988c585a263aa7ceb196d3562428",
+      "publisherHash": "7627e1e277bce4161b80713a1869be89e3f7988c585a263aa7ceb196d3562428"
+     },
+     {
+      "seq": 4,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_snapshot",
+      "drawOpenSeq": 2,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "56f7cb7dede6750c5c453d8973fb740e469adbb812323503f1077c2d5068ac2c",
+      "publishedEntryHash": "56f7cb7dede6750c5c453d8973fb740e469adbb812323503f1077c2d5068ac2c",
+      "publisherHash": "56f7cb7dede6750c5c453d8973fb740e469adbb812323503f1077c2d5068ac2c"
+     }
+    ],
+    "chainProblems": [],
+    "chainIntegrityProblems": 0,
+    "commitments": [
+     {
+      "seq": 2,
+      "outcome": "BOUND",
+      "slot": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+      "file": "commitment-2.json",
+      "documentSha256": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28"
+     },
+     {
+      "seq": 3,
+      "outcome": "BOUND",
+      "slot": "f9bf4b47e368c5dfd439454dc5eec5a0ced4c0d10bd0c996728468cab62c2ce0",
+      "file": "commitment-3.json",
+      "documentSha256": "f9bf4b47e368c5dfd439454dc5eec5a0ced4c0d10bd0c996728468cab62c2ce0"
+     },
+     {
+      "seq": 4,
+      "outcome": "INCOMPLETE",
+      "slot": "0f514097683550d07cb8d860722c6f490d108ece717994853e802ede9cd40f4d",
+      "file": "commitment-4.json",
+      "documentSha256": "0f514097683550d07cb8d860722c6f490d108ece717994853e802ede9cd40f4d",
+      "failedAt": "version"
+     }
+    ],
+    "integrity": false,
+    "capability": true,
+    "availability": true,
+    "referenceVerdict": "INCOMPLETE",
+    "entrySets": [
+     {
+      "seq": 3,
+      "outcome": "UNAVAILABLE",
+      "failedAt": "notAvailable"
+     },
+     {
+      "seq": 4,
+      "outcome": "UNAVAILABLE",
+      "failedAt": "notAvailable"
+     }
+    ],
+    "why": "SPEC 1.11 makes every supported draw_digital_close and draw_snapshot owe its entry set (§9.7, C12), and no 1.9 directory holds one — 1.9 defined none, and its illustrative identifiers are not §6.2j's form, so no conforming page could carry them. Both sets are therefore not obtained: availability, beside whatever 1.9 found. The verdict is unchanged: INCOMPLETE already outranks it."
+   },
+   "E07a": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "SUPPORTED",
+      "formatVersion": 3,
+      "entryType": "daily_root",
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "publisherHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+     },
+     {
+      "seq": 2,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_open",
+      "drawOpenSeq": 0,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "publishedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "publisherHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c"
+     },
+     {
+      "seq": 3,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_digital_close",
+      "drawOpenSeq": 2,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "9afb8c68e6049aa1a7c564449c141711df34731602e03be17d0dae65a0042aac",
+      "publishedEntryHash": "9afb8c68e6049aa1a7c564449c141711df34731602e03be17d0dae65a0042aac",
+      "publisherHash": "9afb8c68e6049aa1a7c564449c141711df34731602e03be17d0dae65a0042aac"
+     },
+     {
+      "seq": 4,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_snapshot",
+      "drawOpenSeq": 2,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "58ac9aca25a5876d70168111ca3c54a7b890fb4b3a1331998bc3a63a66e059aa",
+      "publishedEntryHash": "58ac9aca25a5876d70168111ca3c54a7b890fb4b3a1331998bc3a63a66e059aa",
+      "publisherHash": "58ac9aca25a5876d70168111ca3c54a7b890fb4b3a1331998bc3a63a66e059aa"
+     }
+    ],
+    "chainProblems": [],
+    "chainIntegrityProblems": 0,
+    "commitments": [
+     {
+      "seq": 2,
+      "outcome": "BOUND",
+      "slot": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+      "file": "commitment-2.json",
+      "documentSha256": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28"
+     },
+     {
+      "seq": 3,
+      "outcome": "FAILED",
+      "slot": "08fc770ef2591e0530cba5d341fbf7c6c234815bc7a81d5990d6802b8afbab7c",
+      "file": "commitment-3.json",
+      "documentSha256": "08fc770ef2591e0530cba5d341fbf7c6c234815bc7a81d5990d6802b8afbab7c",
+      "failedAt": "structure"
+     },
+     {
+      "seq": 4,
+      "outcome": "BOUND",
+      "slot": "b506c894e8ca8fe5b27cf77caf9250f30047c5b0a992de00f4ea81c5b9631e07",
+      "file": "commitment-4.json",
+      "documentSha256": "b506c894e8ca8fe5b27cf77caf9250f30047c5b0a992de00f4ea81c5b9631e07",
+      "drandRound": 33477412
+     }
+    ],
+    "integrity": true,
+    "capability": false,
+    "availability": true,
+    "referenceVerdict": "FAILED",
+    "entrySets": [
+     {
+      "seq": 3,
+      "outcome": "UNAVAILABLE",
+      "failedAt": "notAvailable"
+     },
+     {
+      "seq": 4,
+      "outcome": "UNAVAILABLE",
+      "failedAt": "notAvailable"
+     }
+    ],
+    "why": "SPEC 1.11 makes every supported draw_digital_close and draw_snapshot owe its entry set (§9.7, C12), and no 1.9 directory holds one — 1.9 defined none, and its illustrative identifiers are not §6.2j's form, so no conforming page could carry them. Both sets are therefore not obtained: availability, beside whatever 1.9 found. The verdict is unchanged: FAILED already outranks it."
+   },
+   "E07b": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "SUPPORTED",
+      "formatVersion": 3,
+      "entryType": "daily_root",
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "publisherHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+     },
+     {
+      "seq": 2,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_open",
+      "drawOpenSeq": 0,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "publishedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "publisherHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c"
+     },
+     {
+      "seq": 3,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_digital_close",
+      "drawOpenSeq": 2,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "666b15e1aa3ec84aec244779790bca7883cec25760c34fea59fed4bb92ca2453",
+      "publishedEntryHash": "666b15e1aa3ec84aec244779790bca7883cec25760c34fea59fed4bb92ca2453",
+      "publisherHash": "666b15e1aa3ec84aec244779790bca7883cec25760c34fea59fed4bb92ca2453"
+     },
+     {
+      "seq": 4,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_snapshot",
+      "drawOpenSeq": 2,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "68080b6f4e60617410e3e85e19d012974c6b5a96336fa672810698594518ab79",
+      "publishedEntryHash": "68080b6f4e60617410e3e85e19d012974c6b5a96336fa672810698594518ab79",
+      "publisherHash": "68080b6f4e60617410e3e85e19d012974c6b5a96336fa672810698594518ab79"
+     }
+    ],
+    "chainProblems": [],
+    "chainIntegrityProblems": 0,
+    "commitments": [
+     {
+      "seq": 2,
+      "outcome": "BOUND",
+      "slot": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+      "file": "commitment-2.json",
+      "documentSha256": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28"
+     },
+     {
+      "seq": 3,
+      "outcome": "FAILED",
+      "slot": "c0940c72ead4a2bd29c7a028aa9944551e8e5956aab6e7b6f103a09e3eca4f61",
+      "file": "commitment-3.json",
+      "documentSha256": "c0940c72ead4a2bd29c7a028aa9944551e8e5956aab6e7b6f103a09e3eca4f61",
+      "failedAt": "structure"
+     },
+     {
+      "seq": 4,
+      "outcome": "BOUND",
+      "slot": "b506c894e8ca8fe5b27cf77caf9250f30047c5b0a992de00f4ea81c5b9631e07",
+      "file": "commitment-4.json",
+      "documentSha256": "b506c894e8ca8fe5b27cf77caf9250f30047c5b0a992de00f4ea81c5b9631e07",
+      "drandRound": 33477412
+     }
+    ],
+    "integrity": true,
+    "capability": false,
+    "availability": true,
+    "referenceVerdict": "FAILED",
+    "entrySets": [
+     {
+      "seq": 3,
+      "outcome": "UNAVAILABLE",
+      "failedAt": "notAvailable"
+     },
+     {
+      "seq": 4,
+      "outcome": "UNAVAILABLE",
+      "failedAt": "notAvailable"
+     }
+    ],
+    "why": "SPEC 1.11 makes every supported draw_digital_close and draw_snapshot owe its entry set (§9.7, C12), and no 1.9 directory holds one — 1.9 defined none, and its illustrative identifiers are not §6.2j's form, so no conforming page could carry them. Both sets are therefore not obtained: availability, beside whatever 1.9 found. The verdict is unchanged: FAILED already outranks it."
+   },
+   "E08a": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "SUPPORTED",
+      "formatVersion": 3,
+      "entryType": "daily_root",
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "publisherHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+     },
+     {
+      "seq": 2,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_open",
+      "drawOpenSeq": 0,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "publishedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "publisherHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c"
+     },
+     {
+      "seq": 3,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_digital_close",
+      "drawOpenSeq": 2,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "9dd069a531184a670179234663fd6267f0164730a1cb3d11e8095cf25a0e0cc4",
+      "publishedEntryHash": "9dd069a531184a670179234663fd6267f0164730a1cb3d11e8095cf25a0e0cc4",
+      "publisherHash": "9dd069a531184a670179234663fd6267f0164730a1cb3d11e8095cf25a0e0cc4"
+     },
+     {
+      "seq": 4,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_snapshot",
+      "drawOpenSeq": 2,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "9e1a84593c722d459c06fc784bf823a245f2d8bf906532e672a520482448afc9",
+      "publishedEntryHash": "9e1a84593c722d459c06fc784bf823a245f2d8bf906532e672a520482448afc9",
+      "publisherHash": "9e1a84593c722d459c06fc784bf823a245f2d8bf906532e672a520482448afc9"
+     }
+    ],
+    "chainProblems": [],
+    "chainIntegrityProblems": 0,
+    "commitments": [
+     {
+      "seq": 2,
+      "outcome": "BOUND",
+      "slot": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+      "file": "commitment-2.json",
+      "documentSha256": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28"
+     },
+     {
+      "seq": 3,
+      "outcome": "BOUND",
+      "slot": "1de519b234cdfc0488549f7c94cf58da376d9e30ca6edf6bce7b9819b5bbc2cb",
+      "file": "commitment-3.json",
+      "documentSha256": "1de519b234cdfc0488549f7c94cf58da376d9e30ca6edf6bce7b9819b5bbc2cb"
+     },
+     {
+      "seq": 4,
+      "outcome": "BOUND",
+      "slot": "a80b5e0151f327ba676ff8edb674de97f102b163918472c8b6c970ecfe5069d0",
+      "file": "commitment-4.json",
+      "documentSha256": "a80b5e0151f327ba676ff8edb674de97f102b163918472c8b6c970ecfe5069d0",
+      "drandRound": 33477412
+     }
+    ],
+    "integrity": false,
+    "capability": false,
+    "availability": true,
+    "referenceVerdict": "INCOMPLETE",
+    "entrySets": [
+     {
+      "seq": 3,
+      "outcome": "UNAVAILABLE",
+      "failedAt": "notAvailable"
+     },
+     {
+      "seq": 4,
+      "outcome": "UNAVAILABLE",
+      "failedAt": "notAvailable"
+     }
+    ],
+    "why": "SPEC 1.11 makes every supported draw_digital_close and draw_snapshot owe its entry set (§9.7, C12), and no 1.9 directory holds one — 1.9 defined none, and its illustrative identifiers are not §6.2j's form, so no conforming page could carry them. Both sets are therefore not obtained: availability, beside whatever 1.9 found. The verdict moves from VERIFIED to INCOMPLETE: a run that recomputed neither digest is not a pass."
+   },
+   "E08b": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "SUPPORTED",
+      "formatVersion": 3,
+      "entryType": "daily_root",
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "publisherHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+     },
+     {
+      "seq": 2,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_open",
+      "drawOpenSeq": 0,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "publishedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "publisherHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c"
+     },
+     {
+      "seq": 3,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_digital_close",
+      "drawOpenSeq": 2,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "4cabbbc8b2e9777958c392d4f9dee1dff1174e35456947f69bf298b7e0e79b66",
+      "publishedEntryHash": "4cabbbc8b2e9777958c392d4f9dee1dff1174e35456947f69bf298b7e0e79b66",
+      "publisherHash": "4cabbbc8b2e9777958c392d4f9dee1dff1174e35456947f69bf298b7e0e79b66"
+     },
+     {
+      "seq": 4,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_snapshot",
+      "drawOpenSeq": 2,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "c93c02354f925e264241d4535ffa5b19902db474a1a91688fc11e89dc772c50d",
+      "publishedEntryHash": "c93c02354f925e264241d4535ffa5b19902db474a1a91688fc11e89dc772c50d",
+      "publisherHash": "c93c02354f925e264241d4535ffa5b19902db474a1a91688fc11e89dc772c50d"
+     }
+    ],
+    "chainProblems": [],
+    "chainIntegrityProblems": 0,
+    "commitments": [
+     {
+      "seq": 2,
+      "outcome": "BOUND",
+      "slot": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+      "file": "commitment-2.json",
+      "documentSha256": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28"
+     },
+     {
+      "seq": 3,
+      "outcome": "FAILED",
+      "slot": "9e0583963a09481d5b2abaf6fe5270f5cac89c59847741849a8bdff7a2c38f08",
+      "file": "commitment-3.json",
+      "documentSha256": "9e0583963a09481d5b2abaf6fe5270f5cac89c59847741849a8bdff7a2c38f08",
+      "failedAt": "meaning"
+     },
+     {
+      "seq": 4,
+      "outcome": "BOUND",
+      "slot": "b506c894e8ca8fe5b27cf77caf9250f30047c5b0a992de00f4ea81c5b9631e07",
+      "file": "commitment-4.json",
+      "documentSha256": "b506c894e8ca8fe5b27cf77caf9250f30047c5b0a992de00f4ea81c5b9631e07",
+      "drandRound": 33477412
+     }
+    ],
+    "integrity": true,
+    "capability": false,
+    "availability": true,
+    "referenceVerdict": "FAILED",
+    "entrySets": [
+     {
+      "seq": 3,
+      "outcome": "UNAVAILABLE",
+      "failedAt": "notAvailable"
+     },
+     {
+      "seq": 4,
+      "outcome": "UNAVAILABLE",
+      "failedAt": "notAvailable"
+     }
+    ],
+    "why": "SPEC 1.11 makes every supported draw_digital_close and draw_snapshot owe its entry set (§9.7, C12), and no 1.9 directory holds one — 1.9 defined none, and its illustrative identifiers are not §6.2j's form, so no conforming page could carry them. Both sets are therefore not obtained: availability, beside whatever 1.9 found. The verdict is unchanged: FAILED already outranks it."
+   },
+   "E09a": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "SUPPORTED",
+      "formatVersion": 3,
+      "entryType": "daily_root",
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "publisherHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+     },
+     {
+      "seq": 2,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_open",
+      "drawOpenSeq": 0,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "publishedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "publisherHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c"
+     },
+     {
+      "seq": 3,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_digital_close",
+      "drawOpenSeq": 2,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "7627e1e277bce4161b80713a1869be89e3f7988c585a263aa7ceb196d3562428",
+      "publishedEntryHash": "7627e1e277bce4161b80713a1869be89e3f7988c585a263aa7ceb196d3562428",
+      "publisherHash": "7627e1e277bce4161b80713a1869be89e3f7988c585a263aa7ceb196d3562428"
+     },
+     {
+      "seq": 4,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_snapshot",
+      "drawOpenSeq": 1,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "9d592fdc72011c724b4e224d99170ec649edc6b2996d6eee8889c4f487b5c941",
+      "publishedEntryHash": "9d592fdc72011c724b4e224d99170ec649edc6b2996d6eee8889c4f487b5c941",
+      "publisherHash": "9d592fdc72011c724b4e224d99170ec649edc6b2996d6eee8889c4f487b5c941"
+     }
+    ],
+    "chainProblems": [
+     {
+      "seq": 4,
+      "category": "DRAW_LIFECYCLE"
+     }
+    ],
+    "chainIntegrityProblems": 1,
+    "commitments": [
+     {
+      "seq": 2,
+      "outcome": "BOUND",
+      "slot": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+      "file": "commitment-2.json",
+      "documentSha256": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28"
+     },
+     {
+      "seq": 3,
+      "outcome": "BOUND",
+      "slot": "f9bf4b47e368c5dfd439454dc5eec5a0ced4c0d10bd0c996728468cab62c2ce0",
+      "file": "commitment-3.json",
+      "documentSha256": "f9bf4b47e368c5dfd439454dc5eec5a0ced4c0d10bd0c996728468cab62c2ce0"
+     },
+     {
+      "seq": 4,
+      "outcome": "BOUND",
+      "slot": "0a466e9a568aec13c7acde849325cef4a33478372f463570c5887366d1d7224b",
+      "file": "commitment-4.json",
+      "documentSha256": "0a466e9a568aec13c7acde849325cef4a33478372f463570c5887366d1d7224b",
+      "drandRound": 33477412
+     }
+    ],
+    "integrity": true,
+    "capability": false,
+    "availability": true,
+    "referenceVerdict": "FAILED",
+    "entrySets": [
+     {
+      "seq": 3,
+      "outcome": "UNAVAILABLE",
+      "failedAt": "notAvailable"
+     },
+     {
+      "seq": 4,
+      "outcome": "UNAVAILABLE",
+      "failedAt": "notAvailable"
+     }
+    ],
+    "why": "SPEC 1.11 makes every supported draw_digital_close and draw_snapshot owe its entry set (§9.7, C12), and no 1.9 directory holds one — 1.9 defined none, and its illustrative identifiers are not §6.2j's form, so no conforming page could carry them. Both sets are therefore not obtained: availability, beside whatever 1.9 found. The verdict is unchanged: FAILED already outranks it."
+   },
+   "E09b": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "SUPPORTED",
+      "formatVersion": 3,
+      "entryType": "daily_root",
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "publisherHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+     },
+     {
+      "seq": 2,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_open",
+      "drawOpenSeq": 0,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "publishedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "publisherHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c"
+     },
+     {
+      "seq": 3,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_snapshot",
+      "drawOpenSeq": 2,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "dd999075325a82645073d121bf5d27873d0e46ea912bc16f0251a474d51e360d",
+      "publishedEntryHash": "dd999075325a82645073d121bf5d27873d0e46ea912bc16f0251a474d51e360d",
+      "publisherHash": "dd999075325a82645073d121bf5d27873d0e46ea912bc16f0251a474d51e360d"
+     },
+     {
+      "seq": 4,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_digital_close",
+      "drawOpenSeq": 2,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "f571d1346e9292a66732ce1cd56a28a63c54f659bcdb4b333d8db3606f3e57fc",
+      "publishedEntryHash": "f571d1346e9292a66732ce1cd56a28a63c54f659bcdb4b333d8db3606f3e57fc",
+      "publisherHash": "f571d1346e9292a66732ce1cd56a28a63c54f659bcdb4b333d8db3606f3e57fc"
+     }
+    ],
+    "chainProblems": [
+     {
+      "seq": 3,
+      "category": "DRAW_LIFECYCLE"
+     }
+    ],
+    "chainIntegrityProblems": 1,
+    "commitments": [
+     {
+      "seq": 2,
+      "outcome": "BOUND",
+      "slot": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+      "file": "commitment-2.json",
+      "documentSha256": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28"
+     },
+     {
+      "seq": 3,
+      "outcome": "BOUND",
+      "slot": "b506c894e8ca8fe5b27cf77caf9250f30047c5b0a992de00f4ea81c5b9631e07",
+      "file": "commitment-3.json",
+      "documentSha256": "b506c894e8ca8fe5b27cf77caf9250f30047c5b0a992de00f4ea81c5b9631e07",
+      "drandRound": 33477412
+     },
+     {
+      "seq": 4,
+      "outcome": "BOUND",
+      "slot": "f9bf4b47e368c5dfd439454dc5eec5a0ced4c0d10bd0c996728468cab62c2ce0",
+      "file": "commitment-4.json",
+      "documentSha256": "f9bf4b47e368c5dfd439454dc5eec5a0ced4c0d10bd0c996728468cab62c2ce0"
+     }
+    ],
+    "integrity": true,
+    "capability": false,
+    "availability": true,
+    "referenceVerdict": "FAILED",
+    "entrySets": [
+     {
+      "seq": 3,
+      "outcome": "UNAVAILABLE",
+      "failedAt": "notAvailable"
+     },
+     {
+      "seq": 4,
+      "outcome": "UNAVAILABLE",
+      "failedAt": "notAvailable"
+     }
+    ],
+    "why": "SPEC 1.11 makes every supported draw_digital_close and draw_snapshot owe its entry set (§9.7, C12), and no 1.9 directory holds one — 1.9 defined none, and its illustrative identifiers are not §6.2j's form, so no conforming page could carry them. Both sets are therefore not obtained: availability, beside whatever 1.9 found. The verdict is unchanged: FAILED already outranks it."
+   },
+   "E10a": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "SUPPORTED",
+      "formatVersion": 3,
+      "entryType": "daily_root",
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "publisherHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+     },
+     {
+      "seq": 2,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_open",
+      "drawOpenSeq": 0,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "publishedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "publisherHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c"
+     },
+     {
+      "seq": 3,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_digital_close",
+      "drawOpenSeq": 2,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "7627e1e277bce4161b80713a1869be89e3f7988c585a263aa7ceb196d3562428",
+      "publishedEntryHash": "7627e1e277bce4161b80713a1869be89e3f7988c585a263aa7ceb196d3562428",
+      "publisherHash": "7627e1e277bce4161b80713a1869be89e3f7988c585a263aa7ceb196d3562428"
+     },
+     {
+      "seq": 4,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_snapshot",
+      "drawOpenSeq": 2,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "73d47155eed4efa8eecbe9fc91f3315d40d0cdaf3cb60787489a2f8db2967e73",
+      "publishedEntryHash": "73d47155eed4efa8eecbe9fc91f3315d40d0cdaf3cb60787489a2f8db2967e73",
+      "publisherHash": "73d47155eed4efa8eecbe9fc91f3315d40d0cdaf3cb60787489a2f8db2967e73"
+     }
+    ],
+    "chainProblems": [],
+    "chainIntegrityProblems": 0,
+    "commitments": [
+     {
+      "seq": 2,
+      "outcome": "BOUND",
+      "slot": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+      "file": "commitment-2.json",
+      "documentSha256": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28"
+     },
+     {
+      "seq": 3,
+      "outcome": "BOUND",
+      "slot": "f9bf4b47e368c5dfd439454dc5eec5a0ced4c0d10bd0c996728468cab62c2ce0",
+      "file": "commitment-3.json",
+      "documentSha256": "f9bf4b47e368c5dfd439454dc5eec5a0ced4c0d10bd0c996728468cab62c2ce0"
+     },
+     {
+      "seq": 4,
+      "outcome": "FAILED",
+      "slot": "4c0600c7314bb26ad92ef297b982d1692a13d2f4eba8ada8cf2e83a5329e50dc",
+      "file": "commitment-4.json",
+      "documentSha256": "4c0600c7314bb26ad92ef297b982d1692a13d2f4eba8ada8cf2e83a5329e50dc",
+      "failedAt": "structure",
+      "member": "drandRound"
+     }
+    ],
+    "integrity": true,
+    "capability": false,
+    "availability": true,
+    "referenceVerdict": "FAILED",
+    "entrySets": [
+     {
+      "seq": 3,
+      "outcome": "UNAVAILABLE",
+      "failedAt": "notAvailable"
+     },
+     {
+      "seq": 4,
+      "outcome": "UNAVAILABLE",
+      "failedAt": "notAvailable"
+     }
+    ],
+    "why": "SPEC 1.11 makes every supported draw_digital_close and draw_snapshot owe its entry set (§9.7, C12), and no 1.9 directory holds one — 1.9 defined none, and its illustrative identifiers are not §6.2j's form, so no conforming page could carry them. Both sets are therefore not obtained: availability, beside whatever 1.9 found. The verdict is unchanged: FAILED already outranks it."
+   },
+   "E10b": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "SUPPORTED",
+      "formatVersion": 3,
+      "entryType": "daily_root",
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "publisherHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+     },
+     {
+      "seq": 2,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_open",
+      "drawOpenSeq": 0,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "publishedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "publisherHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c"
+     },
+     {
+      "seq": 3,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_digital_close",
+      "drawOpenSeq": 2,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "7627e1e277bce4161b80713a1869be89e3f7988c585a263aa7ceb196d3562428",
+      "publishedEntryHash": "7627e1e277bce4161b80713a1869be89e3f7988c585a263aa7ceb196d3562428",
+      "publisherHash": "7627e1e277bce4161b80713a1869be89e3f7988c585a263aa7ceb196d3562428"
+     },
+     {
+      "seq": 4,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_snapshot",
+      "drawOpenSeq": 2,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "6ae12dec4e999bbf7da18e4e8334857e466db1897362af9fabfa5f789b291d06",
+      "publishedEntryHash": "6ae12dec4e999bbf7da18e4e8334857e466db1897362af9fabfa5f789b291d06",
+      "publisherHash": "6ae12dec4e999bbf7da18e4e8334857e466db1897362af9fabfa5f789b291d06"
+     }
+    ],
+    "chainProblems": [],
+    "chainIntegrityProblems": 0,
+    "commitments": [
+     {
+      "seq": 2,
+      "outcome": "BOUND",
+      "slot": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+      "file": "commitment-2.json",
+      "documentSha256": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28"
+     },
+     {
+      "seq": 3,
+      "outcome": "BOUND",
+      "slot": "f9bf4b47e368c5dfd439454dc5eec5a0ced4c0d10bd0c996728468cab62c2ce0",
+      "file": "commitment-3.json",
+      "documentSha256": "f9bf4b47e368c5dfd439454dc5eec5a0ced4c0d10bd0c996728468cab62c2ce0"
+     },
+     {
+      "seq": 4,
+      "outcome": "FAILED",
+      "slot": "6dc14b67c97b6cba233796b5e7035017e0ac05faed07b5af0395819c75363b09",
+      "file": "commitment-4.json",
+      "documentSha256": "6dc14b67c97b6cba233796b5e7035017e0ac05faed07b5af0395819c75363b09",
+      "failedAt": "structure",
+      "member": "drandRound"
+     }
+    ],
+    "integrity": true,
+    "capability": false,
+    "availability": true,
+    "referenceVerdict": "FAILED",
+    "entrySets": [
+     {
+      "seq": 3,
+      "outcome": "UNAVAILABLE",
+      "failedAt": "notAvailable"
+     },
+     {
+      "seq": 4,
+      "outcome": "UNAVAILABLE",
+      "failedAt": "notAvailable"
+     }
+    ],
+    "why": "SPEC 1.11 makes every supported draw_digital_close and draw_snapshot owe its entry set (§9.7, C12), and no 1.9 directory holds one — 1.9 defined none, and its illustrative identifiers are not §6.2j's form, so no conforming page could carry them. Both sets are therefore not obtained: availability, beside whatever 1.9 found. The verdict is unchanged: FAILED already outranks it."
+   },
+   "E10c": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "SUPPORTED",
+      "formatVersion": 3,
+      "entryType": "daily_root",
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "publisherHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+     },
+     {
+      "seq": 2,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_open",
+      "drawOpenSeq": 0,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "publishedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "publisherHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c"
+     },
+     {
+      "seq": 3,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_digital_close",
+      "drawOpenSeq": 2,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "7627e1e277bce4161b80713a1869be89e3f7988c585a263aa7ceb196d3562428",
+      "publishedEntryHash": "7627e1e277bce4161b80713a1869be89e3f7988c585a263aa7ceb196d3562428",
+      "publisherHash": "7627e1e277bce4161b80713a1869be89e3f7988c585a263aa7ceb196d3562428"
+     },
+     {
+      "seq": 4,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_snapshot",
+      "drawOpenSeq": 2,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "0fa4302e1755d656937d1f5f12387b06ced2637e589d94edab1a73f5fcb6edcf",
+      "publishedEntryHash": "0fa4302e1755d656937d1f5f12387b06ced2637e589d94edab1a73f5fcb6edcf",
+      "publisherHash": "0fa4302e1755d656937d1f5f12387b06ced2637e589d94edab1a73f5fcb6edcf"
+     }
+    ],
+    "chainProblems": [],
+    "chainIntegrityProblems": 0,
+    "commitments": [
+     {
+      "seq": 2,
+      "outcome": "BOUND",
+      "slot": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+      "file": "commitment-2.json",
+      "documentSha256": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28"
+     },
+     {
+      "seq": 3,
+      "outcome": "BOUND",
+      "slot": "f9bf4b47e368c5dfd439454dc5eec5a0ced4c0d10bd0c996728468cab62c2ce0",
+      "file": "commitment-3.json",
+      "documentSha256": "f9bf4b47e368c5dfd439454dc5eec5a0ced4c0d10bd0c996728468cab62c2ce0"
+     },
+     {
+      "seq": 4,
+      "outcome": "FAILED",
+      "slot": "08d5322cf50db0ec6b58daca5f08ae0fb2cc05f31cfe26d42c0f21cf2c8caf6b",
+      "file": "commitment-4.json",
+      "documentSha256": "08d5322cf50db0ec6b58daca5f08ae0fb2cc05f31cfe26d42c0f21cf2c8caf6b",
+      "failedAt": "structure",
+      "member": "drandRound"
+     }
+    ],
+    "integrity": true,
+    "capability": false,
+    "availability": true,
+    "referenceVerdict": "FAILED",
+    "entrySets": [
+     {
+      "seq": 3,
+      "outcome": "UNAVAILABLE",
+      "failedAt": "notAvailable"
+     },
+     {
+      "seq": 4,
+      "outcome": "UNAVAILABLE",
+      "failedAt": "notAvailable"
+     }
+    ],
+    "why": "SPEC 1.11 makes every supported draw_digital_close and draw_snapshot owe its entry set (§9.7, C12), and no 1.9 directory holds one — 1.9 defined none, and its illustrative identifiers are not §6.2j's form, so no conforming page could carry them. Both sets are therefore not obtained: availability, beside whatever 1.9 found. The verdict is unchanged: FAILED already outranks it."
+   },
+   "E10d": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "SUPPORTED",
+      "formatVersion": 3,
+      "entryType": "daily_root",
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "publisherHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+     },
+     {
+      "seq": 2,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_open",
+      "drawOpenSeq": 0,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "publishedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "publisherHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c"
+     },
+     {
+      "seq": 3,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_digital_close",
+      "drawOpenSeq": 2,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "7627e1e277bce4161b80713a1869be89e3f7988c585a263aa7ceb196d3562428",
+      "publishedEntryHash": "7627e1e277bce4161b80713a1869be89e3f7988c585a263aa7ceb196d3562428",
+      "publisherHash": "7627e1e277bce4161b80713a1869be89e3f7988c585a263aa7ceb196d3562428"
+     },
+     {
+      "seq": 4,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_snapshot",
+      "drawOpenSeq": 2,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "f7af9e7cb0c0265c9357ad1a4fc1e64b8c3c9ea4d26c80c3ef9cc49d722284eb",
+      "publishedEntryHash": "f7af9e7cb0c0265c9357ad1a4fc1e64b8c3c9ea4d26c80c3ef9cc49d722284eb",
+      "publisherHash": "f7af9e7cb0c0265c9357ad1a4fc1e64b8c3c9ea4d26c80c3ef9cc49d722284eb"
+     }
+    ],
+    "chainProblems": [],
+    "chainIntegrityProblems": 0,
+    "commitments": [
+     {
+      "seq": 2,
+      "outcome": "BOUND",
+      "slot": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+      "file": "commitment-2.json",
+      "documentSha256": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28"
+     },
+     {
+      "seq": 3,
+      "outcome": "BOUND",
+      "slot": "f9bf4b47e368c5dfd439454dc5eec5a0ced4c0d10bd0c996728468cab62c2ce0",
+      "file": "commitment-3.json",
+      "documentSha256": "f9bf4b47e368c5dfd439454dc5eec5a0ced4c0d10bd0c996728468cab62c2ce0"
+     },
+     {
+      "seq": 4,
+      "outcome": "FAILED",
+      "slot": "30b847a01c4e1e79184244d3e59fa0a0f58e3c643a6a145bf00c5c2451312ae3",
+      "file": "commitment-4.json",
+      "documentSha256": "30b847a01c4e1e79184244d3e59fa0a0f58e3c643a6a145bf00c5c2451312ae3",
+      "failedAt": "structure",
+      "member": "drandRound"
+     }
+    ],
+    "integrity": true,
+    "capability": false,
+    "availability": true,
+    "referenceVerdict": "FAILED",
+    "entrySets": [
+     {
+      "seq": 3,
+      "outcome": "UNAVAILABLE",
+      "failedAt": "notAvailable"
+     },
+     {
+      "seq": 4,
+      "outcome": "UNAVAILABLE",
+      "failedAt": "notAvailable"
+     }
+    ],
+    "why": "SPEC 1.11 makes every supported draw_digital_close and draw_snapshot owe its entry set (§9.7, C12), and no 1.9 directory holds one — 1.9 defined none, and its illustrative identifiers are not §6.2j's form, so no conforming page could carry them. Both sets are therefore not obtained: availability, beside whatever 1.9 found. The verdict is unchanged: FAILED already outranks it."
+   },
+   "E10e": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "SUPPORTED",
+      "formatVersion": 3,
+      "entryType": "daily_root",
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "publisherHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+     },
+     {
+      "seq": 2,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_open",
+      "drawOpenSeq": 0,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "publishedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "publisherHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c"
+     },
+     {
+      "seq": 3,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_digital_close",
+      "drawOpenSeq": 2,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "7627e1e277bce4161b80713a1869be89e3f7988c585a263aa7ceb196d3562428",
+      "publishedEntryHash": "7627e1e277bce4161b80713a1869be89e3f7988c585a263aa7ceb196d3562428",
+      "publisherHash": "7627e1e277bce4161b80713a1869be89e3f7988c585a263aa7ceb196d3562428"
+     },
+     {
+      "seq": 4,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_snapshot",
+      "drawOpenSeq": 2,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "5971c184269c0ab2849af708ef89cc8610ee328d9c918ffeda2753e845fb5fc6",
+      "publishedEntryHash": "5971c184269c0ab2849af708ef89cc8610ee328d9c918ffeda2753e845fb5fc6",
+      "publisherHash": "5971c184269c0ab2849af708ef89cc8610ee328d9c918ffeda2753e845fb5fc6"
+     }
+    ],
+    "chainProblems": [],
+    "chainIntegrityProblems": 0,
+    "commitments": [
+     {
+      "seq": 2,
+      "outcome": "BOUND",
+      "slot": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+      "file": "commitment-2.json",
+      "documentSha256": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28"
+     },
+     {
+      "seq": 3,
+      "outcome": "BOUND",
+      "slot": "f9bf4b47e368c5dfd439454dc5eec5a0ced4c0d10bd0c996728468cab62c2ce0",
+      "file": "commitment-3.json",
+      "documentSha256": "f9bf4b47e368c5dfd439454dc5eec5a0ced4c0d10bd0c996728468cab62c2ce0"
+     },
+     {
+      "seq": 4,
+      "outcome": "FAILED",
+      "slot": "2e2e736ddf03f1ecf5564bc51f78ad6880f1c994409512bcdb5d24b19f182302",
+      "file": "commitment-4.json",
+      "documentSha256": "2e2e736ddf03f1ecf5564bc51f78ad6880f1c994409512bcdb5d24b19f182302",
+      "failedAt": "structure",
+      "member": "drandRound"
+     }
+    ],
+    "integrity": true,
+    "capability": false,
+    "availability": true,
+    "referenceVerdict": "FAILED",
+    "entrySets": [
+     {
+      "seq": 3,
+      "outcome": "UNAVAILABLE",
+      "failedAt": "notAvailable"
+     },
+     {
+      "seq": 4,
+      "outcome": "UNAVAILABLE",
+      "failedAt": "notAvailable"
+     }
+    ],
+    "why": "SPEC 1.11 makes every supported draw_digital_close and draw_snapshot owe its entry set (§9.7, C12), and no 1.9 directory holds one — 1.9 defined none, and its illustrative identifiers are not §6.2j's form, so no conforming page could carry them. Both sets are therefore not obtained: availability, beside whatever 1.9 found. The verdict is unchanged: FAILED already outranks it."
+   },
+   "E11a": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "SUPPORTED",
+      "formatVersion": 3,
+      "entryType": "daily_root",
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "publisherHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+     },
+     {
+      "seq": 2,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_open",
+      "drawOpenSeq": 0,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "publishedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "publisherHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c"
+     },
+     {
+      "seq": 3,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_digital_close",
+      "drawOpenSeq": 2,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "7627e1e277bce4161b80713a1869be89e3f7988c585a263aa7ceb196d3562428",
+      "publishedEntryHash": "7627e1e277bce4161b80713a1869be89e3f7988c585a263aa7ceb196d3562428",
+      "publisherHash": "7627e1e277bce4161b80713a1869be89e3f7988c585a263aa7ceb196d3562428"
+     },
+     {
+      "seq": 4,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_snapshot",
+      "drawOpenSeq": 2,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "10d96706b6337ba768b5439585b6bb5929aced6018b9ab8f6fab4597b936f1b5",
+      "publishedEntryHash": "10d96706b6337ba768b5439585b6bb5929aced6018b9ab8f6fab4597b936f1b5",
+      "publisherHash": "10d96706b6337ba768b5439585b6bb5929aced6018b9ab8f6fab4597b936f1b5"
+     }
+    ],
+    "chainProblems": [],
+    "chainIntegrityProblems": 0,
+    "commitments": [
+     {
+      "seq": 2,
+      "outcome": "BOUND",
+      "slot": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+      "file": "commitment-2.json",
+      "documentSha256": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28"
+     },
+     {
+      "seq": 3,
+      "outcome": "BOUND",
+      "slot": "f9bf4b47e368c5dfd439454dc5eec5a0ced4c0d10bd0c996728468cab62c2ce0",
+      "file": "commitment-3.json",
+      "documentSha256": "f9bf4b47e368c5dfd439454dc5eec5a0ced4c0d10bd0c996728468cab62c2ce0"
+     },
+     {
+      "seq": 4,
+      "outcome": "FAILED",
+      "slot": "b506c894e8ca8fe5b27cf77caf9250f30047c5b0a992de00f4ea81c5b9631e07",
+      "file": "commitment-4.json",
+      "documentSha256": "0a1cd0416c94d95a9cfcbbd5b151e465a2638943e376bc2fc961750661c14740",
+      "failedAt": "digest"
+     }
+    ],
+    "integrity": true,
+    "capability": false,
+    "availability": true,
+    "referenceVerdict": "FAILED",
+    "entrySets": [
+     {
+      "seq": 3,
+      "outcome": "UNAVAILABLE",
+      "failedAt": "notAvailable"
+     },
+     {
+      "seq": 4,
+      "outcome": "UNAVAILABLE",
+      "failedAt": "notAvailable"
+     }
+    ],
+    "why": "SPEC 1.11 makes every supported draw_digital_close and draw_snapshot owe its entry set (§9.7, C12), and no 1.9 directory holds one — 1.9 defined none, and its illustrative identifiers are not §6.2j's form, so no conforming page could carry them. Both sets are therefore not obtained: availability, beside whatever 1.9 found. The verdict is unchanged: FAILED already outranks it."
+   },
+   "E11b": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "SUPPORTED",
+      "formatVersion": 3,
+      "entryType": "daily_root",
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "publisherHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+     },
+     {
+      "seq": 2,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_open",
+      "drawOpenSeq": 0,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "publishedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "publisherHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c"
+     },
+     {
+      "seq": 3,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_digital_close",
+      "drawOpenSeq": 2,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "7627e1e277bce4161b80713a1869be89e3f7988c585a263aa7ceb196d3562428",
+      "publishedEntryHash": "7627e1e277bce4161b80713a1869be89e3f7988c585a263aa7ceb196d3562428",
+      "publisherHash": "7627e1e277bce4161b80713a1869be89e3f7988c585a263aa7ceb196d3562428"
+     },
+     {
+      "seq": 4,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_snapshot",
+      "drawOpenSeq": 2,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "e2e586a442163900fef87ac1bd3fc16a38360c93da49ea45752fb36f9b0366c6",
+      "publishedEntryHash": "e2e586a442163900fef87ac1bd3fc16a38360c93da49ea45752fb36f9b0366c6",
+      "publisherHash": "e2e586a442163900fef87ac1bd3fc16a38360c93da49ea45752fb36f9b0366c6"
+     }
+    ],
+    "chainProblems": [],
+    "chainIntegrityProblems": 0,
+    "commitments": [
+     {
+      "seq": 2,
+      "outcome": "BOUND",
+      "slot": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+      "file": "commitment-2.json",
+      "documentSha256": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28"
+     },
+     {
+      "seq": 3,
+      "outcome": "BOUND",
+      "slot": "f9bf4b47e368c5dfd439454dc5eec5a0ced4c0d10bd0c996728468cab62c2ce0",
+      "file": "commitment-3.json",
+      "documentSha256": "f9bf4b47e368c5dfd439454dc5eec5a0ced4c0d10bd0c996728468cab62c2ce0"
+     },
+     {
+      "seq": 4,
+      "outcome": "BOUND",
+      "slot": "0a1cd0416c94d95a9cfcbbd5b151e465a2638943e376bc2fc961750661c14740",
+      "file": "commitment-4.json",
+      "documentSha256": "0a1cd0416c94d95a9cfcbbd5b151e465a2638943e376bc2fc961750661c14740",
+      "drandRound": 33477413
+     }
+    ],
+    "integrity": false,
+    "capability": false,
+    "availability": true,
+    "referenceVerdict": "INCOMPLETE",
+    "entrySets": [
+     {
+      "seq": 3,
+      "outcome": "UNAVAILABLE",
+      "failedAt": "notAvailable"
+     },
+     {
+      "seq": 4,
+      "outcome": "UNAVAILABLE",
+      "failedAt": "notAvailable"
+     }
+    ],
+    "why": "SPEC 1.11 makes every supported draw_digital_close and draw_snapshot owe its entry set (§9.7, C12), and no 1.9 directory holds one — 1.9 defined none, and its illustrative identifiers are not §6.2j's form, so no conforming page could carry them. Both sets are therefore not obtained: availability, beside whatever 1.9 found. The verdict moves from VERIFIED to INCOMPLETE: a run that recomputed neither digest is not a pass."
+   },
+   "E12": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "SUPPORTED",
+      "formatVersion": 3,
+      "entryType": "daily_root",
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "publisherHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+     },
+     {
+      "seq": 2,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_open",
+      "drawOpenSeq": 0,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "publishedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "publisherHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c"
+     },
+     {
+      "seq": 3,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_digital_close",
+      "drawOpenSeq": 2,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "56221c33213cf10437fe133c97d62982be9ea920fa742436cddc2c5a686a29de",
+      "publishedEntryHash": "56221c33213cf10437fe133c97d62982be9ea920fa742436cddc2c5a686a29de",
+      "publisherHash": "56221c33213cf10437fe133c97d62982be9ea920fa742436cddc2c5a686a29de"
+     },
+     {
+      "seq": 4,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_snapshot",
+      "drawOpenSeq": 2,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "94560d1a2bbd4214655bc0726a352c800443ecfa309773253cba2c93c8d26ecd",
+      "publishedEntryHash": "94560d1a2bbd4214655bc0726a352c800443ecfa309773253cba2c93c8d26ecd",
+      "publisherHash": "94560d1a2bbd4214655bc0726a352c800443ecfa309773253cba2c93c8d26ecd"
+     }
+    ],
+    "chainProblems": [],
+    "chainIntegrityProblems": 0,
+    "commitments": [
+     {
+      "seq": 2,
+      "outcome": "BOUND",
+      "slot": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+      "file": "commitment-2.json",
+      "documentSha256": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28"
+     },
+     {
+      "seq": 3,
+      "outcome": "FAILED",
+      "slot": "fcb5e23953fc8b2b78883df62c88148b619f6bdd9fc485fcb09b0f222efdcd4a",
+      "file": "commitment-3.json",
+      "documentSha256": "fcb5e23953fc8b2b78883df62c88148b619f6bdd9fc485fcb09b0f222efdcd4a",
+      "failedAt": "structure",
+      "member": "drandRound"
+     },
+     {
+      "seq": 4,
+      "outcome": "BOUND",
+      "slot": "b506c894e8ca8fe5b27cf77caf9250f30047c5b0a992de00f4ea81c5b9631e07",
+      "file": "commitment-4.json",
+      "documentSha256": "b506c894e8ca8fe5b27cf77caf9250f30047c5b0a992de00f4ea81c5b9631e07",
+      "drandRound": 33477412
+     }
+    ],
+    "integrity": true,
+    "capability": false,
+    "availability": true,
+    "referenceVerdict": "FAILED",
+    "entrySets": [
+     {
+      "seq": 3,
+      "outcome": "UNAVAILABLE",
+      "failedAt": "notAvailable"
+     },
+     {
+      "seq": 4,
+      "outcome": "UNAVAILABLE",
+      "failedAt": "notAvailable"
+     }
+    ],
+    "why": "SPEC 1.11 makes every supported draw_digital_close and draw_snapshot owe its entry set (§9.7, C12), and no 1.9 directory holds one — 1.9 defined none, and its illustrative identifiers are not §6.2j's form, so no conforming page could carry them. Both sets are therefore not obtained: availability, beside whatever 1.9 found. The verdict is unchanged: FAILED already outranks it."
+   }
+  }
+ },
+ "vectors": [
+  {
+   "id": "S01",
+   "dir": "s01-honest-sets-recomputed",
+   "title": "An honest close and snapshot, every page of both sets offered",
+   "spec": [
+    "§6.2g",
+    "§6.2j",
+    "§9.7"
+   ],
+   "files": {
+    "commitment-2.json": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+    "commitment-3.json": "36418d36d50b57970bf49712675c1bad5ee748b97393430d26ce994ca05f27cd",
+    "commitment-4.json": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b",
+    "entries.json": "1189c8a4e04630ae449dc60f33a4ebaa9279caba99fe9cf25d851dabf1526eb9",
+    "entry-set-3-1.json": "52f91d65b7cb256b118c84e76ce3d5e406f58be17c855e9a4862fff693dd82fe",
+    "entry-set-4-1.json": "f50a7f00c644e687f4e7e86cbcd60ef098e3febc97be02b77dce2a6585ba0023",
+    "entry-set-4-2.json": "e9dd1faa47a897e7cc116b27de6f7831a6742dc6909df3249848a14208628d16"
+   },
+   "expect": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "SUPPORTED",
+      "formatVersion": 3,
+      "entryType": "daily_root",
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "publisherHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+     },
+     {
+      "seq": 2,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_open",
+      "drawOpenSeq": 0,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "publishedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "publisherHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c"
+     },
+     {
+      "seq": 3,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_digital_close",
+      "drawOpenSeq": 2,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "504ee4eb7e0cc5cf9c7eb96213f4f24f6fd9ab5a4dadc6357d4e3cf045723634",
+      "publishedEntryHash": "504ee4eb7e0cc5cf9c7eb96213f4f24f6fd9ab5a4dadc6357d4e3cf045723634",
+      "publisherHash": "504ee4eb7e0cc5cf9c7eb96213f4f24f6fd9ab5a4dadc6357d4e3cf045723634",
+      "slot": "36418d36d50b57970bf49712675c1bad5ee748b97393430d26ce994ca05f27cd"
+     },
+     {
+      "seq": 4,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_snapshot",
+      "drawOpenSeq": 2,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "eb178380ce08c8cd7a5f2d4f3a3aa6bffdcbf5b8282a923e6d95dbbc0fdd47c9",
+      "publishedEntryHash": "eb178380ce08c8cd7a5f2d4f3a3aa6bffdcbf5b8282a923e6d95dbbc0fdd47c9",
+      "publisherHash": "eb178380ce08c8cd7a5f2d4f3a3aa6bffdcbf5b8282a923e6d95dbbc0fdd47c9",
+      "slot": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b"
+     }
+    ],
+    "chainProblems": [],
+    "chainIntegrityProblems": 0,
+    "commitments": [
+     {
+      "seq": 2,
+      "outcome": "BOUND",
+      "file": "commitment-2.json"
+     },
+     {
+      "seq": 3,
+      "outcome": "BOUND",
+      "file": "commitment-3.json",
+      "documentSha256": "36418d36d50b57970bf49712675c1bad5ee748b97393430d26ce994ca05f27cd"
+     },
+     {
+      "seq": 4,
+      "outcome": "BOUND",
+      "file": "commitment-4.json",
+      "documentSha256": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b",
+      "drandRound": 33477412
+     }
+    ],
+    "entrySets": [
+     {
+      "seq": 3,
+      "outcome": "RECOMPUTED",
+      "identifiers": 3,
+      "recomputed": "sha256:3aeb1bb3f7848fbde1ab5136eacd0958d1153f392c8bb7bd21d16dc001f8715e",
+      "pages": 1
+     },
+     {
+      "seq": 4,
+      "outcome": "RECOMPUTED",
+      "identifiers": 4,
+      "pages": 2,
+      "recomputed": "sha256:84027660b28b8bfc193ab304ae3229cc3f4a07c945368f61d2a5e810431b0a71"
+     }
+    ],
+    "integrity": false,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "VERIFIED"
+   },
+   "notes": [
+    "The close's set is one page at the publisher's default limit, 500; the snapshot's is two pages at limit 2, the second FULL and final: nextAfter is null on a page holding exactly its limit."
+   ]
+  },
+  {
+   "id": "S02",
+   "dir": "s02-empty-close-one-member-snapshot",
+   "title": "A close of no digital entries and a snapshot of one mail-in entry",
+   "spec": [
+    "§6.2g",
+    "§9.7"
+   ],
+   "files": {
+    "commitment-2.json": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+    "commitment-3.json": "1de519b234cdfc0488549f7c94cf58da376d9e30ca6edf6bce7b9819b5bbc2cb",
+    "commitment-4.json": "09b42729e84c52351999d58611b45aac830cb4dd9a8803fb6018454a03405103",
+    "entries.json": "1547b4ce450be70d30ea1ee65dda5c612d8426f0f923cec660e2d17838eb4fe5",
+    "entry-set-3-1.json": "a7dafbdfce0011a5f8baf07030ad0a58d9c0431aa14c8d0142541d3401b17458",
+    "entry-set-4-1.json": "db1c6f30de56e5e3e229c078e4b67354c87b3185a1951b9c35e8384ccb3a6422"
+   },
+   "expect": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "SUPPORTED",
+      "formatVersion": 3,
+      "entryType": "daily_root",
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "publisherHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+     },
+     {
+      "seq": 2,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_open",
+      "drawOpenSeq": 0,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "publishedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "publisherHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c"
+     },
+     {
+      "seq": 3,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_digital_close",
+      "drawOpenSeq": 2,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "9dd069a531184a670179234663fd6267f0164730a1cb3d11e8095cf25a0e0cc4",
+      "publishedEntryHash": "9dd069a531184a670179234663fd6267f0164730a1cb3d11e8095cf25a0e0cc4",
+      "publisherHash": "9dd069a531184a670179234663fd6267f0164730a1cb3d11e8095cf25a0e0cc4",
+      "slot": "1de519b234cdfc0488549f7c94cf58da376d9e30ca6edf6bce7b9819b5bbc2cb"
+     },
+     {
+      "seq": 4,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_snapshot",
+      "drawOpenSeq": 2,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "8c7e465f0bab349c3189e9007af2c0b271b18fa2a85f3dbdf4c86ee1199cde2d",
+      "publishedEntryHash": "8c7e465f0bab349c3189e9007af2c0b271b18fa2a85f3dbdf4c86ee1199cde2d",
+      "publisherHash": "8c7e465f0bab349c3189e9007af2c0b271b18fa2a85f3dbdf4c86ee1199cde2d",
+      "slot": "09b42729e84c52351999d58611b45aac830cb4dd9a8803fb6018454a03405103"
+     }
+    ],
+    "chainProblems": [],
+    "chainIntegrityProblems": 0,
+    "commitments": [
+     {
+      "seq": 2,
+      "outcome": "BOUND",
+      "file": "commitment-2.json"
+     },
+     {
+      "seq": 3,
+      "outcome": "BOUND",
+      "file": "commitment-3.json",
+      "documentSha256": "1de519b234cdfc0488549f7c94cf58da376d9e30ca6edf6bce7b9819b5bbc2cb"
+     },
+     {
+      "seq": 4,
+      "outcome": "BOUND",
+      "file": "commitment-4.json",
+      "documentSha256": "09b42729e84c52351999d58611b45aac830cb4dd9a8803fb6018454a03405103",
+      "drandRound": 33477412
+     }
+    ],
+    "entrySets": [
+     {
+      "seq": 3,
+      "outcome": "RECOMPUTED",
+      "identifiers": 0,
+      "pages": 1,
+      "recomputed": "sha256:44b1a8107ca5358201b303ed881eff084443261b9e2fa0dbf195006f6256d816"
+     },
+     {
+      "seq": 4,
+      "outcome": "RECOMPUTED",
+      "identifiers": 1,
+      "pages": 1,
+      "recomputed": "sha256:6bd561c903946c497617c1f823568c4bbab14efaca5006ef0aef923fa391f1d9"
+     }
+    ],
+    "integrity": false,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "VERIFIED"
+   },
+   "notes": [
+    "The empty set is one page with entries [] and nextAfter null. Its digest is the 41-byte one §13.14 gives."
+   ]
+  },
+  {
+   "id": "S03",
+   "dir": "s03-pages-of-one-and-uneven",
+   "title": "S01 with the close in three pages of one and the snapshot in pages of three and one",
+   "spec": [
+    "§9.7"
+   ],
+   "files": {
+    "commitment-2.json": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+    "commitment-3.json": "36418d36d50b57970bf49712675c1bad5ee748b97393430d26ce994ca05f27cd",
+    "commitment-4.json": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b",
+    "entries.json": "1189c8a4e04630ae449dc60f33a4ebaa9279caba99fe9cf25d851dabf1526eb9",
+    "entry-set-3-1.json": "ad379e32ae22fa760f5b4838762aefc20e191817e628046c771b57f45e9021be",
+    "entry-set-3-2.json": "18a42229219e641186eccfd27dd04d1b6ea3525bc2512e49ef0a7b4fd4b5f21e",
+    "entry-set-3-3.json": "2b35806ab7ae3ca18e6eb79cc1d1429fe464f6b995b7dbff4c71b78862d87666",
+    "entry-set-4-1.json": "634637384fb5aada37cf90f149604b045247a54d192e6f347ab7f8b04f083105",
+    "entry-set-4-2.json": "69d1896088caf49c24d3f7eb3cf77b2c34618850dce5ef23ed64e643690cf1e3"
+   },
+   "expect": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "SUPPORTED",
+      "formatVersion": 3,
+      "entryType": "daily_root",
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "publisherHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+     },
+     {
+      "seq": 2,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_open",
+      "drawOpenSeq": 0,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "publishedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "publisherHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c"
+     },
+     {
+      "seq": 3,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_digital_close",
+      "drawOpenSeq": 2,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "504ee4eb7e0cc5cf9c7eb96213f4f24f6fd9ab5a4dadc6357d4e3cf045723634",
+      "publishedEntryHash": "504ee4eb7e0cc5cf9c7eb96213f4f24f6fd9ab5a4dadc6357d4e3cf045723634",
+      "publisherHash": "504ee4eb7e0cc5cf9c7eb96213f4f24f6fd9ab5a4dadc6357d4e3cf045723634",
+      "slot": "36418d36d50b57970bf49712675c1bad5ee748b97393430d26ce994ca05f27cd"
+     },
+     {
+      "seq": 4,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_snapshot",
+      "drawOpenSeq": 2,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "eb178380ce08c8cd7a5f2d4f3a3aa6bffdcbf5b8282a923e6d95dbbc0fdd47c9",
+      "publishedEntryHash": "eb178380ce08c8cd7a5f2d4f3a3aa6bffdcbf5b8282a923e6d95dbbc0fdd47c9",
+      "publisherHash": "eb178380ce08c8cd7a5f2d4f3a3aa6bffdcbf5b8282a923e6d95dbbc0fdd47c9",
+      "slot": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b"
+     }
+    ],
+    "chainProblems": [],
+    "chainIntegrityProblems": 0,
+    "commitments": [
+     {
+      "seq": 2,
+      "outcome": "BOUND",
+      "file": "commitment-2.json"
+     },
+     {
+      "seq": 3,
+      "outcome": "BOUND",
+      "file": "commitment-3.json",
+      "documentSha256": "36418d36d50b57970bf49712675c1bad5ee748b97393430d26ce994ca05f27cd"
+     },
+     {
+      "seq": 4,
+      "outcome": "BOUND",
+      "file": "commitment-4.json",
+      "documentSha256": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b",
+      "drandRound": 33477412
+     }
+    ],
+    "entrySets": [
+     {
+      "seq": 3,
+      "outcome": "RECOMPUTED",
+      "identifiers": 3,
+      "recomputed": "sha256:3aeb1bb3f7848fbde1ab5136eacd0958d1153f392c8bb7bd21d16dc001f8715e",
+      "pages": 3
+     },
+     {
+      "seq": 4,
+      "outcome": "RECOMPUTED",
+      "identifiers": 4,
+      "pages": 2,
+      "recomputed": "sha256:84027660b28b8bfc193ab304ae3229cc3f4a07c945368f61d2a5e810431b0a71"
+     }
+    ],
+    "integrity": false,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "VERIFIED"
+   },
+   "notes": [
+    "Every page size reads the same list: the concatenation, not the paging, is the preimage."
+   ]
+  },
+  {
+   "id": "S04",
+   "dir": "s04-page-missing",
+   "title": "S01 without the snapshot's second page",
+   "spec": [
+    "§9.7"
+   ],
+   "files": {
+    "commitment-2.json": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+    "commitment-3.json": "36418d36d50b57970bf49712675c1bad5ee748b97393430d26ce994ca05f27cd",
+    "commitment-4.json": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b",
+    "entries.json": "1189c8a4e04630ae449dc60f33a4ebaa9279caba99fe9cf25d851dabf1526eb9",
+    "entry-set-3-1.json": "52f91d65b7cb256b118c84e76ce3d5e406f58be17c855e9a4862fff693dd82fe",
+    "entry-set-4-1.json": "f50a7f00c644e687f4e7e86cbcd60ef098e3febc97be02b77dce2a6585ba0023"
+   },
+   "expect": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "SUPPORTED",
+      "formatVersion": 3,
+      "entryType": "daily_root",
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "publisherHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+     },
+     {
+      "seq": 2,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_open",
+      "drawOpenSeq": 0,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "publishedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "publisherHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c"
+     },
+     {
+      "seq": 3,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_digital_close",
+      "drawOpenSeq": 2,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "504ee4eb7e0cc5cf9c7eb96213f4f24f6fd9ab5a4dadc6357d4e3cf045723634",
+      "publishedEntryHash": "504ee4eb7e0cc5cf9c7eb96213f4f24f6fd9ab5a4dadc6357d4e3cf045723634",
+      "publisherHash": "504ee4eb7e0cc5cf9c7eb96213f4f24f6fd9ab5a4dadc6357d4e3cf045723634",
+      "slot": "36418d36d50b57970bf49712675c1bad5ee748b97393430d26ce994ca05f27cd"
+     },
+     {
+      "seq": 4,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_snapshot",
+      "drawOpenSeq": 2,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "eb178380ce08c8cd7a5f2d4f3a3aa6bffdcbf5b8282a923e6d95dbbc0fdd47c9",
+      "publishedEntryHash": "eb178380ce08c8cd7a5f2d4f3a3aa6bffdcbf5b8282a923e6d95dbbc0fdd47c9",
+      "publisherHash": "eb178380ce08c8cd7a5f2d4f3a3aa6bffdcbf5b8282a923e6d95dbbc0fdd47c9",
+      "slot": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b"
+     }
+    ],
+    "chainProblems": [],
+    "chainIntegrityProblems": 0,
+    "commitments": [
+     {
+      "seq": 2,
+      "outcome": "BOUND",
+      "file": "commitment-2.json"
+     },
+     {
+      "seq": 3,
+      "outcome": "BOUND",
+      "file": "commitment-3.json",
+      "documentSha256": "36418d36d50b57970bf49712675c1bad5ee748b97393430d26ce994ca05f27cd"
+     },
+     {
+      "seq": 4,
+      "outcome": "BOUND",
+      "file": "commitment-4.json",
+      "documentSha256": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b",
+      "drandRound": 33477412
+     }
+    ],
+    "entrySets": [
+     {
+      "seq": 3,
+      "outcome": "RECOMPUTED",
+      "identifiers": 3,
+      "recomputed": "sha256:3aeb1bb3f7848fbde1ab5136eacd0958d1153f392c8bb7bd21d16dc001f8715e",
+      "pages": 1
+     },
+     {
+      "seq": 4,
+      "outcome": "UNAVAILABLE",
+      "failedAt": "notObtained"
+     }
+    ],
+    "integrity": false,
+    "capability": false,
+    "availability": true,
+    "referenceVerdict": "INCOMPLETE"
+   },
+   "notes": [
+    "Availability, never integrity, and never a recomputation over the pages that did arrive: two of four identifiers are not a smaller set."
+   ]
+  },
+  {
+   "id": "S05",
+   "dir": "s05-no-entry-set-published",
+   "title": "S01 with no page of either set: the artifact not published",
+   "spec": [
+    "§9.7"
+   ],
+   "files": {
+    "commitment-2.json": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+    "commitment-3.json": "36418d36d50b57970bf49712675c1bad5ee748b97393430d26ce994ca05f27cd",
+    "commitment-4.json": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b",
+    "entries.json": "1189c8a4e04630ae449dc60f33a4ebaa9279caba99fe9cf25d851dabf1526eb9"
+   },
+   "expect": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "SUPPORTED",
+      "formatVersion": 3,
+      "entryType": "daily_root",
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "publisherHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+     },
+     {
+      "seq": 2,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_open",
+      "drawOpenSeq": 0,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "publishedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "publisherHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c"
+     },
+     {
+      "seq": 3,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_digital_close",
+      "drawOpenSeq": 2,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "504ee4eb7e0cc5cf9c7eb96213f4f24f6fd9ab5a4dadc6357d4e3cf045723634",
+      "publishedEntryHash": "504ee4eb7e0cc5cf9c7eb96213f4f24f6fd9ab5a4dadc6357d4e3cf045723634",
+      "publisherHash": "504ee4eb7e0cc5cf9c7eb96213f4f24f6fd9ab5a4dadc6357d4e3cf045723634",
+      "slot": "36418d36d50b57970bf49712675c1bad5ee748b97393430d26ce994ca05f27cd"
+     },
+     {
+      "seq": 4,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_snapshot",
+      "drawOpenSeq": 2,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "eb178380ce08c8cd7a5f2d4f3a3aa6bffdcbf5b8282a923e6d95dbbc0fdd47c9",
+      "publishedEntryHash": "eb178380ce08c8cd7a5f2d4f3a3aa6bffdcbf5b8282a923e6d95dbbc0fdd47c9",
+      "publisherHash": "eb178380ce08c8cd7a5f2d4f3a3aa6bffdcbf5b8282a923e6d95dbbc0fdd47c9",
+      "slot": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b"
+     }
+    ],
+    "chainProblems": [],
+    "chainIntegrityProblems": 0,
+    "commitments": [
+     {
+      "seq": 2,
+      "outcome": "BOUND",
+      "file": "commitment-2.json"
+     },
+     {
+      "seq": 3,
+      "outcome": "BOUND",
+      "file": "commitment-3.json",
+      "documentSha256": "36418d36d50b57970bf49712675c1bad5ee748b97393430d26ce994ca05f27cd"
+     },
+     {
+      "seq": 4,
+      "outcome": "BOUND",
+      "file": "commitment-4.json",
+      "documentSha256": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b",
+      "drandRound": 33477412
+     }
+    ],
+    "entrySets": [
+     {
+      "seq": 3,
+      "outcome": "UNAVAILABLE",
+      "failedAt": "notAvailable"
+     },
+     {
+      "seq": 4,
+      "outcome": "UNAVAILABLE",
+      "failedAt": "notAvailable"
+     }
+    ],
+    "integrity": false,
+    "capability": false,
+    "availability": true,
+    "referenceVerdict": "INCOMPLETE"
+   },
+   "notes": [
+    "What a verifier meets while the publisher keeps §9.7 shut: both commitments bind, and neither digest is recomputed."
+   ]
+  },
+  {
+   "id": "S06",
+   "dir": "s06-repeated-page",
+   "title": "The snapshot's first page served again as its second",
+   "spec": [
+    "§9.7"
+   ],
+   "files": {
+    "commitment-2.json": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+    "commitment-3.json": "36418d36d50b57970bf49712675c1bad5ee748b97393430d26ce994ca05f27cd",
+    "commitment-4.json": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b",
+    "entries.json": "1189c8a4e04630ae449dc60f33a4ebaa9279caba99fe9cf25d851dabf1526eb9",
+    "entry-set-3-1.json": "52f91d65b7cb256b118c84e76ce3d5e406f58be17c855e9a4862fff693dd82fe",
+    "entry-set-4-1.json": "f50a7f00c644e687f4e7e86cbcd60ef098e3febc97be02b77dce2a6585ba0023",
+    "entry-set-4-2.json": "f50a7f00c644e687f4e7e86cbcd60ef098e3febc97be02b77dce2a6585ba0023"
+   },
+   "expect": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "SUPPORTED",
+      "formatVersion": 3,
+      "entryType": "daily_root",
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "publisherHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+     },
+     {
+      "seq": 2,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_open",
+      "drawOpenSeq": 0,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "publishedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "publisherHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c"
+     },
+     {
+      "seq": 3,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_digital_close",
+      "drawOpenSeq": 2,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "504ee4eb7e0cc5cf9c7eb96213f4f24f6fd9ab5a4dadc6357d4e3cf045723634",
+      "publishedEntryHash": "504ee4eb7e0cc5cf9c7eb96213f4f24f6fd9ab5a4dadc6357d4e3cf045723634",
+      "publisherHash": "504ee4eb7e0cc5cf9c7eb96213f4f24f6fd9ab5a4dadc6357d4e3cf045723634",
+      "slot": "36418d36d50b57970bf49712675c1bad5ee748b97393430d26ce994ca05f27cd"
+     },
+     {
+      "seq": 4,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_snapshot",
+      "drawOpenSeq": 2,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "eb178380ce08c8cd7a5f2d4f3a3aa6bffdcbf5b8282a923e6d95dbbc0fdd47c9",
+      "publishedEntryHash": "eb178380ce08c8cd7a5f2d4f3a3aa6bffdcbf5b8282a923e6d95dbbc0fdd47c9",
+      "publisherHash": "eb178380ce08c8cd7a5f2d4f3a3aa6bffdcbf5b8282a923e6d95dbbc0fdd47c9",
+      "slot": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b"
+     }
+    ],
+    "chainProblems": [],
+    "chainIntegrityProblems": 0,
+    "commitments": [
+     {
+      "seq": 2,
+      "outcome": "BOUND",
+      "file": "commitment-2.json"
+     },
+     {
+      "seq": 3,
+      "outcome": "BOUND",
+      "file": "commitment-3.json",
+      "documentSha256": "36418d36d50b57970bf49712675c1bad5ee748b97393430d26ce994ca05f27cd"
+     },
+     {
+      "seq": 4,
+      "outcome": "BOUND",
+      "file": "commitment-4.json",
+      "documentSha256": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b",
+      "drandRound": 33477412
+     }
+    ],
+    "entrySets": [
+     {
+      "seq": 3,
+      "outcome": "RECOMPUTED",
+      "identifiers": 3,
+      "recomputed": "sha256:3aeb1bb3f7848fbde1ab5136eacd0958d1153f392c8bb7bd21d16dc001f8715e",
+      "pages": 1
+     },
+     {
+      "seq": 4,
+      "outcome": "FAILED",
+      "failedAt": "request",
+      "page": 2
+     }
+    ],
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED"
+   },
+   "notes": [
+    "A server that ignores the cursor loops; the repeated page answers after=null, not the cursor sent, and is refused before any identifier in it is read."
+   ]
+  },
+  {
+   "id": "S07",
+   "dir": "s07-duplicate-across-page-boundary",
+   "title": "The snapshot's second page begins with the first page's last identifier",
+   "spec": [
+    "§6.2g",
+    "§9.7"
+   ],
+   "files": {
+    "commitment-2.json": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+    "commitment-3.json": "36418d36d50b57970bf49712675c1bad5ee748b97393430d26ce994ca05f27cd",
+    "commitment-4.json": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b",
+    "entries.json": "1189c8a4e04630ae449dc60f33a4ebaa9279caba99fe9cf25d851dabf1526eb9",
+    "entry-set-3-1.json": "52f91d65b7cb256b118c84e76ce3d5e406f58be17c855e9a4862fff693dd82fe",
+    "entry-set-4-1.json": "f50a7f00c644e687f4e7e86cbcd60ef098e3febc97be02b77dce2a6585ba0023",
+    "entry-set-4-2.json": "6793c2609684116f8592c5de3fb5fb535ec0b576259b106888d2fe90b4e2df12"
+   },
+   "expect": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "SUPPORTED",
+      "formatVersion": 3,
+      "entryType": "daily_root",
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "publisherHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+     },
+     {
+      "seq": 2,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_open",
+      "drawOpenSeq": 0,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "publishedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "publisherHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c"
+     },
+     {
+      "seq": 3,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_digital_close",
+      "drawOpenSeq": 2,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "504ee4eb7e0cc5cf9c7eb96213f4f24f6fd9ab5a4dadc6357d4e3cf045723634",
+      "publishedEntryHash": "504ee4eb7e0cc5cf9c7eb96213f4f24f6fd9ab5a4dadc6357d4e3cf045723634",
+      "publisherHash": "504ee4eb7e0cc5cf9c7eb96213f4f24f6fd9ab5a4dadc6357d4e3cf045723634",
+      "slot": "36418d36d50b57970bf49712675c1bad5ee748b97393430d26ce994ca05f27cd"
+     },
+     {
+      "seq": 4,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_snapshot",
+      "drawOpenSeq": 2,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "eb178380ce08c8cd7a5f2d4f3a3aa6bffdcbf5b8282a923e6d95dbbc0fdd47c9",
+      "publishedEntryHash": "eb178380ce08c8cd7a5f2d4f3a3aa6bffdcbf5b8282a923e6d95dbbc0fdd47c9",
+      "publisherHash": "eb178380ce08c8cd7a5f2d4f3a3aa6bffdcbf5b8282a923e6d95dbbc0fdd47c9",
+      "slot": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b"
+     }
+    ],
+    "chainProblems": [],
+    "chainIntegrityProblems": 0,
+    "commitments": [
+     {
+      "seq": 2,
+      "outcome": "BOUND",
+      "file": "commitment-2.json"
+     },
+     {
+      "seq": 3,
+      "outcome": "BOUND",
+      "file": "commitment-3.json",
+      "documentSha256": "36418d36d50b57970bf49712675c1bad5ee748b97393430d26ce994ca05f27cd"
+     },
+     {
+      "seq": 4,
+      "outcome": "BOUND",
+      "file": "commitment-4.json",
+      "documentSha256": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b",
+      "drandRound": 33477412
+     }
+    ],
+    "entrySets": [
+     {
+      "seq": 3,
+      "outcome": "RECOMPUTED",
+      "identifiers": 3,
+      "recomputed": "sha256:3aeb1bb3f7848fbde1ab5136eacd0958d1153f392c8bb7bd21d16dc001f8715e",
+      "pages": 1
+     },
+     {
+      "seq": 4,
+      "outcome": "FAILED",
+      "failedAt": "duplicate",
+      "page": 2
+     }
+    ],
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED"
+   },
+   "notes": [
+    "Four identifiers, the stated count, and one of them twice: refused at the repeat, never merged."
+   ]
+  },
+  {
+   "id": "S08",
+   "dir": "s08-out-of-order",
+   "title": "The close's first two identifiers exchanged",
+   "spec": [
+    "§6.2g",
+    "§9.7"
+   ],
+   "files": {
+    "commitment-2.json": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+    "commitment-3.json": "36418d36d50b57970bf49712675c1bad5ee748b97393430d26ce994ca05f27cd",
+    "commitment-4.json": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b",
+    "entries.json": "1189c8a4e04630ae449dc60f33a4ebaa9279caba99fe9cf25d851dabf1526eb9",
+    "entry-set-3-1.json": "04b7596cb933448f4546125cc3fd1e3279b49d8dc6a7ef46c7e7296296984c4b",
+    "entry-set-4-1.json": "f50a7f00c644e687f4e7e86cbcd60ef098e3febc97be02b77dce2a6585ba0023",
+    "entry-set-4-2.json": "e9dd1faa47a897e7cc116b27de6f7831a6742dc6909df3249848a14208628d16"
+   },
+   "expect": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "SUPPORTED",
+      "formatVersion": 3,
+      "entryType": "daily_root",
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "publisherHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+     },
+     {
+      "seq": 2,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_open",
+      "drawOpenSeq": 0,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "publishedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "publisherHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c"
+     },
+     {
+      "seq": 3,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_digital_close",
+      "drawOpenSeq": 2,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "504ee4eb7e0cc5cf9c7eb96213f4f24f6fd9ab5a4dadc6357d4e3cf045723634",
+      "publishedEntryHash": "504ee4eb7e0cc5cf9c7eb96213f4f24f6fd9ab5a4dadc6357d4e3cf045723634",
+      "publisherHash": "504ee4eb7e0cc5cf9c7eb96213f4f24f6fd9ab5a4dadc6357d4e3cf045723634",
+      "slot": "36418d36d50b57970bf49712675c1bad5ee748b97393430d26ce994ca05f27cd"
+     },
+     {
+      "seq": 4,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_snapshot",
+      "drawOpenSeq": 2,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "eb178380ce08c8cd7a5f2d4f3a3aa6bffdcbf5b8282a923e6d95dbbc0fdd47c9",
+      "publishedEntryHash": "eb178380ce08c8cd7a5f2d4f3a3aa6bffdcbf5b8282a923e6d95dbbc0fdd47c9",
+      "publisherHash": "eb178380ce08c8cd7a5f2d4f3a3aa6bffdcbf5b8282a923e6d95dbbc0fdd47c9",
+      "slot": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b"
+     }
+    ],
+    "chainProblems": [],
+    "chainIntegrityProblems": 0,
+    "commitments": [
+     {
+      "seq": 2,
+      "outcome": "BOUND",
+      "file": "commitment-2.json"
+     },
+     {
+      "seq": 3,
+      "outcome": "BOUND",
+      "file": "commitment-3.json",
+      "documentSha256": "36418d36d50b57970bf49712675c1bad5ee748b97393430d26ce994ca05f27cd"
+     },
+     {
+      "seq": 4,
+      "outcome": "BOUND",
+      "file": "commitment-4.json",
+      "documentSha256": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b",
+      "drandRound": 33477412
+     }
+    ],
+    "entrySets": [
+     {
+      "seq": 3,
+      "outcome": "FAILED",
+      "failedAt": "order",
+      "page": 1
+     },
+     {
+      "seq": 4,
+      "outcome": "RECOMPUTED",
+      "identifiers": 4,
+      "pages": 2,
+      "recomputed": "sha256:84027660b28b8bfc193ab304ae3229cc3f4a07c945368f61d2a5e810431b0a71"
+     }
+    ],
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED"
+   },
+   "notes": [
+    "Refused, never sorted: a list out of order has no digest."
+   ]
+  },
+  {
+   "id": "S09",
+   "dir": "s09-malformed-identifier",
+   "title": "One of the close's identifiers in upper case",
+   "spec": [
+    "§6.2j",
+    "§9.7"
+   ],
+   "files": {
+    "commitment-2.json": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+    "commitment-3.json": "36418d36d50b57970bf49712675c1bad5ee748b97393430d26ce994ca05f27cd",
+    "commitment-4.json": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b",
+    "entries.json": "1189c8a4e04630ae449dc60f33a4ebaa9279caba99fe9cf25d851dabf1526eb9",
+    "entry-set-3-1.json": "5eb1e389bdcfff4f10d1920dd6acfbf2d3cda45fbd5f8ff8bd0310f44c5a71c9",
+    "entry-set-4-1.json": "f50a7f00c644e687f4e7e86cbcd60ef098e3febc97be02b77dce2a6585ba0023",
+    "entry-set-4-2.json": "e9dd1faa47a897e7cc116b27de6f7831a6742dc6909df3249848a14208628d16"
+   },
+   "expect": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "SUPPORTED",
+      "formatVersion": 3,
+      "entryType": "daily_root",
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "publisherHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+     },
+     {
+      "seq": 2,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_open",
+      "drawOpenSeq": 0,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "publishedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "publisherHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c"
+     },
+     {
+      "seq": 3,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_digital_close",
+      "drawOpenSeq": 2,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "504ee4eb7e0cc5cf9c7eb96213f4f24f6fd9ab5a4dadc6357d4e3cf045723634",
+      "publishedEntryHash": "504ee4eb7e0cc5cf9c7eb96213f4f24f6fd9ab5a4dadc6357d4e3cf045723634",
+      "publisherHash": "504ee4eb7e0cc5cf9c7eb96213f4f24f6fd9ab5a4dadc6357d4e3cf045723634",
+      "slot": "36418d36d50b57970bf49712675c1bad5ee748b97393430d26ce994ca05f27cd"
+     },
+     {
+      "seq": 4,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_snapshot",
+      "drawOpenSeq": 2,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "eb178380ce08c8cd7a5f2d4f3a3aa6bffdcbf5b8282a923e6d95dbbc0fdd47c9",
+      "publishedEntryHash": "eb178380ce08c8cd7a5f2d4f3a3aa6bffdcbf5b8282a923e6d95dbbc0fdd47c9",
+      "publisherHash": "eb178380ce08c8cd7a5f2d4f3a3aa6bffdcbf5b8282a923e6d95dbbc0fdd47c9",
+      "slot": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b"
+     }
+    ],
+    "chainProblems": [],
+    "chainIntegrityProblems": 0,
+    "commitments": [
+     {
+      "seq": 2,
+      "outcome": "BOUND",
+      "file": "commitment-2.json"
+     },
+     {
+      "seq": 3,
+      "outcome": "BOUND",
+      "file": "commitment-3.json",
+      "documentSha256": "36418d36d50b57970bf49712675c1bad5ee748b97393430d26ce994ca05f27cd"
+     },
+     {
+      "seq": 4,
+      "outcome": "BOUND",
+      "file": "commitment-4.json",
+      "documentSha256": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b",
+      "drandRound": 33477412
+     }
+    ],
+    "entrySets": [
+     {
+      "seq": 3,
+      "outcome": "FAILED",
+      "failedAt": "structure",
+      "page": 1,
+      "member": "entries[1]"
+     },
+     {
+      "seq": 4,
+      "outcome": "RECOMPUTED",
+      "identifiers": 4,
+      "pages": 2,
+      "recomputed": "sha256:84027660b28b8bfc193ab304ae3229cc3f4a07c945368f61d2a5e810431b0a71"
+     }
+    ],
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED"
+   },
+   "notes": [
+    "Upper case is a different string and a different digest: a public identifier is 64 lowercase hex, and nothing is case-folded."
+   ]
+  },
+  {
+   "id": "S10",
+   "dir": "s10-truncated-set",
+   "title": "The snapshot's first page claims to be its last",
+   "spec": [
+    "§9.7"
+   ],
+   "files": {
+    "commitment-2.json": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+    "commitment-3.json": "36418d36d50b57970bf49712675c1bad5ee748b97393430d26ce994ca05f27cd",
+    "commitment-4.json": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b",
+    "entries.json": "1189c8a4e04630ae449dc60f33a4ebaa9279caba99fe9cf25d851dabf1526eb9",
+    "entry-set-3-1.json": "52f91d65b7cb256b118c84e76ce3d5e406f58be17c855e9a4862fff693dd82fe",
+    "entry-set-4-1.json": "0b71a68ecc22e1822659e36ef224cb1bbdf474dea4069d71d19cbe7aa27765f8"
+   },
+   "expect": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "SUPPORTED",
+      "formatVersion": 3,
+      "entryType": "daily_root",
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "publisherHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+     },
+     {
+      "seq": 2,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_open",
+      "drawOpenSeq": 0,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "publishedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "publisherHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c"
+     },
+     {
+      "seq": 3,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_digital_close",
+      "drawOpenSeq": 2,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "504ee4eb7e0cc5cf9c7eb96213f4f24f6fd9ab5a4dadc6357d4e3cf045723634",
+      "publishedEntryHash": "504ee4eb7e0cc5cf9c7eb96213f4f24f6fd9ab5a4dadc6357d4e3cf045723634",
+      "publisherHash": "504ee4eb7e0cc5cf9c7eb96213f4f24f6fd9ab5a4dadc6357d4e3cf045723634",
+      "slot": "36418d36d50b57970bf49712675c1bad5ee748b97393430d26ce994ca05f27cd"
+     },
+     {
+      "seq": 4,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_snapshot",
+      "drawOpenSeq": 2,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "eb178380ce08c8cd7a5f2d4f3a3aa6bffdcbf5b8282a923e6d95dbbc0fdd47c9",
+      "publishedEntryHash": "eb178380ce08c8cd7a5f2d4f3a3aa6bffdcbf5b8282a923e6d95dbbc0fdd47c9",
+      "publisherHash": "eb178380ce08c8cd7a5f2d4f3a3aa6bffdcbf5b8282a923e6d95dbbc0fdd47c9",
+      "slot": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b"
+     }
+    ],
+    "chainProblems": [],
+    "chainIntegrityProblems": 0,
+    "commitments": [
+     {
+      "seq": 2,
+      "outcome": "BOUND",
+      "file": "commitment-2.json"
+     },
+     {
+      "seq": 3,
+      "outcome": "BOUND",
+      "file": "commitment-3.json",
+      "documentSha256": "36418d36d50b57970bf49712675c1bad5ee748b97393430d26ce994ca05f27cd"
+     },
+     {
+      "seq": 4,
+      "outcome": "BOUND",
+      "file": "commitment-4.json",
+      "documentSha256": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b",
+      "drandRound": 33477412
+     }
+    ],
+    "entrySets": [
+     {
+      "seq": 3,
+      "outcome": "RECOMPUTED",
+      "identifiers": 3,
+      "recomputed": "sha256:3aeb1bb3f7848fbde1ab5136eacd0958d1153f392c8bb7bd21d16dc001f8715e",
+      "pages": 1
+     },
+     {
+      "seq": 4,
+      "outcome": "FAILED",
+      "failedAt": "count"
+     }
+    ],
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED"
+   },
+   "notes": [
+    "Two identifiers under a stated count of four: the walk ended where the publisher said it did, and the set is short."
+   ]
+  },
+  {
+   "id": "S11",
+   "dir": "s11-extra-member",
+   "title": "A fourth identifier in the close's three-entry set",
+   "spec": [
+    "§9.7"
+   ],
+   "files": {
+    "commitment-2.json": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+    "commitment-3.json": "36418d36d50b57970bf49712675c1bad5ee748b97393430d26ce994ca05f27cd",
+    "commitment-4.json": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b",
+    "entries.json": "1189c8a4e04630ae449dc60f33a4ebaa9279caba99fe9cf25d851dabf1526eb9",
+    "entry-set-3-1.json": "0baf2323add860dd1a3239c565822012e976069d3838c5b0a7276ba2acc5f099",
+    "entry-set-4-1.json": "f50a7f00c644e687f4e7e86cbcd60ef098e3febc97be02b77dce2a6585ba0023",
+    "entry-set-4-2.json": "e9dd1faa47a897e7cc116b27de6f7831a6742dc6909df3249848a14208628d16"
+   },
+   "expect": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "SUPPORTED",
+      "formatVersion": 3,
+      "entryType": "daily_root",
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "publisherHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+     },
+     {
+      "seq": 2,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_open",
+      "drawOpenSeq": 0,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "publishedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "publisherHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c"
+     },
+     {
+      "seq": 3,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_digital_close",
+      "drawOpenSeq": 2,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "504ee4eb7e0cc5cf9c7eb96213f4f24f6fd9ab5a4dadc6357d4e3cf045723634",
+      "publishedEntryHash": "504ee4eb7e0cc5cf9c7eb96213f4f24f6fd9ab5a4dadc6357d4e3cf045723634",
+      "publisherHash": "504ee4eb7e0cc5cf9c7eb96213f4f24f6fd9ab5a4dadc6357d4e3cf045723634",
+      "slot": "36418d36d50b57970bf49712675c1bad5ee748b97393430d26ce994ca05f27cd"
+     },
+     {
+      "seq": 4,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_snapshot",
+      "drawOpenSeq": 2,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "eb178380ce08c8cd7a5f2d4f3a3aa6bffdcbf5b8282a923e6d95dbbc0fdd47c9",
+      "publishedEntryHash": "eb178380ce08c8cd7a5f2d4f3a3aa6bffdcbf5b8282a923e6d95dbbc0fdd47c9",
+      "publisherHash": "eb178380ce08c8cd7a5f2d4f3a3aa6bffdcbf5b8282a923e6d95dbbc0fdd47c9",
+      "slot": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b"
+     }
+    ],
+    "chainProblems": [],
+    "chainIntegrityProblems": 0,
+    "commitments": [
+     {
+      "seq": 2,
+      "outcome": "BOUND",
+      "file": "commitment-2.json"
+     },
+     {
+      "seq": 3,
+      "outcome": "BOUND",
+      "file": "commitment-3.json",
+      "documentSha256": "36418d36d50b57970bf49712675c1bad5ee748b97393430d26ce994ca05f27cd"
+     },
+     {
+      "seq": 4,
+      "outcome": "BOUND",
+      "file": "commitment-4.json",
+      "documentSha256": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b",
+      "drandRound": 33477412
+     }
+    ],
+    "entrySets": [
+     {
+      "seq": 3,
+      "outcome": "FAILED",
+      "failedAt": "beyondCount",
+      "page": 1
+     },
+     {
+      "seq": 4,
+      "outcome": "RECOMPUTED",
+      "identifiers": 4,
+      "pages": 2,
+      "recomputed": "sha256:84027660b28b8bfc193ab304ae3229cc3f4a07c945368f61d2a5e810431b0a71"
+     }
+    ],
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED"
+   },
+   "notes": [
+    "Refused at the identifier that passes the stated count."
+   ]
+  },
+  {
+   "id": "S12",
+   "dir": "s12-digest-mismatch",
+   "title": "The close's set with one identifier replaced by another entry's, still in order and still three",
+   "spec": [
+    "§6.2g",
+    "§9.7"
+   ],
+   "files": {
+    "commitment-2.json": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+    "commitment-3.json": "36418d36d50b57970bf49712675c1bad5ee748b97393430d26ce994ca05f27cd",
+    "commitment-4.json": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b",
+    "entries.json": "1189c8a4e04630ae449dc60f33a4ebaa9279caba99fe9cf25d851dabf1526eb9",
+    "entry-set-3-1.json": "b948927965cb9e33c47eb8cf840d47012d008ca6fe1d94190b25a5025ee5620d",
+    "entry-set-4-1.json": "f50a7f00c644e687f4e7e86cbcd60ef098e3febc97be02b77dce2a6585ba0023",
+    "entry-set-4-2.json": "e9dd1faa47a897e7cc116b27de6f7831a6742dc6909df3249848a14208628d16"
+   },
+   "expect": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "SUPPORTED",
+      "formatVersion": 3,
+      "entryType": "daily_root",
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "publisherHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+     },
+     {
+      "seq": 2,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_open",
+      "drawOpenSeq": 0,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "publishedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "publisherHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c"
+     },
+     {
+      "seq": 3,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_digital_close",
+      "drawOpenSeq": 2,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "504ee4eb7e0cc5cf9c7eb96213f4f24f6fd9ab5a4dadc6357d4e3cf045723634",
+      "publishedEntryHash": "504ee4eb7e0cc5cf9c7eb96213f4f24f6fd9ab5a4dadc6357d4e3cf045723634",
+      "publisherHash": "504ee4eb7e0cc5cf9c7eb96213f4f24f6fd9ab5a4dadc6357d4e3cf045723634",
+      "slot": "36418d36d50b57970bf49712675c1bad5ee748b97393430d26ce994ca05f27cd"
+     },
+     {
+      "seq": 4,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_snapshot",
+      "drawOpenSeq": 2,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "eb178380ce08c8cd7a5f2d4f3a3aa6bffdcbf5b8282a923e6d95dbbc0fdd47c9",
+      "publishedEntryHash": "eb178380ce08c8cd7a5f2d4f3a3aa6bffdcbf5b8282a923e6d95dbbc0fdd47c9",
+      "publisherHash": "eb178380ce08c8cd7a5f2d4f3a3aa6bffdcbf5b8282a923e6d95dbbc0fdd47c9",
+      "slot": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b"
+     }
+    ],
+    "chainProblems": [],
+    "chainIntegrityProblems": 0,
+    "commitments": [
+     {
+      "seq": 2,
+      "outcome": "BOUND",
+      "file": "commitment-2.json"
+     },
+     {
+      "seq": 3,
+      "outcome": "BOUND",
+      "file": "commitment-3.json",
+      "documentSha256": "36418d36d50b57970bf49712675c1bad5ee748b97393430d26ce994ca05f27cd"
+     },
+     {
+      "seq": 4,
+      "outcome": "BOUND",
+      "file": "commitment-4.json",
+      "documentSha256": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b",
+      "drandRound": 33477412
+     }
+    ],
+    "entrySets": [
+     {
+      "seq": 3,
+      "outcome": "FAILED",
+      "failedAt": "digest",
+      "recomputed": "sha256:d22e57dd36822496b8fde3d9376d47a402bb96e1369b343640551d1a2096e6fe"
+     },
+     {
+      "seq": 4,
+      "outcome": "RECOMPUTED",
+      "identifiers": 4,
+      "pages": 2,
+      "recomputed": "sha256:84027660b28b8bfc193ab304ae3229cc3f4a07c945368f61d2a5e810431b0a71"
+     }
+    ],
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED"
+   },
+   "notes": [
+    "Every page rule holds and the page states the committed digest; only recomputing it from the identifiers shows the list is another set."
+   ]
+  },
+  {
+   "id": "S13",
+   "dir": "s13-count-changed-mid-walk",
+   "title": "The snapshot's second page states entryCount 5",
+   "spec": [
+    "§9.7"
+   ],
+   "files": {
+    "commitment-2.json": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+    "commitment-3.json": "36418d36d50b57970bf49712675c1bad5ee748b97393430d26ce994ca05f27cd",
+    "commitment-4.json": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b",
+    "entries.json": "1189c8a4e04630ae449dc60f33a4ebaa9279caba99fe9cf25d851dabf1526eb9",
+    "entry-set-3-1.json": "52f91d65b7cb256b118c84e76ce3d5e406f58be17c855e9a4862fff693dd82fe",
+    "entry-set-4-1.json": "f50a7f00c644e687f4e7e86cbcd60ef098e3febc97be02b77dce2a6585ba0023",
+    "entry-set-4-2.json": "fd2266925df7d5c35705dc7f405026ecd8fff9697ae575a7c448a25d0e75fd91"
+   },
+   "expect": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "SUPPORTED",
+      "formatVersion": 3,
+      "entryType": "daily_root",
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "publisherHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+     },
+     {
+      "seq": 2,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_open",
+      "drawOpenSeq": 0,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "publishedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "publisherHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c"
+     },
+     {
+      "seq": 3,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_digital_close",
+      "drawOpenSeq": 2,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "504ee4eb7e0cc5cf9c7eb96213f4f24f6fd9ab5a4dadc6357d4e3cf045723634",
+      "publishedEntryHash": "504ee4eb7e0cc5cf9c7eb96213f4f24f6fd9ab5a4dadc6357d4e3cf045723634",
+      "publisherHash": "504ee4eb7e0cc5cf9c7eb96213f4f24f6fd9ab5a4dadc6357d4e3cf045723634",
+      "slot": "36418d36d50b57970bf49712675c1bad5ee748b97393430d26ce994ca05f27cd"
+     },
+     {
+      "seq": 4,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_snapshot",
+      "drawOpenSeq": 2,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "eb178380ce08c8cd7a5f2d4f3a3aa6bffdcbf5b8282a923e6d95dbbc0fdd47c9",
+      "publishedEntryHash": "eb178380ce08c8cd7a5f2d4f3a3aa6bffdcbf5b8282a923e6d95dbbc0fdd47c9",
+      "publisherHash": "eb178380ce08c8cd7a5f2d4f3a3aa6bffdcbf5b8282a923e6d95dbbc0fdd47c9",
+      "slot": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b"
+     }
+    ],
+    "chainProblems": [],
+    "chainIntegrityProblems": 0,
+    "commitments": [
+     {
+      "seq": 2,
+      "outcome": "BOUND",
+      "file": "commitment-2.json"
+     },
+     {
+      "seq": 3,
+      "outcome": "BOUND",
+      "file": "commitment-3.json",
+      "documentSha256": "36418d36d50b57970bf49712675c1bad5ee748b97393430d26ce994ca05f27cd"
+     },
+     {
+      "seq": 4,
+      "outcome": "BOUND",
+      "file": "commitment-4.json",
+      "documentSha256": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b",
+      "drandRound": 33477412
+     }
+    ],
+    "entrySets": [
+     {
+      "seq": 3,
+      "outcome": "RECOMPUTED",
+      "identifiers": 3,
+      "recomputed": "sha256:3aeb1bb3f7848fbde1ab5136eacd0958d1153f392c8bb7bd21d16dc001f8715e",
+      "pages": 1
+     },
+     {
+      "seq": 4,
+      "outcome": "FAILED",
+      "failedAt": "header",
+      "page": 2,
+      "member": "entryCount"
+     }
+    ],
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED"
+   },
+   "notes": []
+  },
+  {
+   "id": "S14",
+   "dir": "s14-digest-changed-mid-walk",
+   "title": "The snapshot's second page states another set's digest",
+   "spec": [
+    "§9.7"
+   ],
+   "files": {
+    "commitment-2.json": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+    "commitment-3.json": "36418d36d50b57970bf49712675c1bad5ee748b97393430d26ce994ca05f27cd",
+    "commitment-4.json": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b",
+    "entries.json": "1189c8a4e04630ae449dc60f33a4ebaa9279caba99fe9cf25d851dabf1526eb9",
+    "entry-set-3-1.json": "52f91d65b7cb256b118c84e76ce3d5e406f58be17c855e9a4862fff693dd82fe",
+    "entry-set-4-1.json": "f50a7f00c644e687f4e7e86cbcd60ef098e3febc97be02b77dce2a6585ba0023",
+    "entry-set-4-2.json": "dfda4fc36e04c5e974a6839f72271913162b6d6f61fc1d005b1789bb497018d5"
+   },
+   "expect": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "SUPPORTED",
+      "formatVersion": 3,
+      "entryType": "daily_root",
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "publisherHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+     },
+     {
+      "seq": 2,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_open",
+      "drawOpenSeq": 0,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "publishedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "publisherHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c"
+     },
+     {
+      "seq": 3,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_digital_close",
+      "drawOpenSeq": 2,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "504ee4eb7e0cc5cf9c7eb96213f4f24f6fd9ab5a4dadc6357d4e3cf045723634",
+      "publishedEntryHash": "504ee4eb7e0cc5cf9c7eb96213f4f24f6fd9ab5a4dadc6357d4e3cf045723634",
+      "publisherHash": "504ee4eb7e0cc5cf9c7eb96213f4f24f6fd9ab5a4dadc6357d4e3cf045723634",
+      "slot": "36418d36d50b57970bf49712675c1bad5ee748b97393430d26ce994ca05f27cd"
+     },
+     {
+      "seq": 4,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_snapshot",
+      "drawOpenSeq": 2,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "eb178380ce08c8cd7a5f2d4f3a3aa6bffdcbf5b8282a923e6d95dbbc0fdd47c9",
+      "publishedEntryHash": "eb178380ce08c8cd7a5f2d4f3a3aa6bffdcbf5b8282a923e6d95dbbc0fdd47c9",
+      "publisherHash": "eb178380ce08c8cd7a5f2d4f3a3aa6bffdcbf5b8282a923e6d95dbbc0fdd47c9",
+      "slot": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b"
+     }
+    ],
+    "chainProblems": [],
+    "chainIntegrityProblems": 0,
+    "commitments": [
+     {
+      "seq": 2,
+      "outcome": "BOUND",
+      "file": "commitment-2.json"
+     },
+     {
+      "seq": 3,
+      "outcome": "BOUND",
+      "file": "commitment-3.json",
+      "documentSha256": "36418d36d50b57970bf49712675c1bad5ee748b97393430d26ce994ca05f27cd"
+     },
+     {
+      "seq": 4,
+      "outcome": "BOUND",
+      "file": "commitment-4.json",
+      "documentSha256": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b",
+      "drandRound": 33477412
+     }
+    ],
+    "entrySets": [
+     {
+      "seq": 3,
+      "outcome": "RECOMPUTED",
+      "identifiers": 3,
+      "recomputed": "sha256:3aeb1bb3f7848fbde1ab5136eacd0958d1153f392c8bb7bd21d16dc001f8715e",
+      "pages": 1
+     },
+     {
+      "seq": 4,
+      "outcome": "FAILED",
+      "failedAt": "header",
+      "page": 2,
+      "member": "entrySetHash"
+     }
+    ],
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED"
+   },
+   "notes": []
+  },
+  {
+   "id": "S15",
+   "dir": "s15-empty-page-with-continuation",
+   "title": "The snapshot's first page empty, naming a next page",
+   "spec": [
+    "§9.7"
+   ],
+   "files": {
+    "commitment-2.json": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+    "commitment-3.json": "36418d36d50b57970bf49712675c1bad5ee748b97393430d26ce994ca05f27cd",
+    "commitment-4.json": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b",
+    "entries.json": "1189c8a4e04630ae449dc60f33a4ebaa9279caba99fe9cf25d851dabf1526eb9",
+    "entry-set-3-1.json": "52f91d65b7cb256b118c84e76ce3d5e406f58be17c855e9a4862fff693dd82fe",
+    "entry-set-4-1.json": "2b24ca8d8cfa3314863edf27aa68bdf13f7e295296082e0dad7cc6b5db7bbf80",
+    "entry-set-4-2.json": "e9dd1faa47a897e7cc116b27de6f7831a6742dc6909df3249848a14208628d16"
+   },
+   "expect": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "SUPPORTED",
+      "formatVersion": 3,
+      "entryType": "daily_root",
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "publisherHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+     },
+     {
+      "seq": 2,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_open",
+      "drawOpenSeq": 0,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "publishedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "publisherHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c"
+     },
+     {
+      "seq": 3,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_digital_close",
+      "drawOpenSeq": 2,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "504ee4eb7e0cc5cf9c7eb96213f4f24f6fd9ab5a4dadc6357d4e3cf045723634",
+      "publishedEntryHash": "504ee4eb7e0cc5cf9c7eb96213f4f24f6fd9ab5a4dadc6357d4e3cf045723634",
+      "publisherHash": "504ee4eb7e0cc5cf9c7eb96213f4f24f6fd9ab5a4dadc6357d4e3cf045723634",
+      "slot": "36418d36d50b57970bf49712675c1bad5ee748b97393430d26ce994ca05f27cd"
+     },
+     {
+      "seq": 4,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_snapshot",
+      "drawOpenSeq": 2,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "eb178380ce08c8cd7a5f2d4f3a3aa6bffdcbf5b8282a923e6d95dbbc0fdd47c9",
+      "publishedEntryHash": "eb178380ce08c8cd7a5f2d4f3a3aa6bffdcbf5b8282a923e6d95dbbc0fdd47c9",
+      "publisherHash": "eb178380ce08c8cd7a5f2d4f3a3aa6bffdcbf5b8282a923e6d95dbbc0fdd47c9",
+      "slot": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b"
+     }
+    ],
+    "chainProblems": [],
+    "chainIntegrityProblems": 0,
+    "commitments": [
+     {
+      "seq": 2,
+      "outcome": "BOUND",
+      "file": "commitment-2.json"
+     },
+     {
+      "seq": 3,
+      "outcome": "BOUND",
+      "file": "commitment-3.json",
+      "documentSha256": "36418d36d50b57970bf49712675c1bad5ee748b97393430d26ce994ca05f27cd"
+     },
+     {
+      "seq": 4,
+      "outcome": "BOUND",
+      "file": "commitment-4.json",
+      "documentSha256": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b",
+      "drandRound": 33477412
+     }
+    ],
+    "entrySets": [
+     {
+      "seq": 3,
+      "outcome": "RECOMPUTED",
+      "identifiers": 3,
+      "recomputed": "sha256:3aeb1bb3f7848fbde1ab5136eacd0958d1153f392c8bb7bd21d16dc001f8715e",
+      "pages": 1
+     },
+     {
+      "seq": 4,
+      "outcome": "FAILED",
+      "failedAt": "continuation",
+      "page": 1
+     }
+    ],
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED"
+   },
+   "notes": [
+    "A page with a continuation is full, so an empty one never continues; the second page is not asked for."
+   ]
+  },
+  {
+   "id": "S16",
+   "dir": "s16-cursor-regression",
+   "title": "The snapshot's second page answers the cursor and restarts the set",
+   "spec": [
+    "§9.7"
+   ],
+   "files": {
+    "commitment-2.json": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+    "commitment-3.json": "36418d36d50b57970bf49712675c1bad5ee748b97393430d26ce994ca05f27cd",
+    "commitment-4.json": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b",
+    "entries.json": "1189c8a4e04630ae449dc60f33a4ebaa9279caba99fe9cf25d851dabf1526eb9",
+    "entry-set-3-1.json": "52f91d65b7cb256b118c84e76ce3d5e406f58be17c855e9a4862fff693dd82fe",
+    "entry-set-4-1.json": "f50a7f00c644e687f4e7e86cbcd60ef098e3febc97be02b77dce2a6585ba0023",
+    "entry-set-4-2.json": "87e8c29a9531fd4c4c2f7d9f468b72c09c19da576a5bd559299a741f5d8f36bf"
+   },
+   "expect": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "SUPPORTED",
+      "formatVersion": 3,
+      "entryType": "daily_root",
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "publisherHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+     },
+     {
+      "seq": 2,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_open",
+      "drawOpenSeq": 0,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "publishedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "publisherHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c"
+     },
+     {
+      "seq": 3,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_digital_close",
+      "drawOpenSeq": 2,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "504ee4eb7e0cc5cf9c7eb96213f4f24f6fd9ab5a4dadc6357d4e3cf045723634",
+      "publishedEntryHash": "504ee4eb7e0cc5cf9c7eb96213f4f24f6fd9ab5a4dadc6357d4e3cf045723634",
+      "publisherHash": "504ee4eb7e0cc5cf9c7eb96213f4f24f6fd9ab5a4dadc6357d4e3cf045723634",
+      "slot": "36418d36d50b57970bf49712675c1bad5ee748b97393430d26ce994ca05f27cd"
+     },
+     {
+      "seq": 4,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_snapshot",
+      "drawOpenSeq": 2,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "eb178380ce08c8cd7a5f2d4f3a3aa6bffdcbf5b8282a923e6d95dbbc0fdd47c9",
+      "publishedEntryHash": "eb178380ce08c8cd7a5f2d4f3a3aa6bffdcbf5b8282a923e6d95dbbc0fdd47c9",
+      "publisherHash": "eb178380ce08c8cd7a5f2d4f3a3aa6bffdcbf5b8282a923e6d95dbbc0fdd47c9",
+      "slot": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b"
+     }
+    ],
+    "chainProblems": [],
+    "chainIntegrityProblems": 0,
+    "commitments": [
+     {
+      "seq": 2,
+      "outcome": "BOUND",
+      "file": "commitment-2.json"
+     },
+     {
+      "seq": 3,
+      "outcome": "BOUND",
+      "file": "commitment-3.json",
+      "documentSha256": "36418d36d50b57970bf49712675c1bad5ee748b97393430d26ce994ca05f27cd"
+     },
+     {
+      "seq": 4,
+      "outcome": "BOUND",
+      "file": "commitment-4.json",
+      "documentSha256": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b",
+      "drandRound": 33477412
+     }
+    ],
+    "entrySets": [
+     {
+      "seq": 3,
+      "outcome": "RECOMPUTED",
+      "identifiers": 3,
+      "recomputed": "sha256:3aeb1bb3f7848fbde1ab5136eacd0958d1153f392c8bb7bd21d16dc001f8715e",
+      "pages": 1
+     },
+     {
+      "seq": 4,
+      "outcome": "FAILED",
+      "failedAt": "order",
+      "page": 2
+     }
+    ],
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED"
+   },
+   "notes": [
+    "Its after is the cursor sent, and its identifiers are before it: strictly ascending across pages is what makes a loop impossible."
+   ]
+  },
+  {
+   "id": "S17",
+   "dir": "s17-page-document-version-2",
+   "title": "The snapshot's pages declaring documentVersion 2",
+   "spec": [
+    "§6.2j",
+    "§9.7"
+   ],
+   "files": {
+    "commitment-2.json": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+    "commitment-3.json": "36418d36d50b57970bf49712675c1bad5ee748b97393430d26ce994ca05f27cd",
+    "commitment-4.json": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b",
+    "entries.json": "1189c8a4e04630ae449dc60f33a4ebaa9279caba99fe9cf25d851dabf1526eb9",
+    "entry-set-3-1.json": "52f91d65b7cb256b118c84e76ce3d5e406f58be17c855e9a4862fff693dd82fe",
+    "entry-set-4-1.json": "c0adb925a6f40af885082da9f8e6d83dd854561c3854c3bf49ff6d5177d465dd",
+    "entry-set-4-2.json": "6a5f7700ae59310462003f6ee9db2d7d4f37b9c6cbd85e29a33cee4bb5e0ac68"
+   },
+   "expect": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "SUPPORTED",
+      "formatVersion": 3,
+      "entryType": "daily_root",
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "publisherHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+     },
+     {
+      "seq": 2,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_open",
+      "drawOpenSeq": 0,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "publishedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "publisherHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c"
+     },
+     {
+      "seq": 3,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_digital_close",
+      "drawOpenSeq": 2,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "504ee4eb7e0cc5cf9c7eb96213f4f24f6fd9ab5a4dadc6357d4e3cf045723634",
+      "publishedEntryHash": "504ee4eb7e0cc5cf9c7eb96213f4f24f6fd9ab5a4dadc6357d4e3cf045723634",
+      "publisherHash": "504ee4eb7e0cc5cf9c7eb96213f4f24f6fd9ab5a4dadc6357d4e3cf045723634",
+      "slot": "36418d36d50b57970bf49712675c1bad5ee748b97393430d26ce994ca05f27cd"
+     },
+     {
+      "seq": 4,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_snapshot",
+      "drawOpenSeq": 2,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "eb178380ce08c8cd7a5f2d4f3a3aa6bffdcbf5b8282a923e6d95dbbc0fdd47c9",
+      "publishedEntryHash": "eb178380ce08c8cd7a5f2d4f3a3aa6bffdcbf5b8282a923e6d95dbbc0fdd47c9",
+      "publisherHash": "eb178380ce08c8cd7a5f2d4f3a3aa6bffdcbf5b8282a923e6d95dbbc0fdd47c9",
+      "slot": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b"
+     }
+    ],
+    "chainProblems": [],
+    "chainIntegrityProblems": 0,
+    "commitments": [
+     {
+      "seq": 2,
+      "outcome": "BOUND",
+      "file": "commitment-2.json"
+     },
+     {
+      "seq": 3,
+      "outcome": "BOUND",
+      "file": "commitment-3.json",
+      "documentSha256": "36418d36d50b57970bf49712675c1bad5ee748b97393430d26ce994ca05f27cd"
+     },
+     {
+      "seq": 4,
+      "outcome": "BOUND",
+      "file": "commitment-4.json",
+      "documentSha256": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b",
+      "drandRound": 33477412
+     }
+    ],
+    "entrySets": [
+     {
+      "seq": 3,
+      "outcome": "RECOMPUTED",
+      "identifiers": 3,
+      "recomputed": "sha256:3aeb1bb3f7848fbde1ab5136eacd0958d1153f392c8bb7bd21d16dc001f8715e",
+      "pages": 1
+     },
+     {
+      "seq": 4,
+      "outcome": "INCOMPLETE",
+      "failedAt": "version"
+     }
+    ],
+    "integrity": false,
+    "capability": true,
+    "availability": false,
+    "referenceVerdict": "INCOMPLETE"
+   },
+   "notes": [
+    "A later page version may carry a later identifier construction: capability, never a defect."
+   ]
+  },
+  {
+   "id": "S18",
+   "dir": "s18-page-misstates-the-commitment",
+   "title": "The close's page stating another set's digest beside the honest identifiers",
+   "spec": [
+    "§9.7"
+   ],
+   "files": {
+    "commitment-2.json": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+    "commitment-3.json": "36418d36d50b57970bf49712675c1bad5ee748b97393430d26ce994ca05f27cd",
+    "commitment-4.json": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b",
+    "entries.json": "1189c8a4e04630ae449dc60f33a4ebaa9279caba99fe9cf25d851dabf1526eb9",
+    "entry-set-3-1.json": "ba898ddea96c5b51fb00a9f2fefc8dc1703ac48d2234b92f8d8975491822a485",
+    "entry-set-4-1.json": "f50a7f00c644e687f4e7e86cbcd60ef098e3febc97be02b77dce2a6585ba0023",
+    "entry-set-4-2.json": "e9dd1faa47a897e7cc116b27de6f7831a6742dc6909df3249848a14208628d16"
+   },
+   "expect": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "SUPPORTED",
+      "formatVersion": 3,
+      "entryType": "daily_root",
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "publisherHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+     },
+     {
+      "seq": 2,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_open",
+      "drawOpenSeq": 0,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "publishedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "publisherHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c"
+     },
+     {
+      "seq": 3,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_digital_close",
+      "drawOpenSeq": 2,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "504ee4eb7e0cc5cf9c7eb96213f4f24f6fd9ab5a4dadc6357d4e3cf045723634",
+      "publishedEntryHash": "504ee4eb7e0cc5cf9c7eb96213f4f24f6fd9ab5a4dadc6357d4e3cf045723634",
+      "publisherHash": "504ee4eb7e0cc5cf9c7eb96213f4f24f6fd9ab5a4dadc6357d4e3cf045723634",
+      "slot": "36418d36d50b57970bf49712675c1bad5ee748b97393430d26ce994ca05f27cd"
+     },
+     {
+      "seq": 4,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_snapshot",
+      "drawOpenSeq": 2,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "eb178380ce08c8cd7a5f2d4f3a3aa6bffdcbf5b8282a923e6d95dbbc0fdd47c9",
+      "publishedEntryHash": "eb178380ce08c8cd7a5f2d4f3a3aa6bffdcbf5b8282a923e6d95dbbc0fdd47c9",
+      "publisherHash": "eb178380ce08c8cd7a5f2d4f3a3aa6bffdcbf5b8282a923e6d95dbbc0fdd47c9",
+      "slot": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b"
+     }
+    ],
+    "chainProblems": [],
+    "chainIntegrityProblems": 0,
+    "commitments": [
+     {
+      "seq": 2,
+      "outcome": "BOUND",
+      "file": "commitment-2.json"
+     },
+     {
+      "seq": 3,
+      "outcome": "BOUND",
+      "file": "commitment-3.json",
+      "documentSha256": "36418d36d50b57970bf49712675c1bad5ee748b97393430d26ce994ca05f27cd"
+     },
+     {
+      "seq": 4,
+      "outcome": "BOUND",
+      "file": "commitment-4.json",
+      "documentSha256": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b",
+      "drandRound": 33477412
+     }
+    ],
+    "entrySets": [
+     {
+      "seq": 3,
+      "outcome": "FAILED",
+      "failedAt": "statement"
+     },
+     {
+      "seq": 4,
+      "outcome": "RECOMPUTED",
+      "identifiers": 4,
+      "pages": 2,
+      "recomputed": "sha256:84027660b28b8bfc193ab304ae3229cc3f4a07c945368f61d2a5e810431b0a71"
+     }
+    ],
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED"
+   },
+   "notes": [
+    "The identifiers recompute to the committed digest; the page states another, and the commitment is the document's, never the page's."
+   ]
+  },
+  {
+   "id": "S19",
+   "dir": "s19-page-names-another-type",
+   "title": "The close's page naming draw_snapshot",
+   "spec": [
+    "§9.7"
+   ],
+   "files": {
+    "commitment-2.json": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+    "commitment-3.json": "36418d36d50b57970bf49712675c1bad5ee748b97393430d26ce994ca05f27cd",
+    "commitment-4.json": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b",
+    "entries.json": "1189c8a4e04630ae449dc60f33a4ebaa9279caba99fe9cf25d851dabf1526eb9",
+    "entry-set-3-1.json": "0f4161365ec5530564f2add49d590c77a3068ae83377bc5d9ad003dcd67f8681",
+    "entry-set-4-1.json": "f50a7f00c644e687f4e7e86cbcd60ef098e3febc97be02b77dce2a6585ba0023",
+    "entry-set-4-2.json": "e9dd1faa47a897e7cc116b27de6f7831a6742dc6909df3249848a14208628d16"
+   },
+   "expect": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "SUPPORTED",
+      "formatVersion": 3,
+      "entryType": "daily_root",
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "publisherHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+     },
+     {
+      "seq": 2,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_open",
+      "drawOpenSeq": 0,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "publishedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "publisherHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c"
+     },
+     {
+      "seq": 3,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_digital_close",
+      "drawOpenSeq": 2,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "504ee4eb7e0cc5cf9c7eb96213f4f24f6fd9ab5a4dadc6357d4e3cf045723634",
+      "publishedEntryHash": "504ee4eb7e0cc5cf9c7eb96213f4f24f6fd9ab5a4dadc6357d4e3cf045723634",
+      "publisherHash": "504ee4eb7e0cc5cf9c7eb96213f4f24f6fd9ab5a4dadc6357d4e3cf045723634",
+      "slot": "36418d36d50b57970bf49712675c1bad5ee748b97393430d26ce994ca05f27cd"
+     },
+     {
+      "seq": 4,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_snapshot",
+      "drawOpenSeq": 2,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "eb178380ce08c8cd7a5f2d4f3a3aa6bffdcbf5b8282a923e6d95dbbc0fdd47c9",
+      "publishedEntryHash": "eb178380ce08c8cd7a5f2d4f3a3aa6bffdcbf5b8282a923e6d95dbbc0fdd47c9",
+      "publisherHash": "eb178380ce08c8cd7a5f2d4f3a3aa6bffdcbf5b8282a923e6d95dbbc0fdd47c9",
+      "slot": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b"
+     }
+    ],
+    "chainProblems": [],
+    "chainIntegrityProblems": 0,
+    "commitments": [
+     {
+      "seq": 2,
+      "outcome": "BOUND",
+      "file": "commitment-2.json"
+     },
+     {
+      "seq": 3,
+      "outcome": "BOUND",
+      "file": "commitment-3.json",
+      "documentSha256": "36418d36d50b57970bf49712675c1bad5ee748b97393430d26ce994ca05f27cd"
+     },
+     {
+      "seq": 4,
+      "outcome": "BOUND",
+      "file": "commitment-4.json",
+      "documentSha256": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b",
+      "drandRound": 33477412
+     }
+    ],
+    "entrySets": [
+     {
+      "seq": 3,
+      "outcome": "FAILED",
+      "failedAt": "binding"
+     },
+     {
+      "seq": 4,
+      "outcome": "RECOMPUTED",
+      "identifiers": 4,
+      "pages": 2,
+      "recomputed": "sha256:84027660b28b8bfc193ab304ae3229cc3f4a07c945368f61d2a5e810431b0a71"
+     }
+    ],
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED"
+   },
+   "notes": []
+  },
+  {
+   "id": "S20",
+   "dir": "s20-entry-set-offered-for-a-daily-root",
+   "title": "S01, and a page offered as the entry set of the daily_root at seq 1",
+   "spec": [
+    "§9.7"
+   ],
+   "files": {
+    "commitment-2.json": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+    "commitment-3.json": "36418d36d50b57970bf49712675c1bad5ee748b97393430d26ce994ca05f27cd",
+    "commitment-4.json": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b",
+    "entries.json": "1189c8a4e04630ae449dc60f33a4ebaa9279caba99fe9cf25d851dabf1526eb9",
+    "entry-set-1-1.json": "19efb2d6aa8d1d03439e9d2c11909eb64c0ad6dfff5dba7aabdf2278d850b560",
+    "entry-set-3-1.json": "52f91d65b7cb256b118c84e76ce3d5e406f58be17c855e9a4862fff693dd82fe",
+    "entry-set-4-1.json": "f50a7f00c644e687f4e7e86cbcd60ef098e3febc97be02b77dce2a6585ba0023",
+    "entry-set-4-2.json": "e9dd1faa47a897e7cc116b27de6f7831a6742dc6909df3249848a14208628d16"
+   },
+   "expect": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "SUPPORTED",
+      "formatVersion": 3,
+      "entryType": "daily_root",
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "publisherHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+     },
+     {
+      "seq": 2,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_open",
+      "drawOpenSeq": 0,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "publishedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "publisherHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c"
+     },
+     {
+      "seq": 3,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_digital_close",
+      "drawOpenSeq": 2,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "504ee4eb7e0cc5cf9c7eb96213f4f24f6fd9ab5a4dadc6357d4e3cf045723634",
+      "publishedEntryHash": "504ee4eb7e0cc5cf9c7eb96213f4f24f6fd9ab5a4dadc6357d4e3cf045723634",
+      "publisherHash": "504ee4eb7e0cc5cf9c7eb96213f4f24f6fd9ab5a4dadc6357d4e3cf045723634",
+      "slot": "36418d36d50b57970bf49712675c1bad5ee748b97393430d26ce994ca05f27cd"
+     },
+     {
+      "seq": 4,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "draw_snapshot",
+      "drawOpenSeq": 2,
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "eb178380ce08c8cd7a5f2d4f3a3aa6bffdcbf5b8282a923e6d95dbbc0fdd47c9",
+      "publishedEntryHash": "eb178380ce08c8cd7a5f2d4f3a3aa6bffdcbf5b8282a923e6d95dbbc0fdd47c9",
+      "publisherHash": "eb178380ce08c8cd7a5f2d4f3a3aa6bffdcbf5b8282a923e6d95dbbc0fdd47c9",
+      "slot": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b"
+     }
+    ],
+    "chainProblems": [],
+    "chainIntegrityProblems": 0,
+    "commitments": [
+     {
+      "seq": 2,
+      "outcome": "BOUND",
+      "file": "commitment-2.json"
+     },
+     {
+      "seq": 3,
+      "outcome": "BOUND",
+      "file": "commitment-3.json",
+      "documentSha256": "36418d36d50b57970bf49712675c1bad5ee748b97393430d26ce994ca05f27cd"
+     },
+     {
+      "seq": 4,
+      "outcome": "BOUND",
+      "file": "commitment-4.json",
+      "documentSha256": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b",
+      "drandRound": 33477412
+     }
+    ],
+    "entrySets": [
+     {
+      "seq": 3,
+      "outcome": "RECOMPUTED",
+      "identifiers": 3,
+      "recomputed": "sha256:3aeb1bb3f7848fbde1ab5136eacd0958d1153f392c8bb7bd21d16dc001f8715e",
+      "pages": 1
+     },
+     {
+      "seq": 4,
+      "outcome": "RECOMPUTED",
+      "identifiers": 4,
+      "pages": 2,
+      "recomputed": "sha256:84027660b28b8bfc193ab304ae3229cc3f4a07c945368f61d2a5e810431b0a71"
+     },
+     {
+      "seq": 1,
+      "outcome": "FAILED",
+      "failedAt": "stray"
+     }
+    ],
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED"
+   },
+   "notes": [
+    "§9.7 answers 404 for a seq that commits no entry set; nothing in the page is compared."
+   ]
+  }
+ ]
+}

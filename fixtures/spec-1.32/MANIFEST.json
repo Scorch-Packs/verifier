@@ -1,0 +1,1078 @@
+{
+ "manifest": "scorch-verifier SPEC 1.32 normative vectors: pack_commitments, byte 10",
+ "manifestVersion": 1,
+ "spec": "SPEC.md version 1.32, section 13.35",
+ "derivation": "Every value was built from SPEC 1.32's prose alone (section 5.1's tree, section 6.2x's value, section 6.3's preimage, and for PL13 sections 3.2 and 4) by generate.py, with hashlib, struct and json. It imports neither this repository's verifier nor the publisher's code. Every expectation was written from sections 0.5, 6.2c, 6.2x, 7.3 and 9.6, before the verifier could read the type. What section 13.35 prints is compared with what was built, and nothing is written if one value differs. Not the independent-implementer exercise of sections 13.1-13.7.",
+ "omissionRule": "A key this manifest omits from an expect block is NOT SPECIFIED by that vector: never zero, never false. Every key listed is asserted.",
+ "vocabulary": {
+  "entries.cls": "SUPPORTED, MALFORMED or UNSUPPORTED_TYPE: section 0.5's class of that element",
+  "entries.hash": "REPRODUCES, MISMATCH, or NOT_COMPUTED (an element section 0.5 did not support)",
+  "chainProblems.category": "hash or malformed: section 6.4's integrity problems, at that seq",
+  "refusedMember": "the member whose rule the malformed entry breaks, which the finding names",
+  "leafSets.outcome": "BOUND or FAILED: section 7.3's binding of the leaf set offered for that seq. An empty list means that none was offered and none is missing",
+  "commitments.outcome": "FAILED: a document offered for a seq whose type commits none"
+ },
+ "tree": {
+  "id": "PT01",
+  "note": "A construction vector. No artifact carries any of it, and no verifier reads it.",
+  "leafTag": "scorch:pack-line:leaf:v1",
+  "packs": [
+   {
+    "pack": "one",
+    "result": "spec-1.32 vector: the result document of pack one",
+    "resultDigest": "fc00c48661d6170bba49e9816d3f2508bebe0bf96113418408f6bced8929fbfe",
+    "packNonce": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebf",
+    "packValue": "3f4b1a555d80de61e60f77bf70b73e6a58e3319a25a6c88d79b8b4820ac67246",
+    "index": 63
+   },
+   {
+    "pack": "two",
+    "result": "spec-1.32 vector: the result document of pack two",
+    "resultDigest": "56cb4f6a578e99e1fb72eaba18a00377dc7c0adca7afdf31b4639a2836ef94e8",
+    "packNonce": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f",
+    "packValue": "bfb2e54832e647ae92ff00bd968d84a6b9e2d15616325c4fcad9f8435bd1c04c",
+    "index": 180
+   },
+   {
+    "pack": "three",
+    "result": "spec-1.32 vector: the result document of pack three",
+    "resultDigest": "4ea848b6613b63c6fc34771aadfe05f2e06b955783f4cc1ccbab8c7e5c9dc454",
+    "packNonce": "101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f",
+    "packValue": "fb9cbb7ced470c1c66442328431ab5b686dfd33213dabeb063d59bf5d041341a",
+    "index": 248
+   }
+  ],
+  "padding": {
+   "prefix": "spec-1.32 vector padding",
+   "count": 253,
+   "first": "c08b830b4432f2731b3cd3de81cf05a05181b19d00af066219598fb84993e1c4",
+   "last": "2eefc533246c8767f1da0b3534d07a4c238607f026a8176209e478cd599c530c"
+  },
+  "treeSize": 256,
+  "firstValue": "01330b97f266122c1edca0bdd39ad9877caea696a37ecf2b4bfecaeb894e9ada",
+  "lastValue": "ffd26add575ed4ec4a0c64f66f3419c0892180bc125c832352261092a317e8af",
+  "merkleRoot": "9cfcda2f84fce243d386b48addbcc2c7cc1bcf64c661db524a58663ee761c37e",
+  "packOne": {
+   "leafHash": "fd08f0e21731f86e56cb97b8c736406ee9f40b9f64ddb0e0677e912963ac9b32",
+   "auditPath": [
+    "7c47366aa2f36dde6cf23f958c128efdbd7f93b69f92a702f0d2c833787c5340",
+    "be5a0e33332d5d7d6d32ad635a25d40a35b2a42a87efccd14a96ba32d1aa3899",
+    "e7165d9073d82436cd4e308dd69884c03c2e5765d565d1e35ebd905c654eda72",
+    "6e405f6c361a3d790fc23fa02c9bd5f9de6348714ac47bb908afc70d57599714",
+    "9c715c5971a91ca4043093a64f552355044671893dbe30ff3809bd855c31e6f6",
+    "cb42a3007bf7eccb903cc7ca34e603f941a6702de2afb046d4decd80d321fce9",
+    "7fd1148730855ad691c984bc27a0359c75523cdf5d54b5b5819ce0d6316ac2d8",
+    "608df675a7c57896cfc77806d215154ab7a13260a87c15e231bbd51d2fdfa8c8"
+   ]
+  },
+  "secondLine": {
+   "prefix": "spec-1.32 vector padding, second line",
+   "count": 512,
+   "merkleRoot": "388ec16bd15756666359268f13ef96a2fd20cbdef520d53dec4aa78e54207bd7"
+  }
+ },
+ "hashVectors": [
+  {
+   "id": "H-pack-commitments",
+   "title": "PL01's entry, every byte",
+   "spec": [
+    "6.3",
+    "6.2x"
+   ],
+   "fields": {
+    "seq": 1,
+    "entryHash": "26fcd86d8ec8083893a79b540effe48bc91022d37bc0e39a708c503afbbe8873",
+    "prevEntryHash": null,
+    "merkleRoot": "9cfcda2f84fce243d386b48addbcc2c7cc1bcf64c661db524a58663ee761c37e",
+    "leafCount": 256,
+    "salt": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedf",
+    "publishedAt": 1798707600000,
+    "formatVersion": 4,
+    "entryType": "pack_commitments",
+    "correctsSeq": 0,
+    "correctionReason": "",
+    "tierStats": [],
+    "drawOpenSeq": 0
+   },
+   "segments": [
+    [
+     "utf8(\"scorch:entry:v1\")",
+     "73636f7263683a656e7472793a7631"
+    ],
+    [
+     "prevEntryHash",
+     "0000000000000000000000000000000000000000000000000000000000000000"
+    ],
+    [
+     "merkleRoot",
+     "9cfcda2f84fce243d386b48addbcc2c7cc1bcf64c661db524a58663ee761c37e"
+    ],
+    [
+     "u64(seq)",
+     "0000000000000001"
+    ],
+    [
+     "u64(publishedAt)",
+     "000001a2cb53da80"
+    ],
+    [
+     "u64(leafCount)",
+     "0000000000000100"
+    ],
+    [
+     "u32(formatVersion)",
+     "00000004"
+    ],
+    [
+     "u8(entryType) pack_commitments",
+     "0a"
+    ],
+    [
+     "u64(correctsSeq)",
+     "0000000000000000"
+    ],
+    [
+     "u32(len(correctionReason))",
+     "00000000"
+    ],
+    [
+     "u32(len(salt))",
+     "00000020"
+    ],
+    [
+     "salt (raw bytes)",
+     "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedf"
+    ],
+    [
+     "u32(tierCount)",
+     "00000000"
+    ],
+    [
+     "u64(drawOpenSeq)",
+     "0000000000000000"
+    ]
+   ],
+   "length": 168,
+   "sha256": "26fcd86d8ec8083893a79b540effe48bc91022d37bc0e39a708c503afbbe8873",
+   "underByte9": "6ff862703d727af2c77a1b879166c21c09942659689706e7d6e24a832e2b7668",
+   "atFormat5": "d410923abea35487dcc2a6936640b9c9dc3107c60549bfc76c5d4681580f2290"
+  }
+ ],
+ "baseline": {
+  "note": "What this repository's SPEC 1.31 verifier, unchanged at 50c5d323b1925047aeb352c82ae38ad7a5f383c0, says of each directory: byte 10 was an unregistered name at the open format 4, so an unsupported type, never hashed and never a pass. Recorded, not asserted against `expect`.",
+  "incomplete": [
+   "PL01",
+   "PL02",
+   "PL03",
+   "PL04a",
+   "PL04b",
+   "PL04c",
+   "PL04d",
+   "PL04e",
+   "PL05",
+   "PL06a",
+   "PL06b",
+   "PL07a",
+   "PL07b",
+   "PL08",
+   "PL09a",
+   "PL09b",
+   "PL10",
+   "PL11a",
+   "PL11b",
+   "PL12",
+   "PL13"
+  ],
+  "failed": [
+   "PL09c"
+  ]
+ },
+ "publisherWitness": null,
+ "vectors": [
+  {
+   "id": "PL01",
+   "dir": "pl01-honest-first-entry",
+   "title": "An honest pack_commitments, the first entry of its run",
+   "spec": [
+    "6.2x",
+    "6.3"
+   ],
+   "files": {
+    "entries.json": "22b9a1e8f32f59eb20e3a2e33fc6901412b4f30c0f1844ca26f3eb9fff95aeb6"
+   },
+   "expect": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "pack_commitments",
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "26fcd86d8ec8083893a79b540effe48bc91022d37bc0e39a708c503afbbe8873",
+      "publishedEntryHash": "26fcd86d8ec8083893a79b540effe48bc91022d37bc0e39a708c503afbbe8873"
+     }
+    ],
+    "chainProblems": [],
+    "leafSets": [],
+    "commitments": [],
+    "integrity": false,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "VERIFIED"
+   },
+   "notes": []
+  },
+  {
+   "id": "PL02",
+   "dir": "pl02-a-second-line",
+   "title": "PL01, then a second at seq 2 with leafCount 512",
+   "spec": [
+    "6.2x",
+    "6.4"
+   ],
+   "files": {
+    "entries.json": "23b9d52daaff503149703d90cb3b2fa8bad2fd5c1954a3c88b4ba69c25c81ab8"
+   },
+   "expect": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "pack_commitments",
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "26fcd86d8ec8083893a79b540effe48bc91022d37bc0e39a708c503afbbe8873",
+      "publishedEntryHash": "26fcd86d8ec8083893a79b540effe48bc91022d37bc0e39a708c503afbbe8873"
+     },
+     {
+      "seq": 2,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "pack_commitments",
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "09ceee3ecd48ef1e12000f7e8a5a49a18cb63d40e260f59637ee0fb22df58db7",
+      "publishedEntryHash": "09ceee3ecd48ef1e12000f7e8a5a49a18cb63d40e260f59637ee0fb22df58db7"
+     }
+    ],
+    "chainProblems": [],
+    "leafSets": [],
+    "commitments": [],
+    "integrity": false,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "VERIFIED"
+   },
+   "notes": [
+    "The second covers no pack: all 512 values are padding. Nothing published shows that, so no finding or sentence may say it."
+   ]
+  },
+  {
+   "id": "PL03",
+   "dir": "pl03-leaf-count-0",
+   "title": "PL01 publishing leafCount 0",
+   "spec": [
+    "6.2x",
+    "0.5"
+   ],
+   "files": {
+    "entries.json": "b1ebc0258234c0a70d68c59795183f54ab2ac367f6039b9d22f02770361790e2"
+   },
+   "expect": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "MALFORMED",
+      "formatVersion": 4,
+      "entryType": "pack_commitments",
+      "hash": "NOT_COMPUTED",
+      "publishedEntryHash": "e237026a7bbd4ffd0afa9f6a1660acdd10cb05065b4a36739a5c9aa9ffbd12fe"
+     }
+    ],
+    "chainProblems": [
+     {
+      "seq": 1,
+      "category": "malformed",
+      "channel": "integrity"
+     }
+    ],
+    "leafSets": [],
+    "commitments": [],
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED",
+    "refusedMember": "leafCount"
+   },
+   "notes": []
+  },
+  {
+   "id": "PL04a",
+   "dir": "pl04a-leaf-count-255",
+   "title": "PL01 publishing leafCount 255: not a power of two",
+   "spec": [
+    "6.2x",
+    "0.5"
+   ],
+   "files": {
+    "entries.json": "049c75bc30901863cfa833ec4e83d5f8e1d84034b5122fadf4589523ef7cd9c3"
+   },
+   "expect": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "MALFORMED",
+      "formatVersion": 4,
+      "entryType": "pack_commitments",
+      "hash": "NOT_COMPUTED",
+      "publishedEntryHash": "92909fce02e2eb6fdd3c435ef87011cfd064281171420b95dd6d909eee8f6245"
+     }
+    ],
+    "chainProblems": [
+     {
+      "seq": 1,
+      "category": "malformed",
+      "channel": "integrity"
+     }
+    ],
+    "leafSets": [],
+    "commitments": [],
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED",
+    "refusedMember": "leafCount"
+   },
+   "notes": []
+  },
+  {
+   "id": "PL04b",
+   "dir": "pl04b-leaf-count-128",
+   "title": "PL01 publishing leafCount 128: below 256",
+   "spec": [
+    "6.2x",
+    "0.5"
+   ],
+   "files": {
+    "entries.json": "800cf8a79bf9bf1947563dd8a93199b38c97a4d87b58e38fdf1291e7a6bb43da"
+   },
+   "expect": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "MALFORMED",
+      "formatVersion": 4,
+      "entryType": "pack_commitments",
+      "hash": "NOT_COMPUTED",
+      "publishedEntryHash": "4b138bd197b62e64212b036b7b43038ac1fac0ea61dc94fe4be1c7003362e327"
+     }
+    ],
+    "chainProblems": [
+     {
+      "seq": 1,
+      "category": "malformed",
+      "channel": "integrity"
+     }
+    ],
+    "leafSets": [],
+    "commitments": [],
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED",
+    "refusedMember": "leafCount"
+   },
+   "notes": []
+  },
+  {
+   "id": "PL04c",
+   "dir": "pl04c-leaf-count-257",
+   "title": "PL01 publishing leafCount 257: not a power of two",
+   "spec": [
+    "6.2x",
+    "0.5"
+   ],
+   "files": {
+    "entries.json": "41d7986b5fddfddf4b7c78753e0f95e3eb28d41b5677232d26e80e749c154a07"
+   },
+   "expect": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "MALFORMED",
+      "formatVersion": 4,
+      "entryType": "pack_commitments",
+      "hash": "NOT_COMPUTED",
+      "publishedEntryHash": "4b489a46d08cb57f97f3dc21a1b583adc18fc9a7cec5625f930487bf6d120ced"
+     }
+    ],
+    "chainProblems": [
+     {
+      "seq": 1,
+      "category": "malformed",
+      "channel": "integrity"
+     }
+    ],
+    "leafSets": [],
+    "commitments": [],
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED",
+    "refusedMember": "leafCount"
+   },
+   "notes": []
+  },
+  {
+   "id": "PL04d",
+   "dir": "pl04d-leaf-count-2-to-the-31",
+   "title": "PL01 publishing leafCount 2^31: above 2^30",
+   "spec": [
+    "6.2x",
+    "0.5"
+   ],
+   "files": {
+    "entries.json": "539561676fd8978c09c82f51a4be0abc709a8afd2d855b3efd3be53ecd6d6ab2"
+   },
+   "expect": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "MALFORMED",
+      "formatVersion": 4,
+      "entryType": "pack_commitments",
+      "hash": "NOT_COMPUTED",
+      "publishedEntryHash": "a835fcc361385aa92876311e92adfa0fb919bae7c78b8684d0b69858a76f53cb"
+     }
+    ],
+    "chainProblems": [
+     {
+      "seq": 1,
+      "category": "malformed",
+      "channel": "integrity"
+     }
+    ],
+    "leafSets": [],
+    "commitments": [],
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED",
+    "refusedMember": "leafCount"
+   },
+   "notes": []
+  },
+  {
+   "id": "PL04e",
+   "dir": "pl04e-leaf-count-2-to-the-30",
+   "title": "PL01 publishing leafCount 2^30: the bound is inclusive",
+   "spec": [
+    "6.2x"
+   ],
+   "files": {
+    "entries.json": "787c6c0488c2c0ca049030fee5d0fabdadc82d12bd734e8b7132b22540349421"
+   },
+   "expect": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "pack_commitments",
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "f146c19552bf7fba3a38a7f7f4c503c6940201e437776a1fd962e98e3de16f8b",
+      "publishedEntryHash": "f146c19552bf7fba3a38a7f7f4c503c6940201e437776a1fd962e98e3de16f8b"
+     }
+    ],
+    "chainProblems": [],
+    "leafSets": [],
+    "commitments": [],
+    "integrity": false,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "VERIFIED"
+   },
+   "notes": []
+  },
+  {
+   "id": "PL05",
+   "dir": "pl05-tier-stats-populated",
+   "title": "PL01 publishing a populated tierStats",
+   "spec": [
+    "6.2x",
+    "0.5"
+   ],
+   "files": {
+    "entries.json": "b0d986ea05fbf7fe7ff6a62930b0f0aa36493d43fa50f5d993b35f691c1001c7"
+   },
+   "expect": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "MALFORMED",
+      "formatVersion": 4,
+      "entryType": "pack_commitments",
+      "hash": "NOT_COMPUTED",
+      "publishedEntryHash": "d208ac4fe16f3239fe914f79d3c352edce45ddcf200e01e48ca05f50cd0a789e"
+     }
+    ],
+    "chainProblems": [
+     {
+      "seq": 1,
+      "category": "malformed",
+      "channel": "integrity"
+     }
+    ],
+    "leafSets": [],
+    "commitments": [],
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED",
+    "refusedMember": "tierStats"
+   },
+   "notes": [
+    "The tier line is coherent under sections 6.2a and 6.2b, and its cards sum to leafCount: the type's own rule is the only one broken."
+   ]
+  },
+  {
+   "id": "PL06a",
+   "dir": "pl06a-draw-open-seq-1",
+   "title": "PL01 publishing drawOpenSeq 1",
+   "spec": [
+    "6.2x",
+    "0.5"
+   ],
+   "files": {
+    "entries.json": "ba2275ccd672a2cf4ca96e4fa862ec23f1adfbd1baafb69ae31b4e9f75011c59"
+   },
+   "expect": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "MALFORMED",
+      "formatVersion": 4,
+      "entryType": "pack_commitments",
+      "hash": "NOT_COMPUTED",
+      "publishedEntryHash": "2f43cd5d99eb03646360912ba37933855ecdd86e6e22995c9b45320cf436767c"
+     }
+    ],
+    "chainProblems": [
+     {
+      "seq": 1,
+      "category": "malformed",
+      "channel": "integrity"
+     }
+    ],
+    "leafSets": [],
+    "commitments": [],
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED",
+    "refusedMember": "drawOpenSeq"
+   },
+   "notes": []
+  },
+  {
+   "id": "PL06b",
+   "dir": "pl06b-draw-open-seq-absent",
+   "title": "PL01 without drawOpenSeq",
+   "spec": [
+    "6.2x",
+    "0.5"
+   ],
+   "files": {
+    "entries.json": "0f5221e433cbb611359b1b06428fd51322175da8ce5ea640c5b58a2560eb31d5"
+   },
+   "expect": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "MALFORMED",
+      "formatVersion": 4,
+      "entryType": "pack_commitments",
+      "hash": "NOT_COMPUTED",
+      "publishedEntryHash": "26fcd86d8ec8083893a79b540effe48bc91022d37bc0e39a708c503afbbe8873"
+     }
+    ],
+    "chainProblems": [
+     {
+      "seq": 1,
+      "category": "malformed",
+      "channel": "integrity"
+     }
+    ],
+    "leafSets": [],
+    "commitments": [],
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED",
+    "refusedMember": "drawOpenSeq"
+   },
+   "notes": [
+    "The layout has no hash for these members. The stored entryHash is PL01's: the hash with 0 supplied, which a verifier must not supply."
+   ]
+  },
+  {
+   "id": "PL07a",
+   "dir": "pl07a-corrects-seq-1",
+   "title": "PL02's second entry publishing correctsSeq 1",
+   "spec": [
+    "6.2x",
+    "0.5"
+   ],
+   "files": {
+    "entries.json": "d8ebaeaa9be23ede55ccc483d994e85f9476f4aba381e7b711c1ac47ff1e1099"
+   },
+   "expect": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "pack_commitments",
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "26fcd86d8ec8083893a79b540effe48bc91022d37bc0e39a708c503afbbe8873",
+      "publishedEntryHash": "26fcd86d8ec8083893a79b540effe48bc91022d37bc0e39a708c503afbbe8873"
+     },
+     {
+      "seq": 2,
+      "cls": "MALFORMED",
+      "formatVersion": 4,
+      "entryType": "pack_commitments",
+      "hash": "NOT_COMPUTED",
+      "publishedEntryHash": "a7658a4965654ffd76fe22adaee8599804e3992d0658e37965a60d571cb232d1"
+     }
+    ],
+    "chainProblems": [
+     {
+      "seq": 2,
+      "category": "malformed",
+      "channel": "integrity"
+     }
+    ],
+    "leafSets": [],
+    "commitments": [],
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED",
+    "refusedMember": "correctsSeq"
+   },
+   "notes": []
+  },
+  {
+   "id": "PL07b",
+   "dir": "pl07b-correction-reason",
+   "title": "PL01 publishing a non-empty correctionReason",
+   "spec": [
+    "6.2x",
+    "0.5"
+   ],
+   "files": {
+    "entries.json": "d03bedb8dfea8b6d7333a89812b29dc3f1b8d457266f999bc500036b42185568"
+   },
+   "expect": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "MALFORMED",
+      "formatVersion": 4,
+      "entryType": "pack_commitments",
+      "hash": "NOT_COMPUTED",
+      "publishedEntryHash": "75a89366ea066cd525fb7107ce7b3936e4186df17922b28dcdb250f41b10fbad"
+     }
+    ],
+    "chainProblems": [
+     {
+      "seq": 1,
+      "category": "malformed",
+      "channel": "integrity"
+     }
+    ],
+    "leafSets": [],
+    "commitments": [],
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED",
+    "refusedMember": "correctionReason"
+   },
+   "notes": []
+  },
+  {
+   "id": "PL08",
+   "dir": "pl08-salt-of-15-bytes",
+   "title": "PL01 with a salt of 15 bytes",
+   "spec": [
+    "6.2x",
+    "0.5"
+   ],
+   "files": {
+    "entries.json": "3529b8b083b22f49f283f0287ec6f59f4d4a5ca2f65faace93966feabc792d19"
+   },
+   "expect": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "MALFORMED",
+      "formatVersion": 4,
+      "entryType": "pack_commitments",
+      "hash": "NOT_COMPUTED",
+      "publishedEntryHash": "904a5fe1721d78cc1252c15ac1111ef1a7db15ca20acad50956493b7f2a42096"
+     }
+    ],
+    "chainProblems": [
+     {
+      "seq": 1,
+      "category": "malformed",
+      "channel": "integrity"
+     }
+    ],
+    "leafSets": [],
+    "commitments": [],
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED",
+    "refusedMember": "salt"
+   },
+   "notes": []
+  },
+  {
+   "id": "PL09a",
+   "dir": "pl09a-at-format-5",
+   "title": "PL01 relabelled formatVersion 5, where the type is registered and not implemented",
+   "spec": [
+    "6.2c",
+    "0.5"
+   ],
+   "files": {
+    "entries.json": "5c77a0af866644161a1383caf276c72939d6ef7c93df7c837828da1e3557b870"
+   },
+   "expect": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "UNSUPPORTED_TYPE",
+      "formatVersion": 5,
+      "entryType": "pack_commitments",
+      "hash": "NOT_COMPUTED",
+      "publishedEntryHash": "d410923abea35487dcc2a6936640b9c9dc3107c60549bfc76c5d4681580f2290"
+     }
+    ],
+    "chainProblems": [],
+    "leafSets": [],
+    "commitments": [],
+    "integrity": false,
+    "capability": true,
+    "availability": false,
+    "referenceVerdict": "INCOMPLETE"
+   },
+   "notes": [
+    "The stored entryHash is the one format 5's layout gives under byte 10, so a verifier that hashed it anyway would call it verified."
+   ]
+  },
+  {
+   "id": "PL09b",
+   "dir": "pl09b-at-format-6",
+   "title": "PL01 relabelled formatVersion 6, with a supplyTag of 32 zero bytes",
+   "spec": [
+    "6.2c",
+    "0.5"
+   ],
+   "files": {
+    "entries.json": "728d8f0c8496453ffb99499caff57b4288a0c7ee2ce3c064b848ec4f87aed6e0"
+   },
+   "expect": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "UNSUPPORTED_TYPE",
+      "formatVersion": 6,
+      "entryType": "pack_commitments",
+      "hash": "NOT_COMPUTED",
+      "publishedEntryHash": "c3d3da3d0a0b060aa0114bad73b2da1bdc0df22b66b87393374a6c31c820bbfc"
+     }
+    ],
+    "chainProblems": [],
+    "leafSets": [],
+    "commitments": [],
+    "integrity": false,
+    "capability": true,
+    "availability": false,
+    "referenceVerdict": "INCOMPLETE"
+   },
+   "notes": []
+  },
+  {
+   "id": "PL09c",
+   "dir": "pl09c-at-format-3",
+   "title": "PL01 relabelled formatVersion 3, where formats are closed",
+   "spec": [
+    "6.2c",
+    "0.5"
+   ],
+   "files": {
+    "entries.json": "69dd24ce892a8e0e4d6f2c5449dd5fe4599d8cbf690cdbc1b8fd70e924dfc90a"
+   },
+   "expect": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "MALFORMED",
+      "formatVersion": 3,
+      "entryType": "pack_commitments",
+      "hash": "NOT_COMPUTED",
+      "publishedEntryHash": "bcf9fe69909505bb1ed3cc1a1df9a7ad43089eb20d1eb7d08126071d259fd162"
+     }
+    ],
+    "chainProblems": [
+     {
+      "seq": 1,
+      "category": "malformed",
+      "channel": "integrity"
+     }
+    ],
+    "leafSets": [],
+    "commitments": [],
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED",
+    "refusedMember": "entryType"
+   },
+   "notes": [
+    "The stored entryHash is format 3's layout under byte 10."
+   ]
+  },
+  {
+   "id": "PL10",
+   "dir": "pl10-hashed-under-byte-9",
+   "title": "PL01, its stored entryHash the hash under byte 09",
+   "spec": [
+    "6.3",
+    "6.2c"
+   ],
+   "files": {
+    "entries.json": "b9fad84c8eb85378a5d01eb5020ada0a400152dcb8c3bf35188b728669cc10e7"
+   },
+   "expect": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "pack_commitments",
+      "hash": "MISMATCH",
+      "recomputedEntryHash": "26fcd86d8ec8083893a79b540effe48bc91022d37bc0e39a708c503afbbe8873",
+      "publishedEntryHash": "6ff862703d727af2c77a1b879166c21c09942659689706e7d6e24a832e2b7668"
+     }
+    ],
+    "chainProblems": [
+     {
+      "seq": 1,
+      "category": "hash",
+      "channel": "integrity"
+     }
+    ],
+    "leafSets": [],
+    "commitments": [],
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED"
+   },
+   "notes": []
+  },
+  {
+   "id": "PL11a",
+   "dir": "pl11a-leaf-set-offered",
+   "title": "PL01, and a leaf-set document offered for seq 1",
+   "spec": [
+    "7.3",
+    "6.2x"
+   ],
+   "files": {
+    "entries.json": "22b9a1e8f32f59eb20e3a2e33fc6901412b4f30c0f1844ca26f3eb9fff95aeb6",
+    "leaf-set-1.json": "a5c6f89fff40e1a270093a1f17d8610a4aac0c7324c6398367611c0cd39c9c3e"
+   },
+   "expect": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "pack_commitments",
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "26fcd86d8ec8083893a79b540effe48bc91022d37bc0e39a708c503afbbe8873",
+      "publishedEntryHash": "26fcd86d8ec8083893a79b540effe48bc91022d37bc0e39a708c503afbbe8873"
+     }
+    ],
+    "chainProblems": [],
+    "leafSets": [
+     {
+      "seq": 1,
+      "outcome": "FAILED"
+     }
+    ],
+    "commitments": [],
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED"
+   },
+   "notes": [
+    "The document is whole in itself: 256 leaves, and their own root. It agrees with the entry in every other member the two share. The binding fails by the type, before any member is compared."
+   ]
+  },
+  {
+   "id": "PL11b",
+   "dir": "pl11b-commitment-document-offered",
+   "title": "PL01, and a commitment document offered for seq 1",
+   "spec": [
+    "9.6",
+    "6.2x"
+   ],
+   "files": {
+    "commitment-1.json": "e9b18061937463a4316b39863ea2753f50e38c680f6b90e9cce9feb02ce4b0bd",
+    "entries.json": "22b9a1e8f32f59eb20e3a2e33fc6901412b4f30c0f1844ca26f3eb9fff95aeb6"
+   },
+   "expect": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "pack_commitments",
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "26fcd86d8ec8083893a79b540effe48bc91022d37bc0e39a708c503afbbe8873",
+      "publishedEntryHash": "26fcd86d8ec8083893a79b540effe48bc91022d37bc0e39a708c503afbbe8873"
+     }
+    ],
+    "chainProblems": [],
+    "leafSets": [],
+    "commitments": [
+     {
+      "seq": 1,
+      "outcome": "FAILED"
+     }
+    ],
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED"
+   },
+   "notes": []
+  },
+  {
+   "id": "PL12",
+   "dir": "pl12-unregistered-type-after-it",
+   "title": "PL01, then a format-4 entry of the unregistered type pack_reveal at seq 2",
+   "spec": [
+    "6.2c",
+    "0.5"
+   ],
+   "files": {
+    "entries.json": "8bda72fe661c9a83b2c7c7f4aad92ef07bcc670106ed77c00e73bd75f0cd334e"
+   },
+   "expect": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "pack_commitments",
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "26fcd86d8ec8083893a79b540effe48bc91022d37bc0e39a708c503afbbe8873",
+      "publishedEntryHash": "26fcd86d8ec8083893a79b540effe48bc91022d37bc0e39a708c503afbbe8873"
+     },
+     {
+      "seq": 2,
+      "cls": "UNSUPPORTED_TYPE",
+      "formatVersion": 4,
+      "entryType": "pack_reveal",
+      "hash": "NOT_COMPUTED",
+      "publishedEntryHash": "88bf51e7841d9a81d9873369675f42412ef79168cad5491a6f307a3f7e05de3c"
+     }
+    ],
+    "chainProblems": [],
+    "leafSets": [],
+    "commitments": [],
+    "integrity": false,
+    "capability": true,
+    "availability": false,
+    "referenceVerdict": "INCOMPLETE"
+   },
+   "notes": [
+    "The stored entryHash is the one byte 11 would give: the value a verifier that guessed the next byte would reproduce."
+   ]
+  },
+  {
+   "id": "PL13",
+   "dir": "pl13-between-two-daily-roots",
+   "title": "A format-3 daily_root, a pack_commitments at seq 2, and a second format-3 daily_root at seq 3 listing the same cards, both leaf sets offered",
+   "spec": [
+    "6.2x",
+    "6.2c",
+    "7.3"
+   ],
+   "files": {
+    "entries.json": "dfaf48dbe3588a400d0cd351274761e370bea0f0feb42404cee302678ba47397",
+    "leaf-set-1.json": "59cfd424394a02407be187a262b3d6e0235ec7f38f1c9bfa64e45aac52828f8b",
+    "leaf-set-3.json": "c6720f035ba7a41bf1153c3025126755873d79d9d6b3a249f03df0f1a5e6e290"
+   },
+   "expect": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "SUPPORTED",
+      "formatVersion": 3,
+      "entryType": "daily_root",
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "cd0d9855fdc83019521230faf242e74a4e8bacffea5425d8e9bec1d76d6ae67f",
+      "publishedEntryHash": "cd0d9855fdc83019521230faf242e74a4e8bacffea5425d8e9bec1d76d6ae67f"
+     },
+     {
+      "seq": 2,
+      "cls": "SUPPORTED",
+      "formatVersion": 4,
+      "entryType": "pack_commitments",
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "efa45929d6fd6557276cb6eeea3b45f24843be7915c4a5ca2d65c4d6a564589c",
+      "publishedEntryHash": "efa45929d6fd6557276cb6eeea3b45f24843be7915c4a5ca2d65c4d6a564589c"
+     },
+     {
+      "seq": 3,
+      "cls": "SUPPORTED",
+      "formatVersion": 3,
+      "entryType": "daily_root",
+      "hash": "REPRODUCES",
+      "recomputedEntryHash": "b41507a523716f9b54b9a489e9025426b61ba2fb0d1396e5c57dac021215860b",
+      "publishedEntryHash": "b41507a523716f9b54b9a489e9025426b61ba2fb0d1396e5c57dac021215860b"
+     }
+    ],
+    "chainProblems": [],
+    "leafSets": [
+     {
+      "seq": 1,
+      "outcome": "BOUND"
+     },
+     {
+      "seq": 3,
+      "outcome": "BOUND"
+     }
+    ],
+    "commitments": [],
+    "integrity": false,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "VERIFIED"
+   },
+   "notes": [
+    "The line is not a whole-ledger entry: its 256 is not a supply, and no card left or arrived because of it."
+   ]
+  }
+ ]
+}

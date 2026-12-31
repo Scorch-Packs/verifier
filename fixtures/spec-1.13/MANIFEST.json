@@ -1,0 +1,3404 @@
+{
+ "manifest": "scorch-verifier SPEC 1.13 normative vectors: RFC 3161 confirmation (C14)",
+ "manifestVersion": 1,
+ "spec": "SPEC.md version 1.13",
+ "derivation": "SPEC 1.13 §10.3 was written first; every expect block below was then transcribed from §10.3 and §13.18 by hand and never by running a verifier. The bytes: certificates built by the `cryptography` package from keys derived from fixed labels (RSA certification authorities, fixed serials and dates, organisation 'Scorch verifier SPEC 1.13 test PKI - certifies nothing'); every token's CMS SignedData produced by OpenSSL 3.0.13 (`openssl cms -sign`) over a TSTInfo written from RFC 3161 §2.4.2, and T12's every byte by OpenSSL's own TSA (`openssl ts -reply`); T23, T24 and T26 are OpenSSL's output edited as their titles say. The runs are W01's entry 1 alone, or §13.17's W01 byte for byte. The script that built them is not in this repository, for the reason fixtures/spec-1.7/README.md gives, and no private key is.",
+ "omissionRule": "A key this manifest omits from an expect block is NOT SPECIFIED by that vector - never zero, never false. Every key listed is asserted.",
+ "roots": {
+  "A": {
+   "file": "roots/root-a.pem",
+   "certificateSha256": "51e21601ceb8081fd26b43b872494b6ea104ca7469808b13a4bd75077535145d",
+   "fileSha256": "69f42e1fb7e7d355e1595d38f88649038f43e4e5f3c682bf0d599d4eb598eba3",
+   "note": "the test root every honest token here chains to"
+  },
+  "B": {
+   "file": "roots/root-b-self-made.pem",
+   "certificateSha256": "e5e958547d50830e15778fa2043969b773ada852277c2fb45aac67f3a84ebbf6",
+   "fileSha256": "b606bcbb40fbf73647190b536df2d744d600b62ed19eb67a10d56fb9b9386e2d",
+   "note": "a different, self-made root: trusting it says nothing about root A"
+  },
+  "A-impostor": {
+   "file": "roots/root-a-impostor.pem",
+   "certificateSha256": "7ea9c07ebfa152b1b3d10dbcf5d0bf2145cfcfcde13f53a69df3861729a15ba7",
+   "fileSha256": "b40abaac52dfad270eab36bac2abce11c0240efc6db83a9755be6522ee3dca85",
+   "note": "a root with root A's subject and another key: a name is not a key"
+  }
+ },
+ "round": {
+  "number": 33477412,
+  "scheduledAtMs": 1793235600000,
+  "note": "W01's snapshot's and void's round (§13.17), 2026-10-29T01:00:00Z"
+ },
+ "vocabulary": {
+  "tsaRoots": "the roots supplied to the verifier as trust roots, by label (roots below); an empty list is none supplied",
+  "anchors.outcome": "C14's outcome for that rfc3161 row (§10.3.1, §12): CONFIRMED, UNTRUSTED, FAILED (integrity), INCOMPLETE (capability), UNAVAILABLE (availability), NOT_ASKED (a row not marked confirmed)",
+  "anchors.check": "the §10.3.1 check that decided it; 0 for CONFIRMED",
+  "anchors.round": "§10.3.7's answer for a row marked confirmed of an entry whose bound document names a round: ESTABLISHED, NOT_CONFIRMED, NO_ACCURACY, REACHES_ROUND",
+  "confirmedRfc3161": "rfc3161 anchors counted as external confirmations",
+  "C14": "the conformance status: checked, failed or not exercised",
+  "integrity/capability/availability": "whether the run has any finding of that class"
+ },
+ "vectors": [
+  {
+   "id": "T01",
+   "dir": "t01-honest-tsa-a",
+   "title": "an honest token: TSA A (ECDSA P-256) under root A, which the reader supplies",
+   "spec": [
+    "§10.3.1",
+    "§10.3.6"
+   ],
+   "base": "W01's entry 1 alone",
+   "tsaRoots": [
+    "A"
+   ],
+   "built": "TSTInfo written here; CMS by openssl cms -sign -cades (ESS v2, ecdsa-with-SHA256), certificates: TSA A",
+   "tokens": [
+    {
+     "genTime": "20261014000500.2509Z",
+     "accuracy": {
+      "seconds": 1
+     },
+     "signer": "tsa-a",
+     "ess": "v2"
+    }
+   ],
+   "files": {
+    "anchors-1.json": "e3e30b735c7c023aa83f443660f6f8042e57041de40ed96c4ac25cedbf2afb44",
+    "entries.json": "1ac19cd7315cb6e308ef3a070a84c21f1f83862c541bb6190d659c66ad840d6c"
+   },
+   "expect": {
+    "anchors": [
+     {
+      "seq": 1,
+      "index": 0,
+      "state": "confirmed",
+      "outcome": "CONFIRMED",
+      "check": 0
+     }
+    ],
+    "confirmedRfc3161": 1,
+    "C14": "checked",
+    "integrity": false,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "VERIFIED"
+   }
+  },
+  {
+   "id": "T02",
+   "dir": "t01-honest-tsa-a",
+   "title": "T01 with no trust root supplied",
+   "spec": [
+    "§10.3.6"
+   ],
+   "base": "W01's entry 1 alone",
+   "tsaRoots": [],
+   "built": "TSTInfo written here; CMS by openssl cms -sign -cades (ESS v2, ecdsa-with-SHA256), certificates: TSA A",
+   "tokens": [
+    {
+     "genTime": "20261014000500.2509Z",
+     "accuracy": {
+      "seconds": 1
+     },
+     "signer": "tsa-a",
+     "ess": "v2"
+    }
+   ],
+   "files": {
+    "anchors-1.json": "e3e30b735c7c023aa83f443660f6f8042e57041de40ed96c4ac25cedbf2afb44",
+    "entries.json": "1ac19cd7315cb6e308ef3a070a84c21f1f83862c541bb6190d659c66ad840d6c"
+   },
+   "expect": {
+    "anchors": [
+     {
+      "seq": 1,
+      "index": 0,
+      "state": "confirmed",
+      "outcome": "UNTRUSTED",
+      "check": 12
+     }
+    ],
+    "confirmedRfc3161": 0,
+    "C14": "checked",
+    "integrity": false,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "VERIFIED"
+   }
+  },
+  {
+   "id": "T03",
+   "dir": "t01-honest-tsa-a",
+   "title": "T01 with only root B supplied",
+   "spec": [
+    "§10.3.6"
+   ],
+   "base": "W01's entry 1 alone",
+   "tsaRoots": [
+    "B"
+   ],
+   "built": "TSTInfo written here; CMS by openssl cms -sign -cades (ESS v2, ecdsa-with-SHA256), certificates: TSA A",
+   "tokens": [
+    {
+     "genTime": "20261014000500.2509Z",
+     "accuracy": {
+      "seconds": 1
+     },
+     "signer": "tsa-a",
+     "ess": "v2"
+    }
+   ],
+   "files": {
+    "anchors-1.json": "e3e30b735c7c023aa83f443660f6f8042e57041de40ed96c4ac25cedbf2afb44",
+    "entries.json": "1ac19cd7315cb6e308ef3a070a84c21f1f83862c541bb6190d659c66ad840d6c"
+   },
+   "expect": {
+    "anchors": [
+     {
+      "seq": 1,
+      "index": 0,
+      "state": "confirmed",
+      "outcome": "UNTRUSTED",
+      "check": 12
+     }
+    ],
+    "confirmedRfc3161": 0,
+    "C14": "checked",
+    "integrity": false,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "VERIFIED"
+   }
+  },
+  {
+   "id": "T04",
+   "dir": "t04-self-made-root",
+   "title": "TSA B under self-made root B, which the token carries",
+   "spec": [
+    "§10.3.6"
+   ],
+   "base": "W01's entry 1 alone",
+   "tsaRoots": [
+    "A"
+   ],
+   "built": "TSA B under the self-made Root B, which the token carries",
+   "tokens": [
+    {
+     "genTime": "20261014000500.2509Z",
+     "signer": "tsa-b"
+    }
+   ],
+   "files": {
+    "anchors-1.json": "5166d8b9d1bd1a2623712f43bcbbf1dcc9a555c35f699fec6f1bc4049a91680a",
+    "entries.json": "1ac19cd7315cb6e308ef3a070a84c21f1f83862c541bb6190d659c66ad840d6c"
+   },
+   "expect": {
+    "anchors": [
+     {
+      "seq": 1,
+      "index": 0,
+      "state": "confirmed",
+      "outcome": "UNTRUSTED",
+      "check": 12
+     }
+    ],
+    "confirmedRfc3161": 0,
+    "C14": "checked",
+    "integrity": false,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "VERIFIED"
+   }
+  },
+  {
+   "id": "T05",
+   "dir": "t05-impostor-root-same-name",
+   "title": "a TSA under a root whose subject is root A's and whose key is not, which the token carries",
+   "spec": [
+    "§10.3.6"
+   ],
+   "base": "W01's entry 1 alone",
+   "tsaRoots": [
+    "A"
+   ],
+   "built": "TSA A-impostor under a root whose subject is Root A's, with another key; the token carries that root",
+   "tokens": [
+    {
+     "genTime": "20261014000500.2509Z",
+     "signer": "tsa-a-impostor"
+    }
+   ],
+   "files": {
+    "anchors-1.json": "b5d1cf006219e8aa677478edc5f1abc523db8ebb3c5b1561fa2690f9b27877bc",
+    "entries.json": "1ac19cd7315cb6e308ef3a070a84c21f1f83862c541bb6190d659c66ad840d6c"
+   },
+   "expect": {
+    "anchors": [
+     {
+      "seq": 1,
+      "index": 0,
+      "state": "confirmed",
+      "outcome": "UNTRUSTED",
+      "check": 12
+     }
+    ],
+    "confirmedRfc3161": 0,
+    "C14": "checked",
+    "integrity": false,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "VERIFIED"
+   }
+  },
+  {
+   "id": "T06",
+   "dir": "t06-intermediate-in-token",
+   "title": "TSA A2 (RSA) under intermediate A1, both in the token",
+   "spec": [
+    "§10.3.4",
+    "§10.3.6"
+   ],
+   "base": "W01's entry 1 alone",
+   "tsaRoots": [
+    "A"
+   ],
+   "built": "TSA A2 (RSA) under Intermediate A1 under Root A; the token carries TSA A2 and A1",
+   "tokens": [
+    {
+     "genTime": "20261014000500.2509Z",
+     "signer": "tsa-a2",
+     "signature": "sha256WithRSA"
+    }
+   ],
+   "files": {
+    "anchors-1.json": "813e56eb1787d4d9d9e954effd94ca62a53c0f5ed684c81c5bab583ee84c62e0",
+    "entries.json": "1ac19cd7315cb6e308ef3a070a84c21f1f83862c541bb6190d659c66ad840d6c"
+   },
+   "expect": {
+    "anchors": [
+     {
+      "seq": 1,
+      "index": 0,
+      "state": "confirmed",
+      "outcome": "CONFIRMED",
+      "check": 0
+     }
+    ],
+    "confirmedRfc3161": 1,
+    "C14": "checked",
+    "integrity": false,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "VERIFIED"
+   }
+  },
+  {
+   "id": "T07",
+   "dir": "t07-intermediate-in-bundle-chain",
+   "title": "T06 with A1 only in the bundle's certificateChain",
+   "spec": [
+    "§10.3.4",
+    "§10.3.6"
+   ],
+   "base": "W01's entry 1 alone",
+   "tsaRoots": [
+    "A"
+   ],
+   "built": "the token carries TSA A2 only; the bundle's certificateChain carries Intermediate A1",
+   "tokens": [
+    {
+     "genTime": "20261014000500.2509Z",
+     "signer": "tsa-a2"
+    }
+   ],
+   "files": {
+    "anchors-1.json": "b18029784939e7fd386a40beb012009b203d6f9701bd1f37367516c4e2138104",
+    "entries.json": "1ac19cd7315cb6e308ef3a070a84c21f1f83862c541bb6190d659c66ad840d6c"
+   },
+   "expect": {
+    "anchors": [
+     {
+      "seq": 1,
+      "index": 0,
+      "state": "confirmed",
+      "outcome": "CONFIRMED",
+      "check": 0
+     }
+    ],
+    "confirmedRfc3161": 1,
+    "C14": "checked",
+    "integrity": false,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "VERIFIED"
+   }
+  },
+  {
+   "id": "T08",
+   "dir": "t08-intermediate-nowhere",
+   "title": "T06 with A1 nowhere",
+   "spec": [
+    "§10.3.6"
+   ],
+   "base": "W01's entry 1 alone",
+   "tsaRoots": [
+    "A"
+   ],
+   "built": "T07's token, and no certificate chain anywhere",
+   "tokens": [
+    {
+     "genTime": "20261014000500.2509Z",
+     "signer": "tsa-a2"
+    }
+   ],
+   "files": {
+    "anchors-1.json": "7e9bbc60e617aaefba2147492dba2cac89e8e35aafe32053cd9e1961bba24aef",
+    "entries.json": "1ac19cd7315cb6e308ef3a070a84c21f1f83862c541bb6190d659c66ad840d6c"
+   },
+   "expect": {
+    "anchors": [
+     {
+      "seq": 1,
+      "index": 0,
+      "state": "confirmed",
+      "outcome": "UNTRUSTED",
+      "check": 12
+     }
+    ],
+    "confirmedRfc3161": 0,
+    "C14": "checked",
+    "integrity": false,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "VERIFIED"
+   }
+  },
+  {
+   "id": "T09",
+   "dir": "t09-issuer-not-a-ca",
+   "title": "a TSA issued by a certificate root A made with cA FALSE",
+   "spec": [
+    "§10.3.6"
+   ],
+   "base": "W01's entry 1 alone",
+   "tsaRoots": [
+    "A"
+   ],
+   "built": "TSA A9 issued by A9, which Root A certified with cA FALSE",
+   "tokens": [
+    {
+     "genTime": "20261014000500.2509Z",
+     "signer": "tsa-a9"
+    }
+   ],
+   "files": {
+    "anchors-1.json": "5c672a2cd3c0ad69fdbfbf815246a1310e49e9594a3cca9ec486e53f14b31c81",
+    "entries.json": "1ac19cd7315cb6e308ef3a070a84c21f1f83862c541bb6190d659c66ad840d6c"
+   },
+   "expect": {
+    "anchors": [
+     {
+      "seq": 1,
+      "index": 0,
+      "state": "confirmed",
+      "outcome": "UNTRUSTED",
+      "check": 12
+     }
+    ],
+    "confirmedRfc3161": 0,
+    "C14": "checked",
+    "integrity": false,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "VERIFIED"
+   }
+  },
+  {
+   "id": "T10",
+   "dir": "t10-p384-sha384",
+   "title": "an ECDSA P-384 TSA, ecdsa-with-SHA384",
+   "spec": [
+    "§10.3.4"
+   ],
+   "base": "W01's entry 1 alone",
+   "tsaRoots": [
+    "A"
+   ],
+   "built": "TSA P-384, SignerInfo digest SHA-384",
+   "tokens": [
+    {
+     "genTime": "20261014000500.2509Z",
+     "signer": "tsa-p384",
+     "signature": "ecdsa-with-SHA384"
+    }
+   ],
+   "files": {
+    "anchors-1.json": "261859598d65c286966706d76ca99a93dbb4ef8ced026d1b6c7af9463a70195e",
+    "entries.json": "1ac19cd7315cb6e308ef3a070a84c21f1f83862c541bb6190d659c66ad840d6c"
+   },
+   "expect": {
+    "anchors": [
+     {
+      "seq": 1,
+      "index": 0,
+      "state": "confirmed",
+      "outcome": "CONFIRMED",
+      "check": 0
+     }
+    ],
+    "confirmedRfc3161": 1,
+    "C14": "checked",
+    "integrity": false,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "VERIFIED"
+   }
+  },
+  {
+   "id": "T11",
+   "dir": "t11-rsa-sha512",
+   "title": "TSA A2 with SHA-512, sha512WithRSAEncryption",
+   "spec": [
+    "§10.3.4"
+   ],
+   "base": "W01's entry 1 alone",
+   "tsaRoots": [
+    "A"
+   ],
+   "built": "TSA A2, SignerInfo digest SHA-512",
+   "tokens": [
+    {
+     "genTime": "20261014000500.2509Z",
+     "signer": "tsa-a2",
+     "signature": "sha512WithRSA"
+    }
+   ],
+   "files": {
+    "anchors-1.json": "3047110d53af31577582f36fd5414bdafdb1ab637225faab7687fd7b2d3387b6",
+    "entries.json": "1ac19cd7315cb6e308ef3a070a84c21f1f83862c541bb6190d659c66ad840d6c"
+   },
+   "expect": {
+    "anchors": [
+     {
+      "seq": 1,
+      "index": 0,
+      "state": "confirmed",
+      "outcome": "CONFIRMED",
+      "check": 0
+     }
+    ],
+    "confirmedRfc3161": 1,
+    "C14": "checked",
+    "integrity": false,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "VERIFIED"
+   }
+  },
+  {
+   "id": "T12",
+   "dir": "t12-openssl-tsa",
+   "title": "OpenSSL's TSA: TSA A2 and A1, ESS v1 (SHA-1), accuracy 1.5001 s",
+   "spec": [
+    "§10.3.4",
+    "§10.3.5"
+   ],
+   "base": "W01's entry 1 alone",
+   "tsaRoots": [
+    "A"
+   ],
+   "built": "openssl ts -query/-reply: OpenSSL's TSA wrote every byte (ESS v1/SHA-1, accuracy 1.5001 s)",
+   "tokens": [
+    {
+     "genTime": "20261022170901.78Z",
+     "signer": "tsa-a2"
+    }
+   ],
+   "files": {
+    "anchors-1.json": "2639b193a78df945c89a5c8ab2199c9d6d2e6c5a9818b4b65db2efb0aeeef398",
+    "entries.json": "1ac19cd7315cb6e308ef3a070a84c21f1f83862c541bb6190d659c66ad840d6c"
+   },
+   "expect": {
+    "anchors": [
+     {
+      "seq": 1,
+      "index": 0,
+      "state": "confirmed",
+      "outcome": "CONFIRMED",
+      "check": 0
+     }
+    ],
+    "confirmedRfc3161": 1,
+    "C14": "checked",
+    "integrity": false,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "VERIFIED"
+   }
+  },
+  {
+   "id": "T20",
+   "dir": "t20-bare-tstinfo",
+   "title": "a bare TSTInfo, no CMS",
+   "spec": [
+    "§10.3.2"
+   ],
+   "base": "W01's entry 1 alone",
+   "tsaRoots": [
+    "A"
+   ],
+   "built": "a bare DER TSTInfo, no CMS",
+   "tokens": [
+    {
+     "genTime": "20261014000500.2509Z"
+    }
+   ],
+   "files": {
+    "anchors-1.json": "a66400b73c88f6e0ee35cf7f0324cbf0e8f34a3a8a39d11443ea7d2573e82513",
+    "entries.json": "1ac19cd7315cb6e308ef3a070a84c21f1f83862c541bb6190d659c66ad840d6c"
+   },
+   "expect": {
+    "anchors": [
+     {
+      "seq": 1,
+      "index": 0,
+      "state": "confirmed",
+      "outcome": "FAILED",
+      "check": 2
+     }
+    ],
+    "confirmedRfc3161": 0,
+    "C14": "failed",
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED"
+   }
+  },
+  {
+   "id": "T21",
+   "dir": "t21-no-signer",
+   "title": "SignedData with the TSTInfo and no SignerInfo - 1.12's own test token",
+   "spec": [
+    "§10.3.2"
+   ],
+   "base": "W01's entry 1 alone",
+   "tsaRoots": [
+    "A"
+   ],
+   "built": "ContentInfo/SignedData with the TSTInfo and an empty SignerInfo set: the 1.12 suite's token",
+   "tokens": [
+    {
+     "genTime": "20261014000500.2509Z"
+    }
+   ],
+   "files": {
+    "anchors-1.json": "22e9c783c60e3f16f4dc27de526754410c48f940f2fca1c5d7c7fd76660ba97c",
+    "entries.json": "1ac19cd7315cb6e308ef3a070a84c21f1f83862c541bb6190d659c66ad840d6c"
+   },
+   "expect": {
+    "anchors": [
+     {
+      "seq": 1,
+      "index": 0,
+      "state": "confirmed",
+      "outcome": "FAILED",
+      "check": 2
+     }
+    ],
+    "confirmedRfc3161": 0,
+    "C14": "failed",
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED"
+   }
+  },
+  {
+   "id": "T22",
+   "dir": "t22-signature-zeroed",
+   "title": "a T06-shaped token, its signature's last eight bytes zeroed",
+   "spec": [
+    "§10.3.4"
+   ],
+   "base": "W01's entry 1 alone",
+   "tsaRoots": [
+    "A"
+   ],
+   "built": "T06-shape token whose RSA signature's last 8 bytes were set to zero",
+   "tokens": [
+    {
+     "genTime": "20261014000500.2509Z"
+    }
+   ],
+   "files": {
+    "anchors-1.json": "95d96b040c3979b4a1a8f0357fa3487c449844669b9f6ab68476c4b704416027",
+    "entries.json": "1ac19cd7315cb6e308ef3a070a84c21f1f83862c541bb6190d659c66ad840d6c"
+   },
+   "expect": {
+    "anchors": [
+     {
+      "seq": 1,
+      "index": 0,
+      "state": "confirmed",
+      "outcome": "FAILED",
+      "check": 6
+     }
+    ],
+    "confirmedRfc3161": 0,
+    "C14": "failed",
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED"
+   }
+  },
+  {
+   "id": "T23",
+   "dir": "t23-signed-by-another-key",
+   "title": "T01's signed attributes re-signed by a key no certificate names",
+   "spec": [
+    "§10.3.4"
+   ],
+   "base": "W01's entry 1 alone",
+   "tsaRoots": [
+    "A"
+   ],
+   "built": "T01's token with its signedAttrs re-signed by key C, which no certificate names",
+   "tokens": [
+    {
+     "genTime": "20261014000500.2509Z"
+    }
+   ],
+   "files": {
+    "anchors-1.json": "c4fe2bea51dbb1256af05d774e2d5f00f0cd4f5da7254b2e28ea8e7b6f539ed4",
+    "entries.json": "1ac19cd7315cb6e308ef3a070a84c21f1f83862c541bb6190d659c66ad840d6c"
+   },
+   "expect": {
+    "anchors": [
+     {
+      "seq": 1,
+      "index": 0,
+      "state": "confirmed",
+      "outcome": "FAILED",
+      "check": 6
+     }
+    ],
+    "confirmedRfc3161": 0,
+    "C14": "failed",
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED"
+   }
+  },
+  {
+   "id": "T24",
+   "dir": "t24-altered-after-signing",
+   "title": "T01 with TSTInfo.serialNumber incremented after signing",
+   "spec": [
+    "§10.3.4"
+   ],
+   "base": "W01's entry 1 alone",
+   "tsaRoots": [
+    "A"
+   ],
+   "built": "T01's token with TSTInfo.serialNumber incremented after signing",
+   "tokens": [
+    {
+     "genTime": "20261014000500.2509Z"
+    }
+   ],
+   "files": {
+    "anchors-1.json": "9420d67567a301816af95b167cfe9f0a6ec203bca8335347fe6f4e0a5d13ca66",
+    "entries.json": "1ac19cd7315cb6e308ef3a070a84c21f1f83862c541bb6190d659c66ad840d6c"
+   },
+   "expect": {
+    "anchors": [
+     {
+      "seq": 1,
+      "index": 0,
+      "state": "confirmed",
+      "outcome": "FAILED",
+      "check": 7
+     }
+    ],
+    "confirmedRfc3161": 0,
+    "C14": "failed",
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED"
+   }
+  },
+  {
+   "id": "T25",
+   "dir": "t25-no-ess-attribute",
+   "title": "no ESS attribute (openssl cms -sign without -cades)",
+   "spec": [
+    "§10.3.2"
+   ],
+   "base": "W01's entry 1 alone",
+   "tsaRoots": [
+    "A"
+   ],
+   "built": "openssl cms -sign without -cades: no signingCertificate or signingCertificateV2",
+   "tokens": [
+    {
+     "genTime": "20261014000500.2509Z"
+    }
+   ],
+   "files": {
+    "anchors-1.json": "f7c933747a33cb9ef74d1c7acee065f69597be82ea9bb73b2c2a7e6522b0b7d8",
+    "entries.json": "1ac19cd7315cb6e308ef3a070a84c21f1f83862c541bb6190d659c66ad840d6c"
+   },
+   "expect": {
+    "anchors": [
+     {
+      "seq": 1,
+      "index": 0,
+      "state": "confirmed",
+      "outcome": "FAILED",
+      "check": 2
+     }
+    ],
+    "confirmedRfc3161": 0,
+    "C14": "failed",
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED"
+   }
+  },
+  {
+   "id": "T26",
+   "dir": "t26-ess-names-another-certificate",
+   "title": "signed as TSA A-prime (TSA A's key, no EKU), then given TSA A's certificate and sid",
+   "spec": [
+    "§10.3.4"
+   ],
+   "base": "W01's entry 1 alone",
+   "tsaRoots": [
+    "A"
+   ],
+   "built": "signed as TSA A-prime (same key as TSA A); certificates and sid then replaced by TSA A's",
+   "tokens": [
+    {
+     "genTime": "20261014000500.2509Z"
+    }
+   ],
+   "files": {
+    "anchors-1.json": "1729d80e9c0a8695c16cfe64b8dbba83e449e69878878395a61a09a5b55eaf36",
+    "entries.json": "1ac19cd7315cb6e308ef3a070a84c21f1f83862c541bb6190d659c66ad840d6c"
+   },
+   "expect": {
+    "anchors": [
+     {
+      "seq": 1,
+      "index": 0,
+      "state": "confirmed",
+      "outcome": "FAILED",
+      "check": 8
+     }
+    ],
+    "confirmedRfc3161": 0,
+    "C14": "failed",
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED"
+   }
+  },
+  {
+   "id": "T27",
+   "dir": "t27-eku-absent",
+   "title": "a signer with no extended key usage",
+   "spec": [
+    "§10.3.4"
+   ],
+   "base": "W01's entry 1 alone",
+   "tsaRoots": [
+    "A"
+   ],
+   "built": "signed by tsa-no-eku",
+   "tokens": [
+    {
+     "genTime": "20261014000500.2509Z",
+     "signer": "tsa-no-eku"
+    }
+   ],
+   "files": {
+    "anchors-1.json": "9fa74e25d522fad0fc59231b7f672c2cc89c11ade8263601e00e9bb1164bfdfb",
+    "entries.json": "1ac19cd7315cb6e308ef3a070a84c21f1f83862c541bb6190d659c66ad840d6c"
+   },
+   "expect": {
+    "anchors": [
+     {
+      "seq": 1,
+      "index": 0,
+      "state": "confirmed",
+      "outcome": "FAILED",
+      "check": 9
+     }
+    ],
+    "confirmedRfc3161": 0,
+    "C14": "failed",
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED"
+   }
+  },
+  {
+   "id": "T28",
+   "dir": "t28-eku-not-critical",
+   "title": "a signer whose timeStamping is not marked critical",
+   "spec": [
+    "§10.3.4"
+   ],
+   "base": "W01's entry 1 alone",
+   "tsaRoots": [
+    "A"
+   ],
+   "built": "signed by tsa-eku-noncritical",
+   "tokens": [
+    {
+     "genTime": "20261014000500.2509Z",
+     "signer": "tsa-eku-noncritical"
+    }
+   ],
+   "files": {
+    "anchors-1.json": "7975f5d810d90e945bd3ecbd67f7fce0f21081c7be6a4a14807cb8ae5011f65f",
+    "entries.json": "1ac19cd7315cb6e308ef3a070a84c21f1f83862c541bb6190d659c66ad840d6c"
+   },
+   "expect": {
+    "anchors": [
+     {
+      "seq": 1,
+      "index": 0,
+      "state": "confirmed",
+      "outcome": "FAILED",
+      "check": 9
+     }
+    ],
+    "confirmedRfc3161": 0,
+    "C14": "failed",
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED"
+   }
+  },
+  {
+   "id": "T29",
+   "dir": "t29-eku-with-server-auth",
+   "title": "a signer whose extended key usage adds serverAuth",
+   "spec": [
+    "§10.3.4"
+   ],
+   "base": "W01's entry 1 alone",
+   "tsaRoots": [
+    "A"
+   ],
+   "built": "signed by tsa-eku-extra",
+   "tokens": [
+    {
+     "genTime": "20261014000500.2509Z",
+     "signer": "tsa-eku-extra"
+    }
+   ],
+   "files": {
+    "anchors-1.json": "a9650984aa1278c930bcdd01d610f4010f9b437beed6fb5f7d33a60623dbd435",
+    "entries.json": "1ac19cd7315cb6e308ef3a070a84c21f1f83862c541bb6190d659c66ad840d6c"
+   },
+   "expect": {
+    "anchors": [
+     {
+      "seq": 1,
+      "index": 0,
+      "state": "confirmed",
+      "outcome": "FAILED",
+      "check": 9
+     }
+    ],
+    "confirmedRfc3161": 0,
+    "C14": "failed",
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED"
+   }
+  },
+  {
+   "id": "T30",
+   "dir": "t30-key-usage-cert-sign-only",
+   "title": "a signer whose key usage is keyCertSign alone",
+   "spec": [
+    "§10.3.4"
+   ],
+   "base": "W01's entry 1 alone",
+   "tsaRoots": [
+    "A"
+   ],
+   "built": "signed by tsa-ku-certsign",
+   "tokens": [
+    {
+     "genTime": "20261014000500.2509Z",
+     "signer": "tsa-ku-certsign"
+    }
+   ],
+   "files": {
+    "anchors-1.json": "6917a641c2c31e40be677cfbb9d9fa4c645da3a028af8c0787241a50bc88fb1a",
+    "entries.json": "1ac19cd7315cb6e308ef3a070a84c21f1f83862c541bb6190d659c66ad840d6c"
+   },
+   "expect": {
+    "anchors": [
+     {
+      "seq": 1,
+      "index": 0,
+      "state": "confirmed",
+      "outcome": "FAILED",
+      "check": 9
+     }
+    ],
+    "confirmedRfc3161": 0,
+    "C14": "failed",
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED"
+   }
+  },
+  {
+   "id": "T31",
+   "dir": "t31-signer-expired-at-gentime",
+   "title": "a signer whose certificate expired before genTime",
+   "spec": [
+    "§10.3.4"
+   ],
+   "base": "W01's entry 1 alone",
+   "tsaRoots": [
+    "A"
+   ],
+   "built": "signed by tsa-expired",
+   "tokens": [
+    {
+     "genTime": "20261014000500.2509Z",
+     "signer": "tsa-expired"
+    }
+   ],
+   "files": {
+    "anchors-1.json": "8be6e9f4472777e1f9ebbd031b0a3d65806f1cd0f9fc67c42d6bc2e243574593",
+    "entries.json": "1ac19cd7315cb6e308ef3a070a84c21f1f83862c541bb6190d659c66ad840d6c"
+   },
+   "expect": {
+    "anchors": [
+     {
+      "seq": 1,
+      "index": 0,
+      "state": "confirmed",
+      "outcome": "FAILED",
+      "check": 9
+     }
+    ],
+    "confirmedRfc3161": 0,
+    "C14": "failed",
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED"
+   }
+  },
+  {
+   "id": "T32",
+   "dir": "t32-wrong-imprint",
+   "title": "a token over 00...01",
+   "spec": [
+    "§10.3.3"
+   ],
+   "base": "W01's entry 1 alone",
+   "tsaRoots": [
+    "A"
+   ],
+   "built": "a token over 00..01",
+   "tokens": [
+    {
+     "genTime": "20261014000500.2509Z"
+    }
+   ],
+   "files": {
+    "anchors-1.json": "4f2b921563f1982e3a34a6e7c4b3769738df4a56da14cba6a2427f4a3ec6beb8",
+    "entries.json": "1ac19cd7315cb6e308ef3a070a84c21f1f83862c541bb6190d659c66ad840d6c"
+   },
+   "expect": {
+    "anchors": [
+     {
+      "seq": 1,
+      "index": 0,
+      "state": "confirmed",
+      "outcome": "FAILED",
+      "check": 3
+     }
+    ],
+    "confirmedRfc3161": 0,
+    "C14": "failed",
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED"
+   }
+  },
+  {
+   "id": "T33",
+   "dir": "t33-attested-hash-not-the-entry",
+   "title": "T01's token, attestedHash 00 x 32",
+   "spec": [
+    "§10.3.3",
+    "§10.2"
+   ],
+   "base": "W01's entry 1 alone",
+   "tsaRoots": [
+    "A"
+   ],
+   "built": "T01's token; attestedHash 00 x 32",
+   "tokens": [
+    {
+     "genTime": "20261014000500.2509Z"
+    }
+   ],
+   "files": {
+    "anchors-1.json": "3f203616bd4970f777a90f3831a24c453d1f7703258488ce3e042dbe490b3be9",
+    "entries.json": "1ac19cd7315cb6e308ef3a070a84c21f1f83862c541bb6190d659c66ad840d6c"
+   },
+   "expect": {
+    "anchors": [
+     {
+      "seq": 1,
+      "index": 0,
+      "state": "confirmed",
+      "outcome": "FAILED",
+      "check": 3
+     }
+    ],
+    "confirmedRfc3161": 0,
+    "C14": "failed",
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED"
+   }
+  },
+  {
+   "id": "T34",
+   "dir": "t34-sha512-imprint",
+   "title": "a SHA-512 imprint",
+   "spec": [
+    "§10.3.3"
+   ],
+   "base": "W01's entry 1 alone",
+   "tsaRoots": [
+    "A"
+   ],
+   "built": "messageImprint is SHA-512",
+   "tokens": [
+    {
+     "genTime": "20261014000500.2509Z"
+    }
+   ],
+   "files": {
+    "anchors-1.json": "c8818ceedc4142a34e90ac2be14b44caaecc8b017575fc6f00b3aec85e92f936",
+    "entries.json": "1ac19cd7315cb6e308ef3a070a84c21f1f83862c541bb6190d659c66ad840d6c"
+   },
+   "expect": {
+    "anchors": [
+     {
+      "seq": 1,
+      "index": 0,
+      "state": "confirmed",
+      "outcome": "FAILED",
+      "check": 3
+     }
+    ],
+    "confirmedRfc3161": 0,
+    "C14": "failed",
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED"
+   }
+  },
+  {
+   "id": "T35",
+   "dir": "t35-confirmed-at-off-by-one",
+   "title": "T01's token, confirmedAt 1791936300251",
+   "spec": [
+    "§10.3.5"
+   ],
+   "base": "W01's entry 1 alone",
+   "tsaRoots": [
+    "A"
+   ],
+   "built": "T01's token; confirmedAt one millisecond after genTime",
+   "tokens": [
+    {
+     "genTime": "20261014000500.2509Z",
+     "confirmedAt": 1791936300251
+    }
+   ],
+   "files": {
+    "anchors-1.json": "a4b8135cf233dfdb3c856b072051118a574ef5e90ee1f0ca650d7aef371cdc7a",
+    "entries.json": "1ac19cd7315cb6e308ef3a070a84c21f1f83862c541bb6190d659c66ad840d6c"
+   },
+   "expect": {
+    "anchors": [
+     {
+      "seq": 1,
+      "index": 0,
+      "state": "confirmed",
+      "outcome": "FAILED",
+      "check": 10
+     }
+    ],
+    "confirmedRfc3161": 0,
+    "C14": "failed",
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED"
+   }
+  },
+  {
+   "id": "T36",
+   "dir": "t36-confirmed-at-null",
+   "title": "T01's token, confirmedAt null",
+   "spec": [
+    "§10.3.5"
+   ],
+   "base": "W01's entry 1 alone",
+   "tsaRoots": [
+    "A"
+   ],
+   "built": "T01's token; a confirmed row with confirmedAt null",
+   "tokens": [
+    {
+     "genTime": "20261014000500.2509Z",
+     "confirmedAt": null
+    }
+   ],
+   "files": {
+    "anchors-1.json": "4e7ac421ee3916f8fd2366c5aa029cce627a404693e7fedce2ac0f952c3bbf26",
+    "entries.json": "1ac19cd7315cb6e308ef3a070a84c21f1f83862c541bb6190d659c66ad840d6c"
+   },
+   "expect": {
+    "anchors": [
+     {
+      "seq": 1,
+      "index": 0,
+      "state": "confirmed",
+      "outcome": "FAILED",
+      "check": 10
+     }
+    ],
+    "confirmedRfc3161": 0,
+    "C14": "failed",
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED"
+   }
+  },
+  {
+   "id": "T37",
+   "dir": "t37-gentime-before-published",
+   "title": "genTime 20261013235958Z, accuracy 1 s: G + A is a second before publishedAt",
+   "spec": [
+    "§10.3.5"
+   ],
+   "base": "W01's entry 1 alone",
+   "tsaRoots": [
+    "A"
+   ],
+   "built": "genTime 2 s before entry 1's publishedAt, accuracy 1 s",
+   "tokens": [
+    {
+     "genTime": "20261013235958Z",
+     "accuracy": {
+      "seconds": 1
+     }
+    }
+   ],
+   "files": {
+    "anchors-1.json": "c4d55d4c46a7be9058cb69b49d2453e3b6454526110dc7592946e080fa43f61c",
+    "entries.json": "1ac19cd7315cb6e308ef3a070a84c21f1f83862c541bb6190d659c66ad840d6c"
+   },
+   "expect": {
+    "anchors": [
+     {
+      "seq": 1,
+      "index": 0,
+      "state": "confirmed",
+      "outcome": "FAILED",
+      "check": 11
+     }
+    ],
+    "confirmedRfc3161": 0,
+    "C14": "failed",
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED"
+   }
+  },
+  {
+   "id": "T37b",
+   "dir": "t37b-gentime-before-published-no-accuracy",
+   "title": "genTime 20261013235958.9Z, no accuracy: G + 1 s is before publishedAt",
+   "spec": [
+    "§10.3.5"
+   ],
+   "base": "W01's entry 1 alone",
+   "tsaRoots": [
+    "A"
+   ],
+   "built": "genTime 1.1 s before publishedAt, no accuracy",
+   "tokens": [
+    {
+     "genTime": "20261013235958.9Z",
+     "accuracy": null
+    }
+   ],
+   "files": {
+    "anchors-1.json": "b482701de99ac1eec98dc740fd05d9eec279e22d64af192464b249e384068934",
+    "entries.json": "1ac19cd7315cb6e308ef3a070a84c21f1f83862c541bb6190d659c66ad840d6c"
+   },
+   "expect": {
+    "anchors": [
+     {
+      "seq": 1,
+      "index": 0,
+      "state": "confirmed",
+      "outcome": "FAILED",
+      "check": 11
+     }
+    ],
+    "confirmedRfc3161": 0,
+    "C14": "failed",
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED"
+   }
+  },
+  {
+   "id": "T38",
+   "dir": "t38-gentime-within-a-second-no-accuracy",
+   "title": "genTime 20261013235959.5Z, no accuracy: G is before publishedAt, G + 1 s is not",
+   "spec": [
+    "§10.3.5"
+   ],
+   "base": "W01's entry 1 alone",
+   "tsaRoots": [
+    "A"
+   ],
+   "built": "genTime 0.5 s before publishedAt, no accuracy",
+   "tokens": [
+    {
+     "genTime": "20261013235959.5Z",
+     "accuracy": null
+    }
+   ],
+   "files": {
+    "anchors-1.json": "b18b765a1f10e346b01990cd416b78c8aecf742c2da5afdcfe35a83ca12c3ac4",
+    "entries.json": "1ac19cd7315cb6e308ef3a070a84c21f1f83862c541bb6190d659c66ad840d6c"
+   },
+   "expect": {
+    "anchors": [
+     {
+      "seq": 1,
+      "index": 0,
+      "state": "confirmed",
+      "outcome": "CONFIRMED",
+      "check": 0
+     }
+    ],
+    "confirmedRfc3161": 1,
+    "C14": "checked",
+    "integrity": false,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "VERIFIED"
+   }
+  },
+  {
+   "id": "T38b",
+   "dir": "t38b-gentime-truncated-in-its-entrys-second",
+   "title": "W01's entry 2, published at ...00.123Z, stamped 20261015000000Z with no accuracy",
+   "spec": [
+    "§10.3.5"
+   ],
+   "base": "§13.17's W01, byte for byte",
+   "tsaRoots": [
+    "A"
+   ],
+   "built": "W01's run; entry 2 (published 00:00:00.123Z) stamped 00:00:00Z, whole seconds, no accuracy",
+   "tokens": [
+    {
+     "genTime": "20261015000000Z",
+     "accuracy": null
+    }
+   ],
+   "files": {
+    "anchors-2.json": "82f3f799cc43c37c7100ae67f99ea43ead3e2a3d18763d8d4726ece94e5a2b64",
+    "commitment-2.json": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+    "commitment-3.json": "36418d36d50b57970bf49712675c1bad5ee748b97393430d26ce994ca05f27cd",
+    "commitment-4.json": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b",
+    "commitment-5.json": "4849072477039b78bf8cdb9b8fb2277aae657c6face555fea908bd382b6795e1",
+    "entries.json": "ab0f76872f28a8c98f299e0f1f12e1ecd3678a2ada687f343a6451dcc401239c",
+    "entry-set-3-1.json": "52f91d65b7cb256b118c84e76ce3d5e406f58be17c855e9a4862fff693dd82fe",
+    "entry-set-4-1.json": "f50a7f00c644e687f4e7e86cbcd60ef098e3febc97be02b77dce2a6585ba0023",
+    "entry-set-4-2.json": "e9dd1faa47a897e7cc116b27de6f7831a6742dc6909df3249848a14208628d16"
+   },
+   "expect": {
+    "anchors": [
+     {
+      "seq": 2,
+      "index": 0,
+      "state": "confirmed",
+      "outcome": "CONFIRMED",
+      "check": 0
+     }
+    ],
+    "confirmedRfc3161": 1,
+    "C14": "checked",
+    "integrity": false,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "VERIFIED"
+   }
+  },
+  {
+   "id": "T39",
+   "dir": "t39-accuracy-millis-zero",
+   "title": "accuracy { seconds 1, millis 0 }",
+   "spec": [
+    "§10.3.2"
+   ],
+   "base": "W01's entry 1 alone",
+   "tsaRoots": [
+    "A"
+   ],
+   "built": "malformed accuracy",
+   "tokens": [
+    {
+     "genTime": "20261014000500.2509Z",
+     "accuracyDer": "3006020101800100"
+    }
+   ],
+   "files": {
+    "anchors-1.json": "96b12313e7aa568754b51a461f4a73e8a425a7e5f76b5a88f7b1a4785739aca8",
+    "entries.json": "1ac19cd7315cb6e308ef3a070a84c21f1f83862c541bb6190d659c66ad840d6c"
+   },
+   "expect": {
+    "anchors": [
+     {
+      "seq": 1,
+      "index": 0,
+      "state": "confirmed",
+      "outcome": "FAILED",
+      "check": 2
+     }
+    ],
+    "confirmedRfc3161": 0,
+    "C14": "failed",
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED"
+   }
+  },
+  {
+   "id": "T40",
+   "dir": "t40-accuracy-millis-1000",
+   "title": "accuracy { millis 1000 }",
+   "spec": [
+    "§10.3.2"
+   ],
+   "base": "W01's entry 1 alone",
+   "tsaRoots": [
+    "A"
+   ],
+   "built": "malformed accuracy",
+   "tokens": [
+    {
+     "genTime": "20261014000500.2509Z",
+     "accuracyDer": "3004800203e8"
+    }
+   ],
+   "files": {
+    "anchors-1.json": "609a34031f654f1c712b52656bd9d105071abed0b2f22e299483a09bd6644c75",
+    "entries.json": "1ac19cd7315cb6e308ef3a070a84c21f1f83862c541bb6190d659c66ad840d6c"
+   },
+   "expect": {
+    "anchors": [
+     {
+      "seq": 1,
+      "index": 0,
+      "state": "confirmed",
+      "outcome": "FAILED",
+      "check": 2
+     }
+    ],
+    "confirmedRfc3161": 0,
+    "C14": "failed",
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED"
+   }
+  },
+  {
+   "id": "T41",
+   "dir": "t41-signer-certificate-nowhere",
+   "title": "no certificate in the token and no certificateChain",
+   "spec": [
+    "§10.3.4"
+   ],
+   "base": "W01's entry 1 alone",
+   "tsaRoots": [
+    "A"
+   ],
+   "built": "openssl cms -sign -nocerts, and no certificateChain",
+   "tokens": [
+    {
+     "genTime": "20261014000500.2509Z"
+    }
+   ],
+   "files": {
+    "anchors-1.json": "d4f3ad34f47c2567b931b1bdd7c2512c300be1398da9d9649eeae721a6c32b6c",
+    "entries.json": "1ac19cd7315cb6e308ef3a070a84c21f1f83862c541bb6190d659c66ad840d6c"
+   },
+   "expect": {
+    "anchors": [
+     {
+      "seq": 1,
+      "index": 0,
+      "state": "confirmed",
+      "outcome": "UNAVAILABLE",
+      "check": 5
+     }
+    ],
+    "confirmedRfc3161": 0,
+    "C14": "not exercised",
+    "integrity": false,
+    "capability": false,
+    "availability": true,
+    "referenceVerdict": "INCOMPLETE"
+   }
+  },
+  {
+   "id": "T42",
+   "dir": "t42-signer-certificate-in-bundle-chain",
+   "title": "T41's token, TSA A's certificate in the bundle's certificateChain",
+   "spec": [
+    "§10.3.4"
+   ],
+   "base": "W01's entry 1 alone",
+   "tsaRoots": [
+    "A"
+   ],
+   "built": "T41's token; the bundle's certificateChain carries TSA A",
+   "tokens": [
+    {
+     "genTime": "20261014000500.2509Z"
+    }
+   ],
+   "files": {
+    "anchors-1.json": "5dd064e564bd8532f92c44b104d9254a0395b82736e25796d301c930a58e29a4",
+    "entries.json": "1ac19cd7315cb6e308ef3a070a84c21f1f83862c541bb6190d659c66ad840d6c"
+   },
+   "expect": {
+    "anchors": [
+     {
+      "seq": 1,
+      "index": 0,
+      "state": "confirmed",
+      "outcome": "CONFIRMED",
+      "check": 0
+     }
+    ],
+    "confirmedRfc3161": 1,
+    "C14": "checked",
+    "integrity": false,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "VERIFIED"
+   }
+  },
+  {
+   "id": "T43",
+   "dir": "t43-rsassa-pss-signer",
+   "title": "TSA A2 signing with RSASSA-PSS",
+   "spec": [
+    "§10.3.4"
+   ],
+   "base": "W01's entry 1 alone",
+   "tsaRoots": [
+    "A"
+   ],
+   "built": "TSA A2 signing with RSASSA-PSS (openssl cms -keyopt rsa_padding_mode:pss)",
+   "tokens": [
+    {
+     "genTime": "20261014000500.2509Z",
+     "signature": "RSASSA-PSS"
+    }
+   ],
+   "files": {
+    "anchors-1.json": "4370050d10ce582219da2dd2b52887de445aaa56f3106548b99f23d3e5aeea69",
+    "entries.json": "1ac19cd7315cb6e308ef3a070a84c21f1f83862c541bb6190d659c66ad840d6c"
+   },
+   "expect": {
+    "anchors": [
+     {
+      "seq": 1,
+      "index": 0,
+      "state": "confirmed",
+      "outcome": "INCOMPLETE",
+      "check": 4
+     }
+    ],
+    "confirmedRfc3161": 0,
+    "C14": "not exercised",
+    "integrity": false,
+    "capability": true,
+    "availability": false,
+    "referenceVerdict": "INCOMPLETE"
+   }
+  },
+  {
+   "id": "T44",
+   "dir": "t44-sha1-signer-digest",
+   "title": "a SHA-1 digestAlgorithm, ecdsa-with-SHA1",
+   "spec": [
+    "§10.3.4"
+   ],
+   "base": "W01's entry 1 alone",
+   "tsaRoots": [
+    "A"
+   ],
+   "built": "SignerInfo digest SHA-1",
+   "tokens": [
+    {
+     "genTime": "20261014000500.2509Z"
+    }
+   ],
+   "files": {
+    "anchors-1.json": "ad95b9c1f5fef85311a1d688ee0e6c7984021d66665018f533d446113f59108e",
+    "entries.json": "1ac19cd7315cb6e308ef3a070a84c21f1f83862c541bb6190d659c66ad840d6c"
+   },
+   "expect": {
+    "anchors": [
+     {
+      "seq": 1,
+      "index": 0,
+      "state": "confirmed",
+      "outcome": "INCOMPLETE",
+      "check": 4
+     }
+    ],
+    "confirmedRfc3161": 0,
+    "C14": "not exercised",
+    "integrity": false,
+    "capability": true,
+    "availability": false,
+    "referenceVerdict": "INCOMPLETE"
+   }
+  },
+  {
+   "id": "T45",
+   "dir": "t45-tstinfo-critical-extension",
+   "title": "a TSTInfo extension marked critical",
+   "spec": [
+    "§10.3.2"
+   ],
+   "base": "W01's entry 1 alone",
+   "tsaRoots": [
+    "A"
+   ],
+   "built": "TSTInfo.extensions carries one critical extension, 2.999.113.9",
+   "tokens": [
+    {
+     "genTime": "20261014000500.2509Z"
+    }
+   ],
+   "files": {
+    "anchors-1.json": "57dcd4b113e25e6bc696385583fdb880e5d384a57ab28da35d9109a827ba36bb",
+    "entries.json": "1ac19cd7315cb6e308ef3a070a84c21f1f83862c541bb6190d659c66ad840d6c"
+   },
+   "expect": {
+    "anchors": [
+     {
+      "seq": 1,
+      "index": 0,
+      "state": "confirmed",
+      "outcome": "INCOMPLETE",
+      "check": 2
+     }
+    ],
+    "confirmedRfc3161": 0,
+    "C14": "not exercised",
+    "integrity": false,
+    "capability": true,
+    "availability": false,
+    "referenceVerdict": "INCOMPLETE"
+   }
+  },
+  {
+   "id": "T46",
+   "dir": "t46-tstinfo-version-2",
+   "title": "TSTInfo.version 2",
+   "spec": [
+    "§10.3.2"
+   ],
+   "base": "W01's entry 1 alone",
+   "tsaRoots": [
+    "A"
+   ],
+   "built": "TSTInfo.version 2",
+   "tokens": [
+    {
+     "genTime": "20261014000500.2509Z"
+    }
+   ],
+   "files": {
+    "anchors-1.json": "6ec499455d0adeb0b82e0e465aacb2e59cf971cb326d67a647a93281939ba174",
+    "entries.json": "1ac19cd7315cb6e308ef3a070a84c21f1f83862c541bb6190d659c66ad840d6c"
+   },
+   "expect": {
+    "anchors": [
+     {
+      "seq": 1,
+      "index": 0,
+      "state": "confirmed",
+      "outcome": "INCOMPLETE",
+      "check": 2
+     }
+    ],
+    "confirmedRfc3161": 0,
+    "C14": "not exercised",
+    "integrity": false,
+    "capability": true,
+    "availability": false,
+    "referenceVerdict": "INCOMPLETE"
+   }
+  },
+  {
+   "id": "T47",
+   "dir": "t47-gentime-trailing-zero",
+   "title": "genTime 20261014000500.250Z, a fraction ending in 0",
+   "spec": [
+    "§10.3.2"
+   ],
+   "base": "W01's entry 1 alone",
+   "tsaRoots": [
+    "A"
+   ],
+   "built": "genTime 20261014000500.250Z: a fraction ending in 0, which DER and RFC 3161 forbid",
+   "tokens": [
+    {
+     "genTime": "20261014000500.250Z"
+    }
+   ],
+   "files": {
+    "anchors-1.json": "14e69a450e31b8a4051253175d4508a21c26b68879babcfff33b680c29583951",
+    "entries.json": "1ac19cd7315cb6e308ef3a070a84c21f1f83862c541bb6190d659c66ad840d6c"
+   },
+   "expect": {
+    "anchors": [
+     {
+      "seq": 1,
+      "index": 0,
+      "state": "confirmed",
+      "outcome": "FAILED",
+      "check": 2
+     }
+    ],
+    "confirmedRfc3161": 0,
+    "C14": "failed",
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED"
+   }
+  },
+  {
+   "id": "T48",
+   "dir": "t48-failed-row-not-judged",
+   "title": "T01's row, and a failed row whose token's signature is zeroed",
+   "spec": [
+    "§10.3.1"
+   ],
+   "base": "W01's entry 1 alone",
+   "tsaRoots": [
+    "A"
+   ],
+   "built": "T01's row, and a failed row whose token's signature is zeroed",
+   "tokens": [
+    {
+     "genTime": "20261014000500.2509Z"
+    },
+    {
+     "genTime": "20261014000500.2509Z",
+     "state": "failed"
+    }
+   ],
+   "files": {
+    "anchors-1.json": "edf9c1a4bab1b265798f57a96ec2aa19c0b3e17d2fea2b0fa20fce8c4e66f1bc",
+    "entries.json": "1ac19cd7315cb6e308ef3a070a84c21f1f83862c541bb6190d659c66ad840d6c"
+   },
+   "expect": {
+    "anchors": [
+     {
+      "seq": 1,
+      "index": 0,
+      "state": "confirmed",
+      "outcome": "CONFIRMED",
+      "check": 0
+     },
+     {
+      "seq": 1,
+      "index": 1,
+      "state": "failed",
+      "outcome": "NOT_ASKED",
+      "check": 6
+     }
+    ],
+    "confirmedRfc3161": 1,
+    "C14": "checked",
+    "integrity": false,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "VERIFIED"
+   }
+  },
+  {
+   "id": "T60",
+   "dir": "t60-snapshot-before-its-round",
+   "title": "W01 and seven confirmed rows over entry 4, its snapshot, one per timing case",
+   "spec": [
+    "§10.3.7"
+   ],
+   "base": "§13.17's W01, byte for byte",
+   "tsaRoots": [
+    "A"
+   ],
+   "built": "W01's run; seven confirmed rfc3161 rows over entry 4 (the snapshot), one per timing case",
+   "tokens": [
+    {
+     "service": "narrow",
+     "genTime": "20261029001000Z",
+     "accuracy": {
+      "seconds": 1
+     }
+    },
+    {
+     "service": "no accuracy",
+     "genTime": "20261029001000Z",
+     "accuracy": null
+    },
+    {
+     "service": "broad",
+     "genTime": "20261029001000Z",
+     "accuracy": {
+      "seconds": 3600
+     }
+    },
+    {
+     "service": "equal",
+     "genTime": "20261029005959Z",
+     "accuracy": {
+      "seconds": 1
+     }
+    },
+    {
+     "service": "micros",
+     "genTime": "20261029005959.999Z",
+     "accuracy": {
+      "micros": 999
+     }
+    },
+    {
+     "service": "all three",
+     "genTime": "20261029005958Z",
+     "accuracy": {
+      "seconds": 1,
+      "millis": 999,
+      "micros": 999
+     }
+    },
+    {
+     "service": "after",
+     "genTime": "20261029010005Z",
+     "accuracy": {
+      "seconds": 1
+     }
+    }
+   ],
+   "files": {
+    "anchors-4.json": "73ec7452d2275500079788eaa278eba9927e7f27a8a5fab6812600a3a4100a96",
+    "commitment-2.json": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+    "commitment-3.json": "36418d36d50b57970bf49712675c1bad5ee748b97393430d26ce994ca05f27cd",
+    "commitment-4.json": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b",
+    "commitment-5.json": "4849072477039b78bf8cdb9b8fb2277aae657c6face555fea908bd382b6795e1",
+    "entries.json": "ab0f76872f28a8c98f299e0f1f12e1ecd3678a2ada687f343a6451dcc401239c",
+    "entry-set-3-1.json": "52f91d65b7cb256b118c84e76ce3d5e406f58be17c855e9a4862fff693dd82fe",
+    "entry-set-4-1.json": "f50a7f00c644e687f4e7e86cbcd60ef098e3febc97be02b77dce2a6585ba0023",
+    "entry-set-4-2.json": "e9dd1faa47a897e7cc116b27de6f7831a6742dc6909df3249848a14208628d16"
+   },
+   "expect": {
+    "anchors": [
+     {
+      "seq": 4,
+      "index": 0,
+      "state": "confirmed",
+      "outcome": "CONFIRMED",
+      "check": 0,
+      "round": "ESTABLISHED"
+     },
+     {
+      "seq": 4,
+      "index": 1,
+      "state": "confirmed",
+      "outcome": "CONFIRMED",
+      "check": 0,
+      "round": "NO_ACCURACY"
+     },
+     {
+      "seq": 4,
+      "index": 2,
+      "state": "confirmed",
+      "outcome": "CONFIRMED",
+      "check": 0,
+      "round": "REACHES_ROUND"
+     },
+     {
+      "seq": 4,
+      "index": 3,
+      "state": "confirmed",
+      "outcome": "CONFIRMED",
+      "check": 0,
+      "round": "REACHES_ROUND"
+     },
+     {
+      "seq": 4,
+      "index": 4,
+      "state": "confirmed",
+      "outcome": "CONFIRMED",
+      "check": 0,
+      "round": "ESTABLISHED"
+     },
+     {
+      "seq": 4,
+      "index": 5,
+      "state": "confirmed",
+      "outcome": "CONFIRMED",
+      "check": 0,
+      "round": "ESTABLISHED"
+     },
+     {
+      "seq": 4,
+      "index": 6,
+      "state": "confirmed",
+      "outcome": "CONFIRMED",
+      "check": 0,
+      "round": "REACHES_ROUND"
+     }
+    ],
+    "confirmedRfc3161": 7,
+    "C14": "checked",
+    "integrity": false,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "VERIFIED"
+   }
+  },
+  {
+   "id": "T61",
+   "dir": "t60-snapshot-before-its-round",
+   "title": "T60 with no trust root supplied",
+   "spec": [
+    "§10.3.7",
+    "§10.3.6"
+   ],
+   "base": "§13.17's W01, byte for byte",
+   "tsaRoots": [],
+   "built": "W01's run; seven confirmed rfc3161 rows over entry 4 (the snapshot), one per timing case",
+   "tokens": [
+    {
+     "service": "narrow",
+     "genTime": "20261029001000Z",
+     "accuracy": {
+      "seconds": 1
+     }
+    },
+    {
+     "service": "no accuracy",
+     "genTime": "20261029001000Z",
+     "accuracy": null
+    },
+    {
+     "service": "broad",
+     "genTime": "20261029001000Z",
+     "accuracy": {
+      "seconds": 3600
+     }
+    },
+    {
+     "service": "equal",
+     "genTime": "20261029005959Z",
+     "accuracy": {
+      "seconds": 1
+     }
+    },
+    {
+     "service": "micros",
+     "genTime": "20261029005959.999Z",
+     "accuracy": {
+      "micros": 999
+     }
+    },
+    {
+     "service": "all three",
+     "genTime": "20261029005958Z",
+     "accuracy": {
+      "seconds": 1,
+      "millis": 999,
+      "micros": 999
+     }
+    },
+    {
+     "service": "after",
+     "genTime": "20261029010005Z",
+     "accuracy": {
+      "seconds": 1
+     }
+    }
+   ],
+   "files": {
+    "anchors-4.json": "73ec7452d2275500079788eaa278eba9927e7f27a8a5fab6812600a3a4100a96",
+    "commitment-2.json": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+    "commitment-3.json": "36418d36d50b57970bf49712675c1bad5ee748b97393430d26ce994ca05f27cd",
+    "commitment-4.json": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b",
+    "commitment-5.json": "4849072477039b78bf8cdb9b8fb2277aae657c6face555fea908bd382b6795e1",
+    "entries.json": "ab0f76872f28a8c98f299e0f1f12e1ecd3678a2ada687f343a6451dcc401239c",
+    "entry-set-3-1.json": "52f91d65b7cb256b118c84e76ce3d5e406f58be17c855e9a4862fff693dd82fe",
+    "entry-set-4-1.json": "f50a7f00c644e687f4e7e86cbcd60ef098e3febc97be02b77dce2a6585ba0023",
+    "entry-set-4-2.json": "e9dd1faa47a897e7cc116b27de6f7831a6742dc6909df3249848a14208628d16"
+   },
+   "expect": {
+    "anchors": [
+     {
+      "seq": 4,
+      "index": 0,
+      "state": "confirmed",
+      "outcome": "UNTRUSTED",
+      "check": 12,
+      "round": "NOT_CONFIRMED"
+     },
+     {
+      "seq": 4,
+      "index": 1,
+      "state": "confirmed",
+      "outcome": "UNTRUSTED",
+      "check": 12,
+      "round": "NOT_CONFIRMED"
+     },
+     {
+      "seq": 4,
+      "index": 2,
+      "state": "confirmed",
+      "outcome": "UNTRUSTED",
+      "check": 12,
+      "round": "NOT_CONFIRMED"
+     },
+     {
+      "seq": 4,
+      "index": 3,
+      "state": "confirmed",
+      "outcome": "UNTRUSTED",
+      "check": 12,
+      "round": "NOT_CONFIRMED"
+     },
+     {
+      "seq": 4,
+      "index": 4,
+      "state": "confirmed",
+      "outcome": "UNTRUSTED",
+      "check": 12,
+      "round": "NOT_CONFIRMED"
+     },
+     {
+      "seq": 4,
+      "index": 5,
+      "state": "confirmed",
+      "outcome": "UNTRUSTED",
+      "check": 12,
+      "round": "NOT_CONFIRMED"
+     },
+     {
+      "seq": 4,
+      "index": 6,
+      "state": "confirmed",
+      "outcome": "UNTRUSTED",
+      "check": 12,
+      "round": "NOT_CONFIRMED"
+     }
+    ],
+    "confirmedRfc3161": 0,
+    "C14": "checked",
+    "integrity": false,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "VERIFIED"
+   }
+  },
+  {
+   "id": "T67",
+   "dir": "t67-void-before-its-round",
+   "title": "W01 and a confirmed row over entry 5, its void",
+   "spec": [
+    "§10.3.7"
+   ],
+   "base": "§13.17's W01, byte for byte",
+   "tsaRoots": [
+    "A"
+   ],
+   "built": "W01's run; the void (entry 5) stamped at 00:40:00Z with accuracy 500 ms",
+   "tokens": [
+    {
+     "genTime": "20261029004000Z",
+     "accuracy": {
+      "millis": 500
+     }
+    }
+   ],
+   "files": {
+    "anchors-5.json": "e7afb22e3c3aa9df105ab5018fb2641c0d8d2a8cac7515137c0e4ecdc82dc303",
+    "commitment-2.json": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+    "commitment-3.json": "36418d36d50b57970bf49712675c1bad5ee748b97393430d26ce994ca05f27cd",
+    "commitment-4.json": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b",
+    "commitment-5.json": "4849072477039b78bf8cdb9b8fb2277aae657c6face555fea908bd382b6795e1",
+    "entries.json": "ab0f76872f28a8c98f299e0f1f12e1ecd3678a2ada687f343a6451dcc401239c",
+    "entry-set-3-1.json": "52f91d65b7cb256b118c84e76ce3d5e406f58be17c855e9a4862fff693dd82fe",
+    "entry-set-4-1.json": "f50a7f00c644e687f4e7e86cbcd60ef098e3febc97be02b77dce2a6585ba0023",
+    "entry-set-4-2.json": "e9dd1faa47a897e7cc116b27de6f7831a6742dc6909df3249848a14208628d16"
+   },
+   "expect": {
+    "anchors": [
+     {
+      "seq": 5,
+      "index": 0,
+      "state": "confirmed",
+      "outcome": "CONFIRMED",
+      "check": 0,
+      "round": "ESTABLISHED"
+     }
+    ],
+    "confirmedRfc3161": 1,
+    "C14": "checked",
+    "integrity": false,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "VERIFIED"
+   }
+  }
+ ],
+ "opensslWitness": {
+  "note": "OpenSSL 3.0.13's `openssl ts -verify -token_in -digest <entryHash> -CAfile <roots> -attime <genTime>` over each token, run after the vectors were built. Recorded, not asserted against expect. It accepts what this document refuses in T39, T40 (accuracy outside 1..999), T44 (SHA-1), T45 (a critical TSTInfo extension) and T47 (a trailing zero); it reports T43's valid RSASSA-PSS token as a signature failure (`openssl cms -verify` accepts it), and it knows nothing of confirmedAt, publishedAt or a round.",
+  "vectors": {
+   "T01": [
+    {
+     "CAfile": [
+      "root-a"
+     ],
+     "untrusted": [],
+     "attime": 1791936300,
+     "ok": true,
+     "said": "Verification: OK"
+    },
+    {
+     "CAfile": [],
+     "untrusted": [],
+     "attime": 1791936300,
+     "ok": false,
+     "said": "4047C9A91E7F0000:error:05800088:x509 certificate routines:X509_load_cert_crl_file_ex:no certificate or crl found:../crypto/x509/by_file.c:251:"
+    },
+    {
+     "CAfile": [
+      "root-b"
+     ],
+     "untrusted": [],
+     "attime": 1791936300,
+     "ok": false,
+     "said": "406784A2F67F0000:error:17800064:time stamp routines:ts_verify_cert:certificate verify error:../crypto/ts/ts_rsp_verify.c:190:Verify error:unable to get local issuer certificate"
+    }
+   ],
+   "T04": [
+    {
+     "CAfile": [
+      "root-a"
+     ],
+     "untrusted": [],
+     "attime": 1791936300,
+     "ok": false,
+     "said": "40775084087F0000:error:17800064:time stamp routines:ts_verify_cert:certificate verify error:../crypto/ts/ts_rsp_verify.c:190:Verify error:self-signed certificate in certificate chain"
+    },
+    {
+     "CAfile": [
+      "root-b"
+     ],
+     "untrusted": [],
+     "attime": 1791936300,
+     "ok": true,
+     "said": "Verification: OK"
+    }
+   ],
+   "T05": [
+    {
+     "CAfile": [
+      "root-a"
+     ],
+     "untrusted": [],
+     "attime": 1791936300,
+     "ok": false,
+     "said": "40478FE1707F0000:error:17800064:time stamp routines:ts_verify_cert:certificate verify error:../crypto/ts/ts_rsp_verify.c:190:Verify error:self-signed certificate in certificate chain"
+    }
+   ],
+   "T06": [
+    {
+     "CAfile": [
+      "root-a"
+     ],
+     "untrusted": [],
+     "attime": 1791936300,
+     "ok": true,
+     "said": "Verification: OK"
+    }
+   ],
+   "T07": [
+    {
+     "CAfile": [
+      "root-a"
+     ],
+     "untrusted": [
+      "intermediate-a1"
+     ],
+     "attime": 1791936300,
+     "ok": true,
+     "said": "Verification: OK"
+    },
+    {
+     "CAfile": [
+      "root-a"
+     ],
+     "untrusted": [],
+     "attime": 1791936300,
+     "ok": false,
+     "said": "4077AA7F387F0000:error:17800064:time stamp routines:ts_verify_cert:certificate verify error:../crypto/ts/ts_rsp_verify.c:190:Verify error:unable to get local issuer certificate"
+    }
+   ],
+   "T08": [
+    {
+     "CAfile": [
+      "root-a"
+     ],
+     "untrusted": [],
+     "attime": 1791936300,
+     "ok": false,
+     "said": "40F74A75027F0000:error:17800064:time stamp routines:ts_verify_cert:certificate verify error:../crypto/ts/ts_rsp_verify.c:190:Verify error:unable to get local issuer certificate"
+    }
+   ],
+   "T09": [
+    {
+     "CAfile": [
+      "root-a"
+     ],
+     "untrusted": [],
+     "attime": 1791936300,
+     "ok": false,
+     "said": "4027B38B7D7F0000:error:17800064:time stamp routines:ts_verify_cert:certificate verify error:../crypto/ts/ts_rsp_verify.c:190:Verify error:invalid CA certificate"
+    }
+   ],
+   "T10": [
+    {
+     "CAfile": [
+      "root-a"
+     ],
+     "untrusted": [],
+     "attime": 1791936300,
+     "ok": true,
+     "said": "Verification: OK"
+    }
+   ],
+   "T11": [
+    {
+     "CAfile": [
+      "root-a"
+     ],
+     "untrusted": [],
+     "attime": 1791936300,
+     "ok": true,
+     "said": "Verification: OK"
+    }
+   ],
+   "T21": [
+    {
+     "CAfile": [
+      "root-a"
+     ],
+     "untrusted": [],
+     "attime": 1791936300,
+     "ok": false,
+     "said": "4047B4FFA67F0000:error:1780006E:time stamp routines:TS_RESP_verify_signature:there must be one signer:../crypto/ts/ts_rsp_verify.c:112:"
+    }
+   ],
+   "T22": [
+    {
+     "CAfile": [
+      "root-a"
+     ],
+     "untrusted": [],
+     "attime": 1791936300,
+     "ok": false,
+     "said": "4047919C737F0000:error:1780006D:time stamp routines:TS_RESP_verify_signature:signature failure:../crypto/ts/ts_rsp_verify.c:148:"
+    }
+   ],
+   "T22-before": [
+    {
+     "CAfile": [
+      "root-a"
+     ],
+     "untrusted": [],
+     "attime": 1791936300,
+     "ok": true,
+     "said": "Verification: OK"
+    }
+   ],
+   "T23": [
+    {
+     "CAfile": [
+      "root-a"
+     ],
+     "untrusted": [],
+     "attime": 1791936300,
+     "ok": false,
+     "said": "40F7F56C9F7F0000:error:1780006D:time stamp routines:TS_RESP_verify_signature:signature failure:../crypto/ts/ts_rsp_verify.c:148:"
+    }
+   ],
+   "T24": [
+    {
+     "CAfile": [
+      "root-a"
+     ],
+     "untrusted": [],
+     "attime": 1791936300,
+     "ok": false,
+     "said": "40D78B65F07F0000:error:1780006D:time stamp routines:TS_RESP_verify_signature:signature failure:../crypto/ts/ts_rsp_verify.c:148:"
+    }
+   ],
+   "T25": [
+    {
+     "CAfile": [
+      "root-a"
+     ],
+     "untrusted": [],
+     "attime": 1791936300,
+     "ok": false,
+     "said": "40270E05227F0000:error:1700006C:CMS routines:OSSL_ESS_check_signing_certs:content type not signed data:../crypto/ess/ess_lib.c:296:"
+    }
+   ],
+   "T26": [
+    {
+     "CAfile": [
+      "root-a"
+     ],
+     "untrusted": [],
+     "attime": 1791936300,
+     "ok": false,
+     "said": "40F79E4D8B7F0000:error:1B000068:ESS routines:find:ess cert id not found:../crypto/ess/ess_lib.c:280:"
+    }
+   ],
+   "T27": [
+    {
+     "CAfile": [
+      "root-a"
+     ],
+     "untrusted": [],
+     "attime": 1791936300,
+     "ok": false,
+     "said": "40C77A99057F0000:error:17800064:time stamp routines:ts_verify_cert:certificate verify error:../crypto/ts/ts_rsp_verify.c:190:Verify error:unsuitable certificate purpose"
+    }
+   ],
+   "T28": [
+    {
+     "CAfile": [
+      "root-a"
+     ],
+     "untrusted": [],
+     "attime": 1791936300,
+     "ok": false,
+     "said": "4067E872A67F0000:error:17800064:time stamp routines:ts_verify_cert:certificate verify error:../crypto/ts/ts_rsp_verify.c:190:Verify error:unsuitable certificate purpose"
+    }
+   ],
+   "T29": [
+    {
+     "CAfile": [
+      "root-a"
+     ],
+     "untrusted": [],
+     "attime": 1791936300,
+     "ok": false,
+     "said": "40C77D1A2D7F0000:error:17800064:time stamp routines:ts_verify_cert:certificate verify error:../crypto/ts/ts_rsp_verify.c:190:Verify error:unsuitable certificate purpose"
+    }
+   ],
+   "T30": [
+    {
+     "CAfile": [
+      "root-a"
+     ],
+     "untrusted": [],
+     "attime": 1791936300,
+     "ok": false,
+     "said": "4027BABC697F0000:error:17800064:time stamp routines:ts_verify_cert:certificate verify error:../crypto/ts/ts_rsp_verify.c:190:Verify error:unsuitable certificate purpose"
+    }
+   ],
+   "T31": [
+    {
+     "CAfile": [
+      "root-a"
+     ],
+     "untrusted": [],
+     "attime": 1791936300,
+     "ok": false,
+     "said": "40F7CFEAE47F0000:error:17800064:time stamp routines:ts_verify_cert:certificate verify error:../crypto/ts/ts_rsp_verify.c:190:Verify error:certificate has expired"
+    }
+   ],
+   "T32": [
+    {
+     "CAfile": [
+      "root-a"
+     ],
+     "untrusted": [],
+     "attime": 1791936300,
+     "ok": false,
+     "said": "40B766F8337F0000:error:17800067:time stamp routines:ts_check_imprints:message imprint mismatch:../crypto/ts/ts_rsp_verify.c:512:"
+    }
+   ],
+   "T37": [
+    {
+     "CAfile": [
+      "root-a"
+     ],
+     "untrusted": [],
+     "attime": 1791935998,
+     "ok": true,
+     "said": "Verification: OK"
+    }
+   ],
+   "T38b": [
+    {
+     "CAfile": [
+      "root-a"
+     ],
+     "untrusted": [],
+     "attime": 1792022400,
+     "ok": true,
+     "said": "Verification: OK"
+    }
+   ],
+   "T47": [
+    {
+     "CAfile": [
+      "root-a"
+     ],
+     "untrusted": [],
+     "attime": 1791936300,
+     "ok": true,
+     "said": "Verification: OK"
+    }
+   ],
+   "T39": [
+    {
+     "CAfile": [
+      "root-a"
+     ],
+     "untrusted": [],
+     "attime": 1791936300,
+     "ok": true,
+     "said": "Verification: OK"
+    }
+   ],
+   "T40": [
+    {
+     "CAfile": [
+      "root-a"
+     ],
+     "untrusted": [],
+     "attime": 1791936300,
+     "ok": true,
+     "said": "Verification: OK"
+    }
+   ],
+   "T41": [
+    {
+     "CAfile": [
+      "root-a"
+     ],
+     "untrusted": [],
+     "attime": 1791936300,
+     "ok": false,
+     "said": "40D726B0C57F0000:error:10800080:PKCS7 routines:PKCS7_get0_signers:signer certificate not found:../crypto/pkcs7/pk7_smime.c:412:"
+    }
+   ],
+   "T42": [
+    {
+     "CAfile": [
+      "root-a"
+     ],
+     "untrusted": [
+      "tsa-a"
+     ],
+     "attime": 1791936300,
+     "ok": true,
+     "said": "Verification: OK"
+    }
+   ],
+   "T43": [
+    {
+     "CAfile": [
+      "root-a"
+     ],
+     "untrusted": [],
+     "attime": 1791936300,
+     "ok": false,
+     "said": "4077ED32C47F0000:error:1780006D:time stamp routines:TS_RESP_verify_signature:signature failure:../crypto/ts/ts_rsp_verify.c:148:"
+    }
+   ],
+   "T44": [
+    {
+     "CAfile": [
+      "root-a"
+     ],
+     "untrusted": [],
+     "attime": 1791936300,
+     "ok": true,
+     "said": "Verification: OK"
+    }
+   ],
+   "T45": [
+    {
+     "CAfile": [
+      "root-a"
+     ],
+     "untrusted": [],
+     "attime": 1791936300,
+     "ok": true,
+     "said": "Verification: OK"
+    }
+   ],
+   "T46": [
+    {
+     "CAfile": [
+      "root-a"
+     ],
+     "untrusted": [],
+     "attime": 1791936300,
+     "ok": false,
+     "said": "40178F5EDB7F0000:error:17800071:time stamp routines:int_ts_RESP_verify_token:unsupported version:../crypto/ts/ts_rsp_verify.c:314:"
+    }
+   ],
+   "T60:narrow": [
+    {
+     "CAfile": [
+      "root-a"
+     ],
+     "untrusted": [],
+     "attime": 1793232600,
+     "ok": true,
+     "said": "Verification: OK"
+    }
+   ],
+   "T60:no accuracy": [
+    {
+     "CAfile": [
+      "root-a"
+     ],
+     "untrusted": [],
+     "attime": 1793232600,
+     "ok": true,
+     "said": "Verification: OK"
+    }
+   ],
+   "T60:broad": [
+    {
+     "CAfile": [
+      "root-a"
+     ],
+     "untrusted": [],
+     "attime": 1793232600,
+     "ok": true,
+     "said": "Verification: OK"
+    }
+   ],
+   "T60:equal": [
+    {
+     "CAfile": [
+      "root-a"
+     ],
+     "untrusted": [],
+     "attime": 1793235599,
+     "ok": true,
+     "said": "Verification: OK"
+    }
+   ],
+   "T60:micros": [
+    {
+     "CAfile": [
+      "root-a"
+     ],
+     "untrusted": [],
+     "attime": 1793235599,
+     "ok": true,
+     "said": "Verification: OK"
+    }
+   ],
+   "T60:all three": [
+    {
+     "CAfile": [
+      "root-a"
+     ],
+     "untrusted": [],
+     "attime": 1793235598,
+     "ok": true,
+     "said": "Verification: OK"
+    }
+   ],
+   "T60:after": [
+    {
+     "CAfile": [
+      "root-a"
+     ],
+     "untrusted": [],
+     "attime": 1793235605,
+     "ok": true,
+     "said": "Verification: OK"
+    }
+   ],
+   "T67": [
+    {
+     "CAfile": [
+      "root-a"
+     ],
+     "untrusted": [],
+     "attime": 1793234400,
+     "ok": true,
+     "said": "Verification: OK"
+    }
+   ],
+   "T12": [
+    {
+     "CAfile": [
+      "root-a"
+     ],
+     "untrusted": [],
+     "attime": 1792688941,
+     "ok": true,
+     "said": "Verification: OK"
+    }
+   ]
+  }
+ },
+ "publisherWitness": {
+  "note": "The publisher's own token verifier, verifyTimeStampToken, copied out read-only and run under Node 24 after this revision's verifier and every expect block were written: over each rfc3161 row's token, with the bundle's entry hash and the vector's roots as its trust anchors (none for T02 and T61), and its createdBefore against the round for T60, T61 and T67. Recorded, not asserted against expect, and no expectation was changed because of it. It reads the token alone - never the bundle's certificateChain, attestedHash or confirmedAt, nor the entry's publishedAt - so it verifies T33, T35, T36, T37 and T37b, whose faults are in the row, and refuses T07 and T42, whose certificates are in the bundle; confirmedAtWouldBe is what its route would publish for the token, its microsecond genTime through a JavaScript Date. Where it asks this document's question it agrees, except that it accepts T45's critical TSTInfo extension (capability here) and T47's trailing zero (integrity here), and calls T46's version 2 malformed (capability here). Its createdBefore answers for T60 and T67 are §10.3.7's, row for row.",
+  "vectors": {
+   "T01": [
+    {
+     "index": 0,
+     "state": "confirmed",
+     "verified": true,
+     "genTimeMicros": "1791936300250900",
+     "accuracyMicros": "1000000",
+     "confirmedAtWouldBe": 1791936300250,
+     "rowConfirmedAt": 1791936300250
+    }
+   ],
+   "T02": [
+    {
+     "index": 0,
+     "state": "confirmed",
+     "verified": false,
+     "failure": "trust_not_configured",
+     "detail": "no RFC 3161 trust anchor is configured, so the signer cannot be trusted"
+    }
+   ],
+   "T03": [
+    {
+     "index": 0,
+     "state": "confirmed",
+     "verified": false,
+     "failure": "untrusted",
+     "detail": "the signing certificate does not chain to a configured trust anchor: no anchor, and no certificate the token carries, issued it"
+    }
+   ],
+   "T04": [
+    {
+     "index": 0,
+     "state": "confirmed",
+     "verified": false,
+     "failure": "untrusted",
+     "detail": "the signing certificate does not chain to a configured trust anchor: no anchor, and no certificate the token carries, issued it"
+    }
+   ],
+   "T05": [
+    {
+     "index": 0,
+     "state": "confirmed",
+     "verified": false,
+     "failure": "untrusted",
+     "detail": "the signing certificate does not chain to a configured trust anchor: a certificate on the way is not signed by the issuer it names"
+    }
+   ],
+   "T06": [
+    {
+     "index": 0,
+     "state": "confirmed",
+     "verified": true,
+     "genTimeMicros": "1791936300250900",
+     "accuracyMicros": "1000000",
+     "confirmedAtWouldBe": 1791936300250,
+     "rowConfirmedAt": 1791936300250
+    }
+   ],
+   "T07": [
+    {
+     "index": 0,
+     "state": "confirmed",
+     "verified": false,
+     "failure": "untrusted",
+     "detail": "the signing certificate does not chain to a configured trust anchor: no anchor, and no certificate the token carries, issued it"
+    }
+   ],
+   "T08": [
+    {
+     "index": 0,
+     "state": "confirmed",
+     "verified": false,
+     "failure": "untrusted",
+     "detail": "the signing certificate does not chain to a configured trust anchor: no anchor, and no certificate the token carries, issued it"
+    }
+   ],
+   "T09": [
+    {
+     "index": 0,
+     "state": "confirmed",
+     "verified": false,
+     "failure": "untrusted",
+     "detail": "the signing certificate does not chain to a configured trust anchor: an issuing certificate is not a CA"
+    }
+   ],
+   "T10": [
+    {
+     "index": 0,
+     "state": "confirmed",
+     "verified": true,
+     "genTimeMicros": "1791936300250900",
+     "accuracyMicros": "1000000",
+     "confirmedAtWouldBe": 1791936300250,
+     "rowConfirmedAt": 1791936300250
+    }
+   ],
+   "T11": [
+    {
+     "index": 0,
+     "state": "confirmed",
+     "verified": true,
+     "genTimeMicros": "1791936300250900",
+     "accuracyMicros": "1000000",
+     "confirmedAtWouldBe": 1791936300250,
+     "rowConfirmedAt": 1791936300250
+    }
+   ],
+   "T12": [
+    {
+     "index": 0,
+     "state": "confirmed",
+     "verified": true,
+     "genTimeMicros": "1792688941780000",
+     "accuracyMicros": "1500100",
+     "confirmedAtWouldBe": 1792688941780,
+     "rowConfirmedAt": 1792688941780
+    }
+   ],
+   "T20": [
+    {
+     "index": 0,
+     "state": "confirmed",
+     "verified": false,
+     "failure": "malformed",
+     "detail": "not an RFC 3161 timestamp token this verifier reads: the ContentInfo is not a CMS SignedData"
+    }
+   ],
+   "T21": [
+    {
+     "index": 0,
+     "state": "confirmed",
+     "verified": false,
+     "failure": "malformed",
+     "detail": "not an RFC 3161 timestamp token this verifier reads: the token carries 0 signatures, and a timestamp token carries exactly the authority's"
+    }
+   ],
+   "T22": [
+    {
+     "index": 0,
+     "state": "confirmed",
+     "verified": false,
+     "failure": "signature_invalid",
+     "detail": "the signature over the token’s signed attributes is not its signing certificate’s"
+    }
+   ],
+   "T23": [
+    {
+     "index": 0,
+     "state": "confirmed",
+     "verified": false,
+     "failure": "signature_invalid",
+     "detail": "the signature over the token’s signed attributes is not its signing certificate’s"
+    }
+   ],
+   "T24": [
+    {
+     "index": 0,
+     "state": "confirmed",
+     "verified": false,
+     "failure": "signature_invalid",
+     "detail": "the signed message digest is not the digest of the token’s TSTInfo"
+    }
+   ],
+   "T25": [
+    {
+     "index": 0,
+     "state": "confirmed",
+     "verified": false,
+     "failure": "signer_unacceptable",
+     "detail": "the token names no signing certificate (RFC 3161 §2.4.1)"
+    }
+   ],
+   "T26": [
+    {
+     "index": 0,
+     "state": "confirmed",
+     "verified": false,
+     "failure": "signer_unacceptable",
+     "detail": "the certificate that signed the token is not the one its signing-certificate attribute names"
+    }
+   ],
+   "T27": [
+    {
+     "index": 0,
+     "state": "confirmed",
+     "verified": false,
+     "failure": "signer_unacceptable",
+     "detail": "the signing certificate is not a timestamping certificate: its extended key usage must be timestamping alone, and critical"
+    }
+   ],
+   "T28": [
+    {
+     "index": 0,
+     "state": "confirmed",
+     "verified": false,
+     "failure": "signer_unacceptable",
+     "detail": "the signing certificate is not a timestamping certificate: its extended key usage must be timestamping alone, and critical"
+    }
+   ],
+   "T29": [
+    {
+     "index": 0,
+     "state": "confirmed",
+     "verified": false,
+     "failure": "signer_unacceptable",
+     "detail": "the signing certificate is not a timestamping certificate: its extended key usage must be timestamping alone, and critical"
+    }
+   ],
+   "T30": [
+    {
+     "index": 0,
+     "state": "confirmed",
+     "verified": false,
+     "failure": "signer_unacceptable",
+     "detail": "the signing certificate’s key usage is not signing alone"
+    }
+   ],
+   "T31": [
+    {
+     "index": 0,
+     "state": "confirmed",
+     "verified": false,
+     "failure": "signer_unacceptable",
+     "detail": "the signing certificate was not valid at the token's genTime, 2026-10-14T00:05:00.250900Z"
+    }
+   ],
+   "T32": [
+    {
+     "index": 0,
+     "state": "confirmed",
+     "verified": false,
+     "failure": "imprint_mismatch",
+     "detail": "token timestamps 0000000000000000000000000000000000000000000000000000000000000001, and we asked about d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+    }
+   ],
+   "T33": [
+    {
+     "index": 0,
+     "state": "confirmed",
+     "verified": true,
+     "genTimeMicros": "1791936300250900",
+     "accuracyMicros": "1000000",
+     "confirmedAtWouldBe": 1791936300250,
+     "rowConfirmedAt": 1791936300250
+    }
+   ],
+   "T34": [
+    {
+     "index": 0,
+     "state": "confirmed",
+     "verified": false,
+     "failure": "imprint_mismatch",
+     "detail": "token hashes with 2.16.840.1.101.3.4.2.3, not SHA-256"
+    }
+   ],
+   "T35": [
+    {
+     "index": 0,
+     "state": "confirmed",
+     "verified": true,
+     "genTimeMicros": "1791936300250900",
+     "accuracyMicros": "1000000",
+     "confirmedAtWouldBe": 1791936300250,
+     "rowConfirmedAt": 1791936300251
+    }
+   ],
+   "T36": [
+    {
+     "index": 0,
+     "state": "confirmed",
+     "verified": true,
+     "genTimeMicros": "1791936300250900",
+     "accuracyMicros": "1000000",
+     "confirmedAtWouldBe": 1791936300250,
+     "rowConfirmedAt": null
+    }
+   ],
+   "T37": [
+    {
+     "index": 0,
+     "state": "confirmed",
+     "verified": true,
+     "genTimeMicros": "1791935998000000",
+     "accuracyMicros": "1000000",
+     "confirmedAtWouldBe": 1791935998000,
+     "rowConfirmedAt": 1791935998000
+    }
+   ],
+   "T37b": [
+    {
+     "index": 0,
+     "state": "confirmed",
+     "verified": true,
+     "genTimeMicros": "1791935998900000",
+     "accuracyMicros": null,
+     "confirmedAtWouldBe": 1791935998900,
+     "rowConfirmedAt": 1791935998900
+    }
+   ],
+   "T38": [
+    {
+     "index": 0,
+     "state": "confirmed",
+     "verified": true,
+     "genTimeMicros": "1791935999500000",
+     "accuracyMicros": null,
+     "confirmedAtWouldBe": 1791935999500,
+     "rowConfirmedAt": 1791935999500
+    }
+   ],
+   "T38b": [
+    {
+     "index": 0,
+     "state": "confirmed",
+     "verified": true,
+     "genTimeMicros": "1792022400000000",
+     "accuracyMicros": null,
+     "confirmedAtWouldBe": 1792022400000,
+     "rowConfirmedAt": 1792022400000
+    }
+   ],
+   "T39": [
+    {
+     "index": 0,
+     "state": "confirmed",
+     "verified": false,
+     "failure": "accuracy_malformed",
+     "detail": "TSTInfo accuracy: millis is 0, outside 1 to 999"
+    }
+   ],
+   "T40": [
+    {
+     "index": 0,
+     "state": "confirmed",
+     "verified": false,
+     "failure": "accuracy_malformed",
+     "detail": "TSTInfo accuracy: millis is 1000, outside 1 to 999"
+    }
+   ],
+   "T41": [
+    {
+     "index": 0,
+     "state": "confirmed",
+     "verified": false,
+     "failure": "signer_unacceptable",
+     "detail": "the token does not carry the certificate that signed it"
+    }
+   ],
+   "T42": [
+    {
+     "index": 0,
+     "state": "confirmed",
+     "verified": false,
+     "failure": "signer_unacceptable",
+     "detail": "the token does not carry the certificate that signed it"
+    }
+   ],
+   "T43": [
+    {
+     "index": 0,
+     "state": "confirmed",
+     "verified": false,
+     "failure": "unsupported",
+     "detail": "the token's signature uses the signature algorithm 1.2.840.113549.1.1.10"
+    }
+   ],
+   "T44": [
+    {
+     "index": 0,
+     "state": "confirmed",
+     "verified": false,
+     "failure": "unsupported",
+     "detail": "the token is signed over a 1.3.14.3.2.26 digest, which this verifier does not accept"
+    }
+   ],
+   "T45": [
+    {
+     "index": 0,
+     "state": "confirmed",
+     "verified": true,
+     "genTimeMicros": "1791936300250900",
+     "accuracyMicros": "1000000",
+     "confirmedAtWouldBe": 1791936300250,
+     "rowConfirmedAt": 1791936300250
+    }
+   ],
+   "T46": [
+    {
+     "index": 0,
+     "state": "confirmed",
+     "verified": false,
+     "failure": "malformed",
+     "detail": "not an RFC 3161 timestamp token this verifier reads: the TSTInfo is not version 1"
+    }
+   ],
+   "T47": [
+    {
+     "index": 0,
+     "state": "confirmed",
+     "verified": true,
+     "genTimeMicros": "1791936300250000",
+     "accuracyMicros": "1000000",
+     "confirmedAtWouldBe": 1791936300250,
+     "rowConfirmedAt": 1791936300250
+    }
+   ],
+   "T48": [
+    {
+     "index": 0,
+     "state": "confirmed",
+     "verified": true,
+     "genTimeMicros": "1791936300250900",
+     "accuracyMicros": "1000000",
+     "confirmedAtWouldBe": 1791936300250,
+     "rowConfirmedAt": 1791936300250
+    },
+    {
+     "index": 1,
+     "state": "failed",
+     "verified": false,
+     "failure": "signature_invalid",
+     "detail": "the signature over the token’s signed attributes is not its signing certificate’s"
+    }
+   ],
+   "T60": [
+    {
+     "index": 0,
+     "state": "confirmed",
+     "verified": true,
+     "genTimeMicros": "1793232600000000",
+     "accuracyMicros": "1000000",
+     "confirmedAtWouldBe": 1793232600000,
+     "rowConfirmedAt": 1793232600000,
+     "createdBeforeRound": "proven"
+    },
+    {
+     "index": 1,
+     "state": "confirmed",
+     "verified": true,
+     "genTimeMicros": "1793232600000000",
+     "accuracyMicros": null,
+     "confirmedAtWouldBe": 1793232600000,
+     "rowConfirmedAt": 1793232600000,
+     "createdBeforeRound": "accuracy_unavailable"
+    },
+    {
+     "index": 2,
+     "state": "confirmed",
+     "verified": true,
+     "genTimeMicros": "1793232600000000",
+     "accuracyMicros": "3600000000",
+     "confirmedAtWouldBe": 1793232600000,
+     "rowConfirmedAt": 1793232600000,
+     "createdBeforeRound": "interval_reaches"
+    },
+    {
+     "index": 3,
+     "state": "confirmed",
+     "verified": true,
+     "genTimeMicros": "1793235599000000",
+     "accuracyMicros": "1000000",
+     "confirmedAtWouldBe": 1793235599000,
+     "rowConfirmedAt": 1793235599000,
+     "createdBeforeRound": "interval_reaches"
+    },
+    {
+     "index": 4,
+     "state": "confirmed",
+     "verified": true,
+     "genTimeMicros": "1793235599999000",
+     "accuracyMicros": "999",
+     "confirmedAtWouldBe": 1793235599999,
+     "rowConfirmedAt": 1793235599999,
+     "createdBeforeRound": "proven"
+    },
+    {
+     "index": 5,
+     "state": "confirmed",
+     "verified": true,
+     "genTimeMicros": "1793235598000000",
+     "accuracyMicros": "1999999",
+     "confirmedAtWouldBe": 1793235598000,
+     "rowConfirmedAt": 1793235598000,
+     "createdBeforeRound": "proven"
+    },
+    {
+     "index": 6,
+     "state": "confirmed",
+     "verified": true,
+     "genTimeMicros": "1793235605000000",
+     "accuracyMicros": "1000000",
+     "confirmedAtWouldBe": 1793235605000,
+     "rowConfirmedAt": 1793235605000,
+     "createdBeforeRound": "interval_reaches"
+    }
+   ],
+   "T61": [
+    {
+     "index": 0,
+     "state": "confirmed",
+     "verified": false,
+     "failure": "trust_not_configured",
+     "detail": "no RFC 3161 trust anchor is configured, so the signer cannot be trusted"
+    },
+    {
+     "index": 1,
+     "state": "confirmed",
+     "verified": false,
+     "failure": "trust_not_configured",
+     "detail": "no RFC 3161 trust anchor is configured, so the signer cannot be trusted"
+    },
+    {
+     "index": 2,
+     "state": "confirmed",
+     "verified": false,
+     "failure": "trust_not_configured",
+     "detail": "no RFC 3161 trust anchor is configured, so the signer cannot be trusted"
+    },
+    {
+     "index": 3,
+     "state": "confirmed",
+     "verified": false,
+     "failure": "trust_not_configured",
+     "detail": "no RFC 3161 trust anchor is configured, so the signer cannot be trusted"
+    },
+    {
+     "index": 4,
+     "state": "confirmed",
+     "verified": false,
+     "failure": "trust_not_configured",
+     "detail": "no RFC 3161 trust anchor is configured, so the signer cannot be trusted"
+    },
+    {
+     "index": 5,
+     "state": "confirmed",
+     "verified": false,
+     "failure": "trust_not_configured",
+     "detail": "no RFC 3161 trust anchor is configured, so the signer cannot be trusted"
+    },
+    {
+     "index": 6,
+     "state": "confirmed",
+     "verified": false,
+     "failure": "trust_not_configured",
+     "detail": "no RFC 3161 trust anchor is configured, so the signer cannot be trusted"
+    }
+   ],
+   "T67": [
+    {
+     "index": 0,
+     "state": "confirmed",
+     "verified": true,
+     "genTimeMicros": "1793234400000000",
+     "accuracyMicros": "500000",
+     "confirmedAtWouldBe": 1793234400000,
+     "rowConfirmedAt": 1793234400000,
+     "createdBeforeRound": "proven"
+    }
+   ]
+  }
+ },
+ "baseline": {
+  "note": "SPEC 1.12's reference verifier, over every directory, before this revision's verifier was written: its verdict, exit code and `anchors confirmed` counter.",
+  "vectors": {
+   "t01-honest-tsa-a": {
+    "verdict": "VERIFIED",
+    "exit": 0,
+    "anchorsConfirmed": 1
+   },
+   "t04-self-made-root": {
+    "verdict": "VERIFIED",
+    "exit": 0,
+    "anchorsConfirmed": 1
+   },
+   "t05-impostor-root-same-name": {
+    "verdict": "VERIFIED",
+    "exit": 0,
+    "anchorsConfirmed": 1
+   },
+   "t06-intermediate-in-token": {
+    "verdict": "VERIFIED",
+    "exit": 0,
+    "anchorsConfirmed": 1
+   },
+   "t07-intermediate-in-bundle-chain": {
+    "verdict": "VERIFIED",
+    "exit": 0,
+    "anchorsConfirmed": 1
+   },
+   "t08-intermediate-nowhere": {
+    "verdict": "VERIFIED",
+    "exit": 0,
+    "anchorsConfirmed": 1
+   },
+   "t09-issuer-not-a-ca": {
+    "verdict": "VERIFIED",
+    "exit": 0,
+    "anchorsConfirmed": 1
+   },
+   "t10-p384-sha384": {
+    "verdict": "VERIFIED",
+    "exit": 0,
+    "anchorsConfirmed": 1
+   },
+   "t11-rsa-sha512": {
+    "verdict": "VERIFIED",
+    "exit": 0,
+    "anchorsConfirmed": 1
+   },
+   "t12-openssl-tsa": {
+    "verdict": "VERIFIED",
+    "exit": 0,
+    "anchorsConfirmed": 1
+   },
+   "t20-bare-tstinfo": {
+    "verdict": "VERIFIED",
+    "exit": 0,
+    "anchorsConfirmed": 1
+   },
+   "t21-no-signer": {
+    "verdict": "VERIFIED",
+    "exit": 0,
+    "anchorsConfirmed": 1
+   },
+   "t22-signature-zeroed": {
+    "verdict": "VERIFIED",
+    "exit": 0,
+    "anchorsConfirmed": 1
+   },
+   "t23-signed-by-another-key": {
+    "verdict": "VERIFIED",
+    "exit": 0,
+    "anchorsConfirmed": 1
+   },
+   "t24-altered-after-signing": {
+    "verdict": "VERIFIED",
+    "exit": 0,
+    "anchorsConfirmed": 1
+   },
+   "t25-no-ess-attribute": {
+    "verdict": "VERIFIED",
+    "exit": 0,
+    "anchorsConfirmed": 1
+   },
+   "t26-ess-names-another-certificate": {
+    "verdict": "VERIFIED",
+    "exit": 0,
+    "anchorsConfirmed": 1
+   },
+   "t27-eku-absent": {
+    "verdict": "VERIFIED",
+    "exit": 0,
+    "anchorsConfirmed": 1
+   },
+   "t28-eku-not-critical": {
+    "verdict": "VERIFIED",
+    "exit": 0,
+    "anchorsConfirmed": 1
+   },
+   "t29-eku-with-server-auth": {
+    "verdict": "VERIFIED",
+    "exit": 0,
+    "anchorsConfirmed": 1
+   },
+   "t30-key-usage-cert-sign-only": {
+    "verdict": "VERIFIED",
+    "exit": 0,
+    "anchorsConfirmed": 1
+   },
+   "t31-signer-expired-at-gentime": {
+    "verdict": "VERIFIED",
+    "exit": 0,
+    "anchorsConfirmed": 1
+   },
+   "t32-wrong-imprint": {
+    "verdict": "FAILED",
+    "exit": 1,
+    "anchorsConfirmed": 0
+   },
+   "t33-attested-hash-not-the-entry": {
+    "verdict": "FAILED",
+    "exit": 1,
+    "anchorsConfirmed": 0
+   },
+   "t34-sha512-imprint": {
+    "verdict": "FAILED",
+    "exit": 1,
+    "anchorsConfirmed": 0
+   },
+   "t35-confirmed-at-off-by-one": {
+    "verdict": "VERIFIED",
+    "exit": 0,
+    "anchorsConfirmed": 1
+   },
+   "t36-confirmed-at-null": {
+    "verdict": "VERIFIED",
+    "exit": 0,
+    "anchorsConfirmed": 1
+   },
+   "t37-gentime-before-published": {
+    "verdict": "FAILED",
+    "exit": 1,
+    "anchorsConfirmed": 1
+   },
+   "t37b-gentime-before-published-no-accuracy": {
+    "verdict": "FAILED",
+    "exit": 1,
+    "anchorsConfirmed": 1
+   },
+   "t38-gentime-within-a-second-no-accuracy": {
+    "verdict": "FAILED",
+    "exit": 1,
+    "anchorsConfirmed": 1
+   },
+   "t38b-gentime-truncated-in-its-entrys-second": {
+    "verdict": "FAILED",
+    "exit": 1,
+    "anchorsConfirmed": 1
+   },
+   "t39-accuracy-millis-zero": {
+    "verdict": "VERIFIED",
+    "exit": 0,
+    "anchorsConfirmed": 1
+   },
+   "t40-accuracy-millis-1000": {
+    "verdict": "VERIFIED",
+    "exit": 0,
+    "anchorsConfirmed": 1
+   },
+   "t41-signer-certificate-nowhere": {
+    "verdict": "VERIFIED",
+    "exit": 0,
+    "anchorsConfirmed": 1
+   },
+   "t42-signer-certificate-in-bundle-chain": {
+    "verdict": "VERIFIED",
+    "exit": 0,
+    "anchorsConfirmed": 1
+   },
+   "t43-rsassa-pss-signer": {
+    "verdict": "VERIFIED",
+    "exit": 0,
+    "anchorsConfirmed": 1
+   },
+   "t44-sha1-signer-digest": {
+    "verdict": "VERIFIED",
+    "exit": 0,
+    "anchorsConfirmed": 1
+   },
+   "t45-tstinfo-critical-extension": {
+    "verdict": "VERIFIED",
+    "exit": 0,
+    "anchorsConfirmed": 1
+   },
+   "t46-tstinfo-version-2": {
+    "verdict": "VERIFIED",
+    "exit": 0,
+    "anchorsConfirmed": 1
+   },
+   "t47-gentime-trailing-zero": {
+    "verdict": "VERIFIED",
+    "exit": 0,
+    "anchorsConfirmed": 1
+   },
+   "t48-failed-row-not-judged": {
+    "verdict": "VERIFIED",
+    "exit": 0,
+    "anchorsConfirmed": 1
+   },
+   "t60-snapshot-before-its-round": {
+    "verdict": "VERIFIED",
+    "exit": 0,
+    "anchorsConfirmed": 7
+   },
+   "t67-void-before-its-round": {
+    "verdict": "VERIFIED",
+    "exit": 0,
+    "anchorsConfirmed": 1
+   }
+  }
+ }
+}

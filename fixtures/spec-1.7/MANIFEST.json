@@ -1,0 +1,3307 @@
+{
+  "manifest": "scorch-verifier SPEC 1.7 normative vectors",
+  "manifestVersion": 1,
+  "spec": "SPEC.md version 1.7",
+  "derivation": "Every value was assembled from SPEC 1.7's prose with Python's hashlib and struct by the document's author, in a session that also read the publisher's source, and was then checked byte for byte against the publisher's own encoder. It has NOT been through the independent-implementer exercise that produced §13.1-§13.7: a value here that a cleanroom implementation cannot reproduce is a candidate defect in SPEC.md, one of three candidates.",
+  "vocabulary": {
+    "entryClass": {
+      "SUPPORTED": "format and type implemented by SPEC 1.7 and every structural rule held (§0.5 steps 1-4); `hash` gives step 5",
+      "MALFORMED": "INTEGRITY: an envelope defect, an impossible format/type pairing, or a structural rule of the entry's format and type violated (§0.5 steps 1, 3, 4)",
+      "UNSUPPORTED_FORMAT": "CAPABILITY: a well-formed formatVersion SPEC 1.7 does not define (§0.5 step 2)",
+      "UNSUPPORTED_TYPE": "CAPABILITY: a well-formed entryType that is registered and not implemented, or not registered at an OPEN format (§0.5 step 3)"
+    },
+    "hash": {
+      "REPRODUCES": "§6.3 recomputed under the named layout equals entryHash",
+      "DOES_NOT_REPRODUCE": "INTEGRITY, naming the layout applied"
+    },
+    "proofClass": {
+      "VERIFIED": "§8 steps 1-6 ran and held",
+      "UNBOUND": "steps 1-5 held; step 6 could not complete",
+      "UNSUPPORTED": "a gate refused a well-formed version or type; only the envelope comparison of step 6 ran",
+      "MALFORMED": "INTEGRITY: the document or its embedded entry is not in the shape SPEC 1.7 defines",
+      "FAILED": "INTEGRITY: a step or comparison that ran did not hold"
+    },
+    "referenceVerdict": "Informative: the reference verifier's verdict rule — FAILED if any integrity finding, else INCOMPLETE if any capability finding, else VERIFIED. SPEC.md does not define verdict words; it defines the findings.",
+    "counts": "chainIntegrityProblems is the length of §6.4's problems list and is normative: it is what proves a malformed or unsupported entry did not cascade. integrity and capability say whether ANY artifact of the vector yields a finding of that class; per-artifact detail is under entries, leafSets and proofs. Publisher-conformance notes are neither."
+  },
+  "universalEnvelope": [
+    "seq",
+    "entryHash",
+    "prevEntryHash",
+    "formatVersion",
+    "publishedAt"
+  ],
+  "negativeControls": {
+    "omitDrawOpenSeqTail": {
+      "value": "7ef8a50239f292b0f31d2619caf7aae81d1ec6ce174da4a07d53445abe745372",
+      "why": "the v4 fields hashed under the v3 layout (no u64(drawOpenSeq))"
+    },
+    "typeByteZero": {
+      "value": "672689d8f0bb0bfd7057a926f680cc6bac9111483fff601f858518de2b66c827",
+      "why": "card_issuance hashed as byte 0 instead of 5"
+    },
+    "leafAtFormat4": {
+      "value": "e79ddad888dd2a78ec4fa5f2ba920ab29c38b9149fe631f5103707a75a7977e7",
+      "why": "the card leaf encoded with u32(4) instead of u32(3); never equals merkleRoot"
+    }
+  },
+  "hashVectors": [
+    {
+      "id": "H-v1",
+      "title": "formatVersion 1 entry (V01; §13.7 row 1)",
+      "spec": [
+        "§6.3"
+      ],
+      "fields": {
+        "seq": 1,
+        "prevEntryHash": null,
+        "merkleRoot": "1111111111111111111111111111111111111111111111111111111111111111",
+        "leafCount": 3,
+        "salt": "2222222222222222222222222222222222222222222222222222222222222222",
+        "publishedAt": 1787260664590,
+        "formatVersion": 1,
+        "entryType": "daily_root",
+        "correctsSeq": 0,
+        "correctionReason": "",
+        "tierStats": null
+      },
+      "segments": [
+        [
+          "utf8(\"scorch:entry:v1\")",
+          "73636f7263683a656e7472793a7631"
+        ],
+        [
+          "prevEntryHash (null -> 32 zero bytes)",
+          "0000000000000000000000000000000000000000000000000000000000000000"
+        ],
+        [
+          "merkleRoot",
+          "1111111111111111111111111111111111111111111111111111111111111111"
+        ],
+        [
+          "u64(seq)",
+          "0000000000000001"
+        ],
+        [
+          "u64(publishedAt)",
+          "000001a021097b0e"
+        ],
+        [
+          "u64(leafCount)",
+          "0000000000000003"
+        ],
+        [
+          "u32(formatVersion)",
+          "00000001"
+        ],
+        [
+          "u8(entryType) daily_root",
+          "00"
+        ],
+        [
+          "u64(correctsSeq)",
+          "0000000000000000"
+        ],
+        [
+          "u32(len(utf8(correctionReason)))",
+          "00000000"
+        ],
+        [
+          "u32(len(salt))",
+          "00000020"
+        ],
+        [
+          "salt (raw bytes)",
+          "2222222222222222222222222222222222222222222222222222222222222222"
+        ]
+      ],
+      "length": 156,
+      "sha256": "528fe9110758ff1476553d8bac371446169fd798de6f71d8ed90882c4dfa06f9"
+    },
+    {
+      "id": "H-v2",
+      "title": "formatVersion 2 entry (V02)",
+      "spec": [
+        "§6.3"
+      ],
+      "fields": {
+        "seq": 1,
+        "prevEntryHash": null,
+        "merkleRoot": "1111111111111111111111111111111111111111111111111111111111111111",
+        "leafCount": 3,
+        "salt": "2222222222222222222222222222222222222222222222222222222222222222",
+        "publishedAt": 1787260664590,
+        "formatVersion": 2,
+        "entryType": "daily_root",
+        "correctsSeq": 0,
+        "correctionReason": "",
+        "tierStats": [
+          {
+            "tier": "common",
+            "cards": 2,
+            "distinctHolders": 2,
+            "topHolderCards": 1
+          },
+          {
+            "tier": "rare",
+            "cards": 1,
+            "distinctHolders": 1,
+            "topHolderCards": 1
+          }
+        ]
+      },
+      "segments": [
+        [
+          "utf8(\"scorch:entry:v1\")",
+          "73636f7263683a656e7472793a7631"
+        ],
+        [
+          "prevEntryHash (null -> 32 zero bytes)",
+          "0000000000000000000000000000000000000000000000000000000000000000"
+        ],
+        [
+          "merkleRoot",
+          "1111111111111111111111111111111111111111111111111111111111111111"
+        ],
+        [
+          "u64(seq)",
+          "0000000000000001"
+        ],
+        [
+          "u64(publishedAt)",
+          "000001a021097b0e"
+        ],
+        [
+          "u64(leafCount)",
+          "0000000000000003"
+        ],
+        [
+          "u32(formatVersion)",
+          "00000002"
+        ],
+        [
+          "u8(entryType) daily_root",
+          "00"
+        ],
+        [
+          "u64(correctsSeq)",
+          "0000000000000000"
+        ],
+        [
+          "u32(len(utf8(correctionReason)))",
+          "00000000"
+        ],
+        [
+          "u32(len(salt))",
+          "00000020"
+        ],
+        [
+          "salt (raw bytes)",
+          "2222222222222222222222222222222222222222222222222222222222222222"
+        ],
+        [
+          "u32(tierCount)",
+          "00000002"
+        ],
+        [
+          "tierStats[0] u32(len(utf8(tier)))",
+          "00000006"
+        ],
+        [
+          "tierStats[0] utf8(tier)",
+          "636f6d6d6f6e"
+        ],
+        [
+          "tierStats[0] u64(cards)",
+          "0000000000000002"
+        ],
+        [
+          "tierStats[0] u64(distinctHolders)",
+          "0000000000000002"
+        ],
+        [
+          "tierStats[0] u64(topHolderCards)",
+          "0000000000000001"
+        ],
+        [
+          "tierStats[1] u32(len(utf8(tier)))",
+          "00000004"
+        ],
+        [
+          "tierStats[1] utf8(tier)",
+          "72617265"
+        ],
+        [
+          "tierStats[1] u64(cards)",
+          "0000000000000001"
+        ],
+        [
+          "tierStats[1] u64(distinctHolders)",
+          "0000000000000001"
+        ],
+        [
+          "tierStats[1] u64(topHolderCards)",
+          "0000000000000001"
+        ]
+      ],
+      "length": 226,
+      "sha256": "bd73fb74ae92c40fd3b54ea28df6736c61e0e9adad943976c2e2d9f398a40ca6"
+    },
+    {
+      "id": "H-v3",
+      "title": "formatVersion 3 entry (V03)",
+      "spec": [
+        "§6.3"
+      ],
+      "fields": {
+        "seq": 1,
+        "prevEntryHash": null,
+        "merkleRoot": "1111111111111111111111111111111111111111111111111111111111111111",
+        "leafCount": 12,
+        "salt": "2222222222222222222222222222222222222222222222222222222222222222",
+        "publishedAt": 1787260664590,
+        "formatVersion": 3,
+        "entryType": "daily_root",
+        "correctsSeq": 0,
+        "correctionReason": "",
+        "tierStats": [
+          {
+            "tier": "common",
+            "cards": 9,
+            "distinctHolders": 4,
+            "topHolderCards": 5,
+            "companyCards": 2
+          },
+          {
+            "tier": "chase",
+            "cards": 3,
+            "distinctHolders": 0,
+            "topHolderCards": 0,
+            "companyCards": 1
+          }
+        ]
+      },
+      "segments": [
+        [
+          "utf8(\"scorch:entry:v1\")",
+          "73636f7263683a656e7472793a7631"
+        ],
+        [
+          "prevEntryHash (null -> 32 zero bytes)",
+          "0000000000000000000000000000000000000000000000000000000000000000"
+        ],
+        [
+          "merkleRoot",
+          "1111111111111111111111111111111111111111111111111111111111111111"
+        ],
+        [
+          "u64(seq)",
+          "0000000000000001"
+        ],
+        [
+          "u64(publishedAt)",
+          "000001a021097b0e"
+        ],
+        [
+          "u64(leafCount)",
+          "000000000000000c"
+        ],
+        [
+          "u32(formatVersion)",
+          "00000003"
+        ],
+        [
+          "u8(entryType) daily_root",
+          "00"
+        ],
+        [
+          "u64(correctsSeq)",
+          "0000000000000000"
+        ],
+        [
+          "u32(len(utf8(correctionReason)))",
+          "00000000"
+        ],
+        [
+          "u32(len(salt))",
+          "00000020"
+        ],
+        [
+          "salt (raw bytes)",
+          "2222222222222222222222222222222222222222222222222222222222222222"
+        ],
+        [
+          "u32(tierCount)",
+          "00000002"
+        ],
+        [
+          "tierStats[0] u32(len(utf8(tier)))",
+          "00000006"
+        ],
+        [
+          "tierStats[0] utf8(tier)",
+          "636f6d6d6f6e"
+        ],
+        [
+          "tierStats[0] u64(cards)",
+          "0000000000000009"
+        ],
+        [
+          "tierStats[0] u64(distinctHolders)",
+          "0000000000000004"
+        ],
+        [
+          "tierStats[0] u64(topHolderCards)",
+          "0000000000000005"
+        ],
+        [
+          "tierStats[0] u64(companyCards)",
+          "0000000000000002"
+        ],
+        [
+          "tierStats[1] u32(len(utf8(tier)))",
+          "00000005"
+        ],
+        [
+          "tierStats[1] utf8(tier)",
+          "6368617365"
+        ],
+        [
+          "tierStats[1] u64(cards)",
+          "0000000000000003"
+        ],
+        [
+          "tierStats[1] u64(distinctHolders)",
+          "0000000000000000"
+        ],
+        [
+          "tierStats[1] u64(topHolderCards)",
+          "0000000000000000"
+        ],
+        [
+          "tierStats[1] u64(companyCards)",
+          "0000000000000001"
+        ]
+      ],
+      "length": 243,
+      "sha256": "63f0dc1020b4105e4b225c5dd6321ac1920f019307f6e835bfaeb4b9c2568e66"
+    },
+    {
+      "id": "H-v3-pinned",
+      "title": "formatVersion 3, the vector the publisher's encoder produced on 2026-08-22",
+      "spec": [
+        "§6.3"
+      ],
+      "fields": {
+        "seq": 7,
+        "prevEntryHash": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+        "merkleRoot": "abababababababababababababababababababababababababababababababab",
+        "leafCount": 12,
+        "salt": "0505050505050505050505050505050505050505",
+        "publishedAt": 1788321906789,
+        "formatVersion": 3,
+        "entryType": "daily_root",
+        "correctsSeq": 0,
+        "correctionReason": "",
+        "tierStats": [
+          {
+            "tier": "common",
+            "cards": 9,
+            "distinctHolders": 4,
+            "topHolderCards": 5,
+            "companyCards": 2
+          },
+          {
+            "tier": "chase",
+            "cards": 3,
+            "distinctHolders": 0,
+            "topHolderCards": 0,
+            "companyCards": 1
+          }
+        ]
+      },
+      "segments": [
+        [
+          "utf8(\"scorch:entry:v1\")",
+          "73636f7263683a656e7472793a7631"
+        ],
+        [
+          "prevEntryHash",
+          "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd"
+        ],
+        [
+          "merkleRoot",
+          "abababababababababababababababababababababababababababababababab"
+        ],
+        [
+          "u64(seq)",
+          "0000000000000007"
+        ],
+        [
+          "u64(publishedAt)",
+          "000001a0604ac065"
+        ],
+        [
+          "u64(leafCount)",
+          "000000000000000c"
+        ],
+        [
+          "u32(formatVersion)",
+          "00000003"
+        ],
+        [
+          "u8(entryType) daily_root",
+          "00"
+        ],
+        [
+          "u64(correctsSeq)",
+          "0000000000000000"
+        ],
+        [
+          "u32(len(utf8(correctionReason)))",
+          "00000000"
+        ],
+        [
+          "u32(len(salt))",
+          "00000014"
+        ],
+        [
+          "salt (raw bytes)",
+          "0505050505050505050505050505050505050505"
+        ],
+        [
+          "u32(tierCount)",
+          "00000002"
+        ],
+        [
+          "tierStats[0] u32(len(utf8(tier)))",
+          "00000006"
+        ],
+        [
+          "tierStats[0] utf8(tier)",
+          "636f6d6d6f6e"
+        ],
+        [
+          "tierStats[0] u64(cards)",
+          "0000000000000009"
+        ],
+        [
+          "tierStats[0] u64(distinctHolders)",
+          "0000000000000004"
+        ],
+        [
+          "tierStats[0] u64(topHolderCards)",
+          "0000000000000005"
+        ],
+        [
+          "tierStats[0] u64(companyCards)",
+          "0000000000000002"
+        ],
+        [
+          "tierStats[1] u32(len(utf8(tier)))",
+          "00000005"
+        ],
+        [
+          "tierStats[1] utf8(tier)",
+          "6368617365"
+        ],
+        [
+          "tierStats[1] u64(cards)",
+          "0000000000000003"
+        ],
+        [
+          "tierStats[1] u64(distinctHolders)",
+          "0000000000000000"
+        ],
+        [
+          "tierStats[1] u64(topHolderCards)",
+          "0000000000000000"
+        ],
+        [
+          "tierStats[1] u64(companyCards)",
+          "0000000000000001"
+        ]
+      ],
+      "length": 231,
+      "sha256": "f0407d52a50a19431193971869a6403477b8e71c7d1e94b16b32d5a7feaf0eaa"
+    },
+    {
+      "id": "H-zero-leaf-v3",
+      "title": "formatVersion 3 zero-leaf daily root (entry 1 of V04)",
+      "spec": [
+        "§6.2",
+        "§6.3"
+      ],
+      "fields": {
+        "seq": 1,
+        "prevEntryHash": null,
+        "merkleRoot": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "leafCount": 0,
+        "salt": "101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f",
+        "publishedAt": 1791936000000,
+        "formatVersion": 3,
+        "entryType": "daily_root",
+        "correctsSeq": 0,
+        "correctionReason": "",
+        "tierStats": []
+      },
+      "segments": [
+        [
+          "utf8(\"scorch:entry:v1\")",
+          "73636f7263683a656e7472793a7631"
+        ],
+        [
+          "prevEntryHash (null -> 32 zero bytes)",
+          "0000000000000000000000000000000000000000000000000000000000000000"
+        ],
+        [
+          "merkleRoot",
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ],
+        [
+          "u64(seq)",
+          "0000000000000001"
+        ],
+        [
+          "u64(publishedAt)",
+          "000001a137b57000"
+        ],
+        [
+          "u64(leafCount)",
+          "0000000000000000"
+        ],
+        [
+          "u32(formatVersion)",
+          "00000003"
+        ],
+        [
+          "u8(entryType) daily_root",
+          "00"
+        ],
+        [
+          "u64(correctsSeq)",
+          "0000000000000000"
+        ],
+        [
+          "u32(len(utf8(correctionReason)))",
+          "00000000"
+        ],
+        [
+          "u32(len(salt))",
+          "00000020"
+        ],
+        [
+          "salt (raw bytes)",
+          "101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f"
+        ],
+        [
+          "u32(tierCount)",
+          "00000000"
+        ]
+      ],
+      "length": 160,
+      "sha256": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+    },
+    {
+      "id": "H-commitment",
+      "title": "holderCommitment of V04's card, construction v2 with entry 2's salt",
+      "spec": [
+        "§4"
+      ],
+      "segments": [
+        [
+          "utf8(\"scorch:holder:v2\")",
+          "73636f7263683a686f6c6465723a7632"
+        ],
+        [
+          "u32(len(verificationId))",
+          "00000024"
+        ],
+        [
+          "utf8(verificationId)",
+          "30313938663063312d326133622d376334642d386535662d366137623863396430653166"
+        ],
+        [
+          "u32(len(editionId))",
+          "00000024"
+        ],
+        [
+          "utf8(editionId)",
+          "33393963653234322d346433652d383137632d383436312d333237663366373036646236"
+        ],
+        [
+          "u64(serialNo)",
+          "0000000000000007"
+        ],
+        [
+          "u32(len(salt))",
+          "00000020"
+        ],
+        [
+          "salt (raw bytes)",
+          "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebf"
+        ]
+      ],
+      "length": 140,
+      "sha256": "3c21887f9084f0b3f27fbc25e754684b1f93831c4e67ef8e7412d259a1cf0815"
+    },
+    {
+      "id": "H-leaf",
+      "title": "V04's card leaf at LEAF format 3, and its leaf hash",
+      "spec": [
+        "§3.2",
+        "§5.1"
+      ],
+      "prefix": "00",
+      "segments": [
+        [
+          "u32(leafFormatVersion)",
+          "00000003"
+        ],
+        [
+          "u32(len(utf8(editionId)))",
+          "00000024"
+        ],
+        [
+          "utf8(editionId)",
+          "33393963653234322d346433652d383137632d383436312d333237663366373036646236"
+        ],
+        [
+          "u64(serialNo)",
+          "0000000000000007"
+        ],
+        [
+          "u64(issuedAt)",
+          "000001a13cdbcc79"
+        ],
+        [
+          "u32(32)",
+          "00000020"
+        ],
+        [
+          "artworkContentHash (raw bytes)",
+          "abababababababababababababababababababababababababababababababab"
+        ],
+        [
+          "u32(32)",
+          "00000020"
+        ],
+        [
+          "metadataContentHash (raw bytes)",
+          "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd"
+        ],
+        [
+          "u32(32)",
+          "00000020"
+        ],
+        [
+          "holderCommitment (raw bytes)",
+          "3c21887f9084f0b3f27fbc25e754684b1f93831c4e67ef8e7412d259a1cf0815"
+        ]
+      ],
+      "length": 168,
+      "sha256": "5ba0a160417777f4fc608d4c0ab1f955109d661c436b84da2612d52ab039b646",
+      "note": "leafHash = SHA256(0x00 || leafBytes); for a one-leaf tree it is also the Merkle root (§5.1)"
+    },
+    {
+      "id": "H-v4-card-issuance",
+      "title": "formatVersion 4 card_issuance entry (entry 2 of V04)",
+      "spec": [
+        "§6.3"
+      ],
+      "fields": {
+        "seq": 2,
+        "prevEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+        "merkleRoot": "5ba0a160417777f4fc608d4c0ab1f955109d661c436b84da2612d52ab039b646",
+        "leafCount": 1,
+        "salt": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebf",
+        "publishedAt": 1792022400123,
+        "formatVersion": 4,
+        "entryType": "card_issuance",
+        "correctsSeq": 0,
+        "correctionReason": "",
+        "tierStats": [],
+        "drawOpenSeq": 0
+      },
+      "segments": [
+        [
+          "utf8(\"scorch:entry:v1\")",
+          "73636f7263683a656e7472793a7631"
+        ],
+        [
+          "prevEntryHash",
+          "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+        ],
+        [
+          "merkleRoot",
+          "5ba0a160417777f4fc608d4c0ab1f955109d661c436b84da2612d52ab039b646"
+        ],
+        [
+          "u64(seq)",
+          "0000000000000002"
+        ],
+        [
+          "u64(publishedAt)",
+          "000001a13cdbcc7b"
+        ],
+        [
+          "u64(leafCount)",
+          "0000000000000001"
+        ],
+        [
+          "u32(formatVersion)",
+          "00000004"
+        ],
+        [
+          "u8(entryType) card_issuance",
+          "05"
+        ],
+        [
+          "u64(correctsSeq)",
+          "0000000000000000"
+        ],
+        [
+          "u32(len(utf8(correctionReason)))",
+          "00000000"
+        ],
+        [
+          "u32(len(salt))",
+          "00000020"
+        ],
+        [
+          "salt (raw bytes)",
+          "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebf"
+        ],
+        [
+          "u32(tierCount)",
+          "00000000"
+        ],
+        [
+          "u64(drawOpenSeq)",
+          "0000000000000000"
+        ]
+      ],
+      "length": 168,
+      "sha256": "2914e3679fc2800217a3d79a5fd905f81c50e64258c702dec38ecb0f6f6b4803"
+    },
+    {
+      "id": "H-v4-draw-open",
+      "title": "formatVersion 4 draw_open entry (entry 2 of V09b) — layout only",
+      "spec": [
+        "§6.3"
+      ],
+      "fields": {
+        "seq": 2,
+        "prevEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+        "merkleRoot": "07803c135bee23f4a22e7b592e12b9d865a5d5b4a9b672ffdc617e884d242972",
+        "leafCount": 0,
+        "salt": "505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f",
+        "publishedAt": 1792022400123,
+        "formatVersion": 4,
+        "entryType": "draw_open",
+        "correctsSeq": 0,
+        "correctionReason": "",
+        "tierStats": [],
+        "drawOpenSeq": 0
+      },
+      "segments": [
+        [
+          "utf8(\"scorch:entry:v1\")",
+          "73636f7263683a656e7472793a7631"
+        ],
+        [
+          "prevEntryHash",
+          "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+        ],
+        [
+          "merkleRoot",
+          "07803c135bee23f4a22e7b592e12b9d865a5d5b4a9b672ffdc617e884d242972"
+        ],
+        [
+          "u64(seq)",
+          "0000000000000002"
+        ],
+        [
+          "u64(publishedAt)",
+          "000001a13cdbcc7b"
+        ],
+        [
+          "u64(leafCount)",
+          "0000000000000000"
+        ],
+        [
+          "u32(formatVersion)",
+          "00000004"
+        ],
+        [
+          "u8(entryType) draw_open",
+          "02"
+        ],
+        [
+          "u64(correctsSeq)",
+          "0000000000000000"
+        ],
+        [
+          "u32(len(utf8(correctionReason)))",
+          "00000000"
+        ],
+        [
+          "u32(len(salt))",
+          "00000020"
+        ],
+        [
+          "salt (raw bytes)",
+          "505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f"
+        ],
+        [
+          "u32(tierCount)",
+          "00000000"
+        ],
+        [
+          "u64(drawOpenSeq)",
+          "0000000000000000"
+        ]
+      ],
+      "length": 168,
+      "sha256": "fa076df816c63af5f28548ae60074581a5c7f9f922ec3ae80ef2978eea8b0f64",
+      "note": "Recorded because the layout is per version: an implementer who can hash V04 can hash this. A SPEC 1.7 verifier MUST NOT: draw_open is registered and not implemented (§6.2c)."
+    }
+  ],
+  "vectors": [
+    {
+      "id": "V01",
+      "dir": "v01-format1-daily-root",
+      "title": "Valid historical entry, formatVersion 1",
+      "spec": [
+        "§6.3",
+        "§13.7"
+      ],
+      "files": {
+        "entries.json": "3b56d70ae54d181e16ac64da37140a4536068401f64d6027df4f62bfec880515"
+      },
+      "expect": {
+        "entries": [
+          {
+            "seq": 1,
+            "cls": "SUPPORTED",
+            "hash": "REPRODUCES",
+            "layout": "v1",
+            "universal": [
+              "seq",
+              "entryHash",
+              "prevEntryHash",
+              "publishedAt",
+              "formatVersion"
+            ],
+            "formatSpecific": [
+              "merkleRoot",
+              "leafCount",
+              "salt",
+              "entryType",
+              "correctsSeq",
+              "correctionReason",
+              "tierStats"
+            ],
+            "publishedEntryHash": "528fe9110758ff1476553d8bac371446169fd798de6f71d8ed90882c4dfa06f9",
+            "recomputedEntryHash": "528fe9110758ff1476553d8bac371446169fd798de6f71d8ed90882c4dfa06f9"
+          }
+        ],
+        "chainProblems": [],
+        "chainIntegrityProblems": 0,
+        "integrity": false,
+        "capability": false,
+        "referenceVerdict": "VERIFIED"
+      },
+      "notes": [
+        "§13.7's first row, carried as a §9.1 document. Its hash is the value three independent implementations agreed on for SPEC 1.1."
+      ]
+    },
+    {
+      "id": "V02",
+      "dir": "v02-format2-daily-root",
+      "title": "Valid historical entry, formatVersion 2",
+      "spec": [
+        "§6.2a",
+        "§6.3"
+      ],
+      "files": {
+        "entries.json": "7d0bc447c5b6fe4ed8e7772120e7950389c7ede4367d3a981d67c8dcdcd402fa"
+      },
+      "expect": {
+        "entries": [
+          {
+            "seq": 1,
+            "cls": "SUPPORTED",
+            "hash": "REPRODUCES",
+            "layout": "v2",
+            "universal": [
+              "seq",
+              "entryHash",
+              "prevEntryHash",
+              "publishedAt",
+              "formatVersion"
+            ],
+            "formatSpecific": [
+              "merkleRoot",
+              "leafCount",
+              "salt",
+              "entryType",
+              "correctsSeq",
+              "correctionReason",
+              "tierStats"
+            ],
+            "publishedEntryHash": "bd73fb74ae92c40fd3b54ea28df6736c61e0e9adad943976c2e2d9f398a40ca6",
+            "recomputedEntryHash": "bd73fb74ae92c40fd3b54ea28df6736c61e0e9adad943976c2e2d9f398a40ca6"
+          }
+        ],
+        "chainProblems": [],
+        "chainIntegrityProblems": 0,
+        "integrity": false,
+        "capability": false,
+        "referenceVerdict": "VERIFIED"
+      }
+    },
+    {
+      "id": "V03",
+      "dir": "v03-format3-daily-root",
+      "title": "Valid historical entry, formatVersion 3",
+      "spec": [
+        "§6.2b",
+        "§6.3"
+      ],
+      "files": {
+        "entries.json": "e25baf2211ee6ee2c8b8b6d09507a06738b0cd7c1d61f7a2b18b4bb41f621b16"
+      },
+      "expect": {
+        "entries": [
+          {
+            "seq": 1,
+            "cls": "SUPPORTED",
+            "hash": "REPRODUCES",
+            "layout": "v3",
+            "universal": [
+              "seq",
+              "entryHash",
+              "prevEntryHash",
+              "publishedAt",
+              "formatVersion"
+            ],
+            "formatSpecific": [
+              "merkleRoot",
+              "leafCount",
+              "salt",
+              "entryType",
+              "correctsSeq",
+              "correctionReason",
+              "tierStats"
+            ],
+            "publishedEntryHash": "63f0dc1020b4105e4b225c5dd6321ac1920f019307f6e835bfaeb4b9c2568e66",
+            "recomputedEntryHash": "63f0dc1020b4105e4b225c5dd6321ac1920f019307f6e835bfaeb4b9c2568e66"
+          }
+        ],
+        "chainProblems": [],
+        "chainIntegrityProblems": 0,
+        "integrity": false,
+        "capability": false,
+        "referenceVerdict": "VERIFIED"
+      }
+    },
+    {
+      "id": "V04",
+      "dir": "v04-format4-card-issuance",
+      "title": "Valid card_issuance at formatVersion 4, drawOpenSeq absent",
+      "spec": [
+        "§0.3",
+        "§6.2d",
+        "§6.2e",
+        "§6.3",
+        "§7.3",
+        "§8"
+      ],
+      "files": {
+        "entries.json": "e589682e741aee686eb70b2c9bb1da4c20601c66c8c126c32860947b75335096",
+        "leaf-set-1.json": "c3ccfec7d77f78f8d73227f77f767c858314d3fe5d936c523dd9d04d0890263c",
+        "leaf-set-2.json": "1ea422044789b347543a02b8bb58a5d4bd6c93efaa275747ec264981127b8cf8",
+        "proof-card.json": "5963e78feef3a1233f54ef75bbd2e7f5ec897f4e1799b19b16cde838458b815a"
+      },
+      "expect": {
+        "entries": [
+          {
+            "seq": 1,
+            "cls": "SUPPORTED",
+            "hash": "REPRODUCES",
+            "layout": "v3",
+            "universal": [
+              "seq",
+              "entryHash",
+              "prevEntryHash",
+              "publishedAt",
+              "formatVersion"
+            ],
+            "formatSpecific": [
+              "merkleRoot",
+              "leafCount",
+              "salt",
+              "entryType",
+              "correctsSeq",
+              "correctionReason",
+              "tierStats"
+            ],
+            "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+            "recomputedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+          },
+          {
+            "seq": 2,
+            "cls": "SUPPORTED",
+            "hash": "REPRODUCES",
+            "layout": "v4",
+            "universal": [
+              "seq",
+              "entryHash",
+              "prevEntryHash",
+              "publishedAt",
+              "formatVersion"
+            ],
+            "formatSpecific": [
+              "merkleRoot",
+              "leafCount",
+              "salt",
+              "entryType",
+              "correctsSeq",
+              "correctionReason",
+              "tierStats"
+            ],
+            "publishedEntryHash": "2914e3679fc2800217a3d79a5fd905f81c50e64258c702dec38ecb0f6f6b4803",
+            "recomputedEntryHash": "2914e3679fc2800217a3d79a5fd905f81c50e64258c702dec38ecb0f6f6b4803"
+          }
+        ],
+        "chainProblems": [],
+        "leafSets": [
+          {
+            "seq": 1,
+            "internal": "ROOT_REPRODUCES",
+            "binding": "BOUND",
+            "compared": [
+              "seq",
+              "entryHash",
+              "publishedAt",
+              "merkleRoot (recomputed)",
+              "salt",
+              "leafCount",
+              "leafFormatVersion"
+            ],
+            "file": "leaf-set-1.json",
+            "documentSha256": "c3ccfec7d77f78f8d73227f77f767c858314d3fe5d936c523dd9d04d0890263c",
+            "universal": [
+              "seq",
+              "entryHash",
+              "publishedAt"
+            ],
+            "formatSpecific": [
+              "leafCount",
+              "leafFormatVersion",
+              "leafSetFormatVersion",
+              "leaves",
+              "merkleRoot",
+              "salt"
+            ],
+            "declaredRoot": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "recomputedRoot": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "seq": 2,
+            "internal": "ROOT_REPRODUCES",
+            "binding": "BOUND",
+            "compared": [
+              "seq",
+              "entryHash",
+              "publishedAt",
+              "merkleRoot (recomputed)",
+              "salt",
+              "leafCount",
+              "leafFormatVersion"
+            ],
+            "leafFormatVersion": 3,
+            "chainEntryFormatVersion": 4,
+            "file": "leaf-set-2.json",
+            "documentSha256": "1ea422044789b347543a02b8bb58a5d4bd6c93efaa275747ec264981127b8cf8",
+            "universal": [
+              "seq",
+              "entryHash",
+              "publishedAt"
+            ],
+            "formatSpecific": [
+              "leafCount",
+              "leafFormatVersion",
+              "leafSetFormatVersion",
+              "leaves",
+              "merkleRoot",
+              "salt"
+            ],
+            "declaredRoot": "5ba0a160417777f4fc608d4c0ab1f955109d661c436b84da2612d52ab039b646",
+            "recomputedRoot": "5ba0a160417777f4fc608d4c0ab1f955109d661c436b84da2612d52ab039b646"
+          }
+        ],
+        "proofs": [
+          {
+            "file": "proof-card.json",
+            "cls": "VERIFIED",
+            "steps": [
+              "1 leafFormatVersion 3 == leafFormatOf(4, card_issuance)",
+              "2 leafHash",
+              "3 treeSize 1 == leafCount 1, leafIndex 0",
+              "4 empty auditPath, leafHash == merkleRoot",
+              "5 entryHash under v4 with drawOpenSeq derived 0",
+              "6 thirteen members equal the chain's (effective values)"
+            ],
+            "documentSha256": "5963e78feef3a1233f54ef75bbd2e7f5ec897f4e1799b19b16cde838458b815a",
+            "entryUniversal": [
+              "seq",
+              "entryHash",
+              "prevEntryHash",
+              "publishedAt",
+              "formatVersion"
+            ],
+            "entryFormatSpecific": [
+              "merkleRoot",
+              "leafCount",
+              "salt",
+              "entryType",
+              "correctsSeq",
+              "correctionReason",
+              "tierStats"
+            ],
+            "leafFormatOfEntry": 3,
+            "declaredLeafFormatVersion": 3,
+            "recomputedLeafHash": "5ba0a160417777f4fc608d4c0ab1f955109d661c436b84da2612d52ab039b646",
+            "recomputedEntryHash": "2914e3679fc2800217a3d79a5fd905f81c50e64258c702dec38ecb0f6f6b4803",
+            "declaredLeafHash": "5ba0a160417777f4fc608d4c0ab1f955109d661c436b84da2612d52ab039b646"
+          }
+        ],
+        "publisherConformanceNotes": [
+          "entries.json seq 2: drawOpenSeq absent at formatVersion 4 (§6.2e)",
+          "proof-card.json entry: drawOpenSeq absent at formatVersion 4 (§6.2e)"
+        ],
+        "holderCommitment": {
+          "verificationId": "0198f0c1-2a3b-7c4d-8e5f-6a7b8c9d0e1f",
+          "construction": "v2",
+          "salt": "entry 2's salt",
+          "value": "3c21887f9084f0b3f27fbc25e754684b1f93831c4e67ef8e7412d259a1cf0815"
+        },
+        "chainIntegrityProblems": 0,
+        "integrity": false,
+        "capability": false,
+        "referenceVerdict": "VERIFIED"
+      },
+      "notes": [
+        "The trap: SPEC 1.6 §8 step 1 required leafFormatVersion == entry.formatVersion and would refuse this honest proof (3 != 4). SPEC 1.7 §0.3 maps entry format 4 to leaf format 3.",
+        "The publisher's proof omitted drawOpenSeq when this was written; the value is fixed at 0 for card_issuance, so the hash is recomputable and the omission is a conformance note."
+      ]
+    },
+    {
+      "id": "V05",
+      "dir": "v05-format4-draw-open-seq-present",
+      "title": "card_issuance with drawOpenSeq present and correct (0)",
+      "spec": [
+        "§6.2e",
+        "§6.3",
+        "§8",
+        "§9.1"
+      ],
+      "files": {
+        "entries.json": "34ea4d9fd6cb9314df887668a6c47d135ebf8c84d58ae9ebb4c81269116ecdb4",
+        "leaf-set-2.json": "1ea422044789b347543a02b8bb58a5d4bd6c93efaa275747ec264981127b8cf8",
+        "proof-card.json": "8e4c01023b39a60a16521c72c9882afd85956ff01e23a86c13a7e4e0cf6fad3c"
+      },
+      "expect": {
+        "entries": [
+          {
+            "seq": 1,
+            "cls": "SUPPORTED",
+            "hash": "REPRODUCES",
+            "layout": "v3",
+            "universal": [
+              "seq",
+              "entryHash",
+              "prevEntryHash",
+              "publishedAt",
+              "formatVersion"
+            ],
+            "formatSpecific": [
+              "merkleRoot",
+              "leafCount",
+              "salt",
+              "entryType",
+              "correctsSeq",
+              "correctionReason",
+              "tierStats"
+            ],
+            "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+            "recomputedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+          },
+          {
+            "seq": 2,
+            "cls": "SUPPORTED",
+            "hash": "REPRODUCES",
+            "layout": "v4",
+            "universal": [
+              "seq",
+              "entryHash",
+              "prevEntryHash",
+              "publishedAt",
+              "formatVersion"
+            ],
+            "formatSpecific": [
+              "merkleRoot",
+              "leafCount",
+              "salt",
+              "entryType",
+              "correctsSeq",
+              "correctionReason",
+              "tierStats"
+            ],
+            "publishedEntryHash": "2914e3679fc2800217a3d79a5fd905f81c50e64258c702dec38ecb0f6f6b4803",
+            "recomputedEntryHash": "2914e3679fc2800217a3d79a5fd905f81c50e64258c702dec38ecb0f6f6b4803"
+          }
+        ],
+        "chainProblems": [],
+        "leafSets": [
+          {
+            "seq": 2,
+            "internal": "ROOT_REPRODUCES",
+            "binding": "BOUND",
+            "compared": [
+              "seq",
+              "entryHash",
+              "publishedAt",
+              "merkleRoot (recomputed)",
+              "salt",
+              "leafCount",
+              "leafFormatVersion"
+            ],
+            "leafFormatVersion": 3,
+            "chainEntryFormatVersion": 4,
+            "file": "leaf-set-2.json",
+            "documentSha256": "1ea422044789b347543a02b8bb58a5d4bd6c93efaa275747ec264981127b8cf8",
+            "universal": [
+              "seq",
+              "entryHash",
+              "publishedAt"
+            ],
+            "formatSpecific": [
+              "leafCount",
+              "leafFormatVersion",
+              "leafSetFormatVersion",
+              "leaves",
+              "merkleRoot",
+              "salt"
+            ],
+            "declaredRoot": "5ba0a160417777f4fc608d4c0ab1f955109d661c436b84da2612d52ab039b646",
+            "recomputedRoot": "5ba0a160417777f4fc608d4c0ab1f955109d661c436b84da2612d52ab039b646"
+          }
+        ],
+        "proofs": [
+          {
+            "file": "proof-card.json",
+            "cls": "VERIFIED",
+            "documentSha256": "8e4c01023b39a60a16521c72c9882afd85956ff01e23a86c13a7e4e0cf6fad3c",
+            "entryUniversal": [
+              "seq",
+              "entryHash",
+              "prevEntryHash",
+              "publishedAt",
+              "formatVersion"
+            ],
+            "entryFormatSpecific": [
+              "merkleRoot",
+              "leafCount",
+              "salt",
+              "entryType",
+              "correctsSeq",
+              "correctionReason",
+              "tierStats",
+              "drawOpenSeq"
+            ],
+            "leafFormatOfEntry": 3,
+            "declaredLeafFormatVersion": 3,
+            "recomputedLeafHash": "5ba0a160417777f4fc608d4c0ab1f955109d661c436b84da2612d52ab039b646",
+            "recomputedEntryHash": "2914e3679fc2800217a3d79a5fd905f81c50e64258c702dec38ecb0f6f6b4803",
+            "declaredLeafHash": "5ba0a160417777f4fc608d4c0ab1f955109d661c436b84da2612d52ab039b646"
+          }
+        ],
+        "publisherConformanceNotes": [],
+        "chainIntegrityProblems": 0,
+        "integrity": false,
+        "capability": false,
+        "referenceVerdict": "VERIFIED",
+        "sameEntryHashAsV04": true
+      },
+      "notes": [
+        "Present-and-0 and absent produce the same effective value and the same entry hash."
+      ]
+    },
+    {
+      "id": "V06",
+      "dir": "v06-format4-wrong-entry-hash",
+      "title": "card_issuance whose stored entryHash does not reproduce",
+      "spec": [
+        "§6.3",
+        "§6.4",
+        "§6.5"
+      ],
+      "files": {
+        "entries.json": "b2fe7a94aaf873954f294713b317b32d28908157dab65e7841b5b740e0dc5321"
+      },
+      "expect": {
+        "entries": [
+          {
+            "seq": 1,
+            "cls": "SUPPORTED",
+            "hash": "REPRODUCES",
+            "layout": "v3",
+            "universal": [
+              "seq",
+              "entryHash",
+              "prevEntryHash",
+              "publishedAt",
+              "formatVersion"
+            ],
+            "formatSpecific": [
+              "merkleRoot",
+              "leafCount",
+              "salt",
+              "entryType",
+              "correctsSeq",
+              "correctionReason",
+              "tierStats"
+            ],
+            "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+            "recomputedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+          },
+          {
+            "seq": 2,
+            "cls": "SUPPORTED",
+            "hash": "DOES_NOT_REPRODUCE",
+            "layout": "v4",
+            "universal": [
+              "seq",
+              "entryHash",
+              "prevEntryHash",
+              "publishedAt",
+              "formatVersion"
+            ],
+            "formatSpecific": [
+              "merkleRoot",
+              "leafCount",
+              "salt",
+              "entryType",
+              "correctsSeq",
+              "correctionReason",
+              "tierStats"
+            ],
+            "publishedEntryHash": "2914e3679fc2800217a3d79a5fd905f81c50e64258c702dec38ecb0f6f6b4800",
+            "recomputedEntryHash": "2914e3679fc2800217a3d79a5fd905f81c50e64258c702dec38ecb0f6f6b4803"
+          }
+        ],
+        "chainProblems": [],
+        "chainIntegrityProblems": 1,
+        "integrity": true,
+        "capability": false,
+        "referenceVerdict": "FAILED",
+        "findingText": "must name the layout applied: the v4 preimage"
+      }
+    },
+    {
+      "id": "V07a",
+      "dir": "v07a-format4-leafcount-2",
+      "title": "card_issuance with leafCount 2",
+      "spec": [
+        "§0.5",
+        "§6.2d",
+        "§6.2e"
+      ],
+      "files": {
+        "entries.json": "fe51338f6886eef4a1ca1a6bbace578dc1dff51b019864b26a8fb6c1f297b567"
+      },
+      "expect": {
+        "entries": [
+          {
+            "seq": 1,
+            "cls": "SUPPORTED",
+            "hash": "REPRODUCES",
+            "layout": "v3",
+            "universal": [
+              "seq",
+              "entryHash",
+              "prevEntryHash",
+              "publishedAt",
+              "formatVersion"
+            ],
+            "formatSpecific": [
+              "merkleRoot",
+              "leafCount",
+              "salt",
+              "entryType",
+              "correctsSeq",
+              "correctionReason",
+              "tierStats"
+            ],
+            "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+            "recomputedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+          },
+          {
+            "seq": 2,
+            "cls": "MALFORMED",
+            "why": "leafCount must be exactly 1",
+            "universal": [
+              "seq",
+              "entryHash",
+              "prevEntryHash",
+              "publishedAt",
+              "formatVersion"
+            ],
+            "formatSpecific": [
+              "merkleRoot",
+              "leafCount",
+              "salt",
+              "entryType",
+              "correctsSeq",
+              "correctionReason",
+              "tierStats"
+            ],
+            "publishedEntryHash": "2914e3679fc2800217a3d79a5fd905f81c50e64258c702dec38ecb0f6f6b4803",
+            "recomputedEntryHash": null,
+            "notRecomputedBecause": "malformed: its inputs are refused (§0.5)"
+          }
+        ],
+        "chainProblems": [],
+        "skippedComparisons": [],
+        "chainIntegrityProblems": 1,
+        "integrity": true,
+        "capability": false,
+        "referenceVerdict": "FAILED"
+      },
+      "notes": [
+        "Exactly one problem: the entry's envelope is intact, so §6.4's sequence, link and order comparisons with its neighbour run and hold."
+      ]
+    },
+    {
+      "id": "V07b",
+      "dir": "v07b-format4-tierstats-absent",
+      "title": "card_issuance without tierStats",
+      "spec": [
+        "§0.5",
+        "§6.2d",
+        "§6.2e"
+      ],
+      "files": {
+        "entries.json": "bbf813ad8b594dfba5ce872d1e7207c36697b55ac4db83ceb898a325010ea812"
+      },
+      "expect": {
+        "entries": [
+          {
+            "seq": 1,
+            "cls": "SUPPORTED",
+            "hash": "REPRODUCES",
+            "layout": "v3",
+            "universal": [
+              "seq",
+              "entryHash",
+              "prevEntryHash",
+              "publishedAt",
+              "formatVersion"
+            ],
+            "formatSpecific": [
+              "merkleRoot",
+              "leafCount",
+              "salt",
+              "entryType",
+              "correctsSeq",
+              "correctionReason",
+              "tierStats"
+            ],
+            "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+            "recomputedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+          },
+          {
+            "seq": 2,
+            "cls": "MALFORMED",
+            "why": "tierStats must be present and exactly []",
+            "universal": [
+              "seq",
+              "entryHash",
+              "prevEntryHash",
+              "publishedAt",
+              "formatVersion"
+            ],
+            "formatSpecific": [
+              "merkleRoot",
+              "leafCount",
+              "salt",
+              "entryType",
+              "correctsSeq",
+              "correctionReason"
+            ],
+            "publishedEntryHash": "2914e3679fc2800217a3d79a5fd905f81c50e64258c702dec38ecb0f6f6b4803",
+            "recomputedEntryHash": null,
+            "notRecomputedBecause": "malformed: its inputs are refused (§0.5)"
+          }
+        ],
+        "chainProblems": [],
+        "skippedComparisons": [],
+        "chainIntegrityProblems": 1,
+        "integrity": true,
+        "capability": false,
+        "referenceVerdict": "FAILED"
+      },
+      "notes": [
+        "Exactly one problem: the entry's envelope is intact, so §6.4's sequence, link and order comparisons with its neighbour run and hold."
+      ]
+    },
+    {
+      "id": "V07c",
+      "dir": "v07c-format4-tierstats-populated",
+      "title": "card_issuance with a populated tierStats",
+      "spec": [
+        "§0.5",
+        "§6.2d",
+        "§6.2e"
+      ],
+      "files": {
+        "entries.json": "4eaa303f41a2f54c80fd0c8a8ff645bf0d61a1cc75320b37787e510975003f17"
+      },
+      "expect": {
+        "entries": [
+          {
+            "seq": 1,
+            "cls": "SUPPORTED",
+            "hash": "REPRODUCES",
+            "layout": "v3",
+            "universal": [
+              "seq",
+              "entryHash",
+              "prevEntryHash",
+              "publishedAt",
+              "formatVersion"
+            ],
+            "formatSpecific": [
+              "merkleRoot",
+              "leafCount",
+              "salt",
+              "entryType",
+              "correctsSeq",
+              "correctionReason",
+              "tierStats"
+            ],
+            "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+            "recomputedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+          },
+          {
+            "seq": 2,
+            "cls": "MALFORMED",
+            "why": "tierStats must be present and exactly []",
+            "universal": [
+              "seq",
+              "entryHash",
+              "prevEntryHash",
+              "publishedAt",
+              "formatVersion"
+            ],
+            "formatSpecific": [
+              "merkleRoot",
+              "leafCount",
+              "salt",
+              "entryType",
+              "correctsSeq",
+              "correctionReason",
+              "tierStats"
+            ],
+            "publishedEntryHash": "2914e3679fc2800217a3d79a5fd905f81c50e64258c702dec38ecb0f6f6b4803",
+            "recomputedEntryHash": null,
+            "notRecomputedBecause": "malformed: its inputs are refused (§0.5)"
+          }
+        ],
+        "chainProblems": [],
+        "skippedComparisons": [],
+        "chainIntegrityProblems": 1,
+        "integrity": true,
+        "capability": false,
+        "referenceVerdict": "FAILED"
+      },
+      "notes": [
+        "Exactly one problem: the entry's envelope is intact, so §6.4's sequence, link and order comparisons with its neighbour run and hold."
+      ]
+    },
+    {
+      "id": "V07d",
+      "dir": "v07d-format4-draw-open-seq-1",
+      "title": "card_issuance with drawOpenSeq 1",
+      "spec": [
+        "§0.5",
+        "§6.2d",
+        "§6.2e"
+      ],
+      "files": {
+        "entries.json": "f767370c895d31eae15cd23d9319827a4dad7fec18f2f45cf4d04b88221ae806"
+      },
+      "expect": {
+        "entries": [
+          {
+            "seq": 1,
+            "cls": "SUPPORTED",
+            "hash": "REPRODUCES",
+            "layout": "v3",
+            "universal": [
+              "seq",
+              "entryHash",
+              "prevEntryHash",
+              "publishedAt",
+              "formatVersion"
+            ],
+            "formatSpecific": [
+              "merkleRoot",
+              "leafCount",
+              "salt",
+              "entryType",
+              "correctsSeq",
+              "correctionReason",
+              "tierStats"
+            ],
+            "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+            "recomputedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+          },
+          {
+            "seq": 2,
+            "cls": "MALFORMED",
+            "why": "drawOpenSeq must be absent or the integer 0",
+            "universal": [
+              "seq",
+              "entryHash",
+              "prevEntryHash",
+              "publishedAt",
+              "formatVersion"
+            ],
+            "formatSpecific": [
+              "merkleRoot",
+              "leafCount",
+              "salt",
+              "entryType",
+              "correctsSeq",
+              "correctionReason",
+              "tierStats",
+              "drawOpenSeq"
+            ],
+            "publishedEntryHash": "2914e3679fc2800217a3d79a5fd905f81c50e64258c702dec38ecb0f6f6b4803",
+            "recomputedEntryHash": null,
+            "notRecomputedBecause": "malformed: its inputs are refused (§0.5)"
+          }
+        ],
+        "chainProblems": [],
+        "skippedComparisons": [],
+        "chainIntegrityProblems": 1,
+        "integrity": true,
+        "capability": false,
+        "referenceVerdict": "FAILED"
+      },
+      "notes": [
+        "Exactly one problem: the entry's envelope is intact, so §6.4's sequence, link and order comparisons with its neighbour run and hold."
+      ]
+    },
+    {
+      "id": "V07e",
+      "dir": "v07e-format4-draw-open-seq-null",
+      "title": "card_issuance with drawOpenSeq null",
+      "spec": [
+        "§0.5",
+        "§6.2d",
+        "§6.2e"
+      ],
+      "files": {
+        "entries.json": "e2f2d044ddfaeea9baf7c03025f053b9eadf049c0a30186b0679a977727a855f"
+      },
+      "expect": {
+        "entries": [
+          {
+            "seq": 1,
+            "cls": "SUPPORTED",
+            "hash": "REPRODUCES",
+            "layout": "v3",
+            "universal": [
+              "seq",
+              "entryHash",
+              "prevEntryHash",
+              "publishedAt",
+              "formatVersion"
+            ],
+            "formatSpecific": [
+              "merkleRoot",
+              "leafCount",
+              "salt",
+              "entryType",
+              "correctsSeq",
+              "correctionReason",
+              "tierStats"
+            ],
+            "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+            "recomputedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+          },
+          {
+            "seq": 2,
+            "cls": "MALFORMED",
+            "why": "drawOpenSeq must be absent or the integer 0",
+            "universal": [
+              "seq",
+              "entryHash",
+              "prevEntryHash",
+              "publishedAt",
+              "formatVersion"
+            ],
+            "formatSpecific": [
+              "merkleRoot",
+              "leafCount",
+              "salt",
+              "entryType",
+              "correctsSeq",
+              "correctionReason",
+              "tierStats",
+              "drawOpenSeq"
+            ],
+            "publishedEntryHash": "2914e3679fc2800217a3d79a5fd905f81c50e64258c702dec38ecb0f6f6b4803",
+            "recomputedEntryHash": null,
+            "notRecomputedBecause": "malformed: its inputs are refused (§0.5)"
+          }
+        ],
+        "chainProblems": [],
+        "skippedComparisons": [],
+        "chainIntegrityProblems": 1,
+        "integrity": true,
+        "capability": false,
+        "referenceVerdict": "FAILED"
+      },
+      "notes": [
+        "Exactly one problem: the entry's envelope is intact, so §6.4's sequence, link and order comparisons with its neighbour run and hold."
+      ]
+    },
+    {
+      "id": "V08",
+      "dir": "v08-unsupported-future-format",
+      "title": "formatVersion 5 with a readable envelope",
+      "spec": [
+        "§0.4",
+        "§0.5",
+        "§6.4"
+      ],
+      "files": {
+        "entries.json": "34723b17b46c7fa5bbfb4e74faba39f65c69b11864067a63ace4ba7b51a6c0de"
+      },
+      "expect": {
+        "entries": [
+          {
+            "seq": 1,
+            "cls": "SUPPORTED",
+            "hash": "REPRODUCES",
+            "layout": "v3",
+            "universal": [
+              "seq",
+              "entryHash",
+              "prevEntryHash",
+              "publishedAt",
+              "formatVersion"
+            ],
+            "formatSpecific": [
+              "merkleRoot",
+              "leafCount",
+              "salt",
+              "entryType",
+              "correctsSeq",
+              "correctionReason",
+              "tierStats"
+            ],
+            "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+            "recomputedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+          },
+          {
+            "seq": 2,
+            "cls": "UNSUPPORTED_FORMAT",
+            "formatVersion": 5,
+            "notInterpreted": [
+              "entryType",
+              "merkleRoot",
+              "leafCount",
+              "salt",
+              "correctsSeq",
+              "correctionReason",
+              "tierStats",
+              "futureMember"
+            ],
+            "universal": [
+              "seq",
+              "entryHash",
+              "prevEntryHash",
+              "publishedAt",
+              "formatVersion"
+            ],
+            "formatSpecific": [
+              "merkleRoot",
+              "leafCount",
+              "salt",
+              "entryType",
+              "correctsSeq",
+              "correctionReason",
+              "tierStats",
+              "futureMember"
+            ],
+            "publishedEntryHash": "772b27f26f76fef077ea8fb2ca389ecc3598f5356d902154fa270dbc28fb8e9a",
+            "recomputedEntryHash": null,
+            "notRecomputedBecause": "unsupported: its layout is not one SPEC 1.7 defines (§0.5)"
+          },
+          {
+            "seq": 3,
+            "cls": "SUPPORTED",
+            "hash": "REPRODUCES",
+            "layout": "v3",
+            "universal": [
+              "seq",
+              "entryHash",
+              "prevEntryHash",
+              "publishedAt",
+              "formatVersion"
+            ],
+            "formatSpecific": [
+              "merkleRoot",
+              "leafCount",
+              "salt",
+              "entryType",
+              "correctsSeq",
+              "correctionReason",
+              "tierStats"
+            ],
+            "publishedEntryHash": "b117ded7ae0a080120057254437b86be3eeca13c7e2474b79f7ce9513645ba7c",
+            "recomputedEntryHash": "b117ded7ae0a080120057254437b86be3eeca13c7e2474b79f7ce9513645ba7c"
+          }
+        ],
+        "chainProblems": [],
+        "comparisonsRun": [
+          "seq 1->2",
+          "link 2->1",
+          "order 1->2",
+          "seq 2->3",
+          "link 3->2",
+          "order 2->3"
+        ],
+        "chainIntegrityProblems": 0,
+        "integrity": false,
+        "capability": true,
+        "referenceVerdict": "INCOMPLETE",
+        "c1": "2 of 3 entry hashes recomputed and matched; 1 not compared (unsupported format)"
+      },
+      "notes": [
+        "X2's entryHash is an arbitrary 32-byte value: an unsupported entry's own hash is never recomputed, so no value of it can be wrong to this document."
+      ]
+    },
+    {
+      "id": "V09a",
+      "dir": "v09a-unregistered-type-open-format",
+      "title": "An entry type not registered at the open format 4",
+      "spec": [
+        "§6.2c"
+      ],
+      "files": {
+        "entries.json": "c7e6d37990800dee70d71a1bba4e7972db7abd27d49ea09ea3f40ac2ae949a6e"
+      },
+      "expect": {
+        "entries": [
+          {
+            "seq": 1,
+            "cls": "SUPPORTED",
+            "hash": "REPRODUCES",
+            "layout": "v3",
+            "universal": [
+              "seq",
+              "entryHash",
+              "prevEntryHash",
+              "publishedAt",
+              "formatVersion"
+            ],
+            "formatSpecific": [
+              "merkleRoot",
+              "leafCount",
+              "salt",
+              "entryType",
+              "correctsSeq",
+              "correctionReason",
+              "tierStats"
+            ],
+            "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+            "recomputedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+          },
+          {
+            "seq": 2,
+            "cls": "UNSUPPORTED_TYPE",
+            "formatVersion": 4,
+            "entryType": "example_future_type",
+            "registered": false,
+            "universal": [
+              "seq",
+              "entryHash",
+              "prevEntryHash",
+              "publishedAt",
+              "formatVersion"
+            ],
+            "formatSpecific": [
+              "merkleRoot",
+              "leafCount",
+              "salt",
+              "entryType",
+              "correctsSeq",
+              "correctionReason",
+              "tierStats",
+              "drawOpenSeq"
+            ],
+            "publishedEntryHash": "f34e83e269158320184770f88bd324a320c5dd8d918a4ce9c628e105c1ca7bf2",
+            "recomputedEntryHash": null,
+            "notRecomputedBecause": "unsupported: its layout is not one SPEC 1.7 defines (§0.5)"
+          },
+          {
+            "seq": 3,
+            "cls": "SUPPORTED",
+            "hash": "REPRODUCES",
+            "layout": "v3",
+            "universal": [
+              "seq",
+              "entryHash",
+              "prevEntryHash",
+              "publishedAt",
+              "formatVersion"
+            ],
+            "formatSpecific": [
+              "merkleRoot",
+              "leafCount",
+              "salt",
+              "entryType",
+              "correctsSeq",
+              "correctionReason",
+              "tierStats"
+            ],
+            "publishedEntryHash": "74e42e989fc6dd5ea76783f1c0c4e3d9a511862eb22afe3d902dea1120edaa97",
+            "recomputedEntryHash": "74e42e989fc6dd5ea76783f1c0c4e3d9a511862eb22afe3d902dea1120edaa97"
+          }
+        ],
+        "chainProblems": [],
+        "chainIntegrityProblems": 0,
+        "integrity": false,
+        "capability": true,
+        "referenceVerdict": "INCOMPLETE"
+      }
+    },
+    {
+      "id": "V09b",
+      "dir": "v09b-registered-type-not-implemented",
+      "title": "An honest draw_open: registered at format 4, not implemented by SPEC 1.7",
+      "spec": [
+        "§6.2c"
+      ],
+      "files": {
+        "entries.json": "36db1a33043f00a6a18bb2bfee2ec765874d70698820754089f9769e722be9f4"
+      },
+      "expect": {
+        "entries": [
+          {
+            "seq": 1,
+            "cls": "SUPPORTED",
+            "hash": "REPRODUCES",
+            "layout": "v3",
+            "universal": [
+              "seq",
+              "entryHash",
+              "prevEntryHash",
+              "publishedAt",
+              "formatVersion"
+            ],
+            "formatSpecific": [
+              "merkleRoot",
+              "leafCount",
+              "salt",
+              "entryType",
+              "correctsSeq",
+              "correctionReason",
+              "tierStats"
+            ],
+            "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+            "recomputedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+          },
+          {
+            "seq": 2,
+            "cls": "UNSUPPORTED_TYPE",
+            "formatVersion": 4,
+            "entryType": "draw_open",
+            "registered": true,
+            "publisherHash": "fa076df816c63af5f28548ae60074581a5c7f9f922ec3ae80ef2978eea8b0f64",
+            "universal": [
+              "seq",
+              "entryHash",
+              "prevEntryHash",
+              "publishedAt",
+              "formatVersion"
+            ],
+            "formatSpecific": [
+              "merkleRoot",
+              "leafCount",
+              "salt",
+              "entryType",
+              "correctsSeq",
+              "correctionReason",
+              "tierStats",
+              "drawOpenSeq"
+            ],
+            "publishedEntryHash": "fa076df816c63af5f28548ae60074581a5c7f9f922ec3ae80ef2978eea8b0f64",
+            "recomputedEntryHash": null,
+            "notRecomputedBecause": "unsupported: its layout is not one SPEC 1.7 defines (§0.5)"
+          },
+          {
+            "seq": 3,
+            "cls": "SUPPORTED",
+            "hash": "REPRODUCES",
+            "layout": "v3",
+            "universal": [
+              "seq",
+              "entryHash",
+              "prevEntryHash",
+              "publishedAt",
+              "formatVersion"
+            ],
+            "formatSpecific": [
+              "merkleRoot",
+              "leafCount",
+              "salt",
+              "entryType",
+              "correctsSeq",
+              "correctionReason",
+              "tierStats"
+            ],
+            "publishedEntryHash": "39d41c3000ef128d8ce61b42abcb1985676983e1b9b64354b89ba8c99fbf895d",
+            "recomputedEntryHash": "39d41c3000ef128d8ce61b42abcb1985676983e1b9b64354b89ba8c99fbf895d"
+          }
+        ],
+        "chainProblems": [],
+        "chainIntegrityProblems": 0,
+        "integrity": false,
+        "capability": true,
+        "referenceVerdict": "INCOMPLETE"
+      },
+      "notes": [
+        "The entry is honest: its hash reproduces under the publisher's encoder (recorded as publisherHash). A SPEC 1.7 verifier MUST NOT compute it — draw_open's rules are not in this document — and reports capability, never integrity."
+      ]
+    },
+    {
+      "id": "V09c",
+      "dir": "v09c-impossible-type-closed-format",
+      "title": "card_issuance at the closed format 3",
+      "spec": [
+        "§6.2c"
+      ],
+      "files": {
+        "entries.json": "8c901ccd92a83d3bc1e90c12881fee9d3b97b6ddd233cac72f69d70b0bb592df"
+      },
+      "expect": {
+        "entries": [
+          {
+            "seq": 1,
+            "cls": "SUPPORTED",
+            "hash": "REPRODUCES",
+            "layout": "v3",
+            "universal": [
+              "seq",
+              "entryHash",
+              "prevEntryHash",
+              "publishedAt",
+              "formatVersion"
+            ],
+            "formatSpecific": [
+              "merkleRoot",
+              "leafCount",
+              "salt",
+              "entryType",
+              "correctsSeq",
+              "correctionReason",
+              "tierStats"
+            ],
+            "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+            "recomputedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+          },
+          {
+            "seq": 2,
+            "cls": "MALFORMED",
+            "why": "entry type card_issuance cannot occur at entry format 3",
+            "universal": [
+              "seq",
+              "entryHash",
+              "prevEntryHash",
+              "publishedAt",
+              "formatVersion"
+            ],
+            "formatSpecific": [
+              "merkleRoot",
+              "leafCount",
+              "salt",
+              "entryType",
+              "correctsSeq",
+              "correctionReason",
+              "tierStats"
+            ],
+            "publishedEntryHash": "2914e3679fc2800217a3d79a5fd905f81c50e64258c702dec38ecb0f6f6b4803",
+            "recomputedEntryHash": null,
+            "notRecomputedBecause": "malformed: its inputs are refused (§0.5)"
+          }
+        ],
+        "chainProblems": [],
+        "chainIntegrityProblems": 1,
+        "integrity": true,
+        "capability": false,
+        "referenceVerdict": "FAILED"
+      },
+      "notes": [
+        "SPEC 1.6 §6.1 made this a capability failure. SPEC 1.7 closes formats 1-3 (§6.2c)."
+      ]
+    },
+    {
+      "id": "V10a",
+      "dir": "v10a-malformed-supported-retained",
+      "title": "A malformed format-3 entry followed by a valid successor",
+      "spec": [
+        "§0.4",
+        "§6.4",
+        "§6.5"
+      ],
+      "files": {
+        "entries.json": "44752cf6fff3e669ec5b2a72299f6bfb37ae80006b79a6807a1b76d038553f35"
+      },
+      "expect": {
+        "entries": [
+          {
+            "seq": 1,
+            "cls": "SUPPORTED",
+            "hash": "REPRODUCES",
+            "layout": "v3",
+            "universal": [
+              "seq",
+              "entryHash",
+              "prevEntryHash",
+              "publishedAt",
+              "formatVersion"
+            ],
+            "formatSpecific": [
+              "merkleRoot",
+              "leafCount",
+              "salt",
+              "entryType",
+              "correctsSeq",
+              "correctionReason",
+              "tierStats"
+            ],
+            "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+            "recomputedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+          },
+          {
+            "seq": 2,
+            "cls": "MALFORMED",
+            "why": "merkleRoot is not lowercase hex",
+            "universal": [
+              "seq",
+              "entryHash",
+              "prevEntryHash",
+              "publishedAt",
+              "formatVersion"
+            ],
+            "formatSpecific": [
+              "merkleRoot",
+              "leafCount",
+              "salt",
+              "entryType",
+              "correctsSeq",
+              "correctionReason",
+              "tierStats"
+            ],
+            "publishedEntryHash": "a8359bab506850b615464d1803254fe6358619f21e26964f459ef7404f22811d",
+            "recomputedEntryHash": null,
+            "notRecomputedBecause": "malformed: its inputs are refused (§0.5)"
+          },
+          {
+            "seq": 3,
+            "cls": "SUPPORTED",
+            "hash": "REPRODUCES",
+            "layout": "v3",
+            "universal": [
+              "seq",
+              "entryHash",
+              "prevEntryHash",
+              "publishedAt",
+              "formatVersion"
+            ],
+            "formatSpecific": [
+              "merkleRoot",
+              "leafCount",
+              "salt",
+              "entryType",
+              "correctsSeq",
+              "correctionReason",
+              "tierStats"
+            ],
+            "publishedEntryHash": "2c23e65f07ef61df896c7bbbd0eee345b0141823203000da9daf5460aa15ff30",
+            "recomputedEntryHash": "2c23e65f07ef61df896c7bbbd0eee345b0141823203000da9daf5460aa15ff30"
+          }
+        ],
+        "chainProblems": [],
+        "skippedComparisons": [],
+        "comparisonsRun": [
+          "seq 1->2",
+          "link 2->1",
+          "order 1->2",
+          "seq 2->3",
+          "link 3->2",
+          "order 2->3"
+        ],
+        "chainIntegrityProblems": 1,
+        "integrity": true,
+        "capability": false,
+        "referenceVerdict": "FAILED"
+      },
+      "notes": [
+        "Found by review, measured on V1: the same chain gave the refusal plus a false 'sequence gap: 3 follows 1' and a false link mismatch. SPEC 1.7 §6.4 forbids both."
+      ]
+    },
+    {
+      "id": "V10b",
+      "dir": "v10b-unreadable-envelope-member",
+      "title": "An entry whose entryHash is unreadable, followed by a valid successor",
+      "spec": [
+        "§0.4",
+        "§6.4"
+      ],
+      "files": {
+        "entries.json": "0efa563893a2a85e17f916061e0dfe238442f56fcf40fa97a4513569c3eb308a"
+      },
+      "expect": {
+        "entries": [
+          {
+            "seq": 1,
+            "cls": "SUPPORTED",
+            "hash": "REPRODUCES",
+            "layout": "v3",
+            "universal": [
+              "seq",
+              "entryHash",
+              "prevEntryHash",
+              "publishedAt",
+              "formatVersion"
+            ],
+            "formatSpecific": [
+              "merkleRoot",
+              "leafCount",
+              "salt",
+              "entryType",
+              "correctsSeq",
+              "correctionReason",
+              "tierStats"
+            ],
+            "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+            "recomputedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+          },
+          {
+            "seq": 2,
+            "cls": "MALFORMED",
+            "why": "entryHash is not lowercase hex",
+            "universal": [
+              "seq",
+              "entryHash",
+              "prevEntryHash",
+              "publishedAt",
+              "formatVersion"
+            ],
+            "formatSpecific": [
+              "merkleRoot",
+              "leafCount",
+              "salt",
+              "entryType",
+              "correctsSeq",
+              "correctionReason",
+              "tierStats"
+            ],
+            "publishedEntryHash": "A8359BAB506850B615464D1803254FE6358619F21E26964F459EF7404F22811D",
+            "recomputedEntryHash": null,
+            "notRecomputedBecause": "malformed: its inputs are refused (§0.5)"
+          },
+          {
+            "seq": 3,
+            "cls": "SUPPORTED",
+            "hash": "REPRODUCES",
+            "layout": "v3",
+            "universal": [
+              "seq",
+              "entryHash",
+              "prevEntryHash",
+              "publishedAt",
+              "formatVersion"
+            ],
+            "formatSpecific": [
+              "merkleRoot",
+              "leafCount",
+              "salt",
+              "entryType",
+              "correctsSeq",
+              "correctionReason",
+              "tierStats"
+            ],
+            "publishedEntryHash": "2c23e65f07ef61df896c7bbbd0eee345b0141823203000da9daf5460aa15ff30",
+            "recomputedEntryHash": "2c23e65f07ef61df896c7bbbd0eee345b0141823203000da9daf5460aa15ff30"
+          }
+        ],
+        "chainProblems": [],
+        "skippedComparisons": [
+          {
+            "comparison": "link 3->2",
+            "why": "entry 2's entryHash is unreadable"
+          }
+        ],
+        "comparisonsRun": [
+          "seq 1->2",
+          "link 2->1",
+          "order 1->2",
+          "seq 2->3",
+          "order 2->3"
+        ],
+        "chainIntegrityProblems": 1,
+        "integrity": true,
+        "capability": false,
+        "referenceVerdict": "FAILED"
+      },
+      "notes": [
+        "The skipped comparison is stated, not scored as a pass and not scored as a failure."
+      ]
+    },
+    {
+      "id": "V11a",
+      "dir": "v11a-zero-leaf-wrong-leaf-format",
+      "title": "A zero-leaf leaf set declaring the wrong leafFormatVersion",
+      "spec": [
+        "§7.3"
+      ],
+      "files": {
+        "entries.json": "1ac19cd7315cb6e308ef3a070a84c21f1f83862c541bb6190d659c66ad840d6c",
+        "leaf-set-1.json": "da2f0e0faa90ddf46567cb0e89e38035bbbed4d833beec99cfa5bff581fd391f"
+      },
+      "expect": {
+        "entries": [
+          {
+            "seq": 1,
+            "cls": "SUPPORTED",
+            "hash": "REPRODUCES",
+            "layout": "v3",
+            "universal": [
+              "seq",
+              "entryHash",
+              "prevEntryHash",
+              "publishedAt",
+              "formatVersion"
+            ],
+            "formatSpecific": [
+              "merkleRoot",
+              "leafCount",
+              "salt",
+              "entryType",
+              "correctsSeq",
+              "correctionReason",
+              "tierStats"
+            ],
+            "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+            "recomputedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+          }
+        ],
+        "chainProblems": [],
+        "leafSets": [
+          {
+            "seq": 1,
+            "internal": "ROOT_REPRODUCES",
+            "binding": "MISMATCH",
+            "fields": [
+              "leafFormatVersion (2, entry format 3 commits leaf format 3)"
+            ],
+            "file": "leaf-set-1.json",
+            "documentSha256": "da2f0e0faa90ddf46567cb0e89e38035bbbed4d833beec99cfa5bff581fd391f",
+            "universal": [
+              "seq",
+              "entryHash",
+              "publishedAt"
+            ],
+            "formatSpecific": [
+              "leafCount",
+              "leafFormatVersion",
+              "leafSetFormatVersion",
+              "leaves",
+              "merkleRoot",
+              "salt"
+            ],
+            "declaredRoot": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "recomputedRoot": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ],
+        "chainIntegrityProblems": 0,
+        "integrity": true,
+        "capability": false,
+        "referenceVerdict": "FAILED"
+      },
+      "notes": [
+        "A zero-leaf root is SHA256(\"\") whatever the leaf format, so only the explicit leafFormatVersion binding of SPEC 1.7 §7.3 catches this. SPEC 1.6 had no such binding."
+      ]
+    },
+    {
+      "id": "V11b",
+      "dir": "v11b-card-issuance-leaf-format-3",
+      "title": "A card_issuance leaf set at leafFormatVersion 3 against an entry at format 4",
+      "spec": [
+        "§0.3",
+        "§7.3"
+      ],
+      "files": {
+        "entries.json": "e589682e741aee686eb70b2c9bb1da4c20601c66c8c126c32860947b75335096",
+        "leaf-set-2.json": "1ea422044789b347543a02b8bb58a5d4bd6c93efaa275747ec264981127b8cf8"
+      },
+      "expect": {
+        "entries": [
+          {
+            "seq": 1,
+            "cls": "SUPPORTED",
+            "hash": "REPRODUCES",
+            "layout": "v3",
+            "universal": [
+              "seq",
+              "entryHash",
+              "prevEntryHash",
+              "publishedAt",
+              "formatVersion"
+            ],
+            "formatSpecific": [
+              "merkleRoot",
+              "leafCount",
+              "salt",
+              "entryType",
+              "correctsSeq",
+              "correctionReason",
+              "tierStats"
+            ],
+            "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+            "recomputedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+          },
+          {
+            "seq": 2,
+            "cls": "SUPPORTED",
+            "hash": "REPRODUCES",
+            "layout": "v4",
+            "universal": [
+              "seq",
+              "entryHash",
+              "prevEntryHash",
+              "publishedAt",
+              "formatVersion"
+            ],
+            "formatSpecific": [
+              "merkleRoot",
+              "leafCount",
+              "salt",
+              "entryType",
+              "correctsSeq",
+              "correctionReason",
+              "tierStats"
+            ],
+            "publishedEntryHash": "2914e3679fc2800217a3d79a5fd905f81c50e64258c702dec38ecb0f6f6b4803",
+            "recomputedEntryHash": "2914e3679fc2800217a3d79a5fd905f81c50e64258c702dec38ecb0f6f6b4803"
+          }
+        ],
+        "chainProblems": [],
+        "leafSets": [
+          {
+            "seq": 2,
+            "internal": "ROOT_REPRODUCES",
+            "binding": "BOUND",
+            "compared": [
+              "seq",
+              "entryHash",
+              "publishedAt",
+              "merkleRoot (recomputed)",
+              "salt",
+              "leafCount",
+              "leafFormatVersion"
+            ],
+            "leafFormatVersion": 3,
+            "chainEntryFormatVersion": 4,
+            "file": "leaf-set-2.json",
+            "documentSha256": "1ea422044789b347543a02b8bb58a5d4bd6c93efaa275747ec264981127b8cf8",
+            "universal": [
+              "seq",
+              "entryHash",
+              "publishedAt"
+            ],
+            "formatSpecific": [
+              "leafCount",
+              "leafFormatVersion",
+              "leafSetFormatVersion",
+              "leaves",
+              "merkleRoot",
+              "salt"
+            ],
+            "declaredRoot": "5ba0a160417777f4fc608d4c0ab1f955109d661c436b84da2612d52ab039b646",
+            "recomputedRoot": "5ba0a160417777f4fc608d4c0ab1f955109d661c436b84da2612d52ab039b646"
+          }
+        ],
+        "publisherConformanceNotes": [
+          "entries.json seq 2: drawOpenSeq absent at formatVersion 4 (§6.2e)"
+        ],
+        "chainIntegrityProblems": 0,
+        "integrity": false,
+        "capability": false,
+        "referenceVerdict": "VERIFIED"
+      },
+      "notes": [
+        "3 != 4 here is the honest contract, not a disagreement (§0.3's leaf-format table)."
+      ]
+    },
+    {
+      "id": "V11c",
+      "dir": "v11c-leaf-set-unsupported-entry",
+      "title": "A leaf set bound to an unsupported chain entry",
+      "spec": [
+        "§7.3",
+        "§0.4"
+      ],
+      "files": {
+        "entries.json": "5f2b699058b18fa6b3dd540a3a900853e767eb6a02ce629e7fe5e89879adcadc",
+        "leaf-set-2.json": "98f45413c5b773510a4cbf2a3753b6b9311249aacf44e02e4abbf7e7b84c17c0"
+      },
+      "expect": {
+        "entries": [
+          {
+            "seq": 1,
+            "cls": "SUPPORTED",
+            "hash": "REPRODUCES",
+            "layout": "v3",
+            "universal": [
+              "seq",
+              "entryHash",
+              "prevEntryHash",
+              "publishedAt",
+              "formatVersion"
+            ],
+            "formatSpecific": [
+              "merkleRoot",
+              "leafCount",
+              "salt",
+              "entryType",
+              "correctsSeq",
+              "correctionReason",
+              "tierStats"
+            ],
+            "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+            "recomputedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+          },
+          {
+            "seq": 2,
+            "cls": "UNSUPPORTED_FORMAT",
+            "formatVersion": 5,
+            "universal": [
+              "seq",
+              "entryHash",
+              "prevEntryHash",
+              "publishedAt",
+              "formatVersion"
+            ],
+            "formatSpecific": [
+              "merkleRoot",
+              "leafCount",
+              "salt",
+              "entryType",
+              "correctsSeq",
+              "correctionReason",
+              "tierStats",
+              "futureMember"
+            ],
+            "publishedEntryHash": "772b27f26f76fef077ea8fb2ca389ecc3598f5356d902154fa270dbc28fb8e9a",
+            "recomputedEntryHash": null,
+            "notRecomputedBecause": "unsupported: its layout is not one SPEC 1.7 defines (§0.5)"
+          }
+        ],
+        "chainProblems": [],
+        "leafSets": [
+          {
+            "seq": 2,
+            "internal": "ROOT_REPRODUCES",
+            "binding": "INCOMPLETE",
+            "compared": [
+              "seq",
+              "entryHash",
+              "publishedAt"
+            ],
+            "notCompared": [
+              "merkleRoot",
+              "salt",
+              "leafCount",
+              "leafFormatVersion"
+            ],
+            "file": "leaf-set-2.json",
+            "documentSha256": "98f45413c5b773510a4cbf2a3753b6b9311249aacf44e02e4abbf7e7b84c17c0",
+            "universal": [
+              "seq",
+              "entryHash",
+              "publishedAt"
+            ],
+            "formatSpecific": [
+              "leafCount",
+              "leafFormatVersion",
+              "leafSetFormatVersion",
+              "leaves",
+              "merkleRoot",
+              "salt"
+            ],
+            "declaredRoot": "5ba0a160417777f4fc608d4c0ab1f955109d661c436b84da2612d52ab039b646",
+            "recomputedRoot": "5ba0a160417777f4fc608d4c0ab1f955109d661c436b84da2612d52ab039b646"
+          }
+        ],
+        "chainIntegrityProblems": 0,
+        "integrity": false,
+        "capability": true,
+        "referenceVerdict": "INCOMPLETE"
+      },
+      "notes": [
+        "The leaf set's merkleRoot, salt and leafCount differ from X2's members of those names, and leafFormatVersion 3 differs from formatVersion 5. None of it is a finding: what those members mean at format 5 is not known (§7.3).",
+        "Capability twice over: the chain entry (format 5), and the binding that could not complete."
+      ]
+    },
+    {
+      "id": "V11d",
+      "dir": "v11d-leaf-set-unsupported-entry-published-at",
+      "title": "As V11c, but the leaf set's publishedAt disagrees",
+      "spec": [
+        "§7.3",
+        "§0.4"
+      ],
+      "files": {
+        "entries.json": "5f2b699058b18fa6b3dd540a3a900853e767eb6a02ce629e7fe5e89879adcadc",
+        "leaf-set-2.json": "2ad12a551fcced8f2e5ae1434969eb414b862955532e0b33e56171ce4fc6d457"
+      },
+      "expect": {
+        "entries": [
+          {
+            "seq": 1,
+            "cls": "SUPPORTED",
+            "hash": "REPRODUCES",
+            "layout": "v3",
+            "universal": [
+              "seq",
+              "entryHash",
+              "prevEntryHash",
+              "publishedAt",
+              "formatVersion"
+            ],
+            "formatSpecific": [
+              "merkleRoot",
+              "leafCount",
+              "salt",
+              "entryType",
+              "correctsSeq",
+              "correctionReason",
+              "tierStats"
+            ],
+            "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+            "recomputedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+          },
+          {
+            "seq": 2,
+            "cls": "UNSUPPORTED_FORMAT",
+            "formatVersion": 5,
+            "universal": [
+              "seq",
+              "entryHash",
+              "prevEntryHash",
+              "publishedAt",
+              "formatVersion"
+            ],
+            "formatSpecific": [
+              "merkleRoot",
+              "leafCount",
+              "salt",
+              "entryType",
+              "correctsSeq",
+              "correctionReason",
+              "tierStats",
+              "futureMember"
+            ],
+            "publishedEntryHash": "772b27f26f76fef077ea8fb2ca389ecc3598f5356d902154fa270dbc28fb8e9a",
+            "recomputedEntryHash": null,
+            "notRecomputedBecause": "unsupported: its layout is not one SPEC 1.7 defines (§0.5)"
+          }
+        ],
+        "chainProblems": [],
+        "leafSets": [
+          {
+            "seq": 2,
+            "internal": "ROOT_REPRODUCES",
+            "binding": "MISMATCH",
+            "fields": [
+              "publishedAt"
+            ],
+            "file": "leaf-set-2.json",
+            "documentSha256": "2ad12a551fcced8f2e5ae1434969eb414b862955532e0b33e56171ce4fc6d457",
+            "universal": [
+              "seq",
+              "entryHash",
+              "publishedAt"
+            ],
+            "formatSpecific": [
+              "leafCount",
+              "leafFormatVersion",
+              "leafSetFormatVersion",
+              "leaves",
+              "merkleRoot",
+              "salt"
+            ],
+            "declaredRoot": "5ba0a160417777f4fc608d4c0ab1f955109d661c436b84da2612d52ab039b646",
+            "recomputedRoot": "5ba0a160417777f4fc608d4c0ab1f955109d661c436b84da2612d52ab039b646"
+          }
+        ],
+        "chainIntegrityProblems": 0,
+        "integrity": true,
+        "capability": true,
+        "referenceVerdict": "FAILED"
+      },
+      "notes": [
+        "publishedAt is a universal envelope member, so it is compared whatever the format."
+      ]
+    },
+    {
+      "id": "V12a",
+      "dir": "v12a-proof-honest",
+      "title": "An honest card_issuance proof bound to the chain",
+      "spec": [
+        "§8"
+      ],
+      "files": {
+        "entries.json": "e589682e741aee686eb70b2c9bb1da4c20601c66c8c126c32860947b75335096",
+        "proof-card.json": "5963e78feef3a1233f54ef75bbd2e7f5ec897f4e1799b19b16cde838458b815a"
+      },
+      "expect": {
+        "entries": [
+          {
+            "seq": 1,
+            "cls": "SUPPORTED",
+            "hash": "REPRODUCES",
+            "layout": "v3",
+            "universal": [
+              "seq",
+              "entryHash",
+              "prevEntryHash",
+              "publishedAt",
+              "formatVersion"
+            ],
+            "formatSpecific": [
+              "merkleRoot",
+              "leafCount",
+              "salt",
+              "entryType",
+              "correctsSeq",
+              "correctionReason",
+              "tierStats"
+            ],
+            "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+            "recomputedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+          },
+          {
+            "seq": 2,
+            "cls": "SUPPORTED",
+            "hash": "REPRODUCES",
+            "layout": "v4",
+            "universal": [
+              "seq",
+              "entryHash",
+              "prevEntryHash",
+              "publishedAt",
+              "formatVersion"
+            ],
+            "formatSpecific": [
+              "merkleRoot",
+              "leafCount",
+              "salt",
+              "entryType",
+              "correctsSeq",
+              "correctionReason",
+              "tierStats"
+            ],
+            "publishedEntryHash": "2914e3679fc2800217a3d79a5fd905f81c50e64258c702dec38ecb0f6f6b4803",
+            "recomputedEntryHash": "2914e3679fc2800217a3d79a5fd905f81c50e64258c702dec38ecb0f6f6b4803"
+          }
+        ],
+        "chainProblems": [],
+        "proofs": [
+          {
+            "file": "proof-card.json",
+            "cls": "VERIFIED",
+            "documentSha256": "5963e78feef3a1233f54ef75bbd2e7f5ec897f4e1799b19b16cde838458b815a",
+            "entryUniversal": [
+              "seq",
+              "entryHash",
+              "prevEntryHash",
+              "publishedAt",
+              "formatVersion"
+            ],
+            "entryFormatSpecific": [
+              "merkleRoot",
+              "leafCount",
+              "salt",
+              "entryType",
+              "correctsSeq",
+              "correctionReason",
+              "tierStats"
+            ],
+            "leafFormatOfEntry": 3,
+            "declaredLeafFormatVersion": 3,
+            "recomputedLeafHash": "5ba0a160417777f4fc608d4c0ab1f955109d661c436b84da2612d52ab039b646",
+            "recomputedEntryHash": "2914e3679fc2800217a3d79a5fd905f81c50e64258c702dec38ecb0f6f6b4803",
+            "declaredLeafHash": "5ba0a160417777f4fc608d4c0ab1f955109d661c436b84da2612d52ab039b646"
+          }
+        ],
+        "publisherConformanceNotes": [
+          "entries.json seq 2: drawOpenSeq absent at formatVersion 4 (§6.2e)",
+          "proof-card.json entry: drawOpenSeq absent at formatVersion 4 (§6.2e)"
+        ],
+        "chainIntegrityProblems": 0,
+        "integrity": false,
+        "capability": false,
+        "referenceVerdict": "VERIFIED"
+      }
+    },
+    {
+      "id": "V12b",
+      "dir": "v12b-proof-self-consistent-fabrication",
+      "title": "A proof whose entry is self-consistent and is not the chain's",
+      "spec": [
+        "§8"
+      ],
+      "files": {
+        "entries.json": "e589682e741aee686eb70b2c9bb1da4c20601c66c8c126c32860947b75335096",
+        "proof-card.json": "2a84a23f757480e1981da71cf1e32ca93959cb51dfa09033ea66884d91db3f63"
+      },
+      "expect": {
+        "entries": [
+          {
+            "seq": 1,
+            "cls": "SUPPORTED",
+            "hash": "REPRODUCES",
+            "layout": "v3",
+            "universal": [
+              "seq",
+              "entryHash",
+              "prevEntryHash",
+              "publishedAt",
+              "formatVersion"
+            ],
+            "formatSpecific": [
+              "merkleRoot",
+              "leafCount",
+              "salt",
+              "entryType",
+              "correctsSeq",
+              "correctionReason",
+              "tierStats"
+            ],
+            "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+            "recomputedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+          },
+          {
+            "seq": 2,
+            "cls": "SUPPORTED",
+            "hash": "REPRODUCES",
+            "layout": "v4",
+            "universal": [
+              "seq",
+              "entryHash",
+              "prevEntryHash",
+              "publishedAt",
+              "formatVersion"
+            ],
+            "formatSpecific": [
+              "merkleRoot",
+              "leafCount",
+              "salt",
+              "entryType",
+              "correctsSeq",
+              "correctionReason",
+              "tierStats"
+            ],
+            "publishedEntryHash": "2914e3679fc2800217a3d79a5fd905f81c50e64258c702dec38ecb0f6f6b4803",
+            "recomputedEntryHash": "2914e3679fc2800217a3d79a5fd905f81c50e64258c702dec38ecb0f6f6b4803"
+          }
+        ],
+        "chainProblems": [],
+        "proofs": [
+          {
+            "file": "proof-card.json",
+            "cls": "FAILED",
+            "stepsHeld": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "stepFailed": 6,
+            "fields": [
+              "entryHash",
+              "publishedAt"
+            ],
+            "documentSha256": "2a84a23f757480e1981da71cf1e32ca93959cb51dfa09033ea66884d91db3f63",
+            "entryUniversal": [
+              "seq",
+              "entryHash",
+              "prevEntryHash",
+              "publishedAt",
+              "formatVersion"
+            ],
+            "entryFormatSpecific": [
+              "merkleRoot",
+              "leafCount",
+              "salt",
+              "entryType",
+              "correctsSeq",
+              "correctionReason",
+              "tierStats"
+            ],
+            "leafFormatOfEntry": 3,
+            "declaredLeafFormatVersion": 3,
+            "recomputedLeafHash": "5ba0a160417777f4fc608d4c0ab1f955109d661c436b84da2612d52ab039b646",
+            "recomputedEntryHash": "de828dedcf09118c26d2687a436d7ba293d299aafbeaf19b0f22d09ed7691e05",
+            "declaredLeafHash": "5ba0a160417777f4fc608d4c0ab1f955109d661c436b84da2612d52ab039b646"
+          }
+        ],
+        "chainIntegrityProblems": 0,
+        "integrity": true,
+        "capability": false,
+        "referenceVerdict": "FAILED"
+      },
+      "notes": [
+        "Step 6 is the only step that can catch this: a self-consistent fabricated entry has a self-consistent hash."
+      ]
+    },
+    {
+      "id": "V12c",
+      "dir": "v12c-proof-leaf-format-4",
+      "title": "A card_issuance proof declaring leafFormatVersion 4",
+      "spec": [
+        "§0.3",
+        "§8"
+      ],
+      "files": {
+        "entries.json": "e589682e741aee686eb70b2c9bb1da4c20601c66c8c126c32860947b75335096",
+        "proof-card.json": "87e7953704d1ae774c634cca3242a1f495bf5bfa5a1fbc72cf18811849ce1f35"
+      },
+      "expect": {
+        "entries": [
+          {
+            "seq": 1,
+            "cls": "SUPPORTED",
+            "hash": "REPRODUCES",
+            "layout": "v3",
+            "universal": [
+              "seq",
+              "entryHash",
+              "prevEntryHash",
+              "publishedAt",
+              "formatVersion"
+            ],
+            "formatSpecific": [
+              "merkleRoot",
+              "leafCount",
+              "salt",
+              "entryType",
+              "correctsSeq",
+              "correctionReason",
+              "tierStats"
+            ],
+            "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+            "recomputedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+          },
+          {
+            "seq": 2,
+            "cls": "SUPPORTED",
+            "hash": "REPRODUCES",
+            "layout": "v4",
+            "universal": [
+              "seq",
+              "entryHash",
+              "prevEntryHash",
+              "publishedAt",
+              "formatVersion"
+            ],
+            "formatSpecific": [
+              "merkleRoot",
+              "leafCount",
+              "salt",
+              "entryType",
+              "correctsSeq",
+              "correctionReason",
+              "tierStats"
+            ],
+            "publishedEntryHash": "2914e3679fc2800217a3d79a5fd905f81c50e64258c702dec38ecb0f6f6b4803",
+            "recomputedEntryHash": "2914e3679fc2800217a3d79a5fd905f81c50e64258c702dec38ecb0f6f6b4803"
+          }
+        ],
+        "chainProblems": [],
+        "proofs": [
+          {
+            "file": "proof-card.json",
+            "cls": "MALFORMED",
+            "why": "leafFormatVersion 4 is not leafFormatOf(4, card_issuance) = 3",
+            "documentSha256": "87e7953704d1ae774c634cca3242a1f495bf5bfa5a1fbc72cf18811849ce1f35",
+            "entryUniversal": [
+              "seq",
+              "entryHash",
+              "prevEntryHash",
+              "publishedAt",
+              "formatVersion"
+            ],
+            "entryFormatSpecific": [
+              "merkleRoot",
+              "leafCount",
+              "salt",
+              "entryType",
+              "correctsSeq",
+              "correctionReason",
+              "tierStats"
+            ],
+            "leafFormatOfEntry": 3,
+            "declaredLeafFormatVersion": 4,
+            "recomputedLeafHash": "5ba0a160417777f4fc608d4c0ab1f955109d661c436b84da2612d52ab039b646",
+            "recomputedEntryHash": "2914e3679fc2800217a3d79a5fd905f81c50e64258c702dec38ecb0f6f6b4803",
+            "declaredLeafHash": "5ba0a160417777f4fc608d4c0ab1f955109d661c436b84da2612d52ab039b646"
+          }
+        ],
+        "chainIntegrityProblems": 0,
+        "integrity": true,
+        "capability": false,
+        "referenceVerdict": "FAILED"
+      },
+      "notes": [
+        "The mirror image of V04's trap: a verifier applying SPEC 1.6's equality accepts this one and refuses the honest proof."
+      ]
+    },
+    {
+      "id": "V12d",
+      "dir": "v12d-proof-unsupported-entry",
+      "title": "A proof whose entry is in an unsupported format, envelope matching the chain",
+      "spec": [
+        "§8",
+        "§8.2",
+        "§0.4"
+      ],
+      "files": {
+        "entries.json": "5f2b699058b18fa6b3dd540a3a900853e767eb6a02ce629e7fe5e89879adcadc",
+        "proof-x2.json": "2e8a24365e28a98b445f25a23333be6650c7849705be1ef709b95c4dcb874f3d"
+      },
+      "expect": {
+        "entries": [
+          {
+            "seq": 1,
+            "cls": "SUPPORTED",
+            "hash": "REPRODUCES",
+            "layout": "v3",
+            "universal": [
+              "seq",
+              "entryHash",
+              "prevEntryHash",
+              "publishedAt",
+              "formatVersion"
+            ],
+            "formatSpecific": [
+              "merkleRoot",
+              "leafCount",
+              "salt",
+              "entryType",
+              "correctsSeq",
+              "correctionReason",
+              "tierStats"
+            ],
+            "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+            "recomputedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+          },
+          {
+            "seq": 2,
+            "cls": "UNSUPPORTED_FORMAT",
+            "formatVersion": 5,
+            "universal": [
+              "seq",
+              "entryHash",
+              "prevEntryHash",
+              "publishedAt",
+              "formatVersion"
+            ],
+            "formatSpecific": [
+              "merkleRoot",
+              "leafCount",
+              "salt",
+              "entryType",
+              "correctsSeq",
+              "correctionReason",
+              "tierStats",
+              "futureMember"
+            ],
+            "publishedEntryHash": "772b27f26f76fef077ea8fb2ca389ecc3598f5356d902154fa270dbc28fb8e9a",
+            "recomputedEntryHash": null,
+            "notRecomputedBecause": "unsupported: its layout is not one SPEC 1.7 defines (§0.5)"
+          }
+        ],
+        "chainProblems": [],
+        "proofs": [
+          {
+            "file": "proof-x2.json",
+            "cls": "UNSUPPORTED",
+            "compared": [
+              "seq",
+              "entryHash",
+              "prevEntryHash",
+              "formatVersion",
+              "publishedAt"
+            ],
+            "stepsRun": [],
+            "documentSha256": "2e8a24365e28a98b445f25a23333be6650c7849705be1ef709b95c4dcb874f3d",
+            "entryUniversal": [
+              "seq",
+              "entryHash",
+              "prevEntryHash",
+              "publishedAt",
+              "formatVersion"
+            ],
+            "entryFormatSpecific": [
+              "merkleRoot",
+              "leafCount",
+              "salt",
+              "entryType",
+              "correctsSeq",
+              "correctionReason",
+              "tierStats",
+              "futureMember"
+            ],
+            "leafFormatOfEntry": null,
+            "declaredLeafFormatVersion": 3,
+            "declaredLeafHash": "5ba0a160417777f4fc608d4c0ab1f955109d661c436b84da2612d52ab039b646"
+          }
+        ],
+        "chainIntegrityProblems": 0,
+        "integrity": false,
+        "capability": true,
+        "referenceVerdict": "INCOMPLETE"
+      }
+    },
+    {
+      "id": "V12e",
+      "dir": "v12e-proof-unsupported-entry-envelope-mismatch",
+      "title": "As V12d, but the proof's prevEntryHash disagrees with the chain",
+      "spec": [
+        "§8",
+        "§8.2",
+        "§0.4"
+      ],
+      "files": {
+        "entries.json": "5f2b699058b18fa6b3dd540a3a900853e767eb6a02ce629e7fe5e89879adcadc",
+        "proof-x2.json": "bf8b93972c97165cd575449d3bfd3d453f33be793be3e4f140a7e9b7476d412d"
+      },
+      "expect": {
+        "entries": [
+          {
+            "seq": 1,
+            "cls": "SUPPORTED",
+            "hash": "REPRODUCES",
+            "layout": "v3",
+            "universal": [
+              "seq",
+              "entryHash",
+              "prevEntryHash",
+              "publishedAt",
+              "formatVersion"
+            ],
+            "formatSpecific": [
+              "merkleRoot",
+              "leafCount",
+              "salt",
+              "entryType",
+              "correctsSeq",
+              "correctionReason",
+              "tierStats"
+            ],
+            "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+            "recomputedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34"
+          },
+          {
+            "seq": 2,
+            "cls": "UNSUPPORTED_FORMAT",
+            "formatVersion": 5,
+            "universal": [
+              "seq",
+              "entryHash",
+              "prevEntryHash",
+              "publishedAt",
+              "formatVersion"
+            ],
+            "formatSpecific": [
+              "merkleRoot",
+              "leafCount",
+              "salt",
+              "entryType",
+              "correctsSeq",
+              "correctionReason",
+              "tierStats",
+              "futureMember"
+            ],
+            "publishedEntryHash": "772b27f26f76fef077ea8fb2ca389ecc3598f5356d902154fa270dbc28fb8e9a",
+            "recomputedEntryHash": null,
+            "notRecomputedBecause": "unsupported: its layout is not one SPEC 1.7 defines (§0.5)"
+          }
+        ],
+        "chainProblems": [],
+        "proofs": [
+          {
+            "file": "proof-x2.json",
+            "cls": "FAILED",
+            "fields": [
+              "prevEntryHash"
+            ],
+            "documentSha256": "bf8b93972c97165cd575449d3bfd3d453f33be793be3e4f140a7e9b7476d412d",
+            "entryUniversal": [
+              "seq",
+              "entryHash",
+              "prevEntryHash",
+              "publishedAt",
+              "formatVersion"
+            ],
+            "entryFormatSpecific": [
+              "merkleRoot",
+              "leafCount",
+              "salt",
+              "entryType",
+              "correctsSeq",
+              "correctionReason",
+              "tierStats",
+              "futureMember"
+            ],
+            "leafFormatOfEntry": null,
+            "declaredLeafFormatVersion": 3,
+            "declaredLeafHash": "5ba0a160417777f4fc608d4c0ab1f955109d661c436b84da2612d52ab039b646"
+          }
+        ],
+        "chainIntegrityProblems": 0,
+        "integrity": true,
+        "capability": true,
+        "referenceVerdict": "FAILED"
+      },
+      "notes": [
+        "The universal envelope is compared whatever the format; a disagreement there is integrity even though no step of §8 could run."
+      ]
+    }
+  ]
+}
