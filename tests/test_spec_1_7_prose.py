@@ -1369,7 +1369,7 @@ class TestReportingAndCounts(unittest.TestCase):
         # "all four formats" until SPEC 1.18 defined a fifth, and five until SPEC
         # 1.23 defined a sixth.
         banner = Report(source="x").render().splitlines()[1]
-        self.assertIn("SPEC 1.32", banner)
+        self.assertIn("SPEC 1.33", banner)
         self.assertIn("entry formats 1, 2, 3, 4, 5 and 6", banner)
         self.assertEqual(ENTRY_FORMAT_VERSIONS, (1, 2, 3, 4, 5, 6))
 

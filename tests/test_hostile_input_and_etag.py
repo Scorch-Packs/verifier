@@ -136,7 +136,8 @@ class TestLeafIntegersOutsideTheSpecRange(_Directory):
         self.rewrite("leaf-sets/1.json", lambda d: d["leaves"][0].update(serialNo=2 ** 64))
         code, output = run_cli("--dir", self.directory)
         self.assertEqual(code, 1, output)
-        self.assertIn("serialNo is 18446744073709551616; §3.1 requires 0 <= n <= 2^53-1", flat(output))
+        # The path before "is" is one long word, and may be broken anywhere to fit a line.
+        self.assertIn(" is 18446744073709551616; §3.1 requires 0 <= n <= 2^53-1", flat(output))
         report = self.report()
         self.assertIs(report.conformance["C3"].status, Status.FAILED)
 

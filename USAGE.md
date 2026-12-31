@@ -3,6 +3,25 @@
 `README.md` has the short version. This is the rest: checking one card, timestamps, card metadata, what a
 report's lines mean, and a giveaway's ranking.
 
+## The short report and the full one
+
+A plain run over the website prints a **short report**: the verdict, what was checked, every kind of problem found,
+and the main limits. The **full report** names every check, every note and every limit in `SPEC.md` §11. It is what
+every other run prints: one that reads a folder, or asks about a card, a proof, a timestamp, an entry or anything else
+of yours, because the answer is in it.
+
+| Option | What it does |
+|---|---|
+| `--full` | Prints the full report |
+| `--save FILE` | Writes the full report to `FILE` as well, replacing what the file held. In UTF-8 on every system: in Windows PowerShell 5.1, `> FILE` changes the symbols in a report |
+| `--json` | Prints the full report for a script. With `--save`, the file is JSON too |
+
+Both reports of one run give one verdict and one exit code.
+
+The short report also lists **what was not as it should be**: something the publisher did not do as `SPEC.md` says, or
+a published digest that is not that of the document received. Neither is a finding against the record, so neither
+changes the verdict.
+
 ## Checking one card, and what else you can supply
 
 A holder's sealed issuance evidence — their card's leaf set or proof — is checked against the public
@@ -66,8 +85,8 @@ one which can repeat a value begins with `|`**, before anything the value says. 
 fixed text repeats none: the limits and the verdict's explanation are wrapped without the mark, and
 the report's title and each requirement of the conformance table are printed whole, past 78 columns
 where they are longer.
-So on a terminal at least that wide, nothing a value says begins a line. The one line beginning
-`VERDICT:` is the last but its explanation. Read the exit code or `--json` from a script, never the text (`verifier/display.py`, `verifier/report.py`).
+So on a terminal at least that wide, nothing a value says begins a line. One line begins `VERDICT:`: the last
+but its explanation in the full report, and near the top in the short one. Read the exit code or `--json` from a script, never the text (`verifier/display.py`, `verifier/report.py`).
 
 ## A draw's ranking, and whether an entry is in the frozen set (SPEC 1.24)
 

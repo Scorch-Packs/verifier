@@ -16,10 +16,11 @@ its hash. This repository holds two things:
 python -m verifier --base-url https://scorchpacks.com
 ```
 
-It downloads every entry, recomputes every hash, and prints a report ending in one line that begins
-`VERDICT:`. If the website asks it to wait, it says so, waits and asks again.
+It downloads every entry, recomputes every hash, and prints a short report: the verdict, what it checked, and
+what that does not show. Add `--full` to see every check and every limit, or `--save report.txt` to keep the full
+report in a file. If the website asks it to wait, it says so, waits and asks again.
 
-To try it with no internet, on sample files that come with it:
+To try it with no internet, on sample files that come with it (this prints the full report):
 
 ```bash
 python -m verifier --dir fixtures/dev-chain
@@ -51,10 +52,11 @@ It does not mean more than that. In particular:
   site was last measured, on 2026-12-31.
 - **It does not check any pack**, or that a giveaway's rules were followed. It names no winner.
 
-Every report prints the full list. It is §11 of `SPEC.md`, and it is part of the answer.
+The short report names the main limits. The full report prints the whole list, which is §11 of `SPEC.md`, and it is
+part of the answer.
 
-**What there is to check today**, measured on the live site on 2026-12-31: the entries themselves, two daily
-lists that held no card yet, and the published limit on each numbered card. No giveaway had
+**What there is to check today**, measured on the live site on 2026-12-31: the entries themselves, the daily
+lists, which held no card yet, and the published limit on each numbered card. No giveaway had
 opened. §12 of `SPEC.md` has the whole table.
 
 ## Checking more
@@ -70,7 +72,7 @@ opened. §12 of `SPEC.md` has the whole table.
 
 | Path | What it is |
 |---|---|
-| `SPEC.md` | The specification, **version 1.32**. **This implementation conforms to 1.32** |
+| `SPEC.md` | The specification, **version 1.33**. **This implementation conforms to 1.33** |
 | `verifier/` | The checker. Python's standard library only |
 | `quicknet/` | A separate checker for the public random numbers giveaways use (drand Quicknet), with its own `README.md` |
 | `fixtures/` | Sample files and test cases, with the answer each must give |
@@ -92,7 +94,7 @@ both the specification and this code, and for most of those it had read parts of
 ## Report a problem
 
 If the checker says FAILED on the live record, or you find a mistake in the specification or the code, write to
-support@scorchpacks.com. Send the whole report the checker printed, and the command you ran. For a security
+support@scorchpacks.com. Send the full report (`--save report.txt`) and the command you ran. For a security
 problem, please write before you publish it.
 
 ## License

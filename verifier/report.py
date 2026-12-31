@@ -46,7 +46,7 @@ from .display import safe_json, safe_line
 #: them at 1.4 and 1.2 respectively — two numbers
 #: that must always agree, disagreeing, in a library whose consumers read
 #: the second one to decide what this build can do.
-SPEC_VERSION = "1.32"
+SPEC_VERSION = "1.33"
 
 
 class Kind(str, Enum):
@@ -59,6 +59,20 @@ class Kind(str, Enum):
 
 #: Order in which findings are printed: worst first.
 KIND_ORDER = [Kind.INTEGRITY, Kind.CAPABILITY, Kind.AVAILABILITY, Kind.USAGE, Kind.NOTE]
+
+
+#: What the notes that report a departure say, and no other note this program writes does.
+#: A publisher's own words inside a note can only add one to them, never take one away.
+DEPARTURES = (
+    "PUBLISHER OBLIGATION",
+    "PUBLISHER CONFORMANCE",
+    "PUBLISHER's conformance",
+    "publisher's conformance",
+    "the publisher was obliged",
+    "TRANSPORT METADATA, NOT AN INTEGRITY FINDING",
+    "so the one truncation signal",
+    "is published bare; §7.1",
+)
 
 
 @dataclass(frozen=True)
@@ -77,6 +91,12 @@ class Finding:
     def __post_init__(self) -> None:
         object.__setattr__(self, "where", safe_line(self.where))
         object.__setattr__(self, "message", safe_line(self.message))
+
+    @property
+    def departs(self) -> bool:
+        """Whether this is a note that something was not as the specification says it
+        should be, though it is no finding against the record (:data:`DEPARTURES`)."""
+        return self.kind is Kind.NOTE and any(words in self.message for words in DEPARTURES)
 
     def render(self) -> str:
         where = "[" + self.where + "] " if self.where else ""
@@ -141,7 +161,7 @@ CONFORMANCE_ITEMS: Dict[str, str] = {
     "C8": "report a salt reused across entries (§4)",
     "C9": "distinguish capability, availability and integrity failure, and never render "
           "one as another (§0.3, §0.5, §8.2, §9.5)",
-    "C10": "state the limits of §11 in its output",
+    "C10": "state the limits of §11 in its full report, and in a short report what §11 requires of one",
     "C11": "check the committed document of every supported entry that commits one against "
            "its 32-byte slot and its type's rules (§6.2f, §6.2h, §6.2i, §6.2k, §6.2o, §6.2q, "
            "§9.6)",
@@ -199,7 +219,7 @@ class ConformanceRecord:
 # ---------------------------------------------------------------------------
 # SPEC §11 — what verification proves, and what it does not.
 #
-# Printed on every run, including a failing one, because they are not a
+# Printed in every full report, a failing run's included, because they are not a
 # disclaimer attached to a success. §11 is explicit that overstating any of them
 # is forbidden, so the wording stays deliberately close to the specification's.
 # ---------------------------------------------------------------------------
@@ -768,6 +788,45 @@ VERDICT_TEXT = {
 }
 
 
+#: How many findings of one kind the short report prints; it counts the rest.
+SHORT_FINDINGS = 3
+
+#: The findings the short report names: every kind but a note.
+SHORT_HEADINGS = {
+    Kind.INTEGRITY: "What does not add up",
+    Kind.CAPABILITY: "What this program could not read",
+    Kind.AVAILABILITY: "What could not be downloaded or compared",
+    Kind.USAGE: "What was wrong with the request",
+}
+#: The notes that are departures (:attr:`Finding.departs`). No verdict turns on one.
+SHORT_DEPARTURES = "What was not as it should be"
+
+SHORT_VERDICT_TEXT = {
+    Verdict.VERIFIED: "Everything this run could check came out right.",
+    Verdict.FAILED: "Something in the record does not add up.",
+    Verdict.INCOMPLETE:
+        "Something could not be read or downloaded, so this is not a pass.\n"
+        "It is not a finding against the record.",
+    Verdict.NOTHING_VERIFIED: "Nothing was checked. This says nothing about the record.",
+    Verdict.USAGE: "Something was wrong with the request, so nothing was checked.",
+}
+#: In place of the line for VERIFIED, where there is a departure.
+SHORT_DEPARTED = "What was checked adds up, but something was not as it should be."
+#: In place of the line for USAGE ERROR, where something was checked all the same.
+SHORT_UNFINISHED = "This run could not finish, so this is not a pass."
+
+#: §11's limits in the short report's words. The full report has them whole.
+SHORT_LIMITS = [
+    "Whether anything was left out, or was wrong when it was first written.",
+    "Whether the whole record was ever replaced with a new one.",
+    "Whether a pack or giveaway was fair. This run did not check one.",
+]
+
+SHORT_FULL = "For the full report, add --full."
+SHORT_FOOTER = "These are the main limits, not all of them. " + SHORT_FULL
+SHORT_SAVE = "To save it in a file, add --save report.txt."
+
+
 @dataclass
 class Report:
     source: str = ""
@@ -777,6 +836,9 @@ class Report:
     )
     counters: Dict[str, int] = field(default_factory=dict)
     lines: List[str] = field(default_factory=list)
+    #: What :meth:`render_short` may claim of a whole class of document, and how many it
+    #: is: set only where every one of the class held, never where some did.
+    whole: Dict[str, int] = field(default_factory=dict)
     #: SPEC §6.2s-§6.2u (1.23): the supply scan and every evidence outcome, in
     #: the shape of §13.28's MANIFEST.json, when the run held a format-6 entry or
     #: supply evidence was supplied. ``None`` otherwise, and then absent from JSON.
@@ -924,7 +986,7 @@ class Report:
             out.append(line)
         out.append("")
 
-        out.append("WHAT THIS DOES AND DOES NOT PROVE (SPEC §11 - printed on every run)")
+        out.append("WHAT THIS DOES AND DOES NOT PROVE (SPEC §11 - printed in every full report)")
         for limit in LIMITS:
             out.append(wrap(limit, "  "))
         out.append("")
@@ -939,6 +1001,72 @@ class Report:
         out.append(wrap(VERDICT_TEXT[verdict], "  "))
         out.append("=" * 78)
         return "\n".join(out)
+
+    def render_short(self, saved: str = "", offer_save: bool = True) -> str:
+        """The short report (§11, 1.33): the verdict, what was checked, every kind of
+        finding there is, and §11's short list. It leaves out most of what the full
+        report says, so it must never say more than that one: each line about a check
+        is printed only where the check's own record says it held."""
+        verdict = self.verdict()
+        departures = [finding for finding in self.findings if finding.departs]
+        # An origin can refuse one request (400) of a run that checked all the rest.
+        looked = self.verified_anything() or bool(self.of_kind(Kind.INTEGRITY))
+        said = SHORT_VERDICT_TEXT[verdict]
+        if verdict is Verdict.VERIFIED and departures:
+            said = SHORT_DEPARTED
+        elif verdict is Verdict.USAGE and looked:
+            said = SHORT_UNFINISHED
+        out: List[str] = [paragraph(
+            "SCORCH PUBLIC RECORD CHECK: ", self.source.removeprefix("origin "), "  "), ""]
+        out.append("VERDICT: " + verdict.value)
+        out.append(said)
+
+        listed = [(heading, self.of_kind(kind)) for kind, heading in SHORT_HEADINGS.items()]
+        for heading, items in listed + [(SHORT_DEPARTURES, departures)]:
+            if not items:
+                continue
+            out += ["", "%s (%d):" % (heading, len(items))]
+            out += [paragraph("- ", item.render(), "  ") for item in items[:SHORT_FINDINGS]]
+            if len(items) > SHORT_FINDINGS:
+                out.append("- and %d more, in the full report" % (len(items) - SHORT_FINDINGS))
+
+        checked = self._short_checks()
+        if checked:
+            out += ["", "What it checked:"] + ["- " + line for line in checked]
+        if looked:
+            out += ["", "What this check can't tell you:"] + ["- " + line for line in SHORT_LIMITS]
+            out += ["", SHORT_FOOTER]
+        else:
+            out += ["", SHORT_FULL]
+        if saved:
+            out.append(paragraph("The full report is saved in ", saved + ".", "  "))
+        elif offer_save:
+            out.append(SHORT_SAVE)
+        return "\n".join(out)
+
+    def _short_checks(self) -> List[str]:
+        """What the short report says was checked, and held. A requirement scored CHECKED
+        may still have left some of its documents unjudged; ``whole`` never has."""
+        lines: List[str] = []
+        read = self.whole.get("hashes", 0)
+        if read == 1:
+            lines.append("It read 1 entry and recalculated its fingerprint. It matches.")
+        elif read:
+            lines.append(
+                "It read %d entries and recalculated the fingerprint of each. All match." % read
+            )
+        linked = self.whole.get("chain", 0)
+        if linked > 1:
+            lines.append("Each entry follows the one before it, with no gap from 1 to %d." % linked)
+        lists = self.whole.get("leaf sets", 0)
+        # "All" of the published ones: not where one was refused, not obtained, or not read.
+        if lists and not any(
+                map(self.of_kind, (Kind.USAGE, Kind.AVAILABILITY, Kind.CAPABILITY))):
+            lines.append(
+                "The published card list matches the entry that sealed it." if lists == 1
+                else "All %d published card lists match the entries that sealed them." % lists
+            )
+        return lines
 
     def to_json(self) -> Dict[str, Any]:
         return {

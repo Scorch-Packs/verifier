@@ -1,6 +1,6 @@
 # The Scorch Transparency Log — Format Specification
 
-**Version:** 1.32. **Status:** normative for entry format versions 1, 2, 3, 4, 5 and 6 — at format 4,
+**Version:** 1.33. **Status:** normative for entry format versions 1, 2, 3, 4, 5 and 6 — at format 4,
 for the entry types `card_issuance`, `draw_open`, `draw_digital_close`, `draw_snapshot`,
 `draw_void`, `draw_reschedule` and `pack_commitments`, at format 5 for `card_issuance`, `daily_root` and
 `correction`, and at format 6 for `card_issuance`, `supply_roster` and `card_supersession` (§6.2c). Since 1.24 it also defines a draw's ranking and an entrant's
@@ -23,6 +23,7 @@ said, or what the publisher did then, are dated by their version. What the publi
 
 | Version | What it changed |
 |---|---|
+| 1.33 | A verifier may print a short report in place of its full one, and what it must say (§11, §12's C10). No byte moved |
 | 1.32 | Entry type `pack_commitments`, byte 10: one entry in each daily run for the packs resolved since the one before (§6.2x) |
 | 1.31 | A publisher MUST issue every string it hashes in NFC; until then a SHOULD outside card metadata (§1 rule 9). No byte of any format moved |
 | 1.30 | A public entry identifier is made from the entry's code key, a random UUID (§6.2j). No byte moved |
@@ -6551,6 +6552,20 @@ acting together could produce it early. Those are limits to state, not checks to
 A verifier MUST state these limits in its output. They are not disclaimers; they are the accurate
 description of what the arithmetic covers, and overstating any of them is forbidden.
 
+**A verifier MAY print a short report in place of its full one (1.33)**, for a run over an origin
+that asked no question of its own: no card, proof, holder, metadata, artwork, timestamp root,
+beacon, rank or entry. A short report MUST give the full report's verdict and exit code. It MUST
+count every integrity, capability and availability finding, by kind, and give at least the first of
+each. It MUST also count the notes that report a departure from this document which is no finding
+against the record — a publisher obligation not met, or a published digest that is not that of the
+bytes received — and give at least the first; where there is one, it MUST NOT say that everything it
+checked came out right. Unless nothing was verified, it MUST say that the record is not shown to be
+complete, or true when it was written (limits 1, 3 and 12); that the publisher could have replaced
+the whole of it (limit 1); that no pack or giveaway was shown to be fair (limits 19 and 20); and
+that these are not all the limits. It MUST say how to get the full report, and the same program MUST
+be able to give it. Whatever else this document requires a verifier to say, state or report, its
+full report says; a short report MUST NOT contradict it, or claim more than it.
+
 1. **The chain proves the PUBLISHED LEAF SETS have not been altered since publication.** It does
    not prove *supply* has not been altered, and the difference is not pedantry: limit 3 concedes
    that nothing establishes every issued card is in the log, so cards can be issued that never
@@ -7018,7 +7033,7 @@ A conforming verifier MUST be able to:
 | **C7** | check an attested digest against the independently recomputed entry hash for each anchor (§10) | **no — every anchor bundle served is empty: no entry carries an outside attestation yet** |
 | **C8** | report a salt reused across entries (§4) | yes |
 | **C9** | distinguish capability, availability and integrity failure, and never render one as another (§0.3, §0.5, §8.2, §9.5) | yes |
-| **C10** | state the limits of §11 in its output | yes |
+| **C10** | state the limits of §11 in its full report, and in a short report what §11 requires of one | yes |
 | **C11** | check the committed document of every supported entry whose type commits one against its 32-byte slot and its type's rules (§6.2f, §6.2h, §6.2i, §9.6) | **partly — §9.6 serves the document of the log's one `supply_roster`; no draw entry has been written** |
 | **C12** | recompute the entry-set digest of every supported snapshot from its published entry set, every page, and compare it with the bound commitment document — and, since 1.14, report every supported close's set as sealed, never as obtained or recomputed (§6.2g, §6.2h, §6.2j, §9.7) | **no — §9.7 is open, and no `draw_snapshot` has been written to hold a set to** |
 | **C13** | check every supported void's bound document against the chain: the snapshot it names is its promotion's, the round is the one that snapshot committed, and its `publishedAt` is before that round by the publisher's clock (§6.2k) | **no — no `draw_void` has been written** |

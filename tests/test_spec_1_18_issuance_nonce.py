@@ -1279,8 +1279,9 @@ class TestWhatIsShipped(unittest.TestCase):
         # And 1.30 (what a public entry identifier is made from) past 1.29.
         # And 1.31 (the form a publisher issues every hashed string in) past 1.30.
         # And 1.32 (pack_commitments, byte 10) past 1.31.
-        self.assertEqual(SPEC_VERSION, "1.32")
-        self.assertIn("**Version:** 1.32.", spec[:200])
+        # And 1.33 (a short report) past 1.32.
+        self.assertEqual(SPEC_VERSION, "1.33")
+        self.assertIn("**Version:** 1.33.", spec[:200])
         self.assertRegex(spec, r"(?m)^\| 1\.18 \| ")
         self.assertIn("### 6.2m The issuance's leaf nonce (entry format 5) (1.18)", spec)
         self.assertIn("| 5 | `card_issuance` | **4**", spec)

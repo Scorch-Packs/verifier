@@ -1119,7 +1119,7 @@ def verify_artifacts(
             len(report.of_kind(Kind.NOTE)),
         ),
     )
-    report.mark("C10", Status.CHECKED, "the §11 limits are printed below on every run")
+    report.mark("C10", Status.CHECKED, "the §11 limits are printed below, in every full report")
 
     if artifacts.is_empty():
         report.availability(
@@ -1747,6 +1747,8 @@ def _mark_c1(report: Report, verdict, total: int) -> None:
             "not compared" % unsupported
         )
     detail = "; ".join(parts)
+    if reproduced == total:
+        report.whole["hashes"] = total
     if mismatched or malformed:
         report.mark("C1", Status.FAILED, detail)
     elif reproduced:
@@ -1807,6 +1809,7 @@ def _mark_c2(report: Report, verdict, entries: List[Entry]) -> None:
                 "sequence, link and order comparison that could run held" % len(entries)
             )
     else:
+        report.whole["chain"] = len(entries)
         detail = (
             "the run of %d entries begins at seq 1, is gapless, and every link matches"
             % len(entries)
@@ -1865,6 +1868,8 @@ def _mark_c3(
             apart,
         )
     )
+    if outcomes[BOUND] == total:
+        report.whole["leaf sets"] = total
     if outcomes[LEAF_SET_FAILED]:
         report.mark(
             "C3",
@@ -2865,6 +2870,19 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--timeout", type=float, default=30.0, help="HTTPS timeout in seconds")
     parser.add_argument("--json", action="store_true", help="emit the report as JSON")
+    parser.add_argument(
+        "--full",
+        action="store_true",
+        help="print the full report: every check, every note and every limit. A run over "
+        "--base-url that asks about nothing else prints a short one; every other run prints "
+        "the full one already",
+    )
+    parser.add_argument(
+        "--save",
+        metavar="FILE",
+        help="also write the full report (with --json, the JSON one) to FILE, in UTF-8, "
+        "replacing what the file held",
+    )
     return parser
 
 
@@ -2914,6 +2932,19 @@ def _parse_proof_argument(text: str) -> Tuple[str, int, Optional[int]]:
 EXIT_VERIFIER_ERROR = 5
 
 
+def _no_verdict_json(source: str, kind: str, where: str, message: str) -> str:
+    return json.dumps(
+        {
+            "source": display.safe_line(source),
+            "verdict": None,
+            "exitCode": EXIT_VERIFIER_ERROR,
+            "verifierError": {"type": kind, "where": where, "message": message},
+        },
+        indent=2,
+        ensure_ascii=False,
+    )
+
+
 def _verifier_error(exc: BaseException, source: str, as_json: bool) -> str:
     """What a run says when a defect in this program stopped it (§8.2: a document
     that stops a verifier "is a defect in the verifier, not a seventh class").
@@ -2930,16 +2961,7 @@ def _verifier_error(exc: BaseException, source: str, as_json: bool) -> str:
         trace = trace.tb_next
     kind = type(exc).__name__
     if as_json:
-        return json.dumps(
-            {
-                "source": display.safe_line(source),
-                "verdict": None,
-                "exitCode": EXIT_VERIFIER_ERROR,
-                "verifierError": {"type": kind, "where": where, "message": VERIFIER_ERROR_TEXT},
-            },
-            indent=2,
-            ensure_ascii=False,
-        )
+        return _no_verdict_json(source, kind, where, VERIFIER_ERROR_TEXT)
     rule = "=" * 78
     return "\n".join(
         (
@@ -2961,6 +2983,10 @@ VERIFIER_ERROR_TEXT = (
 )
 
 
+class _NotSaved(Exception):
+    """The file ``--save`` names could not be written: its name, and why."""
+
+
 def main(argv: Optional[Sequence[str]] = None) -> int:
     """Run the command line; return its exit code.
 
@@ -2980,10 +3006,30 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
 
     try:
         text, code = _run(args)
+    except _NotSaved as exc:
+        text = (
+            "NO VERDICT DELIVERED - the full report could not be saved to %s: %s. This says "
+            "nothing about the log. Exit code %d." % (*exc.args, EXIT_VERIFIER_ERROR)
+        )
+        if args.json:
+            text = _no_verdict_json(_source(args), "NotSaved", exc.args[0], text)
+        code = EXIT_VERIFIER_ERROR
     except Exception as exc:  # noqa: BLE001 - reported as no verdict at all, never as one
         text = _verifier_error(exc, _source(args), args.json)
         code = EXIT_VERIFIER_ERROR
     return code if _delivered(text) else EXIT_VERIFIER_ERROR
+
+
+def _asks_for_the_short_report(args: argparse.Namespace) -> bool:
+    """§11 (1.33): only a run over an origin that asked about nothing in particular.
+
+    A folder may hold a card's evidence, and every option below asks a question whose
+    answer the full report gives and the short one does not."""
+    return bool(args.base_url) and not (
+        args.full or args.json or args.dir or args.seq or args.proof or args.holder_id
+        or args.metadata or args.metadata_committed or args.artwork or args.tsa_root
+        or args.beacon or args.rank_statement or args.entrant_inclusion
+    )
 
 
 def _source(args: argparse.Namespace) -> str:
@@ -3032,9 +3078,18 @@ def _run(args: argparse.Namespace) -> Tuple[str, int]:
     # A metadata file past one of §9.8's bounds: a limit about that file, reported as one in
     # the folder is, and no reason to leave the log itself unread.
     unread: List[DocumentNotRead] = []
+    saving = False
     try:
         if bool(args.dir) == bool(args.base_url):
             raise UsageError("give exactly one of --dir or --base-url")
+        if args.save:
+            # Asked before anything is fetched, so that a long run is not lost to it.
+            try:
+                with open(args.save, "a", encoding="utf-8"):
+                    pass
+            except OSError as exc:
+                raise UsageError("cannot write to %s: %s" % _unread(args.save, exc)) from exc
+            saving = True
 
         metadata_objects: List[Tuple[str, object]] = []
         for path in args.metadata:
@@ -3150,11 +3205,27 @@ def _run(args: argparse.Namespace) -> Tuple[str, int]:
         report.mark(
             "C10",
             Status.CHECKED,
-            "the §11 limits are printed below on every run, including this one",
+            "the §11 limits are printed below, in every full report, this one included",
         )
 
-    text = report.to_json_text() if args.json else report.render()
-    return text, report.exit_code()
+    whole = report.to_json_text() if args.json else report.render()
+    # Whatever the verdict: a run that asked for the file and got a verdict has the report in it.
+    if saving:
+        _save(args.save, whole)
+        text = report.render_short(saved=display.shown_path(args.save))
+    else:
+        text = report.render_short(offer_save=not args.save)
+    return (text if _asks_for_the_short_report(args) else whole), report.exit_code()
+
+
+def _save(path: str, text: str) -> None:
+    """Write the full report to a file the reader named. In UTF-8 whatever the shell, which
+    a redirection is not: Windows PowerShell 5.1 rewrites what a program prints."""
+    try:
+        with open(path, "w", encoding="utf-8", errors="replace", newline="\n") as handle:
+            handle.write(text + "\n")
+    except OSError as exc:
+        raise _NotSaved(*_unread(path, exc)) from exc
 
 
 if __name__ == "__main__":

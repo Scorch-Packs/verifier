@@ -1,0 +1,52 @@
+name: systems
+
+# The suite on Windows and on a Mac, where a reader is as likely to run it as on Linux (`verify.yml`).
+# In a private repository it runs only by hand, or when this file changes in a pull request.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    paths: [".github/workflows/systems.yml"]
+  workflow_dispatch:
+
+# The tests read the repository and write nothing.
+permissions:
+  contents: read
+
+jobs:
+  systems:
+    name: ${{ matrix.os }}
+    if: ${{ github.event_name != 'push' || !github.event.repository.private }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Run the test suite
+        shell: bash
+        run: |
+          set -o pipefail
+          python -m unittest discover -v 2>&1 | tee "$RUNNER_TEMP/tests.log"
+
+      - name: Require a non-zero test count
+        shell: bash
+        run: grep -Eq '^Ran [1-9][0-9]* tests?' "$RUNNER_TEMP/tests.log"
+
+      # `--save` writes good UTF-8 whatever the shell does to what a program prints: Windows
+      # PowerShell's own `>` changes the symbols in a report.
+      - name: Save a report from Windows PowerShell
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          py -m verifier --dir fixtures/dev-chain --save report.txt | Out-Null
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          python -c "t = open('report.txt', encoding='utf-8').read(); assert 'VERDICT: VERIFIED' in t and chr(0xA7) in t and chr(0xFFFD) not in t"
+          exit $LASTEXITCODE

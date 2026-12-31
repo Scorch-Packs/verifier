@@ -1722,8 +1722,9 @@ class TestTheSpecSaysWhatTheVerifierDoes(unittest.TestCase):
         # And 1.30 (what a public entry identifier is made from) past 1.29.
         # And 1.31 (the form a publisher issues every hashed string in) past 1.30.
         # And 1.32 (pack_commitments, byte 10) past 1.31.
-        self.assertEqual(SPEC_VERSION, "1.32")
-        self.assertIn("**Version:** 1.32.", _spec())
+        # And 1.33 (a short report) past 1.32.
+        self.assertEqual(SPEC_VERSION, "1.33")
+        self.assertIn("**Version:** 1.33.", _spec())
 
     def test_section_10_3_1_s_table_has_twelve_checks_in_order(self):
         table = section("#### 10.3.1 What a confirmation is", "#### 10.3.2 ")

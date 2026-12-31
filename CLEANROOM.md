@@ -56,6 +56,7 @@ are the ones all the implementations agreed on.
 | 1.30 | The session that made the publisher's change also wrote this. Words changed, and no check | The code it describes, open at the time |
 | 1.31 | One session. Words changed, and no check | The code for the rule it states, first |
 | 1.32 | A session with the publisher's code open wrote the document. A separate one wrote the checker's part from it, and opened none of the publisher's code | For the checker's part: instruction and status files, and two design notes, that its tools had loaded by themselves |
+| 1.33 | One session wrote both the rule and the program, for what a report prints. No check changed | Parts of its code, before, none of it about this |
 
 **Work of 2026-12-31, which moved no version:** §12's account of the live site, asking again when the website says to
 wait, how many entries' documents a run fetches, and two sentences of the report. One session wrote it.

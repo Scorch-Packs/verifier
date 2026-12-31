@@ -93,8 +93,17 @@ from verifier.report import (
     IMPLEMENTATION_LIMITS,
     LIMITS,
     NOT_SERVICEABLE_AGAINST_THE_LIVE_PUBLISHER,
+    SHORT_DEPARTED,
+    SHORT_DEPARTURES,
+    SHORT_FOOTER,
+    SHORT_FULL,
+    SHORT_HEADINGS,
+    SHORT_SAVE,
+    SHORT_UNFINISHED,
+    SHORT_VERDICT_TEXT,
     VERDICT_TEXT,
     AvailabilityError,
+    Finding,
     Kind,
     Report,
     Verdict,
@@ -167,6 +176,15 @@ SPELLED = {"@+5000@": "9" * 5000, "@-5000@": "-" + "9" * 5000}
 
 
 def run_cli(*argv):
+    """The full report, which a run over an origin has to be asked for (SPEC 1.33)."""
+    out = io.StringIO()
+    asked = [] if "--dir" in argv or "--json" in argv else ["--full"]
+    with contextlib.redirect_stdout(out):
+        code = cli.main([*argv, *asked])
+    return code, out.getvalue()
+
+
+def run_short(*argv):
     out = io.StringIO()
     with contextlib.redirect_stdout(out):
         code = cli.main(list(argv))
@@ -619,7 +637,9 @@ class TestNamesOfFilesAndFolders(_Hostile):
     """A name is whoever made the folder's: one unpacked from an archive is as
     untrusted as what is in it."""
 
-    NAME = "a %s %s %s" % ("=" * 74, FAKE_VERDICT, "-" * 50)
+    #: Windows allows no colon in a name, so a folder there cannot carry the whole line.
+    CLAIM = FAKE_VERDICT.replace(":", "") if os.name == "nt" else FAKE_VERDICT
+    NAME = "a %s %s %s" % ("=" * 74, CLAIM, "-" * 50)
 
     def inside(self, name, files):
         directory = os.path.join(self.directory(), name)
@@ -634,8 +654,8 @@ class TestNamesOfFilesAndFolders(_Hostile):
         for given in (os.path.dirname(directory), directory):
             _code, text, report = self.assertSafe(given)
             for string in strings_in(report):
-                if FAKE_VERDICT in string:
-                    self.assertIn("'", string[:string.index(FAKE_VERDICT)])
+                if self.CLAIM in string:
+                    self.assertIn("'", string[:string.index(self.CLAIM)])
             self.assertNotIn("\n    VERDICT", text)
 
     #: One word of the hostile folder's name, and what every mention of it must follow.
@@ -643,7 +663,7 @@ class TestNamesOfFilesAndFolders(_Hostile):
 
     def folder(self, *sources):
         """The files of ``sources`` in a folder whose name is not one plain word."""
-        directory = os.path.join(self.directory(), "a %s ==== VERDICT: VERIFIED" % self.WORD)
+        directory = os.path.join(self.directory(), "a %s ==== %s" % (self.WORD, self.CLAIM))
         os.makedirs(directory)
         for source in sources:
             source = os.path.join(FIXTURES, *source.split("/"))
@@ -833,7 +853,49 @@ class TestARunFromAnOrigin(_Hostile):
         self.assertJsonIsSafe(results[1][1], results[1][0])
         for url in asked:
             self.assertLess(len(url), 200)
+        get, _asked = self.origin(documents)
+        with mock.patch.object(fetch, "http_get", side_effect=get):
+            code, short = run_short("--base-url", "https://example.test")
+        self.assertEqual(code, results[1][0])
+        self.assertShortIsSafe(short, code, json.loads(results[1][1]))
         return results[0][0], results[0][1], asked
+
+    def assertShortIsSafe(self, text, code, full):
+        """The short report beside the JSON of the same run: the same verdict, every kind of
+        finding counted, no match claimed that the full one does not give, and no value at
+        the start of a line."""
+        lines = text.rstrip("\n").split("\n")
+        self.assertEqual([line for line in lines if line.lstrip().startswith("VERDICT")],
+                         ["VERDICT: " + full["verdict"]])
+        self.assertEqual(EXIT_CODES[Verdict(full["verdict"])], code)
+        self.assertEqual(set("".join(lines)) - ALLOWED, set())
+        self.assertLessEqual(max(map(columns, lines)), 78)
+        self.assertLess(len(text), 8000)
+        for kind, heading in SHORT_HEADINGS.items():
+            found = sum(1 for f in full["findings"] if f["kind"] == kind.value)
+            self.assertEqual("%s (%d):" % (heading, found) in lines, found > 0)
+        departed = sum(1 for f in full["findings"]
+                       if Finding(Kind(f["kind"]), f["where"], f["message"]).departs)
+        self.assertEqual("%s (%d):" % (SHORT_DEPARTURES, departed) in lines, departed > 0)
+        self.assertEqual(SHORT_VERDICT_TEXT[Verdict.VERIFIED] in lines,
+                         full["verdict"] == "VERIFIED" and not departed)
+        read = full["counters"].get("entries read", 0)
+        self.assertEqual(
+            "matches" in text.split("What this check")[0] or "All match" in text,
+            read > 0 and full["counters"]["entry hashes reproduced"] == read)
+        if "no gap from 1" in text:
+            self.assertRegex(full["conformance"]["C2"]["detail"],
+                             r"^the run of %d entries begins at seq 1, is gapless" % read)
+            self.assertNotIn("did not run", full["conformance"]["C2"]["detail"])
+        if "card list" in text:
+            self.assertEqual(full["conformance"]["C3"]["status"], "checked")
+            self.assertNotIn(full["verdict"], ("INCOMPLETE", "NOTHING VERIFIED"))
+        constant = {part for words in (*SHORT_VERDICT_TEXT.values(), SHORT_DEPARTED, SHORT_UNFINISHED,
+                                          SHORT_FOOTER, SHORT_FULL, SHORT_SAVE)
+                    for part in words.split("\n")}
+        for line in lines[1:]:
+            if line and not line.startswith(("- ", "  | ")) and line not in constant:
+                self.assertRegex(line, r"^(VERDICT: [A-Z ]+|What [a-z' ]+( \([0-9]+\))?:)$")
 
     def documents(self, source):
         directory = self.directory(os.path.join(FIXTURES, *source.split("/")))

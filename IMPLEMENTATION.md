@@ -2,7 +2,7 @@
 
 To run the checker, read `README.md`; for its options, `USAGE.md`. Section numbers (§) are `SPEC.md`'s.
 
-**The code is written against SPEC 1.32.** It uses Python's standard library and nothing else, on Python 3.9 or
+**The code is written against SPEC 1.33.** It uses Python's standard library and nothing else, on Python 3.9 or
 newer.
 
 ## Three rules the code keeps

@@ -345,7 +345,7 @@ class TestCliVerdicts(unittest.TestCase):
         self.assertEqual(code, 2)
         self.assertIn("AVAILABILITY FAILURES", output)
         self.assertNotIn("INTEGRITY FAILURES", output)
-        self.assertIn("could not be bound to the chain", output.replace("\n", " "))
+        self.assertIn("could not be bound to the chain", unwrapped(output))
 
     def test_a_fragment_is_reported_as_a_fragment(self):
         write_artifact_directory(self.directory, 3)
@@ -409,8 +409,8 @@ class TestSaltReuseReporting(unittest.TestCase):
         os.remove(os.path.join(self.directory, "proofs", "head.json"))
 
         code, output = run_cli("--dir", self.directory)
-        self.assertIn("PUBLISHER OBLIGATION", output)
-        self.assertIn("is reused by entries 1, 2", output.replace("\n", " ").replace("  ", " "))
+        self.assertIn("PUBLISHER OBLIGATION", unwrapped(output))
+        self.assertIn("is reused by entries 1, 2", unwrapped(output))
         self.assertNotIn("INTEGRITY FAILURES", output)
         self.assertNotEqual(code, 1)
 
