@@ -6,9 +6,14 @@ its hash. This repository holds two things:
 - **the specification** (`SPEC.md`): every byte of that record, so that anyone can write their own checker;
 - **a checker**: a Python program that downloads the record and recomputes it.
 
+**Do you have a card in your Binder?** [Check your card](USAGE.md#check-a-card-from-your-binder).
+
+**Did you enter a giveaway?** [Check your entry](USAGE.md#check-your-entry-in-a-giveaway).
+
 ## Run it
 
 1. Get Python 3.9 or newer from https://www.python.org/downloads/ if you do not have it. Nothing else is needed.
+   Most Linux computers have it already.
 2. Download this folder: the green **Code** button on GitHub, then **Download ZIP**, and unpack it.
 3. Open a terminal in the unpacked folder and run:
 
@@ -26,7 +31,7 @@ To try it with no internet, on sample files that come with it (this prints the f
 python -m verifier --dir fixtures/dev-chain
 ```
 
-On Windows the command may be `py` instead of `python`, and on a Mac `python3`.
+On Windows the command may be `py` instead of `python`, and on a Mac or Linux `python3`.
 
 ## What the answer means
 

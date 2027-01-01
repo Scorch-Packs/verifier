@@ -3,18 +3,25 @@
 `README.md` has the short version. This is the rest: checking one card, timestamps, card metadata, what a
 report's lines mean, and a giveaway's ranking.
 
+If a command that starts with `python` does not work, type `py` instead on Windows, and `python3` on a Mac or Linux.
+
 ## Check a card from your Binder
 
-You need Python and the checker's folder. Steps 1 and 2 of "Run it" in `README.md` cover both.
-
-1. **Download the card's records.** Open the card in your Binder on scorchpacks.com and find **Card records**.
+1. **Get Python.** You need Python 3.9 or newer. If you do not have it, get it from https://www.python.org/downloads/.
+   Most Linux computers have it already. To see, open a terminal and type `python3 --version`.
+   On a Mac, then open **Applications**, open the **Python** folder, and double-click **Install Certificates.command**.
+2. **Get the checker.** Go to the [checker's front page](https://github.com/Scorch-Packs/verifier). Click the green
+   **Code** button, then **Download ZIP**. Unpack the ZIP file.
+3. **Download the card's records.** Open the card in your Binder on scorchpacks.com and find **Card records**. With
+   just one file, it says **Card record**.
    Click **Download issuance record**. A numbered card, such as 14 of 30, also has **Download limited edition
    record**. Download that one too, because the checker needs both.
-2. **Put them in a folder.** Inside the checker's folder, the one that holds `README.md`, make a new folder called
+4. **Put them in a folder.** Inside the checker's folder, the one that holds `README.md`, make a new folder called
    `my-card`. Move the downloaded files into it. Leave their names as they are.
-3. **Open a terminal in the checker's folder.** On Windows, open the folder in File Explorer, click the address bar,
-   type `cmd` and press Enter. On a Mac, right-click the folder and choose **New Terminal at Folder**.
-4. **Run the check.**
+5. **Open a terminal in the checker's folder.** On Windows, open the folder in File Explorer, click the address bar,
+   type `cmd` and press Enter. On a Mac, right-click the folder and choose **New Terminal at Folder**. On Linux,
+   open the folder, right-click an empty spot and choose **Open in Terminal**.
+6. **Run the check.**
 
    On Windows:
 
@@ -22,7 +29,7 @@ You need Python and the checker's folder. Steps 1 and 2 of "Run it" in `README.m
    py -m verifier --base-url https://scorchpacks.com --card my-card
    ```
 
-   On a Mac:
+   On a Mac or Linux:
 
    ```
    python3 -m verifier --base-url https://scorchpacks.com --card my-card
@@ -52,6 +59,67 @@ A match does not show who owns the card, because a file can be copied. The verdi
 public record as well as your card.
 
 To check another card, empty the folder and put that card's files in it.
+
+## Check your entry in a giveaway
+
+You can check that your entry is on the list, and where it landed in the draw. The website does this for you: open
+the giveaway on scorchpacks.com and click **Entry list and draw check**. The steps below check it again on your own
+computer.
+
+### Is my entry on the list?
+
+You can do this after the entry list is locked.
+
+1. **Get Python and the checker.** Do steps 1 and 2 of [Check a card from your Binder](#check-a-card-from-your-binder).
+2. **Copy your code.** Sign in to scorchpacks.com first. Then open the **Entry list and draw check** page. Copy one
+   code under **Your entry codes**. Keep your codes private.
+3. **Find the giveaway's number.** On the same page, go to **Check it without this page** and click **Records and
+   method**. Find the words **log number**. The number is right after them.
+4. **Open a terminal in the checker's folder**, as in step 5 for a card.
+5. **Run the check.** Put the giveaway's number where it says `NUMBER`, and your code where it says `CODE`. On a Mac or
+   Linux, type `python3` in place of `py`.
+
+   ```
+   py -m verifier --base-url https://scorchpacks.com --entrant-inclusion NUMBER CODE --save report.txt
+   ```
+
+6. **Read the answer.** Open `report.txt` in the checker's folder and search for **inclusion query**.
+   The answer comes right after your code. Look for the word **NOT** at the end of that line, because the answer can
+   run on to the next line.
+
+| What it says | What it means |
+|---|---|
+| INCLUDED | Your entry is on the locked list |
+| NOT INCLUDED | Your entry is not on the list. Check what you typed. If it is right, write to support@scorchpacks.com |
+| NOT FROZEN | The list is not locked yet. Try again later |
+| MALFORMED or UNAVAILABLE | It could not be checked. Check the number and code you typed, and run it again |
+| INCOMPLETE | It could not be checked. Try again later |
+
+### Did my entry land in the right place?
+
+You can do this after the draw.
+
+1. **Find your place.** On the **Entry list and draw check** page, click **Redo the draw**. Next to your code it says
+   something like **drawn 3rd**. Your place is 3. Leave out any comma: 1,204th is 1204.
+2. **Save the random number.** Under **Records and method**, click **Random number from drand**. A page of letters and
+   numbers opens. Save it in the checker's folder with the name `beacon.json`.
+3. **Run the check.** Put in the giveaway's number, your place and your code. On a Mac or Linux, type `python3` in place of `py`.
+
+   ```
+   py -m verifier --base-url https://scorchpacks.com --beacon beacon.json --rank-statement NUMBER PLACE CODE --save report.txt
+   ```
+
+4. **Read the answer.** Open `report.txt` and search for **rank statement**.
+   The answer comes after your code. Look for the word **NOT** here too.
+
+| What it says | What it means |
+|---|---|
+| AGREES | The checker got the same place for your code |
+| DIFFERS | The checker got a different place, and the report says FAILED. Check what you typed. If it is right, write to support@scorchpacks.com |
+| NOT COMPARED | It could not be checked. Check what you typed, save the random number again, and run it again |
+
+A place in the draw is not a prize. This does not tell you who won. `report.txt` shows your code, so think before you
+share it.
 
 ## The short report and the full one
 
