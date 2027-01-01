@@ -756,7 +756,7 @@ class TestSupportIsNotAvailability(unittest.TestCase):
 
     def test_the_ceiling_is_dated_and_claims_no_availability(self):
         text = " ".join(self.ceiling().split())
-        self.assertIn("what the live site served when it was last measured, on 2026-12-31", text)
+        self.assertIn("what the live site served when it was last measured, on 2027-01-01", text)
         self.assertIn("the log held no draw entry", text)
         self.assertIn("A route being open is support, not availability: this program reports a "
                       "document available only where this run obtained it", text)

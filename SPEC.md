@@ -171,7 +171,7 @@ one number today: the publisher writes at two.**
 | `documentVersion` (an entry-set page) | 1 *(no set has been published on the live site — §9.7, §12)* |
 | `documentVersion` (a `supply_roster` document) | 1 *(1.23 defines it — §6.2q; the publisher serves the one it has written — §12)* |
 | `supplyEvidenceFormatVersion` | 1 *(1.23 defines it — §6.2s; the publisher gives it to the card's holder and to nobody else — §12)* |
-| `pullRatesFormatVersion` | 1 *(1.34 defines it — §9.9; not served on the live site when it was written — §12)* |
+| `pullRatesFormatVersion` | 1 *(1.34 defines it — §9.9; served on the live site since 2027-01-01 — §12)* |
 
 *(The entry format was 2 until 2026-08-22. The leaf LAYOUT did not change at 3 — a v3 leaf
 differs from a v2 leaf only in the version word, and the holder-commitment derivation and its
@@ -7232,9 +7232,10 @@ A conforming verifier MUST be able to:
 | **C17** | give every supply evidence document it is handed exactly one of §6.2s's outcomes, by §6.2s's order of questions, with the card its roster row names, whether a metadata object was compared with that row, and the head the outcome is relative to and that head's status (§6.2q, §6.2s, §6.2u) | **no — supply evidence is given to the card's holder and to nobody else (§6.2s)**; a verifier checks evidence its operator supplies, against a run it obtained |
 | **C18** | give the promotion of every supported snapshot exactly one of §6.2v's outcomes for its ranking — recomputed from the set it recomputed, the bound document's digest and a verified beacon of the round in force, and only where the run establishes that round — verify every beacon record it is handed, report beside every recomputed ranking what an anchor shows about the entry naming its round, and give every rank statement its outcome (§6.2o, §6.2v, §10.3.7, §10.5) | **no — no `draw_snapshot` has been written, so there is nothing to rank**; the beacon is drand's and is served by drand |
 | **C19** | give every inclusion query exactly one of §6.2w's outcomes, by §6.2w's order of questions, from a set it recomputed whole, sending nothing derived from the reference to any origin, and naming no code key (§6.2j, §6.2w) | **no — as C18's**; an entrant's reference is theirs (§6.2w). A verifier answers a query its operator supplies, against a run it obtained |
-| **C20** | recalculate every percentage of the publisher's pull rates document, and hold each series' editions and counts to the limits its rosters sealed, by §9.9's order of questions, taking every name from the document; and report a document, or a series, not published as not checked (§9.9) | **no — the live site did not serve it when this was written** (below) |
+| **C20** | recalculate every percentage of the publisher's pull rates document, and hold each series' editions and counts to the limits its rosters sealed, by §9.9's order of questions, taking every name from the document; and report a document, or a series, not published as not checked (§9.9) | yes — the live site has served it since 2027-01-01 (below) |
 
-The last column is what the live site served on 2026-12-31 (below, *Measured on the live site*).
+The last column is what the live site served on 2026-12-31, and for C20 on 2027-01-01 (below, *Measured on the live site*
+and *Measured again*).
 
 **No verifier can be fully conforming against Scorch today**, and the reason is what the log does not
 hold yet — no draw entry, and no outside attestation of any entry — plus two undefined disclosure
@@ -7276,7 +7277,7 @@ this document it is about. None is a measurement of the live site, and none is a
 | it ranks the snapshot's frozen members, refuses to draw unless the stored commitment is the snapshot document's `entrySetHash`, and draws on the promotion's current round | §6.2v's `E`, `D` and the round in force | every input of a ranking is a member this document already publishes or a round the chain names |
 | it records a ranking and every selection in its database only: no entry type, document or route carries a ranking, a rank, a selection, a prize or a winner's identifier | §6.2v, §11.19 | there is no published result to bind. C18 recomputes the order, and a rank statement is the operator's. A verifier cannot say how many ranks take a prize, and MUST NOT name a winner |
 | the qualification margin and the reschedule lead are published nowhere, nor is a round's attestation disposition | §6.2o, §11.14 | whether a superseded round lacked a timely attestation, and whether a reschedule came at or after that round's deadline, are not checkable by anyone outside: never a finding, and never a pass |
-| its map gives byte 10 to `pack_commitments` and to no other type. Its writer of that type is built, at entry format 4, and switched off, and the change that adds it is not in the version its website runs | §6.2c, §6.2x | read on 2026-12-31. No such entry is written until the publisher switches the writer on |
+| its map gives byte 10 to `pack_commitments` and to no other type. Its writer of that type is built, at entry format 4, and switched off | §6.2c, §6.2x | read on 2026-12-31. No such entry is written until the publisher switches the writer on, and the live site served none on 2027-01-01 |
 
 **What the publisher owes, and nothing published can show.** This document states these as obligations, and a
 verifier MUST NOT claim to have checked them beyond what §6.2s's order and §6.2t's five rules reach:
@@ -7324,11 +7325,17 @@ that finds the day's entry already written writes nothing. It gives a card's hol
 leaf set and supply evidence. And a giveaway's page shows a signed-in entrant their own public entry identifiers.
 None was tried against the live site, which had held no giveaway.
 
-**Not served yet, for the pull rates (1.34).** On 2026-12-31 at 17:06 UTC the live site answered `404` for §9.9's address, with
-its own page for a missing address and not §9.5's body: its code does not hold the route yet. The publisher's route was
-written the same day by the session that wrote §9.9, and had not been merged. A verifier asked of the live site on that
-day says that the percentages were not checked, which is §9.9's question 1. The first document the live site serves should
-be run through a verifier, and this measured again.
+**Measured again on the live site, 2027-01-01.** From the same address, in the same way, from 22:20 UTC, minutes after a
+new version of the publisher's website went live. This repository's verifier ran over the whole run and over §9.9's
+document, and ended VERIFIED. It supersedes the counts in the table above. The rest of that table still holds.
+
+| Measured again | Section | Consequence |
+|---|---|---|
+| §9.9's document is served, `pullRatesFormatVersion` 1: one series, two pools, four groups, 58 editions, and no card counted as out | §9.9 | **C20 ran against the live origin for the first time, and the limits and the percentages held.** The day before, the address had answered `404` and there was nothing to check. It shows nothing about a pack (§11.21) |
+| `headSeq` 68: ten `card_issuance`, one `supply_roster`, four `daily_root` and fifty-three `card_supersession` | §9.1 | C1, C2, C8 and C16, as before |
+| all four `daily_root` leaf sets are served and hold no leaf; the four entries were written at 09:25 or 09:26 UTC on four days running | §9.2, §6.2r, §11.16 | the public listing was still empty (C3). Four entries do not show that a schedule was fixed in advance or is kept |
+| the log holds no draw entry and no `pack_commitments` | §6.2h, §6.2x | C12, C13, C15, C18 and C19 still have nothing to run on, and no pack is under an entry |
+| every bundle's `anchors` is empty | §9.4, §10 | as before: no outside party has attested any entry |
 
 **How the counts are kept.** A verifier's per-requirement report is a statement about the record,
 so it is held to the same classes as everything else, and every artifact is counted **once**:

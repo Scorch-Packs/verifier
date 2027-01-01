@@ -66,6 +66,9 @@ for a pack's random number and for what a customer is shown of a pack. It had al
 timestamps and three of its instruction and status files. So none of this work is independent. It decides nothing
 about whether the record holds.
 
+**The live site measured again on 2027-01-01,** which moved no version: §12's second table, and the lines that date it.
+The same session wrote it, by running the checker and asking the site. It had read more of the publisher's code since.
+
 **The daily pack line, measured on 2026-12-31.** What §12 says of the publisher's writer, and the notes in §6.2c, in
 §13.35 and in `fixtures/spec-1.32/README.md`, come from the session that built that writer and had written §6.2x
 before it. None of it is independent. The checker, written by another session from the document alone, was then run
