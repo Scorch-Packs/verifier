@@ -85,6 +85,14 @@ from .entry_set_pages import (
     EntrySetWalk,
     walk_entry_set,
 )
+from .pull_rates import (
+    MAX_PULL_RATES_BYTES,
+    NOT_GIVEN,
+    NOT_PUBLISHED,
+    PULL_RATES_FILE,
+    PULL_RATES_PATH,
+    UNAVAILABLE,
+)
 from .report import (
     SPEC_VERSION,
     AvailabilityError,
@@ -93,6 +101,7 @@ from .report import (
     IntegrityError,
     Kind,
     UsageError,
+    VerifierError,
 )
 
 #: Sent to Scorch's origin on every request, so a stale version here is a
@@ -224,6 +233,16 @@ class ArtifactSet:
     entry_sets: Dict[int, EntrySetWalk] = field(default_factory=dict)
     #: SPEC §10.5 (1.24) — beacon records, raw: each states its own round.
     beacons: List[LoadedDocument] = field(default_factory=list)
+    #: What the reader's own card files are called (``--card``), leaf sets and supply
+    #: evidence: the ones whose answer a report repeats beside its verdict.
+    card_files: List[str] = field(default_factory=list)
+    #: SPEC §9.9 (1.34) — the numbers behind the pull rates, raw, or else what became of
+    #: them and what says so. **Apart from** :attr:`findings`: the document is no part of the
+    #: log, and what is wrong with it must not reach a question asked of the run (§6.2v).
+    pull_rates: Optional[LoadedDocument] = None
+    pull_rates_absent: str = NOT_GIVEN
+    pull_rates_error: Optional[VerifierError] = None
+    pull_rates_findings: List[Finding] = field(default_factory=list)
     findings: List[Finding] = field(default_factory=list)
 
     def is_empty(self) -> bool:
@@ -238,6 +257,7 @@ class ArtifactSet:
             or self.entry_sets
             or self.supply_evidence
             or self.beacons
+            or self.pull_rates
         )
 
 
@@ -729,6 +749,10 @@ def _why(exc: Exception) -> str:
     return getattr(exc, "strerror", None) or str(exc)
 
 
+#: The endings of a file that holds a leaf set's published digest (:func:`_sidecar_digest`).
+SIDECAR_SUFFIXES = (".etag", ".sha256")
+
+
 def _sidecar_digest(path: str) -> Tuple[Optional[str], Optional[str]]:
     """A published digest stored beside a leaf-set file: (digest or None, note
     or None), the same shape as :func:`parse_etag`.
@@ -743,7 +767,7 @@ def _sidecar_digest(path: str) -> Tuple[Optional[str], Optional[str]]:
     hint, and §9.2 forbids its mismatch alone from being an integrity failure,
     so its absence cannot be a stronger finding than that.
     """
-    for suffix in (".etag", ".sha256"):
+    for suffix in SIDECAR_SUFFIXES:
         for candidate in (path + suffix, os.path.splitext(path)[0] + suffix):
             if os.path.isfile(candidate):
                 try:
@@ -938,9 +962,36 @@ def _few_enough(artifacts: ArtifactSet, document: LoadedDocument) -> bool:
     return True
 
 
+def _load_pull_rates(artifacts: ArtifactSet, path: str) -> None:
+    """§9.9's document from a folder, where its name says what it is."""
+    name = shown_path(path)
+    if artifacts.pull_rates is not None or artifacts.pull_rates_error is not None:
+        artifacts.pull_rates_findings.append(
+            Finding(
+                Kind.USAGE,
+                name,
+                "a second %s was found and was not used. Which one was saved before the pages of "
+                "the walk is not something this program may decide." % PULL_RATES_FILE,
+            )
+        )
+        return
+    try:
+        with open(path, "rb") as handle:
+            # One byte past the bound, which is how a longer one is known.
+            raw = handle.read(MAX_PULL_RATES_BYTES + 1)
+    except OSError as exc:
+        artifacts.pull_rates_absent = UNAVAILABLE
+        artifacts.pull_rates_error = AvailabilityError(
+            "could not be read: %s" % _why(exc), where=name)
+        return
+    artifacts.pull_rates = LoadedDocument(origin=name, raw=raw)
+
+
 def load_from_directory(
-    directory: str, max_entries: int = DEFAULT_MAX_CHAIN_ENTRIES
+    directory: str, max_entries: int = DEFAULT_MAX_CHAIN_ENTRIES, pull_rates: bool = True
 ) -> ArtifactSet:
+    """What a folder holds. ``pull_rates`` False is for a folder that is no run of the log's,
+    where a file of that name is any other file."""
     artifacts = ArtifactSet(description="directory %s" % shown_path(os.path.abspath(directory)))
     if not os.path.isdir(directory):
         raise UsageError("%s is not a directory" % shown_path(directory), where=shown_path(directory))
@@ -964,6 +1015,9 @@ def load_from_directory(
         named = COMMITMENT_FILE_RE.match(os.path.basename(path))
         if named:
             _load_commitment_file(artifacts, path, int(named.group(1)))
+            continue
+        if pull_rates and os.path.basename(path) == PULL_RATES_FILE:
+            _load_pull_rates(artifacts, path)
             continue
         entries_page_named = ENTRIES_PAGE_FILE_RE.match(os.path.basename(path))
         if entries_page_named:
@@ -1191,6 +1245,110 @@ def load_from_directory(
 
 
 # ---------------------------------------------------------------------------
+# A holder's own card files, beside a run read from an origin
+# ---------------------------------------------------------------------------
+
+
+#: What a computer puts in a folder by itself, in lower case. Nobody handed these over.
+_LEFT_BY_THE_SYSTEM = (".ds_store", "desktop.ini", "thumbs.db")
+
+
+def load_card_folder(directory: str) -> ArtifactSet:
+    """What a holder keeps of a card: its leaf set or proof (§9.2, §8), its supply evidence
+    (§6.2s) and its metadata object (§2.2), read as any folder's are. Every other file is
+    named and not examined.
+
+    The run itself is the origin's to serve. A folder that holds any of it is refused,
+    because which copy is the log is not something this program may decide."""
+    cards = load_from_directory(directory, pull_rates=False)
+    where = shown_path(directory)
+    if cards.entries or cards.commitments or cards.entry_sets or cards.bundles:
+        raise UsageError(
+            "--card names a folder of one card's own files, and this one also holds part of the "
+            "public record, which --base-url downloads. Take those files out, or check the folder "
+            "with --dir alone.", where=where)
+    if not (cards.leaf_sets or cards.proofs or cards.supply_evidence):
+        raise UsageError("no card record was found in this folder. Put the files you downloaded "
+                         "for the card in it. Their names end in .json.", where=where)
+    # That a folder of card files holds no entries is not a gap: they are downloaded. Nor is
+    # what a Mac writes beside each file on a disk of another system, under the file's name.
+    beside = {shown_path(os.path.join(root, name)) for root, _dirs, files in os.walk(directory)
+              for name in files if name.startswith("._")}
+    cards.findings = [
+        f for f in cards.findings if f.where != cards.description and f.where not in beside]
+    # These have options of their own and are not put beside the run: a holder id that failed
+    # is a finding about an entry, and no line of the card's would say so.
+    for others, option in (
+            (cards.holder_disclosures, "--holder-id"), (cards.beacons, "--beacon")):
+        cards.findings += [
+            Finding(Kind.NOTE, document.origin,
+                    "not one of a card's own records, so it was not examined: --card reads no "
+                    "other file. What it holds can be given with %s." % option)
+            for document in others
+        ]
+    cards.findings += _files_not_read(directory)
+    return cards
+
+
+def _files_not_read(directory: str) -> List[Finding]:
+    """What :func:`load_from_directory` passes over without a word: every file whose name
+    does not end in ``.json``. One of them may be the card's record, renamed on its way
+    here, so it is a gap in what was checked and not a note."""
+    findings: List[Finding] = []
+
+    def unread(path: str, why: str) -> None:
+        findings.append(Finding(Kind.AVAILABILITY, shown_path(path), why))
+
+    def folder(exc: OSError) -> None:
+        unread(exc.filename, "this folder could not be read and nothing in it was examined: %s"
+               % _why(exc))
+
+    for root, _dirs, files in os.walk(directory, onerror=folder):
+        digests = {
+            stem + suffix for name in files if name.lower().endswith(".json")
+            for stem in (name, os.path.splitext(name)[0]) for suffix in SIDECAR_SUFFIXES
+        }
+        for name in sorted(files):
+            if not (name.lower().endswith(".json") or name in digests or name.startswith("._")
+                    or name.lower() in _LEFT_BY_THE_SYSTEM):
+                unread(os.path.join(root, name),
+                       "its name does not end in .json, so it was not read. A downloaded record's "
+                       "name does.")
+    return findings
+
+
+def add_card_files(run: ArtifactSet, cards: ArtifactSet, directory: str) -> None:
+    """Put a holder's card files beside the run an origin served."""
+    # "Its card is NOT checked here" is not true of a card whose leaf set was handed over.
+    sealed = [LEAF_SET_PATH % seq for seq in map(_leaf_set_seq, cards.leaf_sets) if seq]
+    run.findings = [
+        f for f in run.findings
+        if not (f.kind is Kind.NOTE and f.message.startswith("SEALED ISSUANCE EVIDENCE (§9.2")
+                and any(f.where.endswith(path) for path in sealed))
+    ] + cards.findings
+    run.description += ", and the card files in %s" % shown_path(directory)
+    # Every other file of the folder is named there too, but a metadata object only where
+    # something was found in it (``__main__._answer_card_metadata``).
+    run.card_files = list(dict.fromkeys(
+        [d.origin for d in cards.leaf_sets + cards.proofs + cards.supply_evidence]
+        + [f.where for f in cards.findings]))
+    run.leaf_sets += cards.leaf_sets
+    run.proofs += cards.proofs
+    run.supply_evidence += cards.supply_evidence
+    run.metadata_objects += cards.metadata_objects
+    run.card_metadata.update(cards.card_metadata)
+
+
+def _leaf_set_seq(document: LoadedDocument) -> int:
+    """The entry a leaf set says it is of, only to know which note it answers; 0 for none."""
+    try:
+        seq = document.parsed.get("seq")
+    except DocumentNotRead:
+        return 0
+    return seq if isinstance(seq, int) and 0 < seq < 2 ** 53 else 0
+
+
+# ---------------------------------------------------------------------------
 # Loading over HTTPS
 # ---------------------------------------------------------------------------
 
@@ -1271,6 +1429,20 @@ def load_from_https(
     # whoever sent it, and a sentence shows it as it shows any path. Requests are made
     # with ``origin``; everything said about one names it through ``shown_path``.
     artifacts = ArtifactSet(description="origin %s" % shown_path(origin))
+
+    # -- the numbers behind the pull rates (§9.9), before the first page of the walk,
+    # so that the run they are held to is the later of the two. Asked for once.
+    pull_rates_url = origin + PULL_RATES_PATH
+    try:
+        raw, _headers = http_get(pull_rates_url, timeout=timeout, max_bytes=MAX_PULL_RATES_BYTES)
+        artifacts.pull_rates = LoadedDocument(origin=shown_path(pull_rates_url), raw=raw)
+    except VerifierError as exc:
+        # §9.9 question 1: 404 is a publisher that publishes none. §9.5's integrity state is
+        # itself. Every other answer is a document not obtained, whatever its status says of
+        # the documents of the log.
+        artifacts.pull_rates_absent = (
+            NOT_PUBLISHED if getattr(exc, "status", None) == 404 else UNAVAILABLE)
+        artifacts.pull_rates_error = exc
 
     # -- the run (§9.1): a walk of pages, or the single document --------------
     # A page not obtained, at any page, leaves `artifacts.entries` None and says

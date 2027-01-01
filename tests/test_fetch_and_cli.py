@@ -278,8 +278,8 @@ class TestCliVerdicts(unittest.TestCase):
         code, output = run_cli("--dir", self.directory, "--json")
         payload = json.loads(output)
         self.assertEqual(payload["exitCode"], code)
-        self.assertEqual(len(payload["limits"]), 20)   # SPEC 1.32 added 20; 1.24 added 19; 1.23 added 18; 1.22 added 17; 1.19 added 16; 1.18 added 15; 1.8 added 14; 1.2 added 13; 1.0 had 7
-        self.assertEqual(len(payload["conformance"]), 19)   # SPEC 1.8 added C11; 1.11 C12; 1.12 C13; 1.13 C14; 1.20 C15; 1.23 C16 and C17; 1.24 C18 and C19
+        self.assertEqual(len(payload["limits"]), 21)   # SPEC 1.34 added 21; 1.32 added 20; 1.24 added 19; 1.23 added 18; 1.22 added 17; 1.19 added 16; 1.18 added 15; 1.8 added 14; 1.2 added 13; 1.0 had 7
+        self.assertEqual(len(payload["conformance"]), 20)   # SPEC 1.8 added C11; 1.11 C12; 1.12 C13; 1.13 C14; 1.20 C15; 1.23 C16 and C17; 1.24 C18 and C19; 1.34 C20
 
         # The ceiling was in the TEXT report and missing from the JSON one, so a
         # machine reader got ten greens and no caveat — the misleading half, and

@@ -1034,9 +1034,9 @@ class TestTheCommandLine(unittest.TestCase):
 class TestTheDocumentAndTheReport(unittest.TestCase):
     def test_the_version_and_its_box(self):
         spec = _spec()
-        self.assertEqual(SPEC_VERSION, "1.33")
-        self.assertEqual(verifier.SPEC_VERSION, "1.33")
-        self.assertIn("**Version:** 1.33.", spec[:200])
+        self.assertEqual(SPEC_VERSION, "1.34")
+        self.assertEqual(verifier.SPEC_VERSION, "1.34")
+        self.assertIn("**Version:** 1.34.", spec[:200])
         self.assertRegex(spec, r"(?m)^\| 1\.24 \| ")
 
     def test_the_new_sections_stand_where_the_document_says(self):
@@ -1052,18 +1052,18 @@ class TestTheDocumentAndTheReport(unittest.TestCase):
         twelve = " ".join(section("## 12. Conformance", "## 13. ").split())
         self.assertIn("| **C18** |", twelve)
         self.assertIn("| **C19** |", twelve)
-        self.assertIn("nineteen MUSTs", twelve)
-        self.assertEqual(len(CONFORMANCE_ITEMS), 19)
-        self.assertEqual(list(CONFORMANCE_ITEMS)[-2:], ["C18", "C19"])
+        self.assertIn("twenty MUSTs", twelve)
+        self.assertEqual(len(CONFORMANCE_ITEMS), 20)
+        self.assertEqual(list(CONFORMANCE_ITEMS)[17:19], ["C18", "C19"])
         self.assertIn("**What was read from the publisher's source.**", twelve)
 
     def test_the_limit_is_printed_and_says_what_the_document_says(self):
-        self.assertEqual(len(LIMITS), 20)   # 19 until SPEC 1.32 added its own, after this one
+        self.assertEqual(len(LIMITS), 21)   # 19 until SPEC 1.32 added its own, after this one
         printed = LIMITS[18]
         self.assertTrue(printed.startswith(
             "19. A RECOMPUTED RANKING SHOWS AN ORDER, AND AN INCLUSION ANSWER SHOWS MEMBERSHIP OF "
             "ONE SET \u2014 NEITHER SHOWS A DRAW, A WINNER, A PERSON OR A RIGHT (1.24)."))
-        self.assertEqual([t.split(". ", 1)[0] for t in LIMITS], [str(n) for n in range(1, 21)])
+        self.assertEqual([t.split(". ", 1)[0] for t in LIMITS], [str(n) for n in range(1, 22)])
         eleven = " ".join(section("## 11. What verification proves", "## 12. ").split())
         self.assertIn("19. **A recomputed ranking shows an order, and an inclusion answer shows "
                       "membership of one set", eleven)
@@ -1115,7 +1115,7 @@ class TestTheDocumentAndTheReport(unittest.TestCase):
     def test_the_readme_states_the_version_and_the_new_checks(self):
         with open(os.path.join(ROOT, "README.md"), "rb") as handle:
             readme = handle.read().decode("utf-8")
-        self.assertIn("**version 1.33**", readme)
+        self.assertIn("**version 1.34**", readme)
         with open(os.path.join(ROOT, "IMPLEMENTATION.md"), "rb") as handle:
             self.assertIn("fixtures/spec-1.24/", handle.read().decode("utf-8"))
         self.assertIn("--entrant-inclusion", readme)

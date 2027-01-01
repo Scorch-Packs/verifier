@@ -482,8 +482,8 @@ class TestAnUnpairedSurrogateIsReportedNotRaised(unittest.TestCase):
 class TestTheProse(unittest.TestCase):
     def test_the_version_and_the_box(self):
         spec = _spec()
-        self.assertEqual(SPEC_VERSION, "1.33")
-        self.assertIn("**Version:** 1.33.", spec[:200])
+        self.assertEqual(SPEC_VERSION, "1.34")
+        self.assertIn("**Version:** 1.34.", spec[:200])
         self.assertRegex(spec, r"(?m)^\| 1\.21 \| ")
 
     def test_section_0_defines_utf8_once_for_every_string(self):
@@ -522,8 +522,8 @@ class TestTheProse(unittest.TestCase):
         # 13.27 since SPEC 1.22; the twenty-six before it are where they were.
         # and 13.28 since SPEC 1.23, 13.29 since SPEC 1.24, 13.30 since SPEC 1.25
         # 13.31 since SPEC 1.26, 13.32 since SPEC 1.27, 13.33 since SPEC 1.28 and 13.34 since
-        # SPEC 1.29, and 13.35 since SPEC 1.32.
-        self.assertEqual(headings, ["13.%d" % n for n in range(1, 36)])
+        # SPEC 1.29, 13.35 since SPEC 1.32, and 13.36 since SPEC 1.34.
+        self.assertEqual(headings, ["13.%d" % n for n in range(1, 37)])
 
     def test_the_readme_and_the_fixture_readme_name_the_vectors(self):
         with io.open(os.path.join(ROOT, "IMPLEMENTATION.md"), encoding="utf-8") as handle:

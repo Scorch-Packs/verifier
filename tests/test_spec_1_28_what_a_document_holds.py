@@ -108,7 +108,10 @@ def run_origin(answers, *argv):
     served.update(answers)
 
     def get(url, timeout=0, max_bytes=0):
-        raw = served[urllib.parse.urlparse(url).path]
+        path = urllib.parse.urlparse(url).path
+        if path == "/api/transparency/pull-rates":
+            raise fetch.classify_status(404, url)  # none published (§9.9)
+        raw = served[path]
         return raw, {"etag": '"%s"' % hashlib.sha256(raw).hexdigest()}
 
     with mock.patch.object(fetch, "http_get", get):

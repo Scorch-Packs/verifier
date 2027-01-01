@@ -221,7 +221,7 @@ class TestADeparture(ShortReport):
                 tree = ast.parse(handle.read())
             texts += [node.value for node in ast.walk(tree)
                       if isinstance(node, ast.Constant) and isinstance(node.value, str)]
-        for mark in reports.DEPARTURES:
+        for mark in reports.DEPARTURES + reports.REMARKS:
             self.assertTrue(any(mark in text for text in texts), mark)
         for text in texts:
             if text.startswith(("PUBLISHER ", "TRANSPORT METADATA")):
@@ -231,6 +231,10 @@ class TestADeparture(ShortReport):
         said = reports.DEPARTURES[0]
         self.assertEqual([kind for kind in reports.Kind if reports.Finding(kind, "", said).departs],
                          [reports.Kind.NOTE])
+        said = reports.REMARKS[0]
+        self.assertEqual([kind for kind in reports.Kind if reports.Finding(kind, "", said).remarks],
+                         [reports.Kind.NOTE])
+        self.assertFalse(reports.Finding(reports.Kind.NOTE, "", said).departs)
 
 
 class TestARefusedRequest(ShortReport):
@@ -328,7 +332,7 @@ class TestTheRule(unittest.TestCase):
         ):
             self.assertIn(owed, rule)
         self.assertIn("| **C10** | %s | yes |" % reports.CONFORMANCE_ITEMS["C10"], spec)
-        self.assertEqual(reports.SPEC_VERSION, "1.33")
+        self.assertEqual(reports.SPEC_VERSION, "1.34")
 
     def test_the_short_limits_are_the_ones_it_names(self):
         said = " ".join(reports.SHORT_LIMITS)

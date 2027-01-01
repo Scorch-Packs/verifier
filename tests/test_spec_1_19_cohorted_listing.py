@@ -1190,11 +1190,11 @@ class TestWhatIsShipped(unittest.TestCase):
         # And 1.30 (what a public entry identifier is made from) past 1.29.
         # And 1.31 (the form a publisher issues every hashed string in) past 1.30.
         # And 1.32 (pack_commitments, byte 10) past 1.31.
-        # And 1.33 (a short report) past 1.32.
-        self.assertEqual(SPEC_VERSION, "1.33")
-        self.assertIn("**Version:** 1.33.", spec[:200])
+        # And 1.33 (a short report) past 1.32, and 1.34 (the pull rates) past that.
+        self.assertEqual(SPEC_VERSION, "1.34")
+        self.assertIn("**Version:** 1.34.", spec[:200])
         self.assertRegex(spec, r"(?m)^\| 1\.19 \| ")
-        self.assertIn("SPEC 1.33", Report(source="x").render().splitlines()[1])
+        self.assertIn("SPEC 1.34", Report(source="x").render().splitlines()[1])
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
             main(["--dir", _dir("L01"), "--json"])
@@ -1226,9 +1226,9 @@ class TestWhatIsShipped(unittest.TestCase):
     def test_limit_16_and_the_restated_limits(self):
         # 17 since SPEC 1.22 added the metadata limit after this one, and 18 since
         # SPEC 1.23 added the supply limit, and 19 since SPEC 1.24 added the limit on a
-        # recomputed ranking and an inclusion answer, and 20 since SPEC 1.32 added the
-        # limit on a pack line.
-        self.assertEqual(len(LIMITS), 20)
+        # recomputed ranking and an inclusion answer, 20 since SPEC 1.32 added the
+        # limit on a pack line, and 21 since SPEC 1.34 added the limit on a pull rate.
+        self.assertEqual(len(LIMITS), 21)
         sixteen = " ".join(next(t for t in LIMITS if t.startswith("16.")).split())
         for phrase in ("PRIVACY-COHORTED LISTING, NOT THE LIVE LEDGER", "three distinct customer",
                        "LAG", "VACANCY VALUE", "listing presence is not current ownership",

@@ -331,6 +331,11 @@ class SupplyResult:
     #: roster's — each row once; any other was already the evidence's conflict
     #: (question 10).
     roster_record_findings: int = 0
+    #: What §9.9 holds the pull rates to (1.34): each counting roster whose document is
+    #: bound, with its own entry's ``publishedAt`` (never another element's of that ``seq``),
+    #: and the editions more than one of them names.
+    bound_rosters: List[Tuple[int, SupplyRosterDocument]] = field(default_factory=list)
+    named_twice: Set[str] = field(default_factory=set)
 
     def to_json(self) -> Dict[str, Any]:
         return {
@@ -435,6 +440,7 @@ def _head_words(head: Optional[Dict[str, Any]]) -> str:
 @dataclass
 class _Scan:
     rosters: List[Tuple[int, SupplyRosterDocument]]  # counting rosters, document bound
+    rosters_published: List[int]  # the ``publishedAt`` of each one's entry
     roster_rows: List[Dict[str, Any]]
     complete: bool
     incomplete_because: List[str]
@@ -450,9 +456,11 @@ class _Scan:
 
 def _scan_rosters(
     run: _Run, commitment_results: Dict[int, CommitmentResult]
-) -> Tuple[List[Dict[str, Any]], List[Tuple[int, SupplyRosterDocument]], List[str], Optional[int]]:
+) -> Tuple[List[Dict[str, Any]], List[Tuple[int, SupplyRosterDocument]], List[int], List[str],
+           Optional[int]]:
     rows: List[Dict[str, Any]] = []
     bound: List[Tuple[int, SupplyRosterDocument]] = []
+    published: List[int] = []
     unbound: List[str] = []
     first: Optional[int] = None
     for index, (entry, kind) in enumerate(zip(run.entries, run.classes)):
@@ -469,6 +477,7 @@ def _scan_rosters(
             ):
                 if run.counts[index]:
                     bound.append((entry.seq, result.document))
+                    published.append(entry.published_at)
                 else:
                     # Bound, and its entry's hash does not reproduce: it counts for
                     # nothing (§6.2t), and the run is not whole either.
@@ -489,7 +498,7 @@ def _scan_rosters(
                 {"seq": entry.seq if member_readable(entry, "seq") else None,
                  "document": "not compared"}
             )
-    return rows, bound, unbound, first
+    return rows, bound, published, unbound, first
 
 
 def scan(
@@ -499,7 +508,7 @@ def scan(
 ) -> Tuple[_Scan, Dict[str, Any], List[Finding]]:
     findings: List[Finding] = []
     origin = run.origin
-    rows, bound, unbound, first_roster = _scan_rosters(run, commitment_results)
+    rows, bound, published, unbound, first_roster = _scan_rosters(run, commitment_results)
 
     # -- rule 3: a supplyTag is on one entry, whatever the types ----------------
     tags: Dict[str, List[int]] = {}
@@ -737,6 +746,7 @@ def scan(
 
     state = _Scan(
         rosters=bound,
+        rosters_published=published,
         roster_rows=rows,
         complete=complete,
         incomplete_because=incomplete_because,
@@ -1380,6 +1390,9 @@ def verify_supply(
         distinct_issuances=distinct,
         roster_records=records,
         roster_record_findings=len(record_findings),
+        bound_rosters=[(published_at, document) for published_at, (_seq, document)
+                       in zip(state.rosters_published, state.rosters)],
+        named_twice={edition for edition, seqs in state.edition_rosters.items() if len(seqs) > 1},
     )
 
 

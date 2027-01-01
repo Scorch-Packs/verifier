@@ -704,7 +704,7 @@ class TestTheProse(unittest.TestCase):
 
     def test_the_table_of_versions_has_every_one_newest_first(self):
         rows = re.findall(r"^\| (1\.\d+) \| ", _spec().split("## 0. ", 1)[0], re.M)
-        self.assertEqual(rows, ["1.%d" % n for n in range(33, 0, -1)])
+        self.assertEqual(rows, ["1.%d" % n for n in range(34, 0, -1)])
 
 
 class TestSupportIsNotAvailability(unittest.TestCase):
@@ -779,7 +779,7 @@ class TestSupportIsNotAvailability(unittest.TestCase):
         self.assertIn("**That is support, not availability.**", nine_six)
         self.assertIn("a verifier MUST NOT infer from the publisher's code, or from a change having "
                       "merged, that a reschedule's document is available", nine_six)
-        self.assertIn("**Version:** 1.33.", spec[:400])
+        self.assertIn("**Version:** 1.34.", spec[:400])
 
     def test_C15_s_serviceable_cell_keeps_no_and_does_not_blame_the_route(self):
         """The §12 table's C15 cell answers "no" because no reschedule has been written, and

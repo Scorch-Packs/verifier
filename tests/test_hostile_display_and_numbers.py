@@ -275,7 +275,7 @@ class _Hostile(unittest.TestCase):
         self.assertEqual(sum(1 for line in lines if set(line.strip()) == {"="}), 4)
         self.assertEqual(set("".join(lines)) - ALLOWED, set())
         body = [line for line in lines[4:verdicts[0] - 1] if line not in CONSTANT_LINES]
-        # C1-C19's table and the counters are this package's own words, unwrapped.
+        # C1-C20's table and the counters are this package's own words, unwrapped.
         own = re.compile(r"  C[0-9]+ |  [A-Za-z].*: [0-9]+$")
         long = [line for line in body
                 if columns(line) > 78 and not own.match(line)]
@@ -935,7 +935,8 @@ class TestARunFromAnOrigin(_Hostile):
                 raw = ('[{"seq":%s,"entryHash":""}]' % seq).encode("ascii")
                 code, _text, asked = self.serve({"entries.json": raw})
                 self.assertEqual(code, EXIT_CODES[Verdict.FAILED])
-                self.assertEqual(len(asked), 1, "a seq that is not one was asked for: %s" % asked)
+                # The pull rates (9.9) and the walk's first page, and nothing by a seq.
+                self.assertEqual(len(asked), 2, "a seq that is not one was asked for: %s" % asked)
 
     def test_the_ends_of_the_range(self):
         """0.4: 1 to 2^53-1. The first beyond either end is asked for nowhere."""

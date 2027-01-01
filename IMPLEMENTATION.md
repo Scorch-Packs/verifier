@@ -2,7 +2,7 @@
 
 To run the checker, read `README.md`; for its options, `USAGE.md`. Section numbers (§) are `SPEC.md`'s.
 
-**The code is written against SPEC 1.33.** It uses Python's standard library and nothing else, on Python 3.9 or
+**The code is written against SPEC 1.34.** It uses Python's standard library and nothing else, on Python 3.9 or
 newer.
 
 ## Three rules the code keeps
@@ -19,7 +19,7 @@ newer.
 
 | Module | What it does |
 |---|---|
-| `verifier/__main__.py` | The command line, the order of a run, the conformance table C1 to C19 (§12) |
+| `verifier/__main__.py` | The command line, the order of a run, the conformance table C1 to C20 (§12) |
 | `verifier/fetch.py` | Gets the record over HTTPS or from a folder, and asks again when the website says to wait |
 | `verifier/entries_pages.py` | The walk over the entries' pages (§9.1) |
 | `verifier/chain.py` | Entries: their formats, types, hashes and links (§6) |
@@ -31,6 +31,7 @@ newer.
 | `verifier/void_references.py`, `verifier/reschedule_references.py` | Whether a voided or rescheduled giveaway names the right entries (§6.2k, §6.2o) |
 | `verifier/draw_ranking.py`, `verifier/entrant_inclusion.py` | A giveaway's ranking (§6.2v), and whether an entry is in it (§6.2w) |
 | `verifier/supply.py` | The limit on numbered cards, and a holder's evidence (§6.2p to §6.2u) |
+| `verifier/pull_rates.py` | The numbers behind the pull rates (§9.9). It names no series and no group, and must not: every name comes from the document |
 | `verifier/anchors.py`, `verifier/rfc3161.py`, `verifier/der.py`, `verifier/x509.py`, `verifier/signatures.py` | Outside timestamps (§10) |
 | `verifier/report.py`, `verifier/display.py` | The report, its limits (§11), and showing outside text safely |
 | `quicknet/` | The drand Quicknet checker (§10.5). It imports nothing of `verifier/` |
@@ -62,6 +63,7 @@ under `supersedes`.
 | `fixtures/spec-1.23/` | §13.28: the limit on numbered cards. Rebuilt by its `generate.py --check` | `tests/test_spec_1_23_supply.py`, `tests/test_spec_1_23_vectors.py` |
 | `fixtures/spec-1.24/` | §13.29: a giveaway's ranking, and whether an entry is in it. Rebuilt by its `generate.py --check` | `tests/test_spec_1_24_draw_ranking.py` |
 | `fixtures/spec-1.32/` | §13.35: the daily pack line. Rebuilt by its `generate.py --check` | `tests/test_spec_1_32_pack_commitments.py` |
+| `fixtures/spec-1.34/` | §13.36: the numbers behind the pull rates. Rebuilt by its `generate.py --check` | `tests/test_spec_1_34_pull_rates.py` |
 
 Run everything with `python -m unittest discover`. It takes several minutes; one module at a time
 (`python -m unittest tests.test_chain_and_commitment`) is quicker while you work.

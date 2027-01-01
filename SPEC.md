@@ -1,6 +1,6 @@
 # The Scorch Transparency Log — Format Specification
 
-**Version:** 1.33. **Status:** normative for entry format versions 1, 2, 3, 4, 5 and 6 — at format 4,
+**Version:** 1.34. **Status:** normative for entry format versions 1, 2, 3, 4, 5 and 6 — at format 4,
 for the entry types `card_issuance`, `draw_open`, `draw_digital_close`, `draw_snapshot`,
 `draw_void`, `draw_reschedule` and `pack_commitments`, at format 5 for `card_issuance`, `daily_root` and
 `correction`, and at format 6 for `card_issuance`, `supply_roster` and `card_supersession` (§6.2c). Since 1.24 it also defines a draw's ranking and an entrant's
@@ -23,6 +23,7 @@ said, or what the publisher did then, are dated by their version. What the publi
 
 | Version | What it changed |
 |---|---|
+| 1.34 | The numbers behind the pull rates: a document of present counts, which a verifier recalculates and holds to the sealed limits (§9.9, §12's C20, §11's limit 21). No byte moved |
 | 1.33 | A verifier may print a short report in place of its full one, and what it must say (§11, §12's C10). No byte moved |
 | 1.32 | Entry type `pack_commitments`, byte 10: one entry in each daily run for the packs resolved since the one before (§6.2x) |
 | 1.31 | A publisher MUST issue every string it hashes in NFC; until then a SHOULD outside card metadata (§1 rule 9). No byte of any format moved |
@@ -124,7 +125,7 @@ instead of documenting it away.
 
 ### 0.3 Format versions
 
-Ten version numbers exist and they are deliberately independent. Conflating any two would force
+Eleven version numbers exist and they are deliberately independent. Conflating any two would force
 a change in one to alter hashes governed by another. *(Five until 1.7. The entry format and the
 leaf format shared a row because they shared a number, which stopped being true at format 4 — see
 below — and `entriesFormatVersion`, which §9.1 has defined since 1.1, was never listed. Seven until
@@ -133,7 +134,8 @@ document has a `documentVersion` of its own, and the row says so. Nine at 1.11, 
 entry-set page's. Ten at 1.23, which adds the supply evidence document's; a `supply_roster`'s
 committed document joins the row of commitment documents, with a sequence of its own. Still ten
 at 1.24: a ranking has a construction tag and no version number of its own, a beacon record is
-drand's, and an inclusion query is no document — §6.2v, §6.2w, §10.5.)*
+drand's, and an inclusion query is no document — §6.2v, §6.2w, §10.5. Eleven at 1.34, which adds the
+pull rates document's.)*
 
 | Version | Governs | Where it appears |
 |---|---|---|
@@ -147,6 +149,7 @@ drand's, and an inclusion query is no document — §6.2v, §6.2w, §10.5.)*
 | `documentVersion` (a draw commitment document — and, since 1.23, a `supply_roster`'s) | §6.2f, §6.2h, §6.2i, §6.2k, §6.2o, §6.2q — **one sequence per document type**, never shared | inside the committed document only |
 | `documentVersion` (an entry-set page) | §9.7 — the page's shape, **and the identifier construction its `entries` use** (§6.2j) | in every §9.7 page; a sequence of its own, never a commitment document's |
 | `supplyEvidenceFormatVersion` (1.23) | §6.2s — the supply evidence document a rostered card's holder holds | inside that document only; no published artifact carries it |
+| `pullRatesFormatVersion` (1.34) | §9.9 — the document of the numbers behind the pull rates, **and the rule its percentages are rounded by** | inside that document only |
 
 **Their current values are NOT all the same, and this line said they were until 1.3 — which is
 the same shape of flat declarative §0.3 exists to remove.** An implementation that built its
@@ -168,6 +171,7 @@ one number today: the publisher writes at two.**
 | `documentVersion` (an entry-set page) | 1 *(no set has been published on the live site — §9.7, §12)* |
 | `documentVersion` (a `supply_roster` document) | 1 *(1.23 defines it — §6.2q; the publisher serves the one it has written — §12)* |
 | `supplyEvidenceFormatVersion` | 1 *(1.23 defines it — §6.2s; the publisher gives it to the card's holder and to nobody else — §12)* |
+| `pullRatesFormatVersion` | 1 *(1.34 defines it — §9.9; not served on the live site when it was written — §12)* |
 
 *(The entry format was 2 until 2026-08-22. The leaf LAYOUT did not change at 3 — a v3 leaf
 differs from a v2 leaf only in the version word, and the holder-commitment derivation and its
@@ -2824,7 +2828,8 @@ may itself be a later reschedule of the open, and a run that fails shows nothing
 its promotion names last. **Since 1.24 the same rule is asked of a promotion with no reschedule**,
 whose round in force is its snapshot's `drandRound`, before anything is ranked on it (§6.2v's
 question 1); and for this rule a finding of C18 or C19 — about a beacon record, a rank statement or
-an inclusion query the operator supplied — is not a finding of the run (§6.2v).
+an inclusion query the operator supplied — is not a finding of the run (§6.2v), and since 1.34 neither
+is one of C20, about the pull rates document (§9.9).
 
 **The reschedule's references — C15.** A bound document makes three claims about other entries —
 that `snapshotSeq` is this promotion's snapshot, that the snapshot froze at least one entry, and that
@@ -4156,7 +4161,8 @@ these in this order, and the first that decides gives `S`'s promotion its one ou
    verdict is VERIFIED — every element read and its hash reproduced, the run contiguous and linked,
    and no integrity, capability or availability finding — so that `S`'s document bound (C11), its
    set was obtained whole and recomputed (C12), every reschedule of its open held (C15) and a void of
-   it held (C13). **The findings of C18 and C19 themselves are set aside for this question** (below).
+   it held (C13). **The findings of C18 and C19 themselves, and since 1.34 those of C20, are set aside for
+   this question** (below).
    If the run does not: **incomplete**, and nothing is ranked. A verifier MUST NOT rank the part of a
    run it could read: an element it could not read may be a reschedule or a voiding of this open, a
    reschedule whose document it does not hold names a round it has not read, and a set that did not
@@ -4192,7 +4198,10 @@ A finding about one — a record that does not verify, a statement that differs 
 finding and makes the run's verdict FAILED, as a metadata mismatch does; **it is never a finding
 about an entry, a document, a set or the chain**, and a verifier MUST word it so. For question 1,
 and for §6.2o's report of a round in force, the run's verdict is taken **without** them: a forged
-beacon handed to a verifier does not make an honest log's round in force unknown.
+beacon handed to a verifier does not make an honest log's round in force unknown. **Nor does anything
+found about the pull rates document (1.34)**, which is no part of the log (§9.9): a document not
+obtained, not read, malformed or wrong is C20's finding and the run's verdict includes it, and for
+these two questions the verdict is taken without it.
 
 **Records that rank nothing.** Every beacon record supplied is verified, whatever round it states.
 A verified record of a round **superseded** for a promotion in the run is reported as *not used —
@@ -5816,8 +5825,9 @@ such a bound:
 - it MUST be counted from the bytes, and asked before the document is parsed, as above, and it SHOULD be low
   enough that the parser's own limit is never what decides. Where that limit is met all the same, it is
   **capability** too;
-- it SHOULD leave room for 64 levels. No document this specification defines has more than five, which are
-  the page of the walk, its `entries`, an entry, its `tierStats` and one tier;
+- it SHOULD leave room for 64 levels. No document this specification defines has more than eight, which are
+  the pull rates document (§9.9), its `series`, a series, its `pools`, a pool, its `groups`, a group and its
+  `editions` *(until 1.34, five: the page of the walk, its `entries`, an entry, its `tierStats` and one tier)*;
 - **it is asked of every document**, those whose bytes are already bounded included, for a megabyte can nest
   half a million deep. It is asked before the questions the document's own section puts in order, with one
   exception: a commitment document's digest (§6.2f step 2) is over bytes, needs no parser, and comes first.
@@ -5840,6 +5850,161 @@ document — it downloads at most 64 MB of the first, which can hold 1,320,000 �
 other, and 256 levels of any. A file in a folder is read to the larger number until it is known what it is. The bounds are of one
 document: what a whole run holds still grows with how much was handed to it, and §9.1's bound on the
 entries walked is the reader's to lower.)*
+
+### 9.9 `GET /api/transparency/pull-rates` (1.34)
+
+**The numbers behind the pull rates the publisher shows**: for each series, its numbered editions in groups, and for
+each group the cards left, the cards out and the percentage shown. A group is what the publisher's site calls a tier.
+
+**It is not part of the log.** No entry commits it, nothing attests it, and the next answer may differ: it is what the
+publisher says at one moment. Two things in it can be held to something else. Its editions and its counts are held to
+the limits a `supply_roster` sealed (§6.2q), and its percentages to its own counts. Everything else in it is the
+publisher's word (§11's limit 21).
+
+**Every name in it is data.** The series, the groups, and which groups share a pool are the publisher's to choose and
+to add to. **A verifier MUST take them from the document and MUST NOT hold a list of its own**: a series or a group it
+has never met is no finding, and needs no new version of it. That includes the names of §6.2a, which are the daily
+statistics' and are not asked of this document.
+
+**The document, `pullRatesFormatVersion` 1.** `Content-Type: application/json; charset=utf-8`, a JSON object with
+exactly these three members:
+
+| Member | Type | Value |
+|---|---|---|
+| `pullRatesFormatVersion` | integer | `1` |
+| `asOf` | integer, `0 ≤ n ≤ 2^53−1` | milliseconds since the Unix epoch, by the publisher's clock: a moment **no later than** the reading of the counts |
+| `series` | array | at least one element, each an object of exactly the three members below; no two with one `seriesSlug`, and no two with one `name` |
+
+each element of `series`:
+
+| Member | Type | Value |
+|---|---|---|
+| `seriesSlug` | string | the slug a roster's rows name the series by (§6.2q), in the same 37 characters |
+| `name` | string | the series' **printable name** (below) |
+| `pools` | array | at least one element, each an object of exactly one member, `groups`: an array of at least one group |
+
+and each group, exactly these five:
+
+| Member | Type | Value |
+|---|---|---|
+| `name` | string | the group's **printable name**; no two groups of one series, in one pool or in two, have the same one |
+| `left` | integer, `0 ≤ n ≤ 2^53−1` | the group's cards that are left |
+| `out` | integer, `0 ≤ n ≤ 2^53−1` | the group's cards that are out: every other card of the group |
+| `rate` | string or `null` | the percentage shown for the group (below) |
+| `editions` | array of strings | the `editionId`s (§3.1) of the group's editions; it may be empty |
+
+**The member order, the whitespace and the bytes of the document are not specified and are not hashed** (§1's reading
+rule applies, as it does to a page of §9.7).
+
+**A printable name** is 1 to 40 characters, each one of the ASCII letters and digits, the space, `'`, `&` and `-`, and
+the first and the last a letter or a digit. It is shown to people, so the alphabet leaves no room for a control
+character, a second line or a look-alike letter. Names are compared as byte strings, exactly.
+
+**A pool** is a set of groups whose cards share one draw, so their percentages add up to 100. A pool of one group
+shares nothing, and its `rate` is `null`.
+
+**How a percentage is made.** For a pool of two groups or more, take the groups' `left` counts `n₁ … n_k` in the
+document's order, and let `P` be their sum. **All the arithmetic is on exact integers**, never on floating point.
+
+1. A group with `n = 0` has the rate `null`. If `P = 0`, that is every group, and nothing follows.
+2. Let `s` be the smallest count above 0. The number of decimals `d` is the least of `1, 2, 3, 4, 5, 6` for which
+   `s × 10^(d+1) ≥ P`, or `6` when none is.
+3. Let `S = 10^(d+2)`: 100 percent, counted in units of the last decimal. For each group with `n > 0`,
+   `u = ⌊n × S ÷ P⌋`, and its remainder is `n × S − u × P`.
+4. The units owed are `S` less the sum of every `u`: always fewer than the groups with `n > 0`. Give one unit each to
+   that many of those groups, the largest remainder first; between equal remainders, the larger `n` first; between
+   equal `n` too, the one earlier in the document's order.
+5. The rate is `u ÷ 10^d` written in decimal: the whole part with no leading zero, a point, exactly `d` digits, and
+   `%`. `u` here includes the unit step 4 may have given. Two exceptions, met only at `d = 6`: when `u` is 0 it is
+   `<0.000001%`, and when `u` is `S` and `n` is less than `P` it is `>99.999999%`.
+
+So the percentages of a pool add up to exactly 100 except where step 5's exceptions stand, and one can differ by a
+unit of its last decimal from the figure rounded alone. **That is not a finding:** 33.4%, 33.3% and 33.3% are the
+rates of three equal groups.
+
+**What the publisher owes.** It MUST leave out a series with no `supply_roster` in the log, for there is nothing to
+hold its numbers to. It MUST read `asOf` before the counts, count every card of every listed edition in exactly one of
+`left` and `out`, and show on its site the percentages the document states. It MUST let no copy of the document be
+served for longer than five minutes. It SHOULD write `series` in ascending order of `seriesSlug`, and `editions`
+ascending; nothing depends on either order, and a verifier does not ask it. A member added, or a rule here changed, is a
+new `pullRatesFormatVersion`.
+
+**And it MUST keep a series out around the sealing of a roster.** The first page of the walk may be a copy (§9.1), so a
+run that begins after this document was read can still end before a roster the document reflects, and would call that
+roster's editions unsealed; and a run can hold a roster sealed since the document was read. So the publisher MUST leave
+out a series while any edition it would list for it is in no `supply_roster`, or in one whose entry's `publishedAt` is
+less than ten minutes before `asOf`. **Before it seals a further roster with a row of a series it lists, it MUST leave
+that series out for ten minutes.** It MUST let no copy of the walk's first page be served for longer than five
+minutes either. A series left out is one not published, for that while. A verifier does not ask whether
+the publisher waited, and MUST NOT report that it did not.
+
+**When a verifier asks.** Over an origin it MUST ask for this document **before the first page of the walk** (§9.1),
+so that the run it holds the document to is the later of the two, but for a first page that is a copy some minutes old,
+which the publisher's wait above is for. It MUST NOT ask for it once per roster, or again to get a better answer. In a
+folder it is the file `pull-rates.json`, and the operator saves it before the pages of the walk; a verifier takes it to
+be so, and its guide for operators MUST say so.
+
+**The order of questions (C20).** For the document, the first that decides:
+
+1. **Was it obtained?** An origin's `404` says that the publisher publishes none: **not published**, a note and never
+   a finding, and the run's verdict is what it would have been. A folder without the file is the same, and says *not
+   given*. A `500` that carries §9.5's body is §9.5's integrity state, as everywhere. Any other answer without the
+   document is **availability**, and so is a body beyond the reader's bound, which MUST NOT be below 1 MiB (1,048,576
+   bytes). §9.8's bound on nesting is asked here, and is **capability**.
+2. **Is it a version this verifier implements?** A JSON object whose `pullRatesFormatVersion` is an integer above 1 is
+   **capability**, and nothing else of it is read.
+3. **Does it keep every rule of the tables above?** If not it is **malformed**, one **integrity** finding naming the
+   first rule broken, and nothing else of it is read. *(A `rate` is held here to being a string or `null` and no more:
+   what it says is question 6's.)*
+
+Then, for each series in it, questions 4 to 6. **The rows** of a series are the rows with its `seriesSlug` in every
+`supply_roster` of the run, whenever it was sealed.
+
+**The document's own date is not taken on trust.** `asOf` is the publisher's word, and an old one would excuse an edition
+left out. But a document that lists an edition was made after the roster that sealed it. So **the document's date**,
+below, is the later of `asOf` and the `publishedAt` of the latest `supply_roster` of the run with a row whose `editionId`
+the document lists, under any series. A false `asOf` can then make a failure into a question left open, and never into
+a pass.
+
+4. **Are the limits there to compare with?** Where §6.2t's scan of the run is **not complete** (the run is not whole,
+   or a `supply_roster` in it has a document that is not bound), **question 5 is not asked, for any series**, for a
+   row may be missing from what the verifier holds. Nor is it asked for a series with a row whose edition more than one
+   roster names. The run or the roster has its own report of each of these: this adds no finding, and says that the
+   limits were **not compared**. Otherwise, a series with no row is **availability**: its limits are not in the entries
+   this run holds.
+5. **The editions, then the limits.** The `editionId` of every row MUST stand in the series' groups exactly once, and
+   every `editionId` in them MUST be a row's of the series.
+   - What fails is **integrity**, with one finding for each of three ways: editions sealed and not listed, where the
+     row's entry's `publishedAt` is not above the document's date; editions sealed and listed more than once; editions
+     listed and not sealed, which are those no row of the series names; each with their number. An edition counts once,
+     and in one of the three: one that is not sealed and is listed twice is one edition listed and not sealed.
+   - **Editions sealed since and not listed**, where the row's entry's `publishedAt` is above the document's date, are
+     one **availability** finding with their number: the document may be older than the roster, and does not show that it
+     is. It is made beside any of the others.
+   - Only where none of the three ways of integrity failed, **each group's `left + out` MUST equal the sum of its
+     editions' `editionCap`**; each group where it does not is one **integrity** finding with both numbers.
+
+   **The limits held only where none of these was found.** A series with an edition sealed since and not listed MUST NOT
+   be reported as holding to its limits, or as listing every edition, however right the rest of it is.
+6. **The percentages.** Asked whatever 4 and 5 found, for they need nothing but the document. Every group's `rate`
+   MUST be exactly the string, or the `null`, that the rules above give. Each one that is not is one **integrity**
+   finding with both. A series with no pool of two groups or more has no percentage, and one whose pools of two or
+   more have nothing left has none to check: a note, never a finding, and never a pass of them.
+
+Last, **a series with a row that is not in the document is not published**, whenever its roster was sealed: a note for
+that series, as question 1's is for all.
+
+**What a verifier says.** For each series, the number of editions, the sum of their limits and each group's, when
+question 5 held; and each percentage recalculated, when question 6 did. It names a series and a group exactly as the
+document does. It MUST say that **the count left is the publisher's**, and it MUST NOT say that the percentages are
+true, that the cards are in the right groups, that a card was drawn at any rate, or that any other rate the publisher
+shows was checked (§11's limit 21). For a document or a series not published it MUST say that its percentages were not
+checked.
+
+**What the counts give away.** That nobody can count the numbered cards issued stays true of the log (§11's limit 18).
+`out` is the publisher's own statement of how many cards of a group are out, made beside the log and not in it. It is
+per group, and the publisher MUST NOT serve a count per edition here: that would say which numbered cards have gone
+out, which nothing in the log shows.
 
 ---
 
@@ -6562,7 +6727,10 @@ bytes received — and give at least the first; where there is one, it MUST NOT 
 checked came out right. Unless nothing was verified, it MUST say that the record is not shown to be
 complete, or true when it was written (limits 1, 3 and 12); that the publisher could have replaced
 the whole of it (limit 1); that no pack or giveaway was shown to be fair (limits 19 and 20); and
-that these are not all the limits. It MUST say how to get the full report, and the same program MUST
+that these are not all the limits. **Of the pull rates (1.34)** it MUST say, where it says that a percentage or a limit of
+§9.9 came out right, that the count left, the group each card is in, and whether packs follow the rates are not
+shown (limit 21); and, where the publisher publishes no document, or none for a rostered series, that those
+percentages were not checked. It MUST say how to get the full report, and the same program MUST
 be able to give it. Whatever else this document requires a verifier to say, state or report, its
 full report says; a short report MUST NOT contradict it, or claim more than it.
 
@@ -7016,6 +7184,27 @@ full report says; a short report MUST NOT contradict it, or claim more than it.
     - **Not yet checkable by a holder.** No document this revision defines carries a pack's value or
       its path to the root. The revision that defines one must bind it to this construction (§6.2x).
 
+21. **A recalculated pull rate shows that a percentage follows from the publisher's own count, and nothing about a
+    pack (1.34).**
+    - **What it gives** (§9.9). That the percentages stated are the ones the stated counts make; that every edition a
+      roster sealed for the series is in one group and one only; and that each group's cards, left and out together,
+      are exactly as many as the sealed limits of its editions. So the publisher cannot show more or fewer numbered
+      cards than it sealed, or leave a numbered card out of its numbers, without that being seen by anyone who looks
+      at the time.
+    - **Not that the count left is true.** How many of a group's cards are left, and how many are out, is the
+      publisher's statement. The log does not show it, by design (limit 18). It can also be right and late: the
+      publisher may count a pack's cards as left until it has finished with that pack, and a card that comes back is
+      left again.
+    - **Not which group a card is in.** A roster names a series and a card code, and no group. An edition put in the
+      wrong group, with its cards, makes both groups' sums come out right. A card's own metadata object states its
+      rarity (§2.2), and only someone given that object sees it.
+    - **Not that packs follow the rates.** Nothing here looks at a pack. A percentage says what share of the cards
+      left is in a group, and not how a card is drawn (limit 20).
+    - **No other rate.** A pool of one group has no percentage to recalculate, and a rate the publisher shows for
+      cards with no limit, or for each pack or box, is in no document this revision defines.
+    - **Only now.** The document is replaced and not kept, and nothing commits it. A verifier can say what it was
+      given and when the publisher dated it, and two readers may be given different ones.
+
 ---
 
 ## 12. Conformance
@@ -7043,13 +7232,14 @@ A conforming verifier MUST be able to:
 | **C17** | give every supply evidence document it is handed exactly one of §6.2s's outcomes, by §6.2s's order of questions, with the card its roster row names, whether a metadata object was compared with that row, and the head the outcome is relative to and that head's status (§6.2q, §6.2s, §6.2u) | **no — supply evidence is given to the card's holder and to nobody else (§6.2s)**; a verifier checks evidence its operator supplies, against a run it obtained |
 | **C18** | give the promotion of every supported snapshot exactly one of §6.2v's outcomes for its ranking — recomputed from the set it recomputed, the bound document's digest and a verified beacon of the round in force, and only where the run establishes that round — verify every beacon record it is handed, report beside every recomputed ranking what an anchor shows about the entry naming its round, and give every rank statement its outcome (§6.2o, §6.2v, §10.3.7, §10.5) | **no — no `draw_snapshot` has been written, so there is nothing to rank**; the beacon is drand's and is served by drand |
 | **C19** | give every inclusion query exactly one of §6.2w's outcomes, by §6.2w's order of questions, from a set it recomputed whole, sending nothing derived from the reference to any origin, and naming no code key (§6.2j, §6.2w) | **no — as C18's**; an entrant's reference is theirs (§6.2w). A verifier answers a query its operator supplies, against a run it obtained |
+| **C20** | recalculate every percentage of the publisher's pull rates document, and hold each series' editions and counts to the limits its rosters sealed, by §9.9's order of questions, taking every name from the document; and report a document, or a series, not published as not checked (§9.9) | **no — the live site did not serve it when this was written** (below) |
 
 The last column is what the live site served on 2026-12-31 (below, *Measured on the live site*).
 
 **No verifier can be fully conforming against Scorch today**, and the reason is what the log does not
 hold yet — no draw entry, and no outside attestation of any entry — plus two undefined disclosure
 artifacts, holder ids and card metadata. That is stated here rather than only in §9.1
-because a conformance section that lists nineteen MUSTs and omits which are reachable is the kind of
+because a conformance section that lists twenty MUSTs and omits which are reachable is the kind of
 document this specification exists not to be. *(1.7 said "one unserved endpoint" and "ten MUSTs";
 1.8 adds §9.6 and C11; 1.11 adds §9.7 and C12; 1.12 adds C13; 1.13 adds C14; 1.14 narrows C12 to
 the snapshot, the close's set being sealed; 1.15 adds no requirement, and gives C7's
@@ -7068,7 +7258,7 @@ adds none, moves one outcome of C3 and puts a limit on a key C14 reads; 1.26 add
 outcome of C3, and says what C14 reports of an anchor a run's bound left unjudged; 1.27 adds none, and
 says it of an anchor that holds more than a verifier reads; 1.28 adds none, and says it of any document,
 and of an OpenTimestamps proof; 1.29 adds none, and says it of a document that nests deeper than a verifier
-reads.)*
+reads; 1.34 adds C20, the numbers behind the pull rates, and said "nineteen MUSTs" until then.)*
 
 **What was read from the publisher's source.** The publisher's code is not public, so nobody outside can
 repeat these. Each was read, at some time between October and December 2026, by whoever wrote the part of
@@ -7133,6 +7323,12 @@ most one scheduled entry a day, from the first `supply_roster` on: a clock start
 that finds the day's entry already written writes nothing. It gives a card's holder, signed in, that card's issuance
 leaf set and supply evidence. And a giveaway's page shows a signed-in entrant their own public entry identifiers.
 None was tried against the live site, which had held no giveaway.
+
+**Not served yet, for the pull rates (1.34).** On 2026-12-31 at 17:06 UTC the live site answered `404` for §9.9's address, with
+its own page for a missing address and not §9.5's body: its code does not hold the route yet. The publisher's route was
+written the same day by the session that wrote §9.9, and had not been merged. A verifier asked of the live site on that
+day says that the percentages were not checked, which is §9.9's question 1. The first document the live site serves should
+be run through a verifier, and this measured again.
 
 **How the counts are kept.** A verifier's per-requirement report is a statement about the record,
 so it is held to the same classes as everything else, and every artifact is counted **once**:
@@ -7296,6 +7492,13 @@ so it is held to the same classes as everything else, and every artifact is coun
   ever, as showing who an entrant is, that an entry was or was not received or accepted, why an
   entry is absent, or that an included entry has a right to anything (§11.19). A run with no query
   has nothing to answer, and C19 says so — a note, never a pass.
+- **C20** (1.34) gives the pull rates document exactly one of §9.9's outcomes — **read**, **not published** (or, in a
+  folder, not given), **unsupported** (capability), **malformed** (integrity) and **unavailable** — and, of one that
+  was read, each series one outcome for its limits (**held**, **failed**, **not compared**, **unavailable**) and one
+  for its percentages (**match**, **failed**, **none to check**). It names every series a roster of the run holds and
+  the document does not. **C20 MUST NOT read as checked unless a percentage was recalculated or a series' limits were
+  compared** (they held, or failed), and it MUST NOT read, ever, as showing how many cards are left or how a pack is
+  drawn (§11's limit 21).
 
 A verifier MUST accept artifacts from a local directory as well as from an origin, so the checks
 above can be run today against downloaded material. **That is also how a holder's sealed issuance
@@ -7307,6 +7510,8 @@ proof, the roster's document and the walk are one directory (§13.28's G04).
 **A draw's ranking and an entrant's inclusion are checked the same way (1.24)**: the walk, the
 snapshot's document and its set's pages are one directory, with the round's beacon record beside
 them (§13.29's A01); an inclusion query and a rank statement are the operator's, and are in no file.
+**The pull rates are checked the same way (1.34)**: the document saved as `pull-rates.json`, before the walk and
+every roster's document beside it (§9.9).
 
 ---
 
@@ -10481,3 +10686,140 @@ reads `leafCount` as a number of leaves asks for PL01's leaf set, reports it una
 that takes `0` for every type without leaves refuses PL01, and one that takes any count accepts PL03 to PL04d.
 One that hashes a registered type wherever it is registered passes PL09a. One that walks whole-ledger entries
 by position and not by type loses PL13. PL12 shows the next byte is still not assigned.
+
+### 13.36 The pull rates document (1.34)
+
+**Where they come from.** The rosters and their entries were built from §1, §6.2q and §6.3 by a script that read
+neither this repository's verifier nor the publisher's code. **Every percentage and every expectation was written by
+hand** from §9.9, before any verifier could read the document; nothing in the script makes a percentage. (RT15's rates
+are the one exception: they were copied from the evaluator below.) Two things then agreed with them. A private
+evaluator, written from §9.9 by the same session and kept out of the repository, gives all sixty expectations and
+every rate below. And the publisher's own rounding function gives every rate below, and the same strings as that
+evaluator for 20,000 pools made at random. **Neither is independent**: one session wrote §9.9, both of these and the
+publisher's route. Every series, group and count here is made up. *(RT17, PR29 and PR30 were added after the first review
+of a verifier that implements §9.9, by the same session: the two directories by hand, and RT17 with the rates that review
+gave. PR31 to PR43 were added after the second review, by hand, and PR04's outcome changed with §9.9's rule: it was
+VERIFIED. No other value changed.)*
+
+**The percentages.** The counts are what is left in each group of one pool, in the document's order.
+
+| | Left | Rates | What it shows |
+|---|---|---|---|
+| **RT01** | 900, 300, 120 | `68.2%`, `22.7%`, `9.1%` | one decimal: the smallest is over 1% |
+| **RT02** | 1, 1, 1 | `33.4%`, `33.3%`, `33.3%` | three equal remainders and equal counts: the first is given the unit |
+| **RT03** | 1, 4, 1 | `16.7%`, `66.7%`, `16.6%` | three equal remainders, two units owed: the larger count first, then the earlier of the two equal ones |
+| **RT04** | 749, 1 | `99.87%`, `0.13%` | two decimals: the smallest is under 1% |
+| **RT05** | 99, 1 | `99.0%`, `1.0%` | exactly 1%: one decimal |
+| **RT06** | 100, 1 | `99.01%`, `0.99%` | just under 1%: two |
+| **RT07** | 999, 1 | `99.90%`, `0.10%` | exactly 0.1%: two, and the zeros are written |
+| **RT08** | 1000, 1 | `99.900%`, `0.100%` | just under 0.1%: three |
+| **RT09** | 7, 0, 0 | `100.0%`, `null`, `null` | one group left: all of the pool |
+| **RT10** | 0, 0 | `null`, `null` | nothing left |
+| **RT11** | 0, 3, 1 | `null`, `75.0%`, `25.0%` | a group with none left has no rate, and does not set the decimals |
+| **RT12** | 9999999, 1 | `99.999990%`, `0.000010%` | exactly 0.00001%: six decimals by the rule |
+| **RT13** | 30000000, 1 | `99.999997%`, `0.000003%` | six decimals because there are no more |
+| **RT14** | 200000000, 1 | `>99.999999%`, `<0.000001%` | both exceptions |
+| **RT15** | 100000000, 1 | `99.999999%`, `0.000001%` | the last count that is given a unit, and so needs no exception |
+| **RT16** | 9007199254740990, 1 | `>99.999999%`, `<0.000001%` | products far past 2^53: exact integers, never floating point |
+| **RT17** | 1, 1, 4 | `16.7%`, `16.6%`, `66.7%` | RT03's counts with the larger one last: it is still given its unit before either of the others |
+
+RT01's three, each rounded alone, add up to 100 too; RT02's do not. RT09's one group has all of the pool, so it is
+`100.0%` and not an exception.
+
+**The rosters.** Every run but PR10's and PR11's begins with these two entries, `seq` 1 and 2, at `publishedAt`
+1798790400000 and 1798794000000, or as its row says. Each `slotRoot` is a label and the root of no tree, which nothing a stranger
+holds could show (§6.2q).
+
+| Roster | Its rows: edition, series, limit | Document's digest | Entry hash |
+|---|---|---|---|
+| one, `seq` 1 | `0001` tidal 1,200; `0002` tidal 800; `0003` tidal 500; `0004` tidal 40 | `60634027076912bc8800c45bbb25101f6015d678d22f8ab81fb44501e9a1035b` | `fd6070f758e695a541b8101114d2f179d9826af1fd2861475cf012006465b823` |
+| two, `seq` 2 | `0005` tidal 20; `0011` ember 5; `0012` ember 5; `0013` ember 5 | `a30001f385176525c6af1e430fa136a7bea95c3499d324c46cca0d0a1a8ded80` | `6d834c23648b6a92fb3ffbd4f730ffb79b8cb7cdd105786216a9bf68e6bc08f9` |
+| PR42's and PR43's third, `seq` 3 at 1798797000000 | `0002` tidal 800, again | `bf282683840ca387ce735ca53b1ac8dc9f06d1f4e2adea42a8953fcc510c7b6b` | `b091e93de57610d0a4e8f22588c6b18e09a3b3d06c7ec19eb22986f69e5e2cb6` |
+| PR10's | `0021` reef 749; `0022` reef 1 | `955f862e3659b095ca6d11dc81c7a3a9b8255c3740cd10285bc27ba117b09cde` | `7e36ff02fd479b9326fa469f6842d5d08bc13782ff1c2d6c305dbc72dbf9bdcd` |
+| PR11's | `0031` vast 200,000,000; `0032` vast 1 | `c79cfdb9962a482e9a9b4b1d716ba162fe61dfe210ee296948a291f44339aae7` | `6dd43183a13505951e614a89abfc98d0c7541e6cb990356d1a4cd4ae3490041a` |
+
+An edition is named by the second group of its `editionId`, `1a2b3c4d-<edition>-4a00-8000-000000000036`. PR01's
+document has `asOf` 1798797600000 and two series: `ember`, named `Ember & Ash`, with one pool of Spark, Flame and
+Blaze (4 left and 1 out each: `33.4%`, `33.3%`, `33.3%`); and `tidal`, named `Tidal`, with a pool of Silver (editions
+0001 and 0002; 1,990 left, 10 out, `79.4%`) and Gold (0003 and 0005; 515 left, 5 out, `20.6%`) and a pool of Prism
+alone (0004; 39 left, 1 out, `null`).
+
+Each row is a directory under `fixtures/spec-1.34/`, laid out as §13.16's, with the document as `pull-rates.json`.
+`MANIFEST.json` has every expectation in full.
+
+| Vector | The case | Found | Verdict |
+|---|---|---|---|
+| **PR01** | Two series over two rosters, one of them with editions in both | nothing: every limit held, every percentage matches | VERIFIED |
+| **PR02** | PR01's run and no pull-rates.json | nothing: not given, so not checked | VERIFIED |
+| **PR03** | PR01's document without the series ember | ember: not published, a note | VERIFIED |
+| **PR04** | A document read one millisecond before the second roster was sealed | tidal: 1 edition sealed since and not listed, availability; ember: not published, a note | INCOMPLETE |
+| **PR05** | PR04's document, with asOf the second roster's publishedAt | tidal: 1 edition sealed and not listed; ember: not published, a note | FAILED |
+| **PR06** | Every Gold card is out | nothing: every limit held, every percentage matches | VERIFIED |
+| **PR07** | Every card of ember is out | ember: limits held, and no percentage to check | VERIFIED |
+| **PR08** | Tidal names a group that has no edition yet | nothing: every limit held, every percentage matches | VERIFIED |
+| **PR09** | PR01's document with its series, its editions and Silver's pool in another order | nothing: every limit held, every percentage matches | VERIFIED |
+| **PR10** | One series whose smallest group is under 1% | nothing: every limit held, every percentage matches | VERIFIED |
+| **PR11** | One card among 200,000,001 | nothing: every limit held, every percentage matches | VERIFIED |
+| **PR12** | PR01 stating 20.7% for Gold | tidal: Gold states `20.7%`, and §9.9 gives `20.6%` | FAILED |
+| **PR13** | PR01 with each of ember's three rounded alone | ember: Spark states `33.3%`, and §9.9 gives `33.4%` | FAILED |
+| **PR14** | PR01 stating 100.0% for Prism, alone in its pool | tidal: Prism states `100.0%`, and §9.9 gives `null` | FAILED |
+| **PR15** | PR01 stating null for Gold | tidal: Gold states `null`, and §9.9 gives `20.6%` | FAILED |
+| **PR16** | PR06 stating 0.0% for Gold | tidal: Gold states `0.0%`, and §9.9 gives `null` | FAILED |
+| **PR17** | PR01 counting five more Silver cards out | tidal: Silver counts 2,005 where 2,000 are sealed | FAILED |
+| **PR18** | PR01 counting one Prism card fewer | tidal: Prism counts 39 where 40 are sealed | FAILED |
+| **PR19** | PR01 without edition 0002 | tidal: 1 edition sealed and not listed | FAILED |
+| **PR20a** | PR01 listing edition 0002 under Silver and under Gold | tidal: 1 edition listed more than once | FAILED |
+| **PR20b** | PR01 listing edition 0002 twice under Silver | tidal: 1 edition listed more than once | FAILED |
+| **PR21** | PR01 listing an edition of no roster | tidal: 1 edition listed and not sealed | FAILED |
+| **PR22** | PR01 listing tidal's edition 0005 under ember's Spark | ember: 1 edition listed and not sealed; tidal: 1 edition sealed and not listed | FAILED |
+| **PR23** | PR19 stating 20.7% for Gold | tidal: 1 edition sealed and not listed; tidal: Gold states `20.7%`, and §9.9 gives `20.6%` | FAILED |
+| **PR24** | PR01 without the second roster's document | limits not compared, percentages match | INCOMPLETE |
+| **PR25** | PR01 with a third series that no roster names | reef: no sealed row, availability | INCOMPLETE |
+| **PR26** | PR01 over a run that begins at seq 2 | limits not compared, percentages match | INCOMPLETE |
+| **PR27** | pullRatesFormatVersion 2, and a member version 1 does not define | a version not implemented: capability | INCOMPLETE |
+| **PR28a** | pullRatesFormatVersion the string 1 | malformed: `pullRatesFormatVersion` | FAILED |
+| **PR28b** | pullRatesFormatVersion 0 | malformed: `pullRatesFormatVersion` | FAILED |
+| **PR28c** | PR03's document without asOf | malformed: `asOf` | FAILED |
+| **PR28d** | series an empty array | malformed: `series` | FAILED |
+| **PR28e** | a group with a sixth member, sold | malformed: `sold` | FAILED |
+| **PR28f** | Silver with left -1 | malformed: `left` | FAILED |
+| **PR28g** | Silver with left 1990.5 | malformed: `left` | FAILED |
+| **PR28h** | Silver's name with a line break and more after it | malformed: `name` | FAILED |
+| **PR28i** | Silver's name 41 characters long | malformed: `name` | FAILED |
+| **PR28j** | Gold's name with a Cyrillic o, U+043E | malformed: `name` | FAILED |
+| **PR28k** | Prism's pool names its group Gold | malformed: `name` | FAILED |
+| **PR28l** | the series tidal twice | malformed: `seriesSlug` | FAILED |
+| **PR28m** | ember named Tidal too | malformed: `name` | FAILED |
+| **PR28n** | a pool whose groups is an empty array | malformed: `groups` | FAILED |
+| **PR28o** | Gold with rate the number 20 | malformed: `rate` | FAILED |
+| **PR28p** | Gold with an editionId in upper case | malformed: `editions` | FAILED |
+| **PR28q** | a file that is no JSON | malformed | FAILED |
+| **PR29** | PR01's document, with asOf one millisecond before the second roster was sealed | nothing: every limit held, every percentage matches | VERIFIED |
+| **PR30** | PR01's document over a run that ends at the first roster | tidal: 1 edition listed and not sealed; ember: no row, availability | FAILED |
+| **PR31** | PR01 without edition 0002 or its cards, every percentage right, and asOf one millisecond before the first roster | tidal: 1 edition sealed and not listed | FAILED |
+| **PR32** | PR31's document with asOf 2^53-1 | tidal: 1 edition sealed and not listed | FAILED |
+| **PR33** | PR31 listing nothing of the second roster | tidal: 1 edition sealed and not listed, and 1 sealed since and not listed, availability; ember: not published, a note | FAILED |
+| **PR34** | PR33's document with asOf the first roster's publishedAt | tidal: 1 edition sealed and not listed, and 1 sealed since and not listed, availability; ember: not published, a note | FAILED |
+| **PR35** | PR04's Tidal beside Ember, with asOf 0 | tidal: 1 edition sealed and not listed | FAILED |
+| **PR36** | PR04's document with asOf 0 | tidal: 1 edition sealed since and not listed, availability; ember: not published, a note | INCOMPLETE |
+| **PR37** | Tidal with one group and no edition, and asOf 0 | tidal: 5 editions sealed since and not listed, availability, and no percentage to check; ember: not published, a note | INCOMPLETE |
+| **PR38** | PR03's document with asOf 0 | tidal: every limit held, every percentage matches; ember: not published, a note | VERIFIED |
+| **PR39** | PR29's document listing edition 0005 twice | tidal: 1 edition listed more than once | FAILED |
+| **PR40** | PR04's document counting five more Silver cards out | tidal: Silver counts 2,005 where 2,000 are sealed, and 1 edition sealed since and not listed, availability; ember: not published, a note | FAILED |
+| **PR41** | PR30 with asOf 0 | tidal: 1 edition listed and not sealed; ember: no row, availability | FAILED |
+| **PR42** | PR01's document over a run with a third roster, which names edition 0002 again | tidal: limits not compared, percentages match; the rosters' own finding (§6.2t's rule 2) | FAILED |
+| **PR43** | PR42 with asOf one millisecond before the third roster | tidal: limits not compared, percentages match; the rosters' own finding (§6.2t's rule 2) | FAILED |
+
+**What these catch.** A verifier with a list of tier names fails PR01. One that rounds each group alone fails PR01 and
+passes PR13. One that calls an unpublished document a pass, or a failure, gets PR02 and PR03 wrong. One that ignores
+`asOf` accuses PR04, and one that takes it on trust passes it. One that will not look past `asOf` at all accuses PR29,
+whose run holds the very roster. **PR31 to PR41 are the ways a false date could hide something.** One that believes
+`asOf` misses PR31, PR33 and PR35. One that dates each series by itself misses PR35. One that says a series lists every
+edition because every edition it lists is sealed passes PR36, and PR37, which lists none. One that stops at an edition
+sealed since misses PR39's and PR40's findings. PR38 is a note and no more: a publisher may leave a series out, and a
+verifier says that it did. **PR30 is
+what a publisher that does not wait brings on itself** (§9.9): the same files are what an old copy of the walk's first
+page would give, and a verifier cannot tell the two apart. One that reads `rate` `null` as zero passes PR16, or fails
+PR06. One that checks only the percentages passes PR17. One that compares sums before editions reports PR19 twice. One
+that calls an edition unsealed when a roster's document is missing accuses PR24, and one that does it for a fragment
+accuses PR26. One that prints a name as it came lets PR28h write its own verdict.

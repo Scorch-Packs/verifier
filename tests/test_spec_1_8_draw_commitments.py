@@ -721,7 +721,8 @@ class TestAConformingOriginCarryingADrawOpen(unittest.TestCase):
         report = verify_artifacts(load_from_https("https://example.test"))
         self.assertEqual(
             self.requested,
-            ["/api/transparency/entries",
+            ["/api/transparency/pull-rates",
+             "/api/transparency/entries",
              "/api/transparency/leaf-sets/1", "/api/transparency/anchors/1",
              "/api/transparency/anchors/2",
              "/api/transparency/commitments/2"],

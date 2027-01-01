@@ -1,0 +1,1 @@
+{"pullRatesFormatVersion":1,"asOf":1798797600000,"series":[{"seriesSlug":"vast","name":"Vast","pools":[{"groups":[{"name":"Drop","left":200000000,"out":0,"rate":">99.999999%","editions":["1a2b3c4d-0031-4a00-8000-000000000036"]},{"name":"Grain","left":1,"out":0,"rate":"<0.000001%","editions":["1a2b3c4d-0032-4a00-8000-000000000036"]}]}]}]}

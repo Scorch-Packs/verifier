@@ -119,7 +119,7 @@ MAX_VALUES_OF_THE_LARGEST = 1_500_000
 
 
 #: §9.8 (1.29): the most levels of arrays and objects read of one document. The deepest this
-#: specification defines has five. Python's own parser stops at some 990 on 3.11, less what the
+#: specification defines has eight. Python's own parser stops at some 990 on 3.11, less what the
 #: program is already using, and at some 9,990 later, so this is reached first on each.
 MAX_NESTING = 256
 

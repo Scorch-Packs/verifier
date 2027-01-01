@@ -46,7 +46,11 @@ from .display import safe_json, safe_line
 #: them at 1.4 and 1.2 respectively — two numbers
 #: that must always agree, disagreeing, in a library whose consumers read
 #: the second one to decide what this build can do.
-SPEC_VERSION = "1.33"
+SPEC_VERSION = "1.34"
+
+#: Where every finding about the pull rates document (§9.9) says it is from. The short report
+#: leaves this out: the finding's own sentence names what it is about.
+PULL_RATES = "pull rates"
 
 
 class Kind(str, Enum):
@@ -73,6 +77,22 @@ DEPARTURES = (
     "so the one truncation signal",
     "is published bare; §7.1",
 )
+#: What the other notes say that tell of something out of order in what the publisher serves
+#: with the record. They change no line for VERIFIED and are not listed in the short report,
+#: but the record is not called clear above one (:meth:`Report.record_is_clear`). A mark too
+#: many only leaves that sentence out.
+REMARKS = (
+    "state is 'failed'",
+    "would not be counted — ",
+    "A revoked signing certificate is a question about the authority",
+    "bytes after the timestamp tree were not read",
+    "could not be read as X.509 certificates",
+    "does not read as concatenated DER certificates",
+    "carries fields §3.1 does not define",
+    "the bytes served are not SCJ-canonical",
+    "the ETag is a weak validator",
+    "is not a quoted digest as §9.2 describes",
+)
 
 
 @dataclass(frozen=True)
@@ -97,6 +117,13 @@ class Finding:
         """Whether this is a note that something was not as the specification says it
         should be, though it is no finding against the record (:data:`DEPARTURES`)."""
         return self.kind is Kind.NOTE and any(words in self.message for words in DEPARTURES)
+
+    @property
+    def remarks(self) -> bool:
+        """Whether this is a note that something is out of order: a departure, or one of
+        the smaller things of :data:`REMARKS`."""
+        return self.departs or (
+            self.kind is Kind.NOTE and any(words in self.message for words in REMARKS))
 
     def render(self) -> str:
         where = "[" + self.where + "] " if self.where else ""
@@ -201,6 +228,10 @@ CONFORMANCE_ITEMS: Dict[str, str] = {
     "C19": "give every inclusion query exactly one of §6.2w's outcomes, by §6.2w's order of "
            "questions, from a set it recomputed whole, sending nothing derived from the reference "
            "to any origin, and naming no code key (§6.2j, §6.2w)",
+    "C20": "recalculate every percentage of the publisher's pull rates document, and hold each "
+           "series' editions and counts to the limits its rosters sealed, by §9.9's order of "
+           "questions, taking every name from the document; and report a document, or a series, "
+           "not published as not checked (§9.9)",
 }
 
 
@@ -659,6 +690,28 @@ LIMITS: List[str] = [
     "one is hidden on purpose (§6.2x). NOT YET CHECKABLE BY A HOLDER: no document this revision "
     "defines carries a pack's value or its path to the root. The revision that defines one must "
     "bind it to this construction (§6.2x).",
+
+    # §9.9, the numbers behind the pull rates (since 1.34). Stated on every run, because "the
+    # percentages match" is easy to read as "packs follow them".
+    "21. A RECALCULATED PULL RATE SHOWS THAT A PERCENTAGE FOLLOWS FROM THE PUBLISHER'S OWN COUNT, "
+    "AND NOTHING ABOUT A PACK (1.34). WHAT IT GIVES (§9.9): that the percentages stated are the "
+    "ones the stated counts make; that every edition a roster sealed for the series is in one "
+    "group and one only; and that each group's cards, left and out together, are exactly as many "
+    "as the sealed limits of its editions. So the publisher cannot show more or fewer numbered "
+    "cards than it sealed, or leave a numbered card out of its numbers, without that being seen "
+    "by anyone who looks at the time. NOT THAT THE COUNT LEFT IS TRUE: how many of a group's cards "
+    "are left, and how many are out, is the publisher's statement. The log does not show it, by "
+    "design (limit 18). It can also be right and late: the publisher may count a pack's cards as "
+    "left until it has finished with that pack, and a card that comes back is left again. NOT "
+    "WHICH GROUP A CARD IS IN: a roster names a series and a card code, and no group. An edition "
+    "put in the wrong group, with its cards, makes both groups' sums come out right. A card's own "
+    "metadata object states its rarity (§2.2), and only someone given that object sees it. NOT "
+    "THAT PACKS FOLLOW THE RATES: nothing here looks at a pack. A percentage says what share of "
+    "the cards left is in a group, and not how a card is drawn (limit 20). NO OTHER RATE: a pool "
+    "of one group has no percentage to recalculate, and a rate the publisher shows for cards with "
+    "no limit, or for each pack or box, is in no document this revision defines. ONLY NOW: the "
+    "document is replaced and not kept, and nothing commits it. A verifier can say what it was "
+    "given and when the publisher dated it, and two readers may be given different ones.",
 ]
 
 #: Printed in numeric order, matching each limit's own label.
@@ -688,6 +741,7 @@ NOT_SERVICEABLE_AGAINST_THE_LIVE_PUBLISHER = (
     "C15, C18 and C19. No entry carried an outside attestation, so C7 and C14 had no anchor "
     "to check. No published artifact carries a card metadata object (C6) or a disclosed holder "
     "id (C5). "
+    "GET /api/transparency/pull-rates (§9.9) answered 404 there, so C20 had no document to check. "
     "The public is not owed a card_issuance's leaf set, proof or supply evidence (§9.2, §6.2s): "
     "C3 and C4 reach a pack's card, and C17 a numbered one, through its holder's copy, and a 404 "
     "for one is a sealed note, never a finding. "
@@ -737,7 +791,7 @@ IMPLEMENTATION_LIMITS: List[str] = [
     "one document, and 262,144 of any other document, and follows arrays and objects at most "
     "256 levels deep in any: one that holds more, or nests deeper, is not read, and is a "
     "capability limit (§9.8). No leaf set small enough for it to download holds so many, and "
-    "nothing the specification defines nests more than five deep.",
+    "nothing the specification defines nests more than eight deep.",
     "This verifier checks only the artifacts it was given. Nothing here establishes that the "
     "set of artifacts is the whole log.",
 ]
@@ -812,6 +866,10 @@ SHORT_VERDICT_TEXT = {
 }
 #: In place of the line for VERIFIED, where there is a departure.
 SHORT_DEPARTED = "What was checked adds up, but something was not as it should be."
+#: In place of the line for FAILED, where every failure is about the pull rates, which are no
+#: part of the record (§9.9). The second only where :meth:`Report.record_is_clear`.
+SHORT_FAILED_ELSEWHERE = "Something the website shows does not add up."
+SHORT_RECORD_CLEAR = "\nNothing wrong was found in the record."
 #: In place of the line for USAGE ERROR, where something was checked all the same.
 SHORT_UNFINISHED = "This run could not finish, so this is not a pass."
 
@@ -839,6 +897,9 @@ class Report:
     #: What :meth:`render_short` may claim of a whole class of document, and how many it
     #: is: set only where every one of the class held, never where some did.
     whole: Dict[str, int] = field(default_factory=dict)
+    #: What each of a holder's own card files came to (``--card``), by its name: repeated
+    #: beside the verdict, where the full report's thousand lines do not hide it.
+    card_files: Dict[str, str] = field(default_factory=dict)
     #: SPEC §6.2s-§6.2u (1.23): the supply scan and every evidence outcome, in
     #: the shape of §13.28's MANIFEST.json, when the run held a format-6 entry or
     #: supply evidence was supplied. ``None`` otherwise, and then absent from JSON.
@@ -848,6 +909,12 @@ class Report:
     #: of §13.29's MANIFEST.json, when a beacon record, a rank statement or an
     #: inclusion query was supplied. ``None`` otherwise, and then absent from JSON.
     draws: Optional[Dict[str, Any]] = None
+    #: SPEC §9.9 (1.34): what became of the pull rates document, in the shape of §13.36's
+    #: MANIFEST.json. ``None`` where no check of it was made, and then absent from JSON.
+    pull_rates: Optional[Dict[str, Any]] = None
+    #: The short report's sentences about it: what held, and what was not shown or not checked.
+    pull_rates_held: List[str] = field(default_factory=list)
+    pull_rates_not_shown: List[str] = field(default_factory=list)
 
     # -- accumulation ------------------------------------------------------
 
@@ -897,11 +964,22 @@ class Report:
     def verified_anything(self) -> bool:
         # C9 and C10 are properties of this program, not evidence about a log,
         # so they can never on their own make a run count as "something was
-        # verified". Otherwise every empty run would be green (§6.4).
+        # verified". Otherwise every empty run would be green (§6.4). C20 is about a
+        # document that is no part of the log (§9.9).
         return any(
             record.status is Status.CHECKED
             for code, record in self.conformance.items()
-            if code not in ("C9", "C10")
+            if code not in ("C9", "C10", "C20")
+        )
+
+    def record_is_clear(self) -> bool:
+        """Whether the report may say that nothing wrong was found in the record: some of it
+        was checked, and outside the pull rates, which are no part of it (§9.9), there is no
+        finding, nothing that could not be read or downloaded, and no note of anything out
+        of order."""
+        return self.verified_anything() and not any(
+            finding.kind is not Kind.NOTE or finding.remarks
+            for finding in self.findings if not finding.where.startswith(PULL_RATES)
         )
 
     def verdict(self) -> Verdict:
@@ -996,6 +1074,11 @@ class Report:
         out.append("")
 
         verdict = self.verdict()
+        if self.card_files:
+            out.append("YOUR CARD'S FILES")
+            for name, answer in self.card_files.items():
+                out.append(paragraph("  - ", "%s: %s" % (name, answer), "    "))
+            out.append("")
         out.append("=" * 78)
         out.append("VERDICT: " + verdict.value)
         out.append(wrap(VERDICT_TEXT[verdict], "  "))
@@ -1014,6 +1097,9 @@ class Report:
         said = SHORT_VERDICT_TEXT[verdict]
         if verdict is Verdict.VERIFIED and departures:
             said = SHORT_DEPARTED
+        elif verdict is Verdict.FAILED and all(
+                finding.where.startswith(PULL_RATES) for finding in self.of_kind(Kind.INTEGRITY)):
+            said = SHORT_FAILED_ELSEWHERE + (SHORT_RECORD_CLEAR if self.record_is_clear() else "")
         elif verdict is Verdict.USAGE and looked:
             said = SHORT_UNFINISHED
         out: List[str] = [paragraph(
@@ -1026,15 +1112,21 @@ class Report:
             if not items:
                 continue
             out += ["", "%s (%d):" % (heading, len(items))]
-            out += [paragraph("- ", item.render(), "  ") for item in items[:SHORT_FINDINGS]]
+            out += [
+                paragraph("- ", item.message if item.where.startswith(PULL_RATES)
+                          else item.render(), "  ")
+                for item in items[:SHORT_FINDINGS]
+            ]
             if len(items) > SHORT_FINDINGS:
                 out.append("- and %d more, in the full report" % (len(items) - SHORT_FINDINGS))
 
-        checked = self._short_checks()
+        # Where nothing of the record was checked, that is the one thing to say.
+        checked = self._short_checks() if looked else []
         if checked:
-            out += ["", "What it checked:"] + ["- " + line for line in checked]
+            out += ["", "What it checked:"] + [paragraph("- ", line, "  ") for line in checked]
         if looked:
             out += ["", "What this check can't tell you:"] + ["- " + line for line in SHORT_LIMITS]
+            out += [paragraph("- ", line, "  ") for line in self.pull_rates_not_shown]
             out += ["", SHORT_FOOTER]
         else:
             out += ["", SHORT_FULL]
@@ -1066,7 +1158,7 @@ class Report:
                 "The published card list matches the entry that sealed it." if lists == 1
                 else "All %d published card lists match the entries that sealed them." % lists
             )
-        return lines
+        return lines + self.pull_rates_held
 
     def to_json(self) -> Dict[str, Any]:
         return {
@@ -1079,6 +1171,7 @@ class Report:
                 {"kind": f.kind.value, "where": f.where, "message": f.message}
                 for f in self.findings
             ],
+            **({"cardFiles": safe_json(self.card_files)} if self.card_files else {}),
             "conformance": {
                 code: {
                     "requirement": CONFORMANCE_ITEMS[code],
@@ -1093,6 +1186,7 @@ class Report:
             "verifierLimits": IMPLEMENTATION_LIMITS,
             **({"supply": safe_json(self.supply)} if self.supply is not None else {}),
             **({"draws": safe_json(self.draws)} if self.draws is not None else {}),
+            **({"pullRates": safe_json(self.pull_rates)} if self.pull_rates is not None else {}),
         }
 
     def to_json_text(self) -> str:

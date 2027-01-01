@@ -70,6 +70,7 @@ from . import void_references as voids
 from . import reschedule_references as reschedules
 from . import display
 from . import supply
+from . import pull_rates
 from . import draw_ranking as rankings
 from . import entrant_inclusion as inclusion
 from .commitment import (
@@ -83,6 +84,8 @@ from .fetch import (
     DEFAULT_MAX_LEAF_SETS,
     ArtifactSet,
     LoadedDocument,
+    add_card_files,
+    load_card_folder,
     load_from_directory,
     load_from_https,
 )
@@ -318,6 +321,8 @@ def verify_artifacts(
             _mark_c8(report, entries, classes, artifacts.entries.origin)
 
     # -- leaf sets (C3) -----------------------------------------------------
+    # What each of a holder's files is until something below says otherwise.
+    report.card_files.update((name, CARD_NOT_CHECKED) for name in artifacts.card_files)
     leaf_set_digests: Dict[int, str] = {}
     leaves_by_seq: Dict[int, list] = {}
     all_leaves = []
@@ -332,6 +337,8 @@ def verify_artifacts(
             report.findings.extend(said)
             failed = any(finding.kind is Kind.INTEGRITY for finding in said)
             outcomes[LEAF_SET_FAILED if failed else "unreadable"] += 1
+            if failed:
+                _answer_card_file(report, document.origin, None)
             continue
         except CapabilityError as exc:
             report.add_error(exc)
@@ -340,6 +347,7 @@ def verify_artifacts(
         except (LeafSetError, IntegrityError) as exc:
             report.add_error(exc)
             outcomes[LEAF_SET_FAILED] += 1
+            _answer_card_file(report, document.origin, None)
             continue
         read_leaf_sets += 1
         card_documents_obtained.add(parsed.seq)
@@ -378,6 +386,9 @@ def verify_artifacts(
         result = verify_leaf_set(parsed, entries_by_seq.get(parsed.seq), document.origin)
         report.findings.extend(result.findings)
         outcomes[result.outcome] += 1
+        if result.outcome in (BOUND, LEAF_SET_FAILED):
+            _answer_card_file(
+                report, document.origin, parsed.seq if result.outcome == BOUND else None)
         if result.outcome == BOUND:
             shown_leaves.extend(
                 supply.ShownLeaf(parsed.seq, leaf, document.origin) for leaf in parsed.leaves
@@ -540,6 +551,10 @@ def verify_artifacts(
         )
         report.findings.extend(result.findings)
         counted[result.proof_class] += 1
+        if result.proof_class == proofs.VERIFIED:
+            _answer_card_file(report, document.origin, result.document.entry.seq)
+        elif result.proof_class in (proofs.FAILED, proofs.MALFORMED):
+            _answer_card_file(report, document.origin, None)
         report.observe(_describe_proof(result, document.origin))
         proof_document = result.document
         if proof_document is not None and proof_document.entry is not None:
@@ -884,7 +899,7 @@ def verify_artifacts(
     # After C6, so that §6.2q's comparison of a roster row with the card's own
     # record is made for every metadata object C6 recomputed, whatever route it
     # came by — not only for metadata-<seq>.json beside evidence.
-    _verify_supply(
+    supply_result = _verify_supply(
         report,
         artifacts,
         entries,
@@ -1104,6 +1119,10 @@ def verify_artifacts(
         inclusion_queries,
         rank_limit,
     )
+
+    # -- the numbers behind the pull rates (C20, 1.34) ------------------------
+    # After `run_verdict` for the same reason: the document is no part of the log (§9.9).
+    _verify_pull_rates(report, artifacts, supply_result)
 
     # -- C9, C10: properties of this program -------------------------------
     report.mark(
@@ -1521,6 +1540,54 @@ def _mark_c19(report: Report, answered: "inclusion.InclusionReport") -> None:
         )
 
 
+def _answer_card_file(report: Report, origin: str, seq: Optional[int]) -> None:
+    """The line beside the verdict for a holder's leaf set or proof, where ``origin`` is one:
+    the entry it was bound to, or ``None`` where it did not hold."""
+    _say_of_card_file(
+        report, origin,
+        CARD_FAILED if seq is None else "matches entry %d of the public record." % seq)
+
+
+def _say_of_card_file(report: Report, origin: str, answer: str) -> None:
+    """Two files may share a name as shown (:func:`~verifier.display.shown_path` cuts a very
+    long one), and then no answer takes the place of a failure."""
+    if report.card_files.get(origin, CARD_FAILED) != CARD_FAILED:
+        report.card_files[origin] = answer
+
+
+def _answer_card_metadata(report: Report, documents: Sequence[LoadedDocument]) -> None:
+    """A holder's metadata object has a line only where a finding names it: one that is well
+    has nothing to say of the card, and where it contradicts one, that is the evidence's."""
+    for document in documents:
+        kinds = {finding.kind for finding in report.findings if finding.where == document.origin}
+        if Kind.INTEGRITY in kinds:
+            report.card_files[document.origin] = CARD_FAILED
+        elif kinds & {Kind.AVAILABILITY, Kind.CAPABILITY}:
+            report.card_files.setdefault(document.origin, CARD_NOT_CHECKED)
+
+
+def _answer_card_evidence(item: "supply.EvidenceResult") -> str:
+    """The line beside the verdict for a holder's own supply evidence (§6.2s). It says no
+    more than the outcome does: not who holds the card, and nothing past this run's head."""
+    if item.outcome in (supply.CONFLICT, supply.FAILED, supply.MALFORMED):
+        return CARD_FAILED
+    if item.card is None or item.outcome not in (
+            supply.NOT_SUPERSEDED, supply.SUPERSEDED, supply.ISSUED):
+        return CARD_NOT_CHECKED
+    standing = {
+        supply.NOT_SUPERSEDED: "No later entry in the public record replaces it.",
+        supply.SUPERSEDED: "Entry %s of the public record replaces it." % item.superseded_at_seq,
+        supply.ISSUED: "This run could not tell whether a later entry replaces it.",
+    }[item.outcome]
+    return "card %s, number %d of %d. %s" % (
+        display.shown_path(item.card["cardCode"]), item.serial_no, item.card["editionCap"], standing)
+
+
+#: What a card's file is said to be beside the verdict, where it did not pass.
+CARD_FAILED = "FAILED its check. The report says why."
+CARD_NOT_CHECKED = "could not be checked. The report says why."
+
+
 def _verify_supply(
     report: Report,
     artifacts: ArtifactSet,
@@ -1532,7 +1599,7 @@ def _verify_supply(
     shown_leaves: List["supply.ShownLeaf"],
     obtained: set,
     recomputed_metadata: Sequence["supply.RecomputedMetadata"] = (),
-) -> None:
+) -> Optional["supply.SupplyResult"]:
     """SPEC §6.2s-§6.2u (1.23): the supply scan (C16) and every supply evidence
     document handed over (C17), each relative to the run's supplied head — and
     §6.2q's comparison of every metadata object C6 recomputed with the bound
@@ -1557,7 +1624,7 @@ def _verify_supply(
                         "supplied and no run was available" % len(evidence))
         else:
             report.mark("C17", Status.NOT_EXERCISED, "no supply evidence was supplied")
-        return
+        return None
     metadata = []
     for seq, document in sorted(artifacts.card_metadata.items()):
         metadata.append(supply.CardMetadata(seq, document.origin, document.parsed))
@@ -1597,7 +1664,7 @@ def _verify_supply(
         )
         if not evidence:
             report.mark("C17", Status.NOT_EXERCISED, "no supply evidence was supplied")
-            return
+            return result
 
     head = result.head
     if head is not None:
@@ -1617,10 +1684,11 @@ def _verify_supply(
     counts = {name: 0 for name in supply.OUTCOMES}
     for item in result.evidence:
         counts[item.outcome] += 1
+        _say_of_card_file(report, item.origin, _answer_card_evidence(item))
     if not evidence:
         report.mark("C17", Status.NOT_EXERCISED, "no supply evidence was supplied; a card with no "
                     "evidence has had nothing of §6.2s checked")
-        return
+        return result
     for name in supply.OUTCOMES:
         if counts[name]:
             report.count("supply evidence: %s" % supply.OUTCOME_WORDS[name], counts[name])
@@ -1646,6 +1714,70 @@ def _verify_supply(
     else:
         # Never checked on the strength of `issued` outcomes alone (§12's C17).
         report.mark("C17", Status.NOT_EXERCISED, detail)
+    return result
+
+
+def _verify_pull_rates(
+    report: Report,
+    artifacts: ArtifactSet,
+    scanned: Optional["supply.SupplyResult"],
+) -> None:
+    """SPEC §9.9 (1.34): the publisher's pull rates document, held to the limits this run's
+    rosters sealed and to its own counts (C20)."""
+    document, error = artifacts.pull_rates, artifacts.pull_rates_error
+    if document is not None:
+        limits = pull_rates.SealedLimits() if scanned is None else pull_rates.SealedLimits(
+            complete=scanned.scan["complete"],
+            rosters=scanned.bound_rosters,
+            named_twice=scanned.named_twice,
+        )
+        result = pull_rates.check(document.raw, document.origin, limits)
+        report.observe("pull rates document (§9.9), %s: %s" % (
+            result.document.lower() if result.as_of is None
+            else "which the publisher dated asOf %d" % result.as_of, document.origin))
+    elif isinstance(error, IntegrityError):
+        # §9.5's integrity state, as everywhere.
+        result = pull_rates.PullRates(
+            pull_rates.UNAVAILABLE, findings=[error.as_finding()])
+    else:
+        result = pull_rates.not_obtained(
+            artifacts.pull_rates_absent,
+            "" if error is None else error.message, "" if error is None else error.where)
+    report.findings.extend(artifacts.pull_rates_findings + result.findings)
+    for line in result.held:
+        report.observe("pull rates (§9.9): " + line)
+    report.pull_rates = result.to_json()
+    report.pull_rates_held = result.held
+    report.pull_rates_not_shown = result.not_shown
+    _mark_c20(report, result)
+
+
+def _mark_c20(report: Report, result: "pull_rates.PullRates") -> None:
+    """§12's C20: the document's one outcome, and each series' two. Never checked on the
+    strength of a document that was only read."""
+    limits, rates = result.outcomes("limits"), result.outcomes("percentages")
+    detail = "pull rates document %s" % result.document.lower().replace("_", " ")
+    if result.series:
+        detail += (
+            "; of its %d series, the limits: %d held, %d failed, %d not compared, %d unavailable; "
+            "the percentages: %d match, %d failed, %d with none to check" % (
+                len(result.series), limits.count(pull_rates.HELD), limits.count(pull_rates.FAILED),
+                limits.count(pull_rates.NOT_COMPARED), limits.count(pull_rates.UNAVAILABLE),
+                rates.count(pull_rates.MATCH), rates.count(pull_rates.FAILED),
+                rates.count(pull_rates.NONE)))
+    if result.not_published:
+        detail += "; %d rostered series not published, and not checked" % len(result.not_published)
+    if result.series:
+        detail += (
+            ". The count left is the publisher's: nothing here shows that it is true, that a card "
+            "is in the right group, or that packs follow the percentages (§11.21)")
+    if any(finding.kind is Kind.INTEGRITY for finding in result.findings):
+        status = Status.FAILED
+    elif pull_rates.HELD in limits or pull_rates.MATCH in rates:
+        status = Status.CHECKED
+    else:
+        status = Status.NOT_EXERCISED
+    report.mark("C20", status, detail)
 
 
 def _mark_c16(report: Report, result: "supply.SupplyResult") -> None:
@@ -2757,6 +2889,12 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--dir", help="directory holding published artifacts")
     parser.add_argument("--base-url", help="https origin serving the §9 endpoints")
     parser.add_argument(
+        "--card",
+        metavar="FOLDER",
+        help="a folder holding the record files of a card, as its holder downloads them; checked "
+        "against the run that --base-url serves. Nothing in it is sent anywhere",
+    )
+    parser.add_argument(
         "--seq",
         action="append",
         type=int,
@@ -3026,7 +3164,7 @@ def _asks_for_the_short_report(args: argparse.Namespace) -> bool:
     A folder may hold a card's evidence, and every option below asks a question whose
     answer the full report gives and the short one does not."""
     return bool(args.base_url) and not (
-        args.full or args.json or args.dir or args.seq or args.proof or args.holder_id
+        args.full or args.json or args.dir or args.card or args.seq or args.proof or args.holder_id
         or args.metadata or args.metadata_committed or args.artwork or args.tsa_root
         or args.beacon or args.rank_statement or args.entrant_inclusion
     )
@@ -3082,6 +3220,8 @@ def _run(args: argparse.Namespace) -> Tuple[str, int]:
     try:
         if bool(args.dir) == bool(args.base_url):
             raise UsageError("give exactly one of --dir or --base-url")
+        if args.card and args.dir:
+            raise UsageError("--card goes with --base-url; put a card's files in the folder of --dir")
         if args.save:
             # Asked before anything is fetched, so that a long run is not lost to it.
             try:
@@ -3160,6 +3300,9 @@ def _run(args: argparse.Namespace) -> Tuple[str, int]:
         if args.ranks < 0:
             raise UsageError("--ranks must not be negative")
 
+        # Before anything is fetched, so that a wrong folder is said at once.
+        cards = load_card_folder(args.card) if args.card else None
+
         if args.dir:
             artifacts = load_from_directory(args.dir, max_entries=args.max_entries)
         else:
@@ -3172,6 +3315,8 @@ def _run(args: argparse.Namespace) -> Tuple[str, int]:
                 timeout=args.timeout,
                 max_entries=args.max_entries,
             )
+            if cards is not None:
+                add_card_files(artifacts, cards, args.card)
         artifacts.findings.extend(exc.as_finding() for exc in unread)
 
         report = verify_artifacts(
@@ -3186,6 +3331,8 @@ def _run(args: argparse.Namespace) -> Tuple[str, int]:
             inclusion_queries=inclusion_queries,
             rank_limit=args.ranks,
         )
+        if cards is not None:
+            _answer_card_metadata(report, cards.metadata_objects)
     except VerifierError as exc:
         report.source = _source(args)
         report.add_error(exc)

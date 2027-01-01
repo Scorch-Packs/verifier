@@ -204,7 +204,7 @@ class TestTheLevels(unittest.TestCase):
                         continue
                     self.counts(file(directory, name), levels(parsed))
                     deepest = max(deepest, levels(parsed))
-        self.assertEqual(deepest, 5)  # a tier of an entry of a page (§9.8)
+        self.assertEqual(deepest, 8)  # a group's editions in the pull rates document (§9.9)
 
     def test_the_bound_exactly_and_what_is_no_json_past_it(self):
         for read in (canonical_json.read_json, canonical_json.read_json_noting_duplicates):

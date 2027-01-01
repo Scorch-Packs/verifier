@@ -33,7 +33,7 @@ On Windows the command may be `py` instead of `python`, and on a Mac `python3`.
 | Verdict | Exit code | What it means |
 |---|---|---|
 | VERIFIED | 0 | Every check that could run came out right. The report lists what could not run, and why |
-| FAILED | 1 | Something in the record does not add up. The report names the entry |
+| FAILED | 1 | Something in the record, or in the pull rates the website shows, does not add up. The report says what |
 | INCOMPLETE | 2 | Something could not be read or downloaded. It is not a finding against the record |
 | NOTHING VERIFIED | 3 | No record was obtained, so nothing was checked |
 | USAGE ERROR | 4 | The command asked for something impossible |
@@ -51,6 +51,9 @@ It does not mean more than that. In particular:
 - **It does not show when an entry was written**, unless an outside timestamp covers it. None did when the live
   site was last measured, on 2026-12-31.
 - **It does not check any pack**, or that a giveaway's rules were followed. It names no winner.
+- **It does not show that the number of cards left is true, that each card is in the right group, or that packs follow
+  the pull rates.** It recalculates the percentages from the numbers Scorch publishes, and checks that every numbered
+  card design is listed once and that the cards add up to the limits sealed in the record. It checks no other rate.
 
 The short report names the main limits. The full report prints the whole list, which is §11 of `SPEC.md`, and it is
 part of the answer.
@@ -63,7 +66,8 @@ opened. §12 of `SPEC.md` has the whole table.
 
 `USAGE.md` has the rest:
 
-- **your own card**, from the file its holder has;
+- **a card in your Binder**, from the files you download there: see [Check a card from your
+  Binder](USAGE.md#check-a-card-from-your-binder);
 - **an entry in a giveaway**, by its code (`--entrant-inclusion`), and the order a giveaway's random number gives
   (`--beacon`);
 - outside timestamps, card details, and how to read the report from a script (`--json`).
@@ -72,7 +76,7 @@ opened. §12 of `SPEC.md` has the whole table.
 
 | Path | What it is |
 |---|---|
-| `SPEC.md` | The specification, **version 1.33**. **This implementation conforms to 1.33** |
+| `SPEC.md` | The specification, **version 1.34**. **This implementation conforms to 1.34** |
 | `verifier/` | The checker. Python's standard library only |
 | `quicknet/` | A separate checker for the public random numbers giveaways use (drand Quicknet), with its own `README.md` |
 | `fixtures/` | Sample files and test cases, with the answer each must give |

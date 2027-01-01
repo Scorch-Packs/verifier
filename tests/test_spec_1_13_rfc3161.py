@@ -1722,9 +1722,9 @@ class TestTheSpecSaysWhatTheVerifierDoes(unittest.TestCase):
         # And 1.30 (what a public entry identifier is made from) past 1.29.
         # And 1.31 (the form a publisher issues every hashed string in) past 1.30.
         # And 1.32 (pack_commitments, byte 10) past 1.31.
-        # And 1.33 (a short report) past 1.32.
-        self.assertEqual(SPEC_VERSION, "1.33")
-        self.assertIn("**Version:** 1.33.", _spec())
+        # And 1.33 (a short report) past 1.32, and 1.34 (the pull rates) past that.
+        self.assertEqual(SPEC_VERSION, "1.34")
+        self.assertIn("**Version:** 1.34.", _spec())
 
     def test_section_10_3_1_s_table_has_twelve_checks_in_order(self):
         table = section("#### 10.3.1 What a confirmation is", "#### 10.3.2 ")
@@ -1738,12 +1738,13 @@ class TestTheSpecSaysWhatTheVerifierDoes(unittest.TestCase):
     def test_C14_is_a_conformance_item_and_section_12_names_fourteen(self):
         # Fifteen since 1.20, whose C15 is a reschedule's references, and seventeen
         # since 1.23, whose C16 and C17 are the supply scan and supply evidence, and
-        # nineteen since 1.24, whose C18 and C19 are a draw's ranking and entrant inclusion.
+        # nineteen since 1.24, whose C18 and C19 are a draw's ranking and entrant inclusion, and
+        # twenty since 1.34, whose C20 is the pull rates.
         self.assertIn("C14", CONFORMANCE_ITEMS)
-        self.assertEqual(len(CONFORMANCE_ITEMS), 19)
+        self.assertEqual(len(CONFORMANCE_ITEMS), 20)
         twelve = section("## 12. Conformance", "## 13. ")
         self.assertIn("| **C14** |", twelve)
-        self.assertIn("nineteen MUSTs", twelve)   # fifteen until SPEC 1.23 added C16 and C17; seventeen until 1.24 added C18 and C19
+        self.assertIn("twenty MUSTs", twelve)   # fifteen until SPEC 1.23 added C16 and C17; seventeen until 1.24 added C18 and C19; nineteen until 1.34 added C20
 
     def test_the_words_section_10_3_6_prescribes_are_the_ones_the_verifier_uses(self):
         prose = " ".join(section("#### 10.3.6 Trust", "#### 10.3.7 ").split())

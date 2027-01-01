@@ -1,0 +1,3280 @@
+{
+ "manifest": "scorch-verifier SPEC 1.34 normative vectors: the numbers behind the pull rates",
+ "manifestVersion": 1,
+ "spec": "SPEC.md version 1.34, section 13.36",
+ "derivation": "The rosters and their entries were built from sections 1, 6.2q and 6.3 by generate.py, with hashlib, struct and json. Every percentage but RT15's and RT17's and every expectation was written by hand from section 9.9, before any verifier could read the document, but for PR29 to PR43, added by hand after reviews of one, and RT17, whose rates the first review gave. Every series, group and count is made up.",
+ "omissionRule": "A key this manifest omits from an expect block is NOT SPECIFIED by that vector: never zero, never false. Every key listed is asserted.",
+ "vocabulary": {
+  "document": "READ, NOT_GIVEN, UNSUPPORTED or MALFORMED: section 9.9's questions 1 to 3",
+  "refusedMember": "the member whose rule a malformed document breaks, which the finding names",
+  "series.limits": "HELD, FAILED, NOT_COMPARED (question 4: something else has its own report) or UNAVAILABLE (question 4: no row; question 5: nothing wrong, and an edition sealed since and not listed)",
+  "series.sealed": "for HELD, each group's sum of its editions' caps, in the document's order",
+  "series.findings": "for FAILED, each integrity finding of question 5: sealed-not-listed, listed-more-than-once and listed-not-sealed with the number of editions, and group-sum with left + out as counted and the sum of the caps as sealed",
+  "series.sealedSince": "question 5's availability: the number of editions sealed after the document's date and not listed. Omitted where there is none, whatever series.limits is",
+  "series.percentages": "MATCH, FAILED (with each wrong group, what was stated and what section 9.9 gives) or NONE (no group has a percentage)",
+  "notPublished": "the seriesSlug of every series with a row, whenever sealed, and no place in the document"
+ },
+ "percentages": [
+  {
+   "id": "RT01",
+   "left": [
+    900,
+    300,
+    120
+   ],
+   "rates": [
+    "68.2%",
+    "22.7%",
+    "9.1%"
+   ],
+   "note": "one decimal: the smallest is over 1%"
+  },
+  {
+   "id": "RT02",
+   "left": [
+    1,
+    1,
+    1
+   ],
+   "rates": [
+    "33.4%",
+    "33.3%",
+    "33.3%"
+   ],
+   "note": "three equal remainders and equal counts: the first is given the unit"
+  },
+  {
+   "id": "RT03",
+   "left": [
+    1,
+    4,
+    1
+   ],
+   "rates": [
+    "16.7%",
+    "66.7%",
+    "16.6%"
+   ],
+   "note": "three equal remainders, two units owed: the larger count first, then the earlier of the two equal ones"
+  },
+  {
+   "id": "RT04",
+   "left": [
+    749,
+    1
+   ],
+   "rates": [
+    "99.87%",
+    "0.13%"
+   ],
+   "note": "two decimals: the smallest is under 1%"
+  },
+  {
+   "id": "RT05",
+   "left": [
+    99,
+    1
+   ],
+   "rates": [
+    "99.0%",
+    "1.0%"
+   ],
+   "note": "exactly 1%: one decimal"
+  },
+  {
+   "id": "RT06",
+   "left": [
+    100,
+    1
+   ],
+   "rates": [
+    "99.01%",
+    "0.99%"
+   ],
+   "note": "just under 1%: two"
+  },
+  {
+   "id": "RT07",
+   "left": [
+    999,
+    1
+   ],
+   "rates": [
+    "99.90%",
+    "0.10%"
+   ],
+   "note": "exactly 0.1%: two, and the zeros are written"
+  },
+  {
+   "id": "RT08",
+   "left": [
+    1000,
+    1
+   ],
+   "rates": [
+    "99.900%",
+    "0.100%"
+   ],
+   "note": "just under 0.1%: three"
+  },
+  {
+   "id": "RT09",
+   "left": [
+    7,
+    0,
+    0
+   ],
+   "rates": [
+    "100.0%",
+    null,
+    null
+   ],
+   "note": "one group left: all of the pool"
+  },
+  {
+   "id": "RT10",
+   "left": [
+    0,
+    0
+   ],
+   "rates": [
+    null,
+    null
+   ],
+   "note": "nothing left"
+  },
+  {
+   "id": "RT11",
+   "left": [
+    0,
+    3,
+    1
+   ],
+   "rates": [
+    null,
+    "75.0%",
+    "25.0%"
+   ],
+   "note": "a group with none left has no rate, and does not set the decimals"
+  },
+  {
+   "id": "RT12",
+   "left": [
+    9999999,
+    1
+   ],
+   "rates": [
+    "99.999990%",
+    "0.000010%"
+   ],
+   "note": "exactly 0.00001%: six decimals by the rule"
+  },
+  {
+   "id": "RT13",
+   "left": [
+    30000000,
+    1
+   ],
+   "rates": [
+    "99.999997%",
+    "0.000003%"
+   ],
+   "note": "six decimals because there are no more"
+  },
+  {
+   "id": "RT14",
+   "left": [
+    200000000,
+    1
+   ],
+   "rates": [
+    ">99.999999%",
+    "<0.000001%"
+   ],
+   "note": "both exceptions"
+  },
+  {
+   "id": "RT15",
+   "left": [
+    100000000,
+    1
+   ],
+   "rates": [
+    "99.999999%",
+    "0.000001%"
+   ],
+   "note": "the last count that is given a unit, and so needs no exception"
+  },
+  {
+   "id": "RT16",
+   "left": [
+    9007199254740990,
+    1
+   ],
+   "rates": [
+    ">99.999999%",
+    "<0.000001%"
+   ],
+   "note": "products far past 2^53: exact integers, never floating point"
+  },
+  {
+   "id": "RT17",
+   "left": [
+    1,
+    1,
+    4
+   ],
+   "rates": [
+    "16.7%",
+    "16.6%",
+    "66.7%"
+   ],
+   "note": "RT03's counts with the larger one last: it is still given its unit before either of the others"
+  }
+ ],
+ "publisherWitness": null,
+ "vectors": [
+  {
+   "id": "PR01",
+   "dir": "pr01-two-series",
+   "title": "Two series over two rosters, one of them with editions in both",
+   "files": {
+    "commitment-1.json": "60634027076912bc8800c45bbb25101f6015d678d22f8ab81fb44501e9a1035b",
+    "commitment-2.json": "a30001f385176525c6af1e430fa136a7bea95c3499d324c46cca0d0a1a8ded80",
+    "entries.json": "e3886e5a68e8e793f6b82b3c7a9a003f245d1cb3a6f7e2e3c9ab90f22e894b62",
+    "pull-rates.json": "db72bdd90bba29d3ce6cc95a14117cff48af9a2ee1b4f80d839f36ed74f58ba6"
+   },
+   "expect": {
+    "document": "READ",
+    "series": [
+     {
+      "seriesSlug": "ember",
+      "limits": "HELD",
+      "sealed": [
+       {
+        "group": "Spark",
+        "cards": 5
+       },
+       {
+        "group": "Flame",
+        "cards": 5
+       },
+       {
+        "group": "Blaze",
+        "cards": 5
+       }
+      ],
+      "percentages": "MATCH"
+     },
+     {
+      "seriesSlug": "tidal",
+      "limits": "HELD",
+      "sealed": [
+       {
+        "group": "Silver",
+        "cards": 2000
+       },
+       {
+        "group": "Gold",
+        "cards": 520
+       },
+       {
+        "group": "Prism",
+        "cards": 40
+       }
+      ],
+      "percentages": "MATCH"
+     }
+    ],
+    "notPublished": [],
+    "rosters": [
+     {
+      "seq": 1,
+      "document": "bound"
+     },
+     {
+      "seq": 2,
+      "document": "bound"
+     }
+    ],
+    "integrity": false,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "VERIFIED"
+   },
+   "notes": []
+  },
+  {
+   "id": "PR02",
+   "dir": "pr02-not-given",
+   "title": "PR01's run and no pull-rates.json",
+   "files": {
+    "commitment-1.json": "60634027076912bc8800c45bbb25101f6015d678d22f8ab81fb44501e9a1035b",
+    "commitment-2.json": "a30001f385176525c6af1e430fa136a7bea95c3499d324c46cca0d0a1a8ded80",
+    "entries.json": "e3886e5a68e8e793f6b82b3c7a9a003f245d1cb3a6f7e2e3c9ab90f22e894b62"
+   },
+   "expect": {
+    "document": "NOT_GIVEN",
+    "series": [],
+    "notPublished": [],
+    "rosters": [
+     {
+      "seq": 1,
+      "document": "bound"
+     },
+     {
+      "seq": 2,
+      "document": "bound"
+     }
+    ],
+    "integrity": false,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "VERIFIED"
+   },
+   "notes": [
+    "The percentages were not checked, and the report has to say so."
+   ]
+  },
+  {
+   "id": "PR03",
+   "dir": "pr03-one-series-absent",
+   "title": "PR01's document without the series ember",
+   "files": {
+    "commitment-1.json": "60634027076912bc8800c45bbb25101f6015d678d22f8ab81fb44501e9a1035b",
+    "commitment-2.json": "a30001f385176525c6af1e430fa136a7bea95c3499d324c46cca0d0a1a8ded80",
+    "entries.json": "e3886e5a68e8e793f6b82b3c7a9a003f245d1cb3a6f7e2e3c9ab90f22e894b62",
+    "pull-rates.json": "e934c2d42b8c405824450cb0b6f9b491c1a27389ccf300e9e4512597b157cc91"
+   },
+   "expect": {
+    "document": "READ",
+    "series": [
+     {
+      "seriesSlug": "tidal",
+      "limits": "HELD",
+      "sealed": [
+       {
+        "group": "Silver",
+        "cards": 2000
+       },
+       {
+        "group": "Gold",
+        "cards": 520
+       },
+       {
+        "group": "Prism",
+        "cards": 40
+       }
+      ],
+      "percentages": "MATCH"
+     }
+    ],
+    "notPublished": [
+     "ember"
+    ],
+    "rosters": [
+     {
+      "seq": 1,
+      "document": "bound"
+     },
+     {
+      "seq": 2,
+      "document": "bound"
+     }
+    ],
+    "integrity": false,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "VERIFIED"
+   },
+   "notes": []
+  },
+  {
+   "id": "PR04",
+   "dir": "pr04-read-before-the-second-roster",
+   "title": "A document read one millisecond before the second roster was sealed",
+   "files": {
+    "commitment-1.json": "60634027076912bc8800c45bbb25101f6015d678d22f8ab81fb44501e9a1035b",
+    "commitment-2.json": "a30001f385176525c6af1e430fa136a7bea95c3499d324c46cca0d0a1a8ded80",
+    "entries.json": "e3886e5a68e8e793f6b82b3c7a9a003f245d1cb3a6f7e2e3c9ab90f22e894b62",
+    "pull-rates.json": "1edc972a5e4b03f298e8bbc8a064e87e5dc4f705f59f2562fba3e42783593097"
+   },
+   "expect": {
+    "document": "READ",
+    "series": [
+     {
+      "seriesSlug": "tidal",
+      "limits": "UNAVAILABLE",
+      "sealedSince": 1,
+      "percentages": "MATCH"
+     }
+    ],
+    "notPublished": [
+     "ember"
+    ],
+    "rosters": [
+     {
+      "seq": 1,
+      "document": "bound"
+     },
+     {
+      "seq": 2,
+      "document": "bound"
+     }
+    ],
+    "integrity": false,
+    "capability": false,
+    "availability": true,
+    "referenceVerdict": "INCOMPLETE"
+   },
+   "notes": [
+    "asOf is 1798793999999 and roster two's publishedAt 1798794000000. By its own date the document could not know edition 0005, so it is not accused; and nothing shows that date to be true, so its limits are not shown to hold."
+   ]
+  },
+  {
+   "id": "PR05",
+   "dir": "pr05-read-as-the-second-roster-was-sealed",
+   "title": "PR04's document, with asOf the second roster's publishedAt",
+   "files": {
+    "commitment-1.json": "60634027076912bc8800c45bbb25101f6015d678d22f8ab81fb44501e9a1035b",
+    "commitment-2.json": "a30001f385176525c6af1e430fa136a7bea95c3499d324c46cca0d0a1a8ded80",
+    "entries.json": "e3886e5a68e8e793f6b82b3c7a9a003f245d1cb3a6f7e2e3c9ab90f22e894b62",
+    "pull-rates.json": "0c61ab4679435855693636f571fd7b78c18a9a2360556305a9881abd6420ed18"
+   },
+   "expect": {
+    "document": "READ",
+    "series": [
+     {
+      "seriesSlug": "tidal",
+      "limits": "FAILED",
+      "findings": [
+       {
+        "kind": "sealed-not-listed",
+        "editions": 1
+       }
+      ],
+      "percentages": "MATCH"
+     }
+    ],
+    "notPublished": [
+     "ember"
+    ],
+    "rosters": [
+     {
+      "seq": 1,
+      "document": "bound"
+     },
+     {
+      "seq": 2,
+      "document": "bound"
+     }
+    ],
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED"
+   },
+   "notes": []
+  },
+  {
+   "id": "PR06",
+   "dir": "pr06-a-group-with-none-left",
+   "title": "Every Gold card is out",
+   "files": {
+    "commitment-1.json": "60634027076912bc8800c45bbb25101f6015d678d22f8ab81fb44501e9a1035b",
+    "commitment-2.json": "a30001f385176525c6af1e430fa136a7bea95c3499d324c46cca0d0a1a8ded80",
+    "entries.json": "e3886e5a68e8e793f6b82b3c7a9a003f245d1cb3a6f7e2e3c9ab90f22e894b62",
+    "pull-rates.json": "8bbfa4b7a4209f869f2ab07aacdd69f8f58caab945e2ce1c5ba7f2e0f01dc003"
+   },
+   "expect": {
+    "document": "READ",
+    "series": [
+     {
+      "seriesSlug": "ember",
+      "limits": "HELD",
+      "sealed": [
+       {
+        "group": "Spark",
+        "cards": 5
+       },
+       {
+        "group": "Flame",
+        "cards": 5
+       },
+       {
+        "group": "Blaze",
+        "cards": 5
+       }
+      ],
+      "percentages": "MATCH"
+     },
+     {
+      "seriesSlug": "tidal",
+      "limits": "HELD",
+      "sealed": [
+       {
+        "group": "Silver",
+        "cards": 2000
+       },
+       {
+        "group": "Gold",
+        "cards": 520
+       },
+       {
+        "group": "Prism",
+        "cards": 40
+       }
+      ],
+      "percentages": "MATCH"
+     }
+    ],
+    "notPublished": [],
+    "rosters": [
+     {
+      "seq": 1,
+      "document": "bound"
+     },
+     {
+      "seq": 2,
+      "document": "bound"
+     }
+    ],
+    "integrity": false,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "VERIFIED"
+   },
+   "notes": []
+  },
+  {
+   "id": "PR07",
+   "dir": "pr07-a-pool-with-none-left",
+   "title": "Every card of ember is out",
+   "files": {
+    "commitment-1.json": "60634027076912bc8800c45bbb25101f6015d678d22f8ab81fb44501e9a1035b",
+    "commitment-2.json": "a30001f385176525c6af1e430fa136a7bea95c3499d324c46cca0d0a1a8ded80",
+    "entries.json": "e3886e5a68e8e793f6b82b3c7a9a003f245d1cb3a6f7e2e3c9ab90f22e894b62",
+    "pull-rates.json": "e5940aaedbfe1dfaa03a9cedaba435e450c6b4fe91b751825782c4b4543f973e"
+   },
+   "expect": {
+    "document": "READ",
+    "series": [
+     {
+      "seriesSlug": "ember",
+      "limits": "HELD",
+      "sealed": [
+       {
+        "group": "Spark",
+        "cards": 5
+       },
+       {
+        "group": "Flame",
+        "cards": 5
+       },
+       {
+        "group": "Blaze",
+        "cards": 5
+       }
+      ],
+      "percentages": "NONE"
+     },
+     {
+      "seriesSlug": "tidal",
+      "limits": "HELD",
+      "sealed": [
+       {
+        "group": "Silver",
+        "cards": 2000
+       },
+       {
+        "group": "Gold",
+        "cards": 520
+       },
+       {
+        "group": "Prism",
+        "cards": 40
+       }
+      ],
+      "percentages": "MATCH"
+     }
+    ],
+    "notPublished": [],
+    "rosters": [
+     {
+      "seq": 1,
+      "document": "bound"
+     },
+     {
+      "seq": 2,
+      "document": "bound"
+     }
+    ],
+    "integrity": false,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "VERIFIED"
+   },
+   "notes": [
+    "There is no percentage of ember to check, which is not a check that passed."
+   ]
+  },
+  {
+   "id": "PR08",
+   "dir": "pr08-a-group-with-no-edition",
+   "title": "Tidal names a group that has no edition yet",
+   "files": {
+    "commitment-1.json": "60634027076912bc8800c45bbb25101f6015d678d22f8ab81fb44501e9a1035b",
+    "commitment-2.json": "a30001f385176525c6af1e430fa136a7bea95c3499d324c46cca0d0a1a8ded80",
+    "entries.json": "e3886e5a68e8e793f6b82b3c7a9a003f245d1cb3a6f7e2e3c9ab90f22e894b62",
+    "pull-rates.json": "3f507baafd195f70bcaff41a16da0a8c257ba574669583f298b534cce19c03bf"
+   },
+   "expect": {
+    "document": "READ",
+    "series": [
+     {
+      "seriesSlug": "ember",
+      "limits": "HELD",
+      "sealed": [
+       {
+        "group": "Spark",
+        "cards": 5
+       },
+       {
+        "group": "Flame",
+        "cards": 5
+       },
+       {
+        "group": "Blaze",
+        "cards": 5
+       }
+      ],
+      "percentages": "MATCH"
+     },
+     {
+      "seriesSlug": "tidal",
+      "limits": "HELD",
+      "sealed": [
+       {
+        "group": "Silver",
+        "cards": 2000
+       },
+       {
+        "group": "Gold",
+        "cards": 520
+       },
+       {
+        "group": "Bronze",
+        "cards": 0
+       },
+       {
+        "group": "Prism",
+        "cards": 40
+       }
+      ],
+      "percentages": "MATCH"
+     }
+    ],
+    "notPublished": [],
+    "rosters": [
+     {
+      "seq": 1,
+      "document": "bound"
+     },
+     {
+      "seq": 2,
+      "document": "bound"
+     }
+    ],
+    "integrity": false,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "VERIFIED"
+   },
+   "notes": []
+  },
+  {
+   "id": "PR09",
+   "dir": "pr09-any-order",
+   "title": "PR01's document with its series, its editions and Silver's pool in another order",
+   "files": {
+    "commitment-1.json": "60634027076912bc8800c45bbb25101f6015d678d22f8ab81fb44501e9a1035b",
+    "commitment-2.json": "a30001f385176525c6af1e430fa136a7bea95c3499d324c46cca0d0a1a8ded80",
+    "entries.json": "e3886e5a68e8e793f6b82b3c7a9a003f245d1cb3a6f7e2e3c9ab90f22e894b62",
+    "pull-rates.json": "c8ea0043a79e879b836b95bcda2b72f63a6ee0ab1f376bb8132771a44959916d"
+   },
+   "expect": {
+    "document": "READ",
+    "series": [
+     {
+      "seriesSlug": "tidal",
+      "limits": "HELD",
+      "sealed": [
+       {
+        "group": "Prism",
+        "cards": 40
+       },
+       {
+        "group": "Silver",
+        "cards": 2000
+       },
+       {
+        "group": "Gold",
+        "cards": 520
+       }
+      ],
+      "percentages": "MATCH"
+     },
+     {
+      "seriesSlug": "ember",
+      "limits": "HELD",
+      "sealed": [
+       {
+        "group": "Spark",
+        "cards": 5
+       },
+       {
+        "group": "Flame",
+        "cards": 5
+       },
+       {
+        "group": "Blaze",
+        "cards": 5
+       }
+      ],
+      "percentages": "MATCH"
+     }
+    ],
+    "notPublished": [],
+    "rosters": [
+     {
+      "seq": 1,
+      "document": "bound"
+     },
+     {
+      "seq": 2,
+      "document": "bound"
+     }
+    ],
+    "integrity": false,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "VERIFIED"
+   },
+   "notes": []
+  },
+  {
+   "id": "PR10",
+   "dir": "pr10-two-decimals",
+   "title": "One series whose smallest group is under 1%",
+   "files": {
+    "commitment-1.json": "955f862e3659b095ca6d11dc81c7a3a9b8255c3740cd10285bc27ba117b09cde",
+    "entries.json": "d8350be85342578aad85483bf452374cad50f6360d825fca740668c585b0985e",
+    "pull-rates.json": "c9440fa71cd90a9ad4c853ae35349384befa22045f4dc613775e756344c8fd16"
+   },
+   "expect": {
+    "document": "READ",
+    "series": [
+     {
+      "seriesSlug": "reef",
+      "limits": "HELD",
+      "sealed": [
+       {
+        "group": "Kelp",
+        "cards": 749
+       },
+       {
+        "group": "Pearl",
+        "cards": 1
+       }
+      ],
+      "percentages": "MATCH"
+     }
+    ],
+    "notPublished": [],
+    "rosters": [
+     {
+      "seq": 1,
+      "document": "bound"
+     }
+    ],
+    "integrity": false,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "VERIFIED"
+   },
+   "notes": []
+  },
+  {
+   "id": "PR11",
+   "dir": "pr11-both-exceptions",
+   "title": "One card among 200,000,001",
+   "files": {
+    "commitment-1.json": "c79cfdb9962a482e9a9b4b1d716ba162fe61dfe210ee296948a291f44339aae7",
+    "entries.json": "5135db23bdc61628ba48d0923305d70466dd72ec9caa560c3a71f2ae70065d38",
+    "pull-rates.json": "87f77dee36ec2a1e42198efab804f1620d7d2b6a651976f79be30dfc977e9f08"
+   },
+   "expect": {
+    "document": "READ",
+    "series": [
+     {
+      "seriesSlug": "vast",
+      "limits": "HELD",
+      "sealed": [
+       {
+        "group": "Drop",
+        "cards": 200000000
+       },
+       {
+        "group": "Grain",
+        "cards": 1
+       }
+      ],
+      "percentages": "MATCH"
+     }
+    ],
+    "notPublished": [],
+    "rosters": [
+     {
+      "seq": 1,
+      "document": "bound"
+     }
+    ],
+    "integrity": false,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "VERIFIED"
+   },
+   "notes": []
+  },
+  {
+   "id": "PR12",
+   "dir": "pr12-a-percentage-is-wrong",
+   "title": "PR01 stating 20.7% for Gold",
+   "files": {
+    "commitment-1.json": "60634027076912bc8800c45bbb25101f6015d678d22f8ab81fb44501e9a1035b",
+    "commitment-2.json": "a30001f385176525c6af1e430fa136a7bea95c3499d324c46cca0d0a1a8ded80",
+    "entries.json": "e3886e5a68e8e793f6b82b3c7a9a003f245d1cb3a6f7e2e3c9ab90f22e894b62",
+    "pull-rates.json": "c749a9942ef87d961f4d1f96ac13d89b11259462baf8f43eb70a4566158a36e0"
+   },
+   "expect": {
+    "document": "READ",
+    "series": [
+     {
+      "seriesSlug": "ember",
+      "limits": "HELD",
+      "sealed": [
+       {
+        "group": "Spark",
+        "cards": 5
+       },
+       {
+        "group": "Flame",
+        "cards": 5
+       },
+       {
+        "group": "Blaze",
+        "cards": 5
+       }
+      ],
+      "percentages": "MATCH"
+     },
+     {
+      "seriesSlug": "tidal",
+      "limits": "HELD",
+      "sealed": [
+       {
+        "group": "Silver",
+        "cards": 2000
+       },
+       {
+        "group": "Gold",
+        "cards": 520
+       },
+       {
+        "group": "Prism",
+        "cards": 40
+       }
+      ],
+      "percentages": "FAILED",
+      "wrong": [
+       {
+        "group": "Gold",
+        "stated": "20.7%",
+        "recalculated": "20.6%"
+       }
+      ]
+     }
+    ],
+    "notPublished": [],
+    "rosters": [
+     {
+      "seq": 1,
+      "document": "bound"
+     },
+     {
+      "seq": 2,
+      "document": "bound"
+     }
+    ],
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED"
+   },
+   "notes": []
+  },
+  {
+   "id": "PR13",
+   "dir": "pr13-rounded-alone",
+   "title": "PR01 with each of ember's three rounded alone",
+   "files": {
+    "commitment-1.json": "60634027076912bc8800c45bbb25101f6015d678d22f8ab81fb44501e9a1035b",
+    "commitment-2.json": "a30001f385176525c6af1e430fa136a7bea95c3499d324c46cca0d0a1a8ded80",
+    "entries.json": "e3886e5a68e8e793f6b82b3c7a9a003f245d1cb3a6f7e2e3c9ab90f22e894b62",
+    "pull-rates.json": "121d9a4f72a7c1f517aa06ec96e78ae057319bba8e366b0a0d24601ddd68f114"
+   },
+   "expect": {
+    "document": "READ",
+    "series": [
+     {
+      "seriesSlug": "ember",
+      "limits": "HELD",
+      "sealed": [
+       {
+        "group": "Spark",
+        "cards": 5
+       },
+       {
+        "group": "Flame",
+        "cards": 5
+       },
+       {
+        "group": "Blaze",
+        "cards": 5
+       }
+      ],
+      "percentages": "FAILED",
+      "wrong": [
+       {
+        "group": "Spark",
+        "stated": "33.3%",
+        "recalculated": "33.4%"
+       }
+      ]
+     },
+     {
+      "seriesSlug": "tidal",
+      "limits": "HELD",
+      "sealed": [
+       {
+        "group": "Silver",
+        "cards": 2000
+       },
+       {
+        "group": "Gold",
+        "cards": 520
+       },
+       {
+        "group": "Prism",
+        "cards": 40
+       }
+      ],
+      "percentages": "MATCH"
+     }
+    ],
+    "notPublished": [],
+    "rosters": [
+     {
+      "seq": 1,
+      "document": "bound"
+     },
+     {
+      "seq": 2,
+      "document": "bound"
+     }
+    ],
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED"
+   },
+   "notes": []
+  },
+  {
+   "id": "PR14",
+   "dir": "pr14-a-percentage-for-a-pool-of-one",
+   "title": "PR01 stating 100.0% for Prism, alone in its pool",
+   "files": {
+    "commitment-1.json": "60634027076912bc8800c45bbb25101f6015d678d22f8ab81fb44501e9a1035b",
+    "commitment-2.json": "a30001f385176525c6af1e430fa136a7bea95c3499d324c46cca0d0a1a8ded80",
+    "entries.json": "e3886e5a68e8e793f6b82b3c7a9a003f245d1cb3a6f7e2e3c9ab90f22e894b62",
+    "pull-rates.json": "8924aadb0f51e274542100c587dc26f19811bb27a6eba6b1147bf7605c28262f"
+   },
+   "expect": {
+    "document": "READ",
+    "series": [
+     {
+      "seriesSlug": "ember",
+      "limits": "HELD",
+      "sealed": [
+       {
+        "group": "Spark",
+        "cards": 5
+       },
+       {
+        "group": "Flame",
+        "cards": 5
+       },
+       {
+        "group": "Blaze",
+        "cards": 5
+       }
+      ],
+      "percentages": "MATCH"
+     },
+     {
+      "seriesSlug": "tidal",
+      "limits": "HELD",
+      "sealed": [
+       {
+        "group": "Silver",
+        "cards": 2000
+       },
+       {
+        "group": "Gold",
+        "cards": 520
+       },
+       {
+        "group": "Prism",
+        "cards": 40
+       }
+      ],
+      "percentages": "FAILED",
+      "wrong": [
+       {
+        "group": "Prism",
+        "stated": "100.0%",
+        "recalculated": null
+       }
+      ]
+     }
+    ],
+    "notPublished": [],
+    "rosters": [
+     {
+      "seq": 1,
+      "document": "bound"
+     },
+     {
+      "seq": 2,
+      "document": "bound"
+     }
+    ],
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED"
+   },
+   "notes": []
+  },
+  {
+   "id": "PR15",
+   "dir": "pr15-no-percentage-where-one-is-owed",
+   "title": "PR01 stating null for Gold",
+   "files": {
+    "commitment-1.json": "60634027076912bc8800c45bbb25101f6015d678d22f8ab81fb44501e9a1035b",
+    "commitment-2.json": "a30001f385176525c6af1e430fa136a7bea95c3499d324c46cca0d0a1a8ded80",
+    "entries.json": "e3886e5a68e8e793f6b82b3c7a9a003f245d1cb3a6f7e2e3c9ab90f22e894b62",
+    "pull-rates.json": "29e6d1898b3041b49c7c532b76e4dcd18f048ad5bc099c763f36a6b503fb343a"
+   },
+   "expect": {
+    "document": "READ",
+    "series": [
+     {
+      "seriesSlug": "ember",
+      "limits": "HELD",
+      "sealed": [
+       {
+        "group": "Spark",
+        "cards": 5
+       },
+       {
+        "group": "Flame",
+        "cards": 5
+       },
+       {
+        "group": "Blaze",
+        "cards": 5
+       }
+      ],
+      "percentages": "MATCH"
+     },
+     {
+      "seriesSlug": "tidal",
+      "limits": "HELD",
+      "sealed": [
+       {
+        "group": "Silver",
+        "cards": 2000
+       },
+       {
+        "group": "Gold",
+        "cards": 520
+       },
+       {
+        "group": "Prism",
+        "cards": 40
+       }
+      ],
+      "percentages": "FAILED",
+      "wrong": [
+       {
+        "group": "Gold",
+        "stated": null,
+        "recalculated": "20.6%"
+       }
+      ]
+     }
+    ],
+    "notPublished": [],
+    "rosters": [
+     {
+      "seq": 1,
+      "document": "bound"
+     },
+     {
+      "seq": 2,
+      "document": "bound"
+     }
+    ],
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED"
+   },
+   "notes": []
+  },
+  {
+   "id": "PR16",
+   "dir": "pr16-zero-percent-for-none-left",
+   "title": "PR06 stating 0.0% for Gold",
+   "files": {
+    "commitment-1.json": "60634027076912bc8800c45bbb25101f6015d678d22f8ab81fb44501e9a1035b",
+    "commitment-2.json": "a30001f385176525c6af1e430fa136a7bea95c3499d324c46cca0d0a1a8ded80",
+    "entries.json": "e3886e5a68e8e793f6b82b3c7a9a003f245d1cb3a6f7e2e3c9ab90f22e894b62",
+    "pull-rates.json": "36426afde0de5299f425a2268c0f1e3c9c97ea2c7037a8961b4475c24bca6b13"
+   },
+   "expect": {
+    "document": "READ",
+    "series": [
+     {
+      "seriesSlug": "ember",
+      "limits": "HELD",
+      "sealed": [
+       {
+        "group": "Spark",
+        "cards": 5
+       },
+       {
+        "group": "Flame",
+        "cards": 5
+       },
+       {
+        "group": "Blaze",
+        "cards": 5
+       }
+      ],
+      "percentages": "MATCH"
+     },
+     {
+      "seriesSlug": "tidal",
+      "limits": "HELD",
+      "sealed": [
+       {
+        "group": "Silver",
+        "cards": 2000
+       },
+       {
+        "group": "Gold",
+        "cards": 520
+       },
+       {
+        "group": "Prism",
+        "cards": 40
+       }
+      ],
+      "percentages": "FAILED",
+      "wrong": [
+       {
+        "group": "Gold",
+        "stated": "0.0%",
+        "recalculated": null
+       }
+      ]
+     }
+    ],
+    "notPublished": [],
+    "rosters": [
+     {
+      "seq": 1,
+      "document": "bound"
+     },
+     {
+      "seq": 2,
+      "document": "bound"
+     }
+    ],
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED"
+   },
+   "notes": []
+  },
+  {
+   "id": "PR17",
+   "dir": "pr17-a-group-over-its-limits",
+   "title": "PR01 counting five more Silver cards out",
+   "files": {
+    "commitment-1.json": "60634027076912bc8800c45bbb25101f6015d678d22f8ab81fb44501e9a1035b",
+    "commitment-2.json": "a30001f385176525c6af1e430fa136a7bea95c3499d324c46cca0d0a1a8ded80",
+    "entries.json": "e3886e5a68e8e793f6b82b3c7a9a003f245d1cb3a6f7e2e3c9ab90f22e894b62",
+    "pull-rates.json": "2cbc72b4ba48e958a970695d2bb59bd5c165183c3e83f17429fdbe21c33c81cd"
+   },
+   "expect": {
+    "document": "READ",
+    "series": [
+     {
+      "seriesSlug": "ember",
+      "limits": "HELD",
+      "sealed": [
+       {
+        "group": "Spark",
+        "cards": 5
+       },
+       {
+        "group": "Flame",
+        "cards": 5
+       },
+       {
+        "group": "Blaze",
+        "cards": 5
+       }
+      ],
+      "percentages": "MATCH"
+     },
+     {
+      "seriesSlug": "tidal",
+      "limits": "FAILED",
+      "findings": [
+       {
+        "kind": "group-sum",
+        "group": "Silver",
+        "counted": 2005,
+        "sealed": 2000
+       }
+      ],
+      "percentages": "MATCH"
+     }
+    ],
+    "notPublished": [],
+    "rosters": [
+     {
+      "seq": 1,
+      "document": "bound"
+     },
+     {
+      "seq": 2,
+      "document": "bound"
+     }
+    ],
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED"
+   },
+   "notes": [
+    "Every percentage is right: they come from what is left."
+   ]
+  },
+  {
+   "id": "PR18",
+   "dir": "pr18-a-group-under-its-limits",
+   "title": "PR01 counting one Prism card fewer",
+   "files": {
+    "commitment-1.json": "60634027076912bc8800c45bbb25101f6015d678d22f8ab81fb44501e9a1035b",
+    "commitment-2.json": "a30001f385176525c6af1e430fa136a7bea95c3499d324c46cca0d0a1a8ded80",
+    "entries.json": "e3886e5a68e8e793f6b82b3c7a9a003f245d1cb3a6f7e2e3c9ab90f22e894b62",
+    "pull-rates.json": "20bd9a12e4ce6a47197e68004c0905603a20cfd97ee26f3466f8fab523f931b4"
+   },
+   "expect": {
+    "document": "READ",
+    "series": [
+     {
+      "seriesSlug": "ember",
+      "limits": "HELD",
+      "sealed": [
+       {
+        "group": "Spark",
+        "cards": 5
+       },
+       {
+        "group": "Flame",
+        "cards": 5
+       },
+       {
+        "group": "Blaze",
+        "cards": 5
+       }
+      ],
+      "percentages": "MATCH"
+     },
+     {
+      "seriesSlug": "tidal",
+      "limits": "FAILED",
+      "findings": [
+       {
+        "kind": "group-sum",
+        "group": "Prism",
+        "counted": 39,
+        "sealed": 40
+       }
+      ],
+      "percentages": "MATCH"
+     }
+    ],
+    "notPublished": [],
+    "rosters": [
+     {
+      "seq": 1,
+      "document": "bound"
+     },
+     {
+      "seq": 2,
+      "document": "bound"
+     }
+    ],
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED"
+   },
+   "notes": []
+  },
+  {
+   "id": "PR19",
+   "dir": "pr19-a-sealed-edition-not-listed",
+   "title": "PR01 without edition 0002",
+   "files": {
+    "commitment-1.json": "60634027076912bc8800c45bbb25101f6015d678d22f8ab81fb44501e9a1035b",
+    "commitment-2.json": "a30001f385176525c6af1e430fa136a7bea95c3499d324c46cca0d0a1a8ded80",
+    "entries.json": "e3886e5a68e8e793f6b82b3c7a9a003f245d1cb3a6f7e2e3c9ab90f22e894b62",
+    "pull-rates.json": "c2f58880b5b1488db0da479834c9327dadab011508ef5e0ca2ab0c1f974b5508"
+   },
+   "expect": {
+    "document": "READ",
+    "series": [
+     {
+      "seriesSlug": "ember",
+      "limits": "HELD",
+      "sealed": [
+       {
+        "group": "Spark",
+        "cards": 5
+       },
+       {
+        "group": "Flame",
+        "cards": 5
+       },
+       {
+        "group": "Blaze",
+        "cards": 5
+       }
+      ],
+      "percentages": "MATCH"
+     },
+     {
+      "seriesSlug": "tidal",
+      "limits": "FAILED",
+      "findings": [
+       {
+        "kind": "sealed-not-listed",
+        "editions": 1
+       }
+      ],
+      "percentages": "MATCH"
+     }
+    ],
+    "notPublished": [],
+    "rosters": [
+     {
+      "seq": 1,
+      "document": "bound"
+     },
+     {
+      "seq": 2,
+      "document": "bound"
+     }
+    ],
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED"
+   },
+   "notes": [
+    "One finding. The sums are not compared once an edition is out of place."
+   ]
+  },
+  {
+   "id": "PR20a",
+   "dir": "pr20a-an-edition-in-two-groups",
+   "title": "PR01 listing edition 0002 under Silver and under Gold",
+   "files": {
+    "commitment-1.json": "60634027076912bc8800c45bbb25101f6015d678d22f8ab81fb44501e9a1035b",
+    "commitment-2.json": "a30001f385176525c6af1e430fa136a7bea95c3499d324c46cca0d0a1a8ded80",
+    "entries.json": "e3886e5a68e8e793f6b82b3c7a9a003f245d1cb3a6f7e2e3c9ab90f22e894b62",
+    "pull-rates.json": "b4ff2375cf1232c4f78c9dd0bed624c5fe6a3ca4594ce9bd589f49469b4c3d60"
+   },
+   "expect": {
+    "document": "READ",
+    "series": [
+     {
+      "seriesSlug": "ember",
+      "limits": "HELD",
+      "sealed": [
+       {
+        "group": "Spark",
+        "cards": 5
+       },
+       {
+        "group": "Flame",
+        "cards": 5
+       },
+       {
+        "group": "Blaze",
+        "cards": 5
+       }
+      ],
+      "percentages": "MATCH"
+     },
+     {
+      "seriesSlug": "tidal",
+      "limits": "FAILED",
+      "findings": [
+       {
+        "kind": "listed-more-than-once",
+        "editions": 1
+       }
+      ],
+      "percentages": "MATCH"
+     }
+    ],
+    "notPublished": [],
+    "rosters": [
+     {
+      "seq": 1,
+      "document": "bound"
+     },
+     {
+      "seq": 2,
+      "document": "bound"
+     }
+    ],
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED"
+   },
+   "notes": []
+  },
+  {
+   "id": "PR20b",
+   "dir": "pr20b-an-edition-twice-in-a-group",
+   "title": "PR01 listing edition 0002 twice under Silver",
+   "files": {
+    "commitment-1.json": "60634027076912bc8800c45bbb25101f6015d678d22f8ab81fb44501e9a1035b",
+    "commitment-2.json": "a30001f385176525c6af1e430fa136a7bea95c3499d324c46cca0d0a1a8ded80",
+    "entries.json": "e3886e5a68e8e793f6b82b3c7a9a003f245d1cb3a6f7e2e3c9ab90f22e894b62",
+    "pull-rates.json": "d9474b21f7bcdcb25ed7408595f45f9045f217e5e5e6667a3f84d3866de872ae"
+   },
+   "expect": {
+    "document": "READ",
+    "series": [
+     {
+      "seriesSlug": "ember",
+      "limits": "HELD",
+      "sealed": [
+       {
+        "group": "Spark",
+        "cards": 5
+       },
+       {
+        "group": "Flame",
+        "cards": 5
+       },
+       {
+        "group": "Blaze",
+        "cards": 5
+       }
+      ],
+      "percentages": "MATCH"
+     },
+     {
+      "seriesSlug": "tidal",
+      "limits": "FAILED",
+      "findings": [
+       {
+        "kind": "listed-more-than-once",
+        "editions": 1
+       }
+      ],
+      "percentages": "MATCH"
+     }
+    ],
+    "notPublished": [],
+    "rosters": [
+     {
+      "seq": 1,
+      "document": "bound"
+     },
+     {
+      "seq": 2,
+      "document": "bound"
+     }
+    ],
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED"
+   },
+   "notes": []
+  },
+  {
+   "id": "PR21",
+   "dir": "pr21-a-listed-edition-not-sealed",
+   "title": "PR01 listing an edition of no roster",
+   "files": {
+    "commitment-1.json": "60634027076912bc8800c45bbb25101f6015d678d22f8ab81fb44501e9a1035b",
+    "commitment-2.json": "a30001f385176525c6af1e430fa136a7bea95c3499d324c46cca0d0a1a8ded80",
+    "entries.json": "e3886e5a68e8e793f6b82b3c7a9a003f245d1cb3a6f7e2e3c9ab90f22e894b62",
+    "pull-rates.json": "7b5f635c2bc26ac8fecc3810a1714f24ce695b730f917518d45d05b7bc68d0fd"
+   },
+   "expect": {
+    "document": "READ",
+    "series": [
+     {
+      "seriesSlug": "ember",
+      "limits": "HELD",
+      "sealed": [
+       {
+        "group": "Spark",
+        "cards": 5
+       },
+       {
+        "group": "Flame",
+        "cards": 5
+       },
+       {
+        "group": "Blaze",
+        "cards": 5
+       }
+      ],
+      "percentages": "MATCH"
+     },
+     {
+      "seriesSlug": "tidal",
+      "limits": "FAILED",
+      "findings": [
+       {
+        "kind": "listed-not-sealed",
+        "editions": 1
+       }
+      ],
+      "percentages": "MATCH"
+     }
+    ],
+    "notPublished": [],
+    "rosters": [
+     {
+      "seq": 1,
+      "document": "bound"
+     },
+     {
+      "seq": 2,
+      "document": "bound"
+     }
+    ],
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED"
+   },
+   "notes": []
+  },
+  {
+   "id": "PR22",
+   "dir": "pr22-an-edition-under-another-series",
+   "title": "PR01 listing tidal's edition 0005 under ember's Spark",
+   "files": {
+    "commitment-1.json": "60634027076912bc8800c45bbb25101f6015d678d22f8ab81fb44501e9a1035b",
+    "commitment-2.json": "a30001f385176525c6af1e430fa136a7bea95c3499d324c46cca0d0a1a8ded80",
+    "entries.json": "e3886e5a68e8e793f6b82b3c7a9a003f245d1cb3a6f7e2e3c9ab90f22e894b62",
+    "pull-rates.json": "4635ba599108e40d23b388c8431136d7c1983467c659d8506476f02fa1349a61"
+   },
+   "expect": {
+    "document": "READ",
+    "series": [
+     {
+      "seriesSlug": "ember",
+      "limits": "FAILED",
+      "findings": [
+       {
+        "kind": "listed-not-sealed",
+        "editions": 1
+       }
+      ],
+      "percentages": "MATCH"
+     },
+     {
+      "seriesSlug": "tidal",
+      "limits": "FAILED",
+      "findings": [
+       {
+        "kind": "sealed-not-listed",
+        "editions": 1
+       }
+      ],
+      "percentages": "MATCH"
+     }
+    ],
+    "notPublished": [],
+    "rosters": [
+     {
+      "seq": 1,
+      "document": "bound"
+     },
+     {
+      "seq": 2,
+      "document": "bound"
+     }
+    ],
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED"
+   },
+   "notes": []
+  },
+  {
+   "id": "PR23",
+   "dir": "pr23-limits-and-a-percentage",
+   "title": "PR19 stating 20.7% for Gold",
+   "files": {
+    "commitment-1.json": "60634027076912bc8800c45bbb25101f6015d678d22f8ab81fb44501e9a1035b",
+    "commitment-2.json": "a30001f385176525c6af1e430fa136a7bea95c3499d324c46cca0d0a1a8ded80",
+    "entries.json": "e3886e5a68e8e793f6b82b3c7a9a003f245d1cb3a6f7e2e3c9ab90f22e894b62",
+    "pull-rates.json": "df1511dbd3769e8b9d735451c6f9f6322b45ea4c0cc5d9efb6aad4a1dcb50c52"
+   },
+   "expect": {
+    "document": "READ",
+    "series": [
+     {
+      "seriesSlug": "ember",
+      "limits": "HELD",
+      "sealed": [
+       {
+        "group": "Spark",
+        "cards": 5
+       },
+       {
+        "group": "Flame",
+        "cards": 5
+       },
+       {
+        "group": "Blaze",
+        "cards": 5
+       }
+      ],
+      "percentages": "MATCH"
+     },
+     {
+      "seriesSlug": "tidal",
+      "limits": "FAILED",
+      "findings": [
+       {
+        "kind": "sealed-not-listed",
+        "editions": 1
+       }
+      ],
+      "percentages": "FAILED",
+      "wrong": [
+       {
+        "group": "Gold",
+        "stated": "20.7%",
+        "recalculated": "20.6%"
+       }
+      ]
+     }
+    ],
+    "notPublished": [],
+    "rosters": [
+     {
+      "seq": 1,
+      "document": "bound"
+     },
+     {
+      "seq": 2,
+      "document": "bound"
+     }
+    ],
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED"
+   },
+   "notes": []
+  },
+  {
+   "id": "PR24",
+   "dir": "pr24-a-roster-document-not-given",
+   "title": "PR01 without the second roster's document",
+   "files": {
+    "commitment-1.json": "60634027076912bc8800c45bbb25101f6015d678d22f8ab81fb44501e9a1035b",
+    "entries.json": "e3886e5a68e8e793f6b82b3c7a9a003f245d1cb3a6f7e2e3c9ab90f22e894b62",
+    "pull-rates.json": "db72bdd90bba29d3ce6cc95a14117cff48af9a2ee1b4f80d839f36ed74f58ba6"
+   },
+   "expect": {
+    "document": "READ",
+    "series": [
+     {
+      "seriesSlug": "ember",
+      "limits": "NOT_COMPARED",
+      "percentages": "MATCH"
+     },
+     {
+      "seriesSlug": "tidal",
+      "limits": "NOT_COMPARED",
+      "percentages": "MATCH"
+     }
+    ],
+    "notPublished": [],
+    "rosters": [
+     {
+      "seq": 1,
+      "document": "bound"
+     },
+     {
+      "seq": 2,
+      "document": "unavailable"
+     }
+    ],
+    "integrity": false,
+    "capability": false,
+    "availability": true,
+    "referenceVerdict": "INCOMPLETE"
+   },
+   "notes": [
+    "The one finding is the roster's own. Nobody can say here that edition 0005 is not sealed."
+   ]
+  },
+  {
+   "id": "PR25",
+   "dir": "pr25-a-series-no-roster-names",
+   "title": "PR01 with a third series that no roster names",
+   "files": {
+    "commitment-1.json": "60634027076912bc8800c45bbb25101f6015d678d22f8ab81fb44501e9a1035b",
+    "commitment-2.json": "a30001f385176525c6af1e430fa136a7bea95c3499d324c46cca0d0a1a8ded80",
+    "entries.json": "e3886e5a68e8e793f6b82b3c7a9a003f245d1cb3a6f7e2e3c9ab90f22e894b62",
+    "pull-rates.json": "7ed6339464a69fcf9e54eef2a9d1d30f92e4132f6ceeeb952a22657119fe6424"
+   },
+   "expect": {
+    "document": "READ",
+    "series": [
+     {
+      "seriesSlug": "ember",
+      "limits": "HELD",
+      "sealed": [
+       {
+        "group": "Spark",
+        "cards": 5
+       },
+       {
+        "group": "Flame",
+        "cards": 5
+       },
+       {
+        "group": "Blaze",
+        "cards": 5
+       }
+      ],
+      "percentages": "MATCH"
+     },
+     {
+      "seriesSlug": "tidal",
+      "limits": "HELD",
+      "sealed": [
+       {
+        "group": "Silver",
+        "cards": 2000
+       },
+       {
+        "group": "Gold",
+        "cards": 520
+       },
+       {
+        "group": "Prism",
+        "cards": 40
+       }
+      ],
+      "percentages": "MATCH"
+     },
+     {
+      "seriesSlug": "reef",
+      "limits": "UNAVAILABLE",
+      "percentages": "MATCH"
+     }
+    ],
+    "notPublished": [],
+    "rosters": [
+     {
+      "seq": 1,
+      "document": "bound"
+     },
+     {
+      "seq": 2,
+      "document": "bound"
+     }
+    ],
+    "integrity": false,
+    "capability": false,
+    "availability": true,
+    "referenceVerdict": "INCOMPLETE"
+   },
+   "notes": []
+  },
+  {
+   "id": "PR26",
+   "dir": "pr26-a-fragment",
+   "title": "PR01 over a run that begins at seq 2",
+   "files": {
+    "commitment-2.json": "a30001f385176525c6af1e430fa136a7bea95c3499d324c46cca0d0a1a8ded80",
+    "entries.json": "2a516ad3e2fbf03f4e53f33f452c285af1262cf4dae40fddafaba194f09f05a5",
+    "pull-rates.json": "db72bdd90bba29d3ce6cc95a14117cff48af9a2ee1b4f80d839f36ed74f58ba6"
+   },
+   "expect": {
+    "document": "READ",
+    "series": [
+     {
+      "seriesSlug": "ember",
+      "limits": "NOT_COMPARED",
+      "percentages": "MATCH"
+     },
+     {
+      "seriesSlug": "tidal",
+      "limits": "NOT_COMPARED",
+      "percentages": "MATCH"
+     }
+    ],
+    "notPublished": [],
+    "rosters": [
+     {
+      "seq": 2,
+      "document": "bound"
+     }
+    ],
+    "integrity": false,
+    "capability": false,
+    "availability": true,
+    "referenceVerdict": "INCOMPLETE"
+   },
+   "notes": [
+    "The one finding is the fragment's own (section 6.4)."
+   ]
+  },
+  {
+   "id": "PR27",
+   "dir": "pr27-a-later-version",
+   "title": "pullRatesFormatVersion 2, and a member version 1 does not define",
+   "files": {
+    "commitment-1.json": "60634027076912bc8800c45bbb25101f6015d678d22f8ab81fb44501e9a1035b",
+    "commitment-2.json": "a30001f385176525c6af1e430fa136a7bea95c3499d324c46cca0d0a1a8ded80",
+    "entries.json": "e3886e5a68e8e793f6b82b3c7a9a003f245d1cb3a6f7e2e3c9ab90f22e894b62",
+    "pull-rates.json": "e3972d36844b62aef9bb3c4a1453a775717c336085d549fc06665ea901180b2a"
+   },
+   "expect": {
+    "document": "UNSUPPORTED",
+    "series": [],
+    "notPublished": [],
+    "rosters": [
+     {
+      "seq": 1,
+      "document": "bound"
+     },
+     {
+      "seq": 2,
+      "document": "bound"
+     }
+    ],
+    "integrity": false,
+    "capability": true,
+    "availability": false,
+    "referenceVerdict": "INCOMPLETE"
+   },
+   "notes": []
+  },
+  {
+   "id": "PR28a",
+   "dir": "pr28a-version-a-string",
+   "title": "pullRatesFormatVersion the string 1",
+   "files": {
+    "commitment-1.json": "60634027076912bc8800c45bbb25101f6015d678d22f8ab81fb44501e9a1035b",
+    "commitment-2.json": "a30001f385176525c6af1e430fa136a7bea95c3499d324c46cca0d0a1a8ded80",
+    "entries.json": "e3886e5a68e8e793f6b82b3c7a9a003f245d1cb3a6f7e2e3c9ab90f22e894b62",
+    "pull-rates.json": "707081400afb2ece181a3920f745e6b1c905c3ff9a5db014721abd4624150c88"
+   },
+   "expect": {
+    "document": "MALFORMED",
+    "series": [],
+    "notPublished": [],
+    "rosters": [
+     {
+      "seq": 1,
+      "document": "bound"
+     },
+     {
+      "seq": 2,
+      "document": "bound"
+     }
+    ],
+    "refusedMember": "pullRatesFormatVersion",
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED"
+   },
+   "notes": []
+  },
+  {
+   "id": "PR28b",
+   "dir": "pr28b-version-0",
+   "title": "pullRatesFormatVersion 0",
+   "files": {
+    "commitment-1.json": "60634027076912bc8800c45bbb25101f6015d678d22f8ab81fb44501e9a1035b",
+    "commitment-2.json": "a30001f385176525c6af1e430fa136a7bea95c3499d324c46cca0d0a1a8ded80",
+    "entries.json": "e3886e5a68e8e793f6b82b3c7a9a003f245d1cb3a6f7e2e3c9ab90f22e894b62",
+    "pull-rates.json": "cc1cd4a825baaf7527dd16a0308d7e5e9f70c2fd2d613a2f7742fe66f248f975"
+   },
+   "expect": {
+    "document": "MALFORMED",
+    "series": [],
+    "notPublished": [],
+    "rosters": [
+     {
+      "seq": 1,
+      "document": "bound"
+     },
+     {
+      "seq": 2,
+      "document": "bound"
+     }
+    ],
+    "refusedMember": "pullRatesFormatVersion",
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED"
+   },
+   "notes": []
+  },
+  {
+   "id": "PR28c",
+   "dir": "pr28c-no-as-of",
+   "title": "PR03's document without asOf",
+   "files": {
+    "commitment-1.json": "60634027076912bc8800c45bbb25101f6015d678d22f8ab81fb44501e9a1035b",
+    "commitment-2.json": "a30001f385176525c6af1e430fa136a7bea95c3499d324c46cca0d0a1a8ded80",
+    "entries.json": "e3886e5a68e8e793f6b82b3c7a9a003f245d1cb3a6f7e2e3c9ab90f22e894b62",
+    "pull-rates.json": "60c27660d39725618fbe89ff6d831ffdadd2b84cf685b532fe4aa69bae77ebd8"
+   },
+   "expect": {
+    "document": "MALFORMED",
+    "series": [],
+    "notPublished": [],
+    "rosters": [
+     {
+      "seq": 1,
+      "document": "bound"
+     },
+     {
+      "seq": 2,
+      "document": "bound"
+     }
+    ],
+    "refusedMember": "asOf",
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED"
+   },
+   "notes": []
+  },
+  {
+   "id": "PR28d",
+   "dir": "pr28d-no-series",
+   "title": "series an empty array",
+   "files": {
+    "commitment-1.json": "60634027076912bc8800c45bbb25101f6015d678d22f8ab81fb44501e9a1035b",
+    "commitment-2.json": "a30001f385176525c6af1e430fa136a7bea95c3499d324c46cca0d0a1a8ded80",
+    "entries.json": "e3886e5a68e8e793f6b82b3c7a9a003f245d1cb3a6f7e2e3c9ab90f22e894b62",
+    "pull-rates.json": "6c50ab92505580ecee02057f4a6e6b48cadc386277949ba82bf563e3f571550a"
+   },
+   "expect": {
+    "document": "MALFORMED",
+    "series": [],
+    "notPublished": [],
+    "rosters": [
+     {
+      "seq": 1,
+      "document": "bound"
+     },
+     {
+      "seq": 2,
+      "document": "bound"
+     }
+    ],
+    "refusedMember": "series",
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED"
+   },
+   "notes": []
+  },
+  {
+   "id": "PR28e",
+   "dir": "pr28e-a-member-more",
+   "title": "a group with a sixth member, sold",
+   "files": {
+    "commitment-1.json": "60634027076912bc8800c45bbb25101f6015d678d22f8ab81fb44501e9a1035b",
+    "commitment-2.json": "a30001f385176525c6af1e430fa136a7bea95c3499d324c46cca0d0a1a8ded80",
+    "entries.json": "e3886e5a68e8e793f6b82b3c7a9a003f245d1cb3a6f7e2e3c9ab90f22e894b62",
+    "pull-rates.json": "151ca42742c7f38b28b82edfed80a060414f2f6f5a91af29c7b36a2ea283bb3c"
+   },
+   "expect": {
+    "document": "MALFORMED",
+    "series": [],
+    "notPublished": [],
+    "rosters": [
+     {
+      "seq": 1,
+      "document": "bound"
+     },
+     {
+      "seq": 2,
+      "document": "bound"
+     }
+    ],
+    "refusedMember": "sold",
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED"
+   },
+   "notes": []
+  },
+  {
+   "id": "PR28f",
+   "dir": "pr28f-left-negative",
+   "title": "Silver with left -1",
+   "files": {
+    "commitment-1.json": "60634027076912bc8800c45bbb25101f6015d678d22f8ab81fb44501e9a1035b",
+    "commitment-2.json": "a30001f385176525c6af1e430fa136a7bea95c3499d324c46cca0d0a1a8ded80",
+    "entries.json": "e3886e5a68e8e793f6b82b3c7a9a003f245d1cb3a6f7e2e3c9ab90f22e894b62",
+    "pull-rates.json": "a5cbcb19c4f898cba22941ceb48dc4dd1f0675196702f4f12dc1c844e92f5c95"
+   },
+   "expect": {
+    "document": "MALFORMED",
+    "series": [],
+    "notPublished": [],
+    "rosters": [
+     {
+      "seq": 1,
+      "document": "bound"
+     },
+     {
+      "seq": 2,
+      "document": "bound"
+     }
+    ],
+    "refusedMember": "left",
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED"
+   },
+   "notes": []
+  },
+  {
+   "id": "PR28g",
+   "dir": "pr28g-left-a-fraction",
+   "title": "Silver with left 1990.5",
+   "files": {
+    "commitment-1.json": "60634027076912bc8800c45bbb25101f6015d678d22f8ab81fb44501e9a1035b",
+    "commitment-2.json": "a30001f385176525c6af1e430fa136a7bea95c3499d324c46cca0d0a1a8ded80",
+    "entries.json": "e3886e5a68e8e793f6b82b3c7a9a003f245d1cb3a6f7e2e3c9ab90f22e894b62",
+    "pull-rates.json": "a002795d1f269af3c7bb34a526b37c301ab1f9d28f0d3cc8ed743c626704f54e"
+   },
+   "expect": {
+    "document": "MALFORMED",
+    "series": [],
+    "notPublished": [],
+    "rosters": [
+     {
+      "seq": 1,
+      "document": "bound"
+     },
+     {
+      "seq": 2,
+      "document": "bound"
+     }
+    ],
+    "refusedMember": "left",
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED"
+   },
+   "notes": []
+  },
+  {
+   "id": "PR28h",
+   "dir": "pr28h-a-name-with-a-line-break",
+   "title": "Silver's name with a line break and more after it",
+   "files": {
+    "commitment-1.json": "60634027076912bc8800c45bbb25101f6015d678d22f8ab81fb44501e9a1035b",
+    "commitment-2.json": "a30001f385176525c6af1e430fa136a7bea95c3499d324c46cca0d0a1a8ded80",
+    "entries.json": "e3886e5a68e8e793f6b82b3c7a9a003f245d1cb3a6f7e2e3c9ab90f22e894b62",
+    "pull-rates.json": "3bf7c816e5b1c781f22b8f9e2d3b9a850efa926e0a6b99e59ad3dba0946910d6"
+   },
+   "expect": {
+    "document": "MALFORMED",
+    "series": [],
+    "notPublished": [],
+    "rosters": [
+     {
+      "seq": 1,
+      "document": "bound"
+     },
+     {
+      "seq": 2,
+      "document": "bound"
+     }
+    ],
+    "refusedMember": "name",
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED"
+   },
+   "notes": []
+  },
+  {
+   "id": "PR28i",
+   "dir": "pr28i-a-name-of-41",
+   "title": "Silver's name 41 characters long",
+   "files": {
+    "commitment-1.json": "60634027076912bc8800c45bbb25101f6015d678d22f8ab81fb44501e9a1035b",
+    "commitment-2.json": "a30001f385176525c6af1e430fa136a7bea95c3499d324c46cca0d0a1a8ded80",
+    "entries.json": "e3886e5a68e8e793f6b82b3c7a9a003f245d1cb3a6f7e2e3c9ab90f22e894b62",
+    "pull-rates.json": "b6e8ee02e2fc7c5201897a113c746425407265db9b6bdca0ee4d5d0342812408"
+   },
+   "expect": {
+    "document": "MALFORMED",
+    "series": [],
+    "notPublished": [],
+    "rosters": [
+     {
+      "seq": 1,
+      "document": "bound"
+     },
+     {
+      "seq": 2,
+      "document": "bound"
+     }
+    ],
+    "refusedMember": "name",
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED"
+   },
+   "notes": []
+  },
+  {
+   "id": "PR28j",
+   "dir": "pr28j-a-name-outside-ascii",
+   "title": "Gold's name with a Cyrillic o, U+043E",
+   "files": {
+    "commitment-1.json": "60634027076912bc8800c45bbb25101f6015d678d22f8ab81fb44501e9a1035b",
+    "commitment-2.json": "a30001f385176525c6af1e430fa136a7bea95c3499d324c46cca0d0a1a8ded80",
+    "entries.json": "e3886e5a68e8e793f6b82b3c7a9a003f245d1cb3a6f7e2e3c9ab90f22e894b62",
+    "pull-rates.json": "0705bba06b6a41f7f1f72ce9e98c4d2c3d27de0511cd02c7707b85786d17a9ca"
+   },
+   "expect": {
+    "document": "MALFORMED",
+    "series": [],
+    "notPublished": [],
+    "rosters": [
+     {
+      "seq": 1,
+      "document": "bound"
+     },
+     {
+      "seq": 2,
+      "document": "bound"
+     }
+    ],
+    "refusedMember": "name",
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED"
+   },
+   "notes": []
+  },
+  {
+   "id": "PR28k",
+   "dir": "pr28k-one-group-name-twice",
+   "title": "Prism's pool names its group Gold",
+   "files": {
+    "commitment-1.json": "60634027076912bc8800c45bbb25101f6015d678d22f8ab81fb44501e9a1035b",
+    "commitment-2.json": "a30001f385176525c6af1e430fa136a7bea95c3499d324c46cca0d0a1a8ded80",
+    "entries.json": "e3886e5a68e8e793f6b82b3c7a9a003f245d1cb3a6f7e2e3c9ab90f22e894b62",
+    "pull-rates.json": "ad32356cc190bfd46e67b038ae749148f763f987ba54c567ae03a43b1b7231c9"
+   },
+   "expect": {
+    "document": "MALFORMED",
+    "series": [],
+    "notPublished": [],
+    "rosters": [
+     {
+      "seq": 1,
+      "document": "bound"
+     },
+     {
+      "seq": 2,
+      "document": "bound"
+     }
+    ],
+    "refusedMember": "name",
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED"
+   },
+   "notes": []
+  },
+  {
+   "id": "PR28l",
+   "dir": "pr28l-one-series-twice",
+   "title": "the series tidal twice",
+   "files": {
+    "commitment-1.json": "60634027076912bc8800c45bbb25101f6015d678d22f8ab81fb44501e9a1035b",
+    "commitment-2.json": "a30001f385176525c6af1e430fa136a7bea95c3499d324c46cca0d0a1a8ded80",
+    "entries.json": "e3886e5a68e8e793f6b82b3c7a9a003f245d1cb3a6f7e2e3c9ab90f22e894b62",
+    "pull-rates.json": "2c269c66a00c34eac6941c0b0b6be9d44fe8a95b0bb3672280044cc0083c8bcb"
+   },
+   "expect": {
+    "document": "MALFORMED",
+    "series": [],
+    "notPublished": [],
+    "rosters": [
+     {
+      "seq": 1,
+      "document": "bound"
+     },
+     {
+      "seq": 2,
+      "document": "bound"
+     }
+    ],
+    "refusedMember": "seriesSlug",
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED"
+   },
+   "notes": []
+  },
+  {
+   "id": "PR28m",
+   "dir": "pr28m-one-series-name-twice",
+   "title": "ember named Tidal too",
+   "files": {
+    "commitment-1.json": "60634027076912bc8800c45bbb25101f6015d678d22f8ab81fb44501e9a1035b",
+    "commitment-2.json": "a30001f385176525c6af1e430fa136a7bea95c3499d324c46cca0d0a1a8ded80",
+    "entries.json": "e3886e5a68e8e793f6b82b3c7a9a003f245d1cb3a6f7e2e3c9ab90f22e894b62",
+    "pull-rates.json": "e582572ddfc0c0bc2069cec1786eb1c59ebf3ed9b0afc0026a825ccd41eb80bb"
+   },
+   "expect": {
+    "document": "MALFORMED",
+    "series": [],
+    "notPublished": [],
+    "rosters": [
+     {
+      "seq": 1,
+      "document": "bound"
+     },
+     {
+      "seq": 2,
+      "document": "bound"
+     }
+    ],
+    "refusedMember": "name",
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED"
+   },
+   "notes": []
+  },
+  {
+   "id": "PR28n",
+   "dir": "pr28n-a-pool-of-no-group",
+   "title": "a pool whose groups is an empty array",
+   "files": {
+    "commitment-1.json": "60634027076912bc8800c45bbb25101f6015d678d22f8ab81fb44501e9a1035b",
+    "commitment-2.json": "a30001f385176525c6af1e430fa136a7bea95c3499d324c46cca0d0a1a8ded80",
+    "entries.json": "e3886e5a68e8e793f6b82b3c7a9a003f245d1cb3a6f7e2e3c9ab90f22e894b62",
+    "pull-rates.json": "60cbd05b736ae70a557807466abe8608824f2b9baa9911b349fc341ea36c05ac"
+   },
+   "expect": {
+    "document": "MALFORMED",
+    "series": [],
+    "notPublished": [],
+    "rosters": [
+     {
+      "seq": 1,
+      "document": "bound"
+     },
+     {
+      "seq": 2,
+      "document": "bound"
+     }
+    ],
+    "refusedMember": "groups",
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED"
+   },
+   "notes": []
+  },
+  {
+   "id": "PR28o",
+   "dir": "pr28o-a-rate-that-is-a-number",
+   "title": "Gold with rate the number 20",
+   "files": {
+    "commitment-1.json": "60634027076912bc8800c45bbb25101f6015d678d22f8ab81fb44501e9a1035b",
+    "commitment-2.json": "a30001f385176525c6af1e430fa136a7bea95c3499d324c46cca0d0a1a8ded80",
+    "entries.json": "e3886e5a68e8e793f6b82b3c7a9a003f245d1cb3a6f7e2e3c9ab90f22e894b62",
+    "pull-rates.json": "52bfd938996ec5939e1eeaa9f67bf0fd2903f86bb379a9964a7dbb241c676fec"
+   },
+   "expect": {
+    "document": "MALFORMED",
+    "series": [],
+    "notPublished": [],
+    "rosters": [
+     {
+      "seq": 1,
+      "document": "bound"
+     },
+     {
+      "seq": 2,
+      "document": "bound"
+     }
+    ],
+    "refusedMember": "rate",
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED"
+   },
+   "notes": []
+  },
+  {
+   "id": "PR28p",
+   "dir": "pr28p-an-edition-in-capitals",
+   "title": "Gold with an editionId in upper case",
+   "files": {
+    "commitment-1.json": "60634027076912bc8800c45bbb25101f6015d678d22f8ab81fb44501e9a1035b",
+    "commitment-2.json": "a30001f385176525c6af1e430fa136a7bea95c3499d324c46cca0d0a1a8ded80",
+    "entries.json": "e3886e5a68e8e793f6b82b3c7a9a003f245d1cb3a6f7e2e3c9ab90f22e894b62",
+    "pull-rates.json": "92da3d1887736cbeb929d54f8a4d98ed5047b4cc37468593440c85fa5f4ada7b"
+   },
+   "expect": {
+    "document": "MALFORMED",
+    "series": [],
+    "notPublished": [],
+    "rosters": [
+     {
+      "seq": 1,
+      "document": "bound"
+     },
+     {
+      "seq": 2,
+      "document": "bound"
+     }
+    ],
+    "refusedMember": "editions",
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED"
+   },
+   "notes": []
+  },
+  {
+   "id": "PR28q",
+   "dir": "pr28q-not-json",
+   "title": "a file that is no JSON",
+   "files": {
+    "commitment-1.json": "60634027076912bc8800c45bbb25101f6015d678d22f8ab81fb44501e9a1035b",
+    "commitment-2.json": "a30001f385176525c6af1e430fa136a7bea95c3499d324c46cca0d0a1a8ded80",
+    "entries.json": "e3886e5a68e8e793f6b82b3c7a9a003f245d1cb3a6f7e2e3c9ab90f22e894b62",
+    "pull-rates.json": "c77e5168dffda66b8dc13f1425b4d3630a6656a3e5acf707f4393277ba3c8b5e"
+   },
+   "expect": {
+    "document": "MALFORMED",
+    "series": [],
+    "notPublished": [],
+    "rosters": [
+     {
+      "seq": 1,
+      "document": "bound"
+     },
+     {
+      "seq": 2,
+      "document": "bound"
+     }
+    ],
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED"
+   },
+   "notes": []
+  },
+  {
+   "id": "PR29",
+   "dir": "pr29-listed-before-its-roster",
+   "title": "PR01's document, with asOf one millisecond before the second roster was sealed",
+   "files": {
+    "commitment-1.json": "60634027076912bc8800c45bbb25101f6015d678d22f8ab81fb44501e9a1035b",
+    "commitment-2.json": "a30001f385176525c6af1e430fa136a7bea95c3499d324c46cca0d0a1a8ded80",
+    "entries.json": "e3886e5a68e8e793f6b82b3c7a9a003f245d1cb3a6f7e2e3c9ab90f22e894b62",
+    "pull-rates.json": "4c38c6e49b4bbca7b7bae44ef1a410c1e00324259818706a81a1a1b2434292b7"
+   },
+   "expect": {
+    "document": "READ",
+    "series": [
+     {
+      "seriesSlug": "ember",
+      "limits": "HELD",
+      "sealed": [
+       {
+        "group": "Spark",
+        "cards": 5
+       },
+       {
+        "group": "Flame",
+        "cards": 5
+       },
+       {
+        "group": "Blaze",
+        "cards": 5
+       }
+      ],
+      "percentages": "MATCH"
+     },
+     {
+      "seriesSlug": "tidal",
+      "limits": "HELD",
+      "sealed": [
+       {
+        "group": "Silver",
+        "cards": 2000
+       },
+       {
+        "group": "Gold",
+        "cards": 520
+       },
+       {
+        "group": "Prism",
+        "cards": 40
+       }
+      ],
+      "percentages": "MATCH"
+     }
+    ],
+    "notPublished": [],
+    "rosters": [
+     {
+      "seq": 1,
+      "document": "bound"
+     },
+     {
+      "seq": 2,
+      "document": "bound"
+     }
+    ],
+    "integrity": false,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "VERIFIED"
+   },
+   "notes": [
+    "The run holds roster two, so its editions are sealed: listing them early is no finding, and their limits are compared."
+   ]
+  },
+  {
+   "id": "PR30",
+   "dir": "pr30-a-run-older-than-the-document",
+   "title": "PR01's document over a run that ends at the first roster",
+   "files": {
+    "commitment-1.json": "60634027076912bc8800c45bbb25101f6015d678d22f8ab81fb44501e9a1035b",
+    "entries.json": "a4f9ee955e7960f7f0f4ef2d46efadc6d856b9ec877f034b713b55ae0b3da0b7",
+    "pull-rates.json": "db72bdd90bba29d3ce6cc95a14117cff48af9a2ee1b4f80d839f36ed74f58ba6"
+   },
+   "expect": {
+    "document": "READ",
+    "series": [
+     {
+      "seriesSlug": "ember",
+      "limits": "UNAVAILABLE",
+      "percentages": "MATCH"
+     },
+     {
+      "seriesSlug": "tidal",
+      "limits": "FAILED",
+      "findings": [
+       {
+        "kind": "listed-not-sealed",
+        "editions": 1
+       }
+      ],
+      "percentages": "MATCH"
+     }
+    ],
+    "notPublished": [],
+    "rosters": [
+     {
+      "seq": 1,
+      "document": "bound"
+     }
+    ],
+    "integrity": true,
+    "capability": false,
+    "availability": true,
+    "referenceVerdict": "FAILED"
+   },
+   "notes": [
+    "Section 9.9 has the publisher wait ten minutes after a roster, so that no honest one is read this way."
+   ]
+  },
+  {
+   "id": "PR31",
+   "dir": "pr31-an-edition-hidden-behind-an-old-date",
+   "title": "PR01 without edition 0002 or its cards, every percentage right, and asOf one millisecond before the first roster",
+   "files": {
+    "commitment-1.json": "60634027076912bc8800c45bbb25101f6015d678d22f8ab81fb44501e9a1035b",
+    "commitment-2.json": "a30001f385176525c6af1e430fa136a7bea95c3499d324c46cca0d0a1a8ded80",
+    "entries.json": "e3886e5a68e8e793f6b82b3c7a9a003f245d1cb3a6f7e2e3c9ab90f22e894b62",
+    "pull-rates.json": "0b715a45e4768f6000201b9877c04c779ec4ce544598d773c96d62efddac2c15"
+   },
+   "expect": {
+    "document": "READ",
+    "series": [
+     {
+      "seriesSlug": "ember",
+      "limits": "HELD",
+      "sealed": [
+       {
+        "group": "Spark",
+        "cards": 5
+       },
+       {
+        "group": "Flame",
+        "cards": 5
+       },
+       {
+        "group": "Blaze",
+        "cards": 5
+       }
+      ],
+      "percentages": "MATCH"
+     },
+     {
+      "seriesSlug": "tidal",
+      "limits": "FAILED",
+      "findings": [
+       {
+        "kind": "sealed-not-listed",
+        "editions": 1
+       }
+      ],
+      "percentages": "MATCH"
+     }
+    ],
+    "notPublished": [],
+    "rosters": [
+     {
+      "seq": 1,
+      "document": "bound"
+     },
+     {
+      "seq": 2,
+      "document": "bound"
+     }
+    ],
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED"
+   },
+   "notes": [
+    "The document lists editions of roster two, so it was made after roster two, whatever asOf says."
+   ]
+  },
+  {
+   "id": "PR32",
+   "dir": "pr32-hidden-and-dated-in-the-future",
+   "title": "PR31's document with asOf 2^53-1",
+   "files": {
+    "commitment-1.json": "60634027076912bc8800c45bbb25101f6015d678d22f8ab81fb44501e9a1035b",
+    "commitment-2.json": "a30001f385176525c6af1e430fa136a7bea95c3499d324c46cca0d0a1a8ded80",
+    "entries.json": "e3886e5a68e8e793f6b82b3c7a9a003f245d1cb3a6f7e2e3c9ab90f22e894b62",
+    "pull-rates.json": "4ec241f3f45d70b86f6ffd5b56e34e9eb7ce62d2988dd07eb5a1cff6b0e39671"
+   },
+   "expect": {
+    "document": "READ",
+    "series": [
+     {
+      "seriesSlug": "ember",
+      "limits": "HELD",
+      "sealed": [
+       {
+        "group": "Spark",
+        "cards": 5
+       },
+       {
+        "group": "Flame",
+        "cards": 5
+       },
+       {
+        "group": "Blaze",
+        "cards": 5
+       }
+      ],
+      "percentages": "MATCH"
+     },
+     {
+      "seriesSlug": "tidal",
+      "limits": "FAILED",
+      "findings": [
+       {
+        "kind": "sealed-not-listed",
+        "editions": 1
+       }
+      ],
+      "percentages": "MATCH"
+     }
+    ],
+    "notPublished": [],
+    "rosters": [
+     {
+      "seq": 1,
+      "document": "bound"
+     },
+     {
+      "seq": 2,
+      "document": "bound"
+     }
+    ],
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED"
+   },
+   "notes": []
+  },
+  {
+   "id": "PR33",
+   "dir": "pr33-hidden-behind-the-first-roster-alone",
+   "title": "PR31 listing nothing of the second roster",
+   "files": {
+    "commitment-1.json": "60634027076912bc8800c45bbb25101f6015d678d22f8ab81fb44501e9a1035b",
+    "commitment-2.json": "a30001f385176525c6af1e430fa136a7bea95c3499d324c46cca0d0a1a8ded80",
+    "entries.json": "e3886e5a68e8e793f6b82b3c7a9a003f245d1cb3a6f7e2e3c9ab90f22e894b62",
+    "pull-rates.json": "50bf205ee50a48233a09af2bbe3b694e53c04708f594243ce7b117a50a3846c6"
+   },
+   "expect": {
+    "document": "READ",
+    "series": [
+     {
+      "seriesSlug": "tidal",
+      "limits": "FAILED",
+      "findings": [
+       {
+        "kind": "sealed-not-listed",
+        "editions": 1
+       }
+      ],
+      "sealedSince": 1,
+      "percentages": "MATCH"
+     }
+    ],
+    "notPublished": [
+     "ember"
+    ],
+    "rosters": [
+     {
+      "seq": 1,
+      "document": "bound"
+     },
+     {
+      "seq": 2,
+      "document": "bound"
+     }
+    ],
+    "integrity": true,
+    "capability": false,
+    "availability": true,
+    "referenceVerdict": "FAILED"
+   },
+   "notes": [
+    "Its editions 0001, 0003 and 0004 date it to roster one, which sealed 0002. Edition 0005 came later."
+   ]
+  },
+  {
+   "id": "PR34",
+   "dir": "pr34-dated-as-the-first-roster-was-sealed",
+   "title": "PR33's document with asOf the first roster's publishedAt",
+   "files": {
+    "commitment-1.json": "60634027076912bc8800c45bbb25101f6015d678d22f8ab81fb44501e9a1035b",
+    "commitment-2.json": "a30001f385176525c6af1e430fa136a7bea95c3499d324c46cca0d0a1a8ded80",
+    "entries.json": "e3886e5a68e8e793f6b82b3c7a9a003f245d1cb3a6f7e2e3c9ab90f22e894b62",
+    "pull-rates.json": "d9b39516b1827f62891cb313837241fe4e817d2edd122727dcc75b3aaa662c04"
+   },
+   "expect": {
+    "document": "READ",
+    "series": [
+     {
+      "seriesSlug": "tidal",
+      "limits": "FAILED",
+      "findings": [
+       {
+        "kind": "sealed-not-listed",
+        "editions": 1
+       }
+      ],
+      "sealedSince": 1,
+      "percentages": "MATCH"
+     }
+    ],
+    "notPublished": [
+     "ember"
+    ],
+    "rosters": [
+     {
+      "seq": 1,
+      "document": "bound"
+     },
+     {
+      "seq": 2,
+      "document": "bound"
+     }
+    ],
+    "integrity": true,
+    "capability": false,
+    "availability": true,
+    "referenceVerdict": "FAILED"
+   },
+   "notes": []
+  },
+  {
+   "id": "PR35",
+   "dir": "pr35-dated-by-another-series",
+   "title": "PR04's Tidal beside Ember, with asOf 0",
+   "files": {
+    "commitment-1.json": "60634027076912bc8800c45bbb25101f6015d678d22f8ab81fb44501e9a1035b",
+    "commitment-2.json": "a30001f385176525c6af1e430fa136a7bea95c3499d324c46cca0d0a1a8ded80",
+    "entries.json": "e3886e5a68e8e793f6b82b3c7a9a003f245d1cb3a6f7e2e3c9ab90f22e894b62",
+    "pull-rates.json": "724ee8fe3a7716457d1640eadcc20a10e33d96f282bf7fad36d6381af1210709"
+   },
+   "expect": {
+    "document": "READ",
+    "series": [
+     {
+      "seriesSlug": "ember",
+      "limits": "HELD",
+      "sealed": [
+       {
+        "group": "Spark",
+        "cards": 5
+       },
+       {
+        "group": "Flame",
+        "cards": 5
+       },
+       {
+        "group": "Blaze",
+        "cards": 5
+       }
+      ],
+      "percentages": "MATCH"
+     },
+     {
+      "seriesSlug": "tidal",
+      "limits": "FAILED",
+      "findings": [
+       {
+        "kind": "sealed-not-listed",
+        "editions": 1
+       }
+      ],
+      "percentages": "MATCH"
+     }
+    ],
+    "notPublished": [],
+    "rosters": [
+     {
+      "seq": 1,
+      "document": "bound"
+     },
+     {
+      "seq": 2,
+      "document": "bound"
+     }
+    ],
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED"
+   },
+   "notes": [
+    "Ember's editions are roster two's, so the document was made after roster two, which sealed Tidal's 0005."
+   ]
+  },
+  {
+   "id": "PR36",
+   "dir": "pr36-a-later-roster-left-out-behind-date-0",
+   "title": "PR04's document with asOf 0",
+   "files": {
+    "commitment-1.json": "60634027076912bc8800c45bbb25101f6015d678d22f8ab81fb44501e9a1035b",
+    "commitment-2.json": "a30001f385176525c6af1e430fa136a7bea95c3499d324c46cca0d0a1a8ded80",
+    "entries.json": "e3886e5a68e8e793f6b82b3c7a9a003f245d1cb3a6f7e2e3c9ab90f22e894b62",
+    "pull-rates.json": "f0c862984904888ac8de2528b5c2da87144f09af73a1e50cf17e2dda603730cf"
+   },
+   "expect": {
+    "document": "READ",
+    "series": [
+     {
+      "seriesSlug": "tidal",
+      "limits": "UNAVAILABLE",
+      "sealedSince": 1,
+      "percentages": "MATCH"
+     }
+    ],
+    "notPublished": [
+     "ember"
+    ],
+    "rosters": [
+     {
+      "seq": 1,
+      "document": "bound"
+     },
+     {
+      "seq": 2,
+      "document": "bound"
+     }
+    ],
+    "integrity": false,
+    "capability": false,
+    "availability": true,
+    "referenceVerdict": "INCOMPLETE"
+   },
+   "notes": []
+  },
+  {
+   "id": "PR37",
+   "dir": "pr37-a-series-that-lists-nothing",
+   "title": "Tidal with one group and no edition, and asOf 0",
+   "files": {
+    "commitment-1.json": "60634027076912bc8800c45bbb25101f6015d678d22f8ab81fb44501e9a1035b",
+    "commitment-2.json": "a30001f385176525c6af1e430fa136a7bea95c3499d324c46cca0d0a1a8ded80",
+    "entries.json": "e3886e5a68e8e793f6b82b3c7a9a003f245d1cb3a6f7e2e3c9ab90f22e894b62",
+    "pull-rates.json": "4459ef0a524897d01c1596b024539a764568bf68b5b820eb033507db6f1316f9"
+   },
+   "expect": {
+    "document": "READ",
+    "series": [
+     {
+      "seriesSlug": "tidal",
+      "limits": "UNAVAILABLE",
+      "sealedSince": 5,
+      "percentages": "NONE"
+     }
+    ],
+    "notPublished": [
+     "ember"
+    ],
+    "rosters": [
+     {
+      "seq": 1,
+      "document": "bound"
+     },
+     {
+      "seq": 2,
+      "document": "bound"
+     }
+    ],
+    "integrity": false,
+    "capability": false,
+    "availability": true,
+    "referenceVerdict": "INCOMPLETE"
+   },
+   "notes": []
+  },
+  {
+   "id": "PR38",
+   "dir": "pr38-a-series-left-out-behind-date-0",
+   "title": "PR03's document with asOf 0",
+   "files": {
+    "commitment-1.json": "60634027076912bc8800c45bbb25101f6015d678d22f8ab81fb44501e9a1035b",
+    "commitment-2.json": "a30001f385176525c6af1e430fa136a7bea95c3499d324c46cca0d0a1a8ded80",
+    "entries.json": "e3886e5a68e8e793f6b82b3c7a9a003f245d1cb3a6f7e2e3c9ab90f22e894b62",
+    "pull-rates.json": "73d8e45dcb157251bcbe4adae86ed94e449e68e4c68d38644ac73f2f032c5561"
+   },
+   "expect": {
+    "document": "READ",
+    "series": [
+     {
+      "seriesSlug": "tidal",
+      "limits": "HELD",
+      "sealed": [
+       {
+        "group": "Silver",
+        "cards": 2000
+       },
+       {
+        "group": "Gold",
+        "cards": 520
+       },
+       {
+        "group": "Prism",
+        "cards": 40
+       }
+      ],
+      "percentages": "MATCH"
+     }
+    ],
+    "notPublished": [
+     "ember"
+    ],
+    "rosters": [
+     {
+      "seq": 1,
+      "document": "bound"
+     },
+     {
+      "seq": 2,
+      "document": "bound"
+     }
+    ],
+    "integrity": false,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "VERIFIED"
+   },
+   "notes": []
+  },
+  {
+   "id": "PR39",
+   "dir": "pr39-a-later-edition-listed-twice",
+   "title": "PR29's document listing edition 0005 twice",
+   "files": {
+    "commitment-1.json": "60634027076912bc8800c45bbb25101f6015d678d22f8ab81fb44501e9a1035b",
+    "commitment-2.json": "a30001f385176525c6af1e430fa136a7bea95c3499d324c46cca0d0a1a8ded80",
+    "entries.json": "e3886e5a68e8e793f6b82b3c7a9a003f245d1cb3a6f7e2e3c9ab90f22e894b62",
+    "pull-rates.json": "d249290c22db8b6bf3b08a57cd2dffd16124747a482ae09b2340d8c438703200"
+   },
+   "expect": {
+    "document": "READ",
+    "series": [
+     {
+      "seriesSlug": "ember",
+      "limits": "HELD",
+      "sealed": [
+       {
+        "group": "Spark",
+        "cards": 5
+       },
+       {
+        "group": "Flame",
+        "cards": 5
+       },
+       {
+        "group": "Blaze",
+        "cards": 5
+       }
+      ],
+      "percentages": "MATCH"
+     },
+     {
+      "seriesSlug": "tidal",
+      "limits": "FAILED",
+      "findings": [
+       {
+        "kind": "listed-more-than-once",
+        "editions": 1
+       }
+      ],
+      "percentages": "MATCH"
+     }
+    ],
+    "notPublished": [],
+    "rosters": [
+     {
+      "seq": 1,
+      "document": "bound"
+     },
+     {
+      "seq": 2,
+      "document": "bound"
+     }
+    ],
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED"
+   },
+   "notes": []
+  },
+  {
+   "id": "PR40",
+   "dir": "pr40-a-wrong-sum-behind-an-old-date",
+   "title": "PR04's document counting five more Silver cards out",
+   "files": {
+    "commitment-1.json": "60634027076912bc8800c45bbb25101f6015d678d22f8ab81fb44501e9a1035b",
+    "commitment-2.json": "a30001f385176525c6af1e430fa136a7bea95c3499d324c46cca0d0a1a8ded80",
+    "entries.json": "e3886e5a68e8e793f6b82b3c7a9a003f245d1cb3a6f7e2e3c9ab90f22e894b62",
+    "pull-rates.json": "4f239370df8399bff1e78e154b9941a53b9efb291293adaf3ef3ab907b7b2e17"
+   },
+   "expect": {
+    "document": "READ",
+    "series": [
+     {
+      "seriesSlug": "tidal",
+      "limits": "FAILED",
+      "findings": [
+       {
+        "kind": "group-sum",
+        "group": "Silver",
+        "counted": 2005,
+        "sealed": 2000
+       }
+      ],
+      "sealedSince": 1,
+      "percentages": "MATCH"
+     }
+    ],
+    "notPublished": [
+     "ember"
+    ],
+    "rosters": [
+     {
+      "seq": 1,
+      "document": "bound"
+     },
+     {
+      "seq": 2,
+      "document": "bound"
+     }
+    ],
+    "integrity": true,
+    "capability": false,
+    "availability": true,
+    "referenceVerdict": "FAILED"
+   },
+   "notes": []
+  },
+  {
+   "id": "PR41",
+   "dir": "pr41-an-old-date-and-an-older-run",
+   "title": "PR30 with asOf 0",
+   "files": {
+    "commitment-1.json": "60634027076912bc8800c45bbb25101f6015d678d22f8ab81fb44501e9a1035b",
+    "entries.json": "a4f9ee955e7960f7f0f4ef2d46efadc6d856b9ec877f034b713b55ae0b3da0b7",
+    "pull-rates.json": "67fd37410850e33e850d21b83e79868b4f20c5d3d0c0369756da891f07073421"
+   },
+   "expect": {
+    "document": "READ",
+    "series": [
+     {
+      "seriesSlug": "ember",
+      "limits": "UNAVAILABLE",
+      "percentages": "MATCH"
+     },
+     {
+      "seriesSlug": "tidal",
+      "limits": "FAILED",
+      "findings": [
+       {
+        "kind": "listed-not-sealed",
+        "editions": 1
+       }
+      ],
+      "percentages": "MATCH"
+     }
+    ],
+    "notPublished": [],
+    "rosters": [
+     {
+      "seq": 1,
+      "document": "bound"
+     }
+    ],
+    "integrity": true,
+    "capability": false,
+    "availability": true,
+    "referenceVerdict": "FAILED"
+   },
+   "notes": []
+  },
+  {
+   "id": "PR42",
+   "dir": "pr42-an-edition-in-two-rosters",
+   "title": "PR01's document over a run with a third roster, which names edition 0002 again",
+   "files": {
+    "commitment-1.json": "60634027076912bc8800c45bbb25101f6015d678d22f8ab81fb44501e9a1035b",
+    "commitment-2.json": "a30001f385176525c6af1e430fa136a7bea95c3499d324c46cca0d0a1a8ded80",
+    "commitment-3.json": "bf282683840ca387ce735ca53b1ac8dc9f06d1f4e2adea42a8953fcc510c7b6b",
+    "entries.json": "8d1ba2212440d2915e88b5e2256788b216e502ce8be1d24ad6d8c67cb9fac40a",
+    "pull-rates.json": "db72bdd90bba29d3ce6cc95a14117cff48af9a2ee1b4f80d839f36ed74f58ba6"
+   },
+   "expect": {
+    "document": "READ",
+    "series": [
+     {
+      "seriesSlug": "ember",
+      "limits": "HELD",
+      "sealed": [
+       {
+        "group": "Spark",
+        "cards": 5
+       },
+       {
+        "group": "Flame",
+        "cards": 5
+       },
+       {
+        "group": "Blaze",
+        "cards": 5
+       }
+      ],
+      "percentages": "MATCH"
+     },
+     {
+      "seriesSlug": "tidal",
+      "limits": "NOT_COMPARED",
+      "percentages": "MATCH"
+     }
+    ],
+    "notPublished": [],
+    "rosters": [
+     {
+      "seq": 1,
+      "document": "bound"
+     },
+     {
+      "seq": 2,
+      "document": "bound"
+     },
+     {
+      "seq": 3,
+      "document": "bound"
+     }
+    ],
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED"
+   },
+   "notes": [
+    "The one finding is the rosters' own (section 6.2t's rule 2): two rosters name one edition."
+   ]
+  },
+  {
+   "id": "PR43",
+   "dir": "pr43-an-edition-in-two-rosters-and-an-old-date",
+   "title": "PR42 with asOf one millisecond before the third roster",
+   "files": {
+    "commitment-1.json": "60634027076912bc8800c45bbb25101f6015d678d22f8ab81fb44501e9a1035b",
+    "commitment-2.json": "a30001f385176525c6af1e430fa136a7bea95c3499d324c46cca0d0a1a8ded80",
+    "commitment-3.json": "bf282683840ca387ce735ca53b1ac8dc9f06d1f4e2adea42a8953fcc510c7b6b",
+    "entries.json": "8d1ba2212440d2915e88b5e2256788b216e502ce8be1d24ad6d8c67cb9fac40a",
+    "pull-rates.json": "bd6e885869364ff8fd69624c82d2aba565d003bc4dfe0a494866c2dc0c7071c2"
+   },
+   "expect": {
+    "document": "READ",
+    "series": [
+     {
+      "seriesSlug": "ember",
+      "limits": "HELD",
+      "sealed": [
+       {
+        "group": "Spark",
+        "cards": 5
+       },
+       {
+        "group": "Flame",
+        "cards": 5
+       },
+       {
+        "group": "Blaze",
+        "cards": 5
+       }
+      ],
+      "percentages": "MATCH"
+     },
+     {
+      "seriesSlug": "tidal",
+      "limits": "NOT_COMPARED",
+      "percentages": "MATCH"
+     }
+    ],
+    "notPublished": [],
+    "rosters": [
+     {
+      "seq": 1,
+      "document": "bound"
+     },
+     {
+      "seq": 2,
+      "document": "bound"
+     },
+     {
+      "seq": 3,
+      "document": "bound"
+     }
+    ],
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED"
+   },
+   "notes": []
+  }
+ ]
+}

@@ -3,6 +3,56 @@
 `README.md` has the short version. This is the rest: checking one card, timestamps, card metadata, what a
 report's lines mean, and a giveaway's ranking.
 
+## Check a card from your Binder
+
+You need Python and the checker's folder. Steps 1 and 2 of "Run it" in `README.md` cover both.
+
+1. **Download the card's records.** Open the card in your Binder on scorchpacks.com and find **Card records**.
+   Click **Download issuance record**. A numbered card, such as 14 of 30, also has **Download limited edition
+   record**. Download that one too, because the checker needs both.
+2. **Put them in a folder.** Inside the checker's folder, the one that holds `README.md`, make a new folder called
+   `my-card`. Move the downloaded files into it. Leave their names as they are.
+3. **Open a terminal in the checker's folder.** On Windows, open the folder in File Explorer, click the address bar,
+   type `cmd` and press Enter. On a Mac, right-click the folder and choose **New Terminal at Folder**.
+4. **Run the check.**
+
+   On Windows:
+
+   ```
+   py -m verifier --base-url https://scorchpacks.com --card my-card
+   ```
+
+   On a Mac:
+
+   ```
+   python3 -m verifier --base-url https://scorchpacks.com --card my-card
+   ```
+
+The checker downloads the public record itself. Your card's files stay on your computer and are not sent anywhere.
+
+The report is long. Your card's answer is at the very end, under **YOUR CARD'S FILES**, just above the verdict:
+
+```
+YOUR CARD'S FILES
+  - my-card/scorch-issuance-record-….json: matches entry 60 of the public record.
+  - my-card/scorch-limited-edition-record-….json: card SL-003-R, number 14 of 30. No later entry in the
+    public record replaces it.
+```
+
+| What it says | What it means |
+|---|---|
+| matches entry 60 of the public record | The card in this file is the one sealed in that entry |
+| card SL-003-R, number 14 of 30 | This is that numbered card, from an edition whose limit is in the public record |
+| No later entry in the public record replaces it | The public record does not show that number being taken back. That can happen after a refund |
+| Entry 75 of the public record replaces it | The number was taken back in that entry, so this file is out of date |
+| could not be checked | Something was missing. For a numbered card, make sure both files are in the folder, then run it again |
+| FAILED its check | The file does not match the public record. Download it again and rerun. If it still fails, write to support@scorchpacks.com |
+
+A match does not show who owns the card, because a file can be copied. The verdict below it covers the whole
+public record as well as your card.
+
+To check another card, empty the folder and put that card's files in it.
+
 ## The short report and the full one
 
 A plain run over the website prints a **short report**: the verdict, what was checked, every kind of problem found,
@@ -31,6 +81,12 @@ them) and running `--dir` on the folder; nothing is asked of a document endpoint
 ```bash
 python -m verifier --dir <the walk's pages and the holder's leaf set or proof>
 ```
+
+**The numbers behind the pull rates** (§9.9) are read from a folder too, in a file named `pull-rates.json`: what
+`GET /api/transparency/pull-rates` answers. **Save it before the pages of the walk**, because it is held to the limits
+sealed up to the moment it was made, and nothing in it says when you saved it. A plain run over `--base-url` asks for it
+by itself, first. If the website publishes none, or a folder holds none, the report says that the percentages were not
+checked, and the verdict and the exit code are what they would have been. In `--json` the answer is `pullRates`.
 
 An RFC 3161 anchor counts as an external confirmation only under a trust root **you** supply —
 none is built in, and none is taken from a token, a bundle or this machine (§10.3.6):

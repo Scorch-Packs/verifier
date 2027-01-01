@@ -906,7 +906,7 @@ class TestTheSpecSaysWhatTheBuildDoes(unittest.TestCase):
         # 1.13, 1.14, 1.15, 1.16, 1.17, 1.18, 1.19, 1.20 and 1.21 moved the version; the type
         # 1.12 added is still named in it.
         head = _spec()[:600]
-        self.assertIn("**Version:** 1.33.", head)
+        self.assertIn("**Version:** 1.34.", head)
         self.assertIn("`draw_void`", head)
 
 

@@ -56,7 +56,7 @@ from verifier.chain import (  # noqa: E402
     verify_chain,
 )
 from verifier.fetch import load_from_directory, load_from_https  # noqa: E402
-from verifier.report import LIMITS, SPEC_VERSION, Kind, Status, Verdict  # noqa: E402
+from verifier.report import LIMITS, PULL_RATES, SPEC_VERSION, Kind, Status, Verdict  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VECTORS = os.path.join(ROOT, "fixtures", "spec-1.32")
@@ -317,7 +317,8 @@ class TestEveryVectorIsWhatTheManifestSays(unittest.TestCase):
 
     def test_no_finding_says_the_second_line_covers_nothing(self):
         report = _report("PL02")
-        self.assertEqual(report.findings, [])
+        # §9.9's note, that no pull rates document was given, is every folder's since 1.34.
+        self.assertEqual([f for f in report.findings if f.where != PULL_RATES], [])
         self.assertIs(report.verdict(), Verdict.VERIFIED)
 
     def test_the_line_between_two_daily_roots_changes_no_answer_about_them(self):
@@ -325,6 +326,8 @@ class TestEveryVectorIsWhatTheManifestSays(unittest.TestCase):
         self.assertIs(report.conformance["C3"].status, Status.CHECKED)
         for finding in report.findings:
             self.assertIs(finding.kind, Kind.NOTE)
+            if finding.where == PULL_RATES:
+                continue
             self.assertRegex(finding.message, r"^entry [13] publishes per-tier statistics")
 
 
@@ -729,9 +732,9 @@ class TestWhatTheReportDoesNotSay(unittest.TestCase):
 
     def test_limit_20_is_section_11_s_and_is_printed(self):
         eleven = _between(_read("SPEC.md"), "\n## 11. ", "\n## 12. ")
-        self.assertEqual(len(LIMITS), 20)
-        self.assertEqual([t.split(".", 1)[0] for t in LIMITS], [str(n) for n in range(1, 21)])
-        specified = _flat(eleven[eleven.index("\n20. "):].split("\n---", 1)[0])
+        self.assertEqual(len(LIMITS), 21)
+        self.assertEqual([t.split(".", 1)[0] for t in LIMITS], [str(n) for n in range(1, 22)])
+        specified = _flat(eleven[eleven.index("\n20. "):].split("\n21. ", 1)[0])
         ours = _flat(LIMITS[19])
 
         def words(text):
@@ -750,11 +753,11 @@ class TestWhatTheReportDoesNotSay(unittest.TestCase):
 
 class TestTheDocumentAndTheVersion(unittest.TestCase):
     def test_the_version_everywhere(self):
-        self.assertEqual(SPEC_VERSION, "1.33")
-        self.assertIn("**Version:** 1.33.", _read("SPEC.md")[:400])
+        self.assertEqual(SPEC_VERSION, "1.34")
+        self.assertIn("**Version:** 1.34.", _read("SPEC.md")[:400])
         readme = _read("README.md")
-        self.assertIn("**version 1.33**", readme)
-        self.assertIn("**This implementation conforms to 1.33**", readme)
+        self.assertIn("**version 1.34**", readme)
+        self.assertIn("**This implementation conforms to 1.34**", readme)
         notes = _read("IMPLEMENTATION.md")
         self.assertIn("`fixtures/spec-1.32/`", notes)
         self.assertIn("test_spec_1_32_pack_commitments.py", notes)
