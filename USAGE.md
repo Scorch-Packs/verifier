@@ -10,7 +10,7 @@ If a command that starts with `python` does not work, type `py` instead on Windo
 1. **Get Python.** You need Python 3.9 or newer. If you do not have it, get it from https://www.python.org/downloads/.
    Most Linux computers have it already. To see, open a terminal and type `python3 --version`.
    On a Mac, then open **Applications**, open the **Python** folder, and double-click **Install Certificates.command**.
-2. **Get the checker.** Go to the [checker's front page](https://github.com/Scorch-Packs/verifier). Click the green
+2. **Get the checker.** Go to the [checker's front page](https://github.com/Scorch-Packs/Scorch-Checker). Click the green
    **Code** button, then **Download ZIP**. Unpack the ZIP file.
 3. **Download the card's records.** Open the card in your Binder on scorchpacks.com and find **Card records**. With
    just one file, it says **Card record**.

@@ -1,4 +1,6 @@
-# Check the Scorch public record yourself
+# Scorch Checker
+
+**Check the Scorch public record yourself**
 
 Scorch publishes a public record of its card ledger: a list of entries, each sealed to the one before it by
 its hash. This repository holds two things:
