@@ -290,7 +290,7 @@ class _Hostile(unittest.TestCase):
         margin = [line for line in body if line and not line.startswith(" ")]
         for line in margin:
             self.assertRegex(line, r"^(source: |WHAT |INTEGRITY |CAPABILITY |AVAILABILITY |"
-                                   r"USAGE |NOTES |CONFORMANCE |LIMITS )")
+                                   r"USAGE |NOTES |CONFORMANCE |LIMITS |YOUR GIVEAWAY CHECK$)")
 
     def assertJsonIsSafe(self, text, code):
         report = json.loads(text)

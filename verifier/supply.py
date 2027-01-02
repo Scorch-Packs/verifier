@@ -336,6 +336,9 @@ class SupplyResult:
     #: and the editions more than one of them names.
     bound_rosters: List[Tuple[int, SupplyRosterDocument]] = field(default_factory=list)
     named_twice: Set[str] = field(default_factory=set)
+    #: Where the leaf of every format 6 card came from, where a roster before it
+    #: names its edition and no evidence was supplied for its entry: its number was not checked (1.36).
+    numbers_unchecked: List[str] = field(default_factory=list)
 
     def to_json(self) -> Dict[str, Any]:
         return {
@@ -1344,6 +1347,7 @@ def verify_supply(
     # -- a card with no evidence: a note, never a finding and never a pass --------
     with_evidence = {result.issuance_seq for result in results if result.issuance_seq is not None}
     rostered = {row.edition_id for _, document in state.rosters for row in document.editions}
+    numbers_unchecked: List[str] = []
     for item in shown:
         index = run.at(item.seq)
         if index is None:
@@ -1354,6 +1358,10 @@ def verify_supply(
         if item.seq in with_evidence:
             continue
         if item.leaf.edition_id in rostered:
+            # Evidence is valid only where the roster is the older entry (§6.2s question 4).
+            if any(seq < item.seq and document.edition(item.leaf.edition_id)
+                   for seq, document in state.rosters):
+                numbers_unchecked.append(item.origin)
             sentence = (
                 "the card bound to entry %d (edition %s serial %d) is of an edition a roster of "
                 "this run names, and no supply evidence was supplied for it: NOT CHECKED. Nothing "
@@ -1393,6 +1401,7 @@ def verify_supply(
         bound_rosters=[(published_at, document) for published_at, (_seq, document)
                        in zip(state.rosters_published, state.rosters)],
         named_twice={edition for edition, seqs in state.edition_rosters.items() if len(seqs) > 1},
+        numbers_unchecked=numbers_unchecked,
     )
 
 

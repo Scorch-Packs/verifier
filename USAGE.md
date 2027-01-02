@@ -37,22 +37,23 @@ If a command that starts with `python` does not work, type `py` instead on Windo
 
 The checker downloads the public record itself. Your card's files stay on your computer and are not sent anywhere.
 
-The report is long. Your card's answer is at the very end, under **YOUR CARD'S FILES**, just above the verdict:
+Your card's answer is at the top, above the verdict:
 
 ```
-YOUR CARD'S FILES
-  - my-card/scorch-issuance-record-….json: matches entry 60 of the public record.
-  - my-card/scorch-limited-edition-record-….json: card SL-003-R, number 14 of 30. No later entry in the
-    public record replaces it.
+YOUR CARD
+- Your card matches entry 60 of the public record.
+- It is card SL-003-R, number 14 of 30.
+- No later entry in the public record replaces it.
 ```
 
 | What it says | What it means |
 |---|---|
-| matches entry 60 of the public record | The card in this file is the one sealed in that entry |
-| card SL-003-R, number 14 of 30 | This is that numbered card, from an edition whose limit is in the public record |
+| Your card matches entry 60 of the public record | The card in this file is the one sealed in that entry |
+| It is card SL-003-R, number 14 of 30 | This is that numbered card, from an edition whose limit is in the public record |
 | No later entry in the public record replaces it | The public record does not show that number being taken back. That can happen after a refund |
 | Entry 75 of the public record replaces it | The number was taken back in that entry, so this file is out of date |
-| could not be checked | Something was missing. For a numbered card, make sure both files are in the folder, then run it again |
+| Its number is unchecked | The card matches, but its **limited edition record** was not in the folder. Add it, then run it again |
+| Could not be checked | Something was missing. For a numbered card, make sure both files are in the folder, then run it again |
 | FAILED its check | The file does not match the public record. Download it again and rerun. If it still fails, write to support@scorchpacks.com |
 
 A match does not show who owns the card, because a file can be copied. The verdict below it covers the whole
@@ -80,20 +81,17 @@ You can do this after the entry list is locked.
    Linux, type `python3` in place of `py`.
 
    ```
-   py -m verifier --base-url https://scorchpacks.com --entrant-inclusion NUMBER CODE --save report.txt
+   py -m verifier --base-url https://scorchpacks.com --entrant-inclusion NUMBER CODE
    ```
 
-6. **Read the answer.** Open `report.txt` in the checker's folder and search for **inclusion query**.
-   The answer comes right after your code. Look for the word **NOT** at the end of that line, because the answer can
-   run on to the next line.
+6. **Read the answer.** It is at the top, under **YOUR GIVEAWAY CHECK**.
 
 | What it says | What it means |
 |---|---|
-| INCLUDED | Your entry is on the locked list |
-| NOT INCLUDED | Your entry is not on the list. Check what you typed. If it is right, write to support@scorchpacks.com |
-| NOT FROZEN | The list is not locked yet. Try again later |
-| MALFORMED or UNAVAILABLE | It could not be checked. Check the number and code you typed, and run it again |
-| INCOMPLETE | It could not be checked. Try again later |
+| Your code is on the final list | Your entry is on the locked list |
+| Your code is NOT on the final list | Your entry is not on the list. Check what you typed. If it is right, write to support@scorchpacks.com |
+| No answer yet | The list is not locked yet. Try again later |
+| Your code could not be looked up | The next line says why. Check the number and code you typed, or try again later |
 
 ### Did my entry land in the right place?
 
@@ -106,27 +104,29 @@ You can do this after the draw.
 3. **Run the check.** Put in the giveaway's number, your place and your code. On a Mac or Linux, type `python3` in place of `py`.
 
    ```
-   py -m verifier --base-url https://scorchpacks.com --beacon beacon.json --rank-statement NUMBER PLACE CODE --save report.txt
+   py -m verifier --base-url https://scorchpacks.com --beacon beacon.json --rank-statement NUMBER PLACE CODE
    ```
 
-4. **Read the answer.** Open `report.txt` and search for **rank statement**.
-   The answer comes after your code. Look for the word **NOT** here too.
+4. **Read the answer.** It is at the top, under **YOUR GIVEAWAY CHECK**.
 
 | What it says | What it means |
 |---|---|
-| AGREES | The checker got the same place for your code |
-| DIFFERS | The checker got a different place, and the report says FAILED. Check what you typed. If it is right, write to support@scorchpacks.com |
-| NOT COMPARED | It could not be checked. Check what you typed, save the random number again, and run it again |
+| Your place is right | The checker got the same place for your code |
+| The place you typed does NOT match | The checker got a different place, and the report says FAILED. Check what you typed. If it is right, write to support@scorchpacks.com |
+| Your place could not be checked | The next line says why. Check what you typed, save the random number again, and run it again |
+| The random number FAILED its check | The file is not a good copy. Save the random number again, and run it again |
 
-A place in the draw is not a prize. This does not tell you who won. `report.txt` shows your code, so think before you
-share it.
+A place in the draw is not a prize. This does not tell you who won.
+
+The short report does not show your code. The full one, from `--full` or `--save`, shows a name made from it, so think
+before you share that one.
 
 ## The short report and the full one
 
 A plain run over the website prints a **short report**: the verdict, what was checked, every kind of problem found,
-and the main limits. The **full report** names every check, every note and every limit in `SPEC.md` §11. It is what
-every other run prints: one that reads a folder, or asks about a card, a proof, a timestamp, an entry or anything else
-of yours, because the answer is in it.
+and the main limits. So does a check of a card or a giveaway, with your answer first. The **full report** names every
+check, every note and every limit in `SPEC.md` §11. It is what every other run prints: one that reads a folder with
+`--dir`, or asks about a proof, a timestamp or anything else of yours, because the answer is in it.
 
 | Option | What it does |
 |---|---|

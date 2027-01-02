@@ -16,7 +16,8 @@ import argparse
 import json
 import os
 import sys
-from typing import Any, Dict, Iterator, List, Optional, Sequence, Tuple
+from dataclasses import replace
+from typing import Any, Dict, Iterator, List, Optional, Sequence, Set, Tuple
 
 from .anchors import (
     OTS_CONTRADICTION,
@@ -73,6 +74,7 @@ from . import supply
 from . import pull_rates
 from . import draw_ranking as rankings
 from . import entrant_inclusion as inclusion
+from . import answers
 from .commitment import (
     CommitmentError,
     check_disclosed_holders,
@@ -113,8 +115,15 @@ from .leafset import (
 from . import proof as proofs
 from .report import (
     EXIT_CODES,
+    FAILED_CHECK,
+    GOOD,
+    NO,
+    PARTLY,
     SPEC_VERSION,
+    UNCHECKED,
+    Answer,
     CapabilityError,
+    Finding,
     IntegrityError,
     Kind,
     Report,
@@ -323,6 +332,8 @@ def verify_artifacts(
     # -- leaf sets (C3) -----------------------------------------------------
     # What each of a holder's files is until something below says otherwise.
     report.card_files.update((name, CARD_NOT_CHECKED) for name in artifacts.card_files)
+    report.card_failures += [
+        f for f in artifacts.findings if f.kind is Kind.INTEGRITY and f.where in report.card_files]
     leaf_set_digests: Dict[int, str] = {}
     leaves_by_seq: Dict[int, list] = {}
     all_leaves = []
@@ -338,7 +349,7 @@ def verify_artifacts(
             failed = any(finding.kind is Kind.INTEGRITY for finding in said)
             outcomes[LEAF_SET_FAILED if failed else "unreadable"] += 1
             if failed:
-                _answer_card_file(report, document.origin, None)
+                _answer_card_file(report, document.origin, None, said)
             continue
         except CapabilityError as exc:
             report.add_error(exc)
@@ -347,7 +358,7 @@ def verify_artifacts(
         except (LeafSetError, IntegrityError) as exc:
             report.add_error(exc)
             outcomes[LEAF_SET_FAILED] += 1
-            _answer_card_file(report, document.origin, None)
+            _answer_card_file(report, document.origin, None, report.findings[-1:])
             continue
         read_leaf_sets += 1
         card_documents_obtained.add(parsed.seq)
@@ -388,7 +399,8 @@ def verify_artifacts(
         outcomes[result.outcome] += 1
         if result.outcome in (BOUND, LEAF_SET_FAILED):
             _answer_card_file(
-                report, document.origin, parsed.seq if result.outcome == BOUND else None)
+                report, document.origin, parsed.seq if result.outcome == BOUND else None,
+                result.findings, one_card=len(parsed.leaves) == 1)
         if result.outcome == BOUND:
             shown_leaves.extend(
                 supply.ShownLeaf(parsed.seq, leaf, document.origin) for leaf in parsed.leaves
@@ -399,7 +411,9 @@ def verify_artifacts(
         for f in artifacts.findings
         if f.kind is Kind.NOTE and f.message.startswith(SEALED_LEAF_SET_NOTE)
     )
-    _mark_c3(report, outcomes, len(artifacts.leaf_sets), read_leaf_sets, sealed)
+    _mark_c3(
+        report, outcomes, len(artifacts.leaf_sets), read_leaf_sets, sealed,
+        held=sum(document.origin in report.card_files for document in artifacts.leaf_sets))
     if sealed:
         report.count("card_issuance leaf sets sealed", sealed)
     if read_leaf_sets:
@@ -554,7 +568,7 @@ def verify_artifacts(
         if result.proof_class == proofs.VERIFIED:
             _answer_card_file(report, document.origin, result.document.entry.seq)
         elif result.proof_class in (proofs.FAILED, proofs.MALFORMED):
-            _answer_card_file(report, document.origin, None)
+            _answer_card_file(report, document.origin, None, result.findings)
         report.observe(_describe_proof(result, document.origin))
         proof_document = result.document
         if proof_document is not None and proof_document.entry is not None:
@@ -566,6 +580,9 @@ def verify_artifacts(
                 )
 
     _mark_c4(report, counted, sum(counted.values()))
+    report.card_metadata_hashes.update(
+        item.leaf.metadata_content_hash for item in shown_leaves
+        if item.origin in report.card_files)
 
     # -- holder commitments (C5) -------------------------------------------
     disclosed: List[str] = list(holder_ids)
@@ -911,6 +928,8 @@ def verify_artifacts(
         card_documents_obtained,
         recomputed_metadata,
     )
+    _settle_card_answers(
+        report, artifacts, supply_result, {item.seq for item in shown_leaves}, bool(entries))
 
     # -- artwork content hashes (§2.3, not a conformance item) --------------
     known_artwork = {leaf.artwork_content_hash for leaf in all_leaves}
@@ -1235,6 +1254,12 @@ def _verify_draws(
         where,
     )
     report.findings.extend(answered.findings)
+    report.supplied_failures += [f for f in ranked.findings if f.kind is Kind.INTEGRITY]
+    report.asked_identifiers += [s.statement.public_entry_id for s in ranked.statements]
+    report.asked_identifiers += [
+        r.public_entry_id for r in answered.results if r.public_entry_id is not None]
+    report.entry_answers += answers.of_codes(answered.results, bool(entries))
+    report.draw_answers += answers.of_places(ranked, bool(entries)) + answers.of_beacons(ranked)
 
     asked = bool(supplied_beacons or rank_statements or inclusion_queries)
     head = rankings.head_seq(entries)
@@ -1286,11 +1311,11 @@ def _verify_draws(
             )
         for number, outcome in zip(statement_numbers, ranked.statements):
             report.observe(
-                "rank statement %d (§6.2v): identifier %s at rank %d of the promotion opened at "
-                "seq %d — %s: %s."
-                % (number, outcome.statement.public_entry_id, outcome.statement.rank,
-                   outcome.statement.draw_open_seq, outcome.outcome.replace("_", " "),
-                   outcome.detail)
+                # The outcome first, where no line is long enough yet to break inside it.
+                "rank statement %d (§6.2v): %s — identifier %s at rank %d of the promotion opened "
+                "at seq %d: %s."
+                % (number, outcome.outcome.replace("_", " "), outcome.statement.public_entry_id,
+                   outcome.statement.rank, outcome.statement.draw_open_seq, outcome.detail)
             )
         for result in answered.results:
             name = (
@@ -1300,7 +1325,7 @@ def _verify_draws(
             )
             if result.outcome == inclusion.INCLUDED:
                 tail = (
-                    "INCLUDED: %s (%d identifier(s)), %s%s. This shows membership of that set "
+                    "%s (%d identifier(s)), %s%s. This shows membership of that set "
                     "and nothing else: not who made the entry or who holds this reference, not "
                     "eligibility, not a rank, and not a right to anything (§11.19). This line "
                     "names the identifier asked about: whoever is shown it learns which member "
@@ -1312,7 +1337,7 @@ def _verify_draws(
                 )
             elif result.outcome == inclusion.NOT_INCLUDED:
                 tail = (
-                    "NOT INCLUDED: %s (%d identifier(s)), %s%s. This is an answer about that set "
+                    "%s (%d identifier(s)), %s%s. This is an answer about that set "
                     "and never a finding. It carries no reason and none is published, and it "
                     "says nothing of whether an entry was received or accepted (§6.2w)"
                     % (result.detail, result.entry_count, head_words,
@@ -1320,10 +1345,12 @@ def _verify_draws(
                        else "; the promotion is recorded void at seq %d" % result.void_seq)
                 )
             else:
-                tail = "%s: %s" % (result.outcome.replace("_", " "), result.detail)
+                tail = result.detail
             report.observe(
-                "inclusion query %d (§6.2w), promotion opened at seq %s, %s — %s."
-                % (result.number, result.draw_open_seq, name, tail)
+                # The outcome first, as above: NOT INCLUDED is never broken after its NOT.
+                "inclusion query %d (§6.2w): %s — promotion opened at seq %s, %s: %s."
+                % (result.number, result.outcome.replace("_", " "), result.draw_open_seq, name,
+                   tail)
             )
 
     _mark_c18(report, ranked, malformed_statements, bool(supplied_beacons), bool(rank_statements))
@@ -1540,33 +1567,85 @@ def _mark_c19(report: Report, answered: "inclusion.InclusionReport") -> None:
         )
 
 
-def _answer_card_file(report: Report, origin: str, seq: Optional[int]) -> None:
+def _answer_card_file(
+    report: Report, origin: str, seq: Optional[int], findings: Sequence[Finding] = (),
+    one_card: bool = True,
+) -> None:
     """The line beside the verdict for a holder's leaf set or proof, where ``origin`` is one:
-    the entry it was bound to, or ``None`` where it did not hold."""
+    the entry it was bound to, or ``None`` where it did not hold, with the ``findings`` that
+    say why. Some of those name no file (§7.1's, made while it was read)."""
+    if seq is None and origin in report.card_files:
+        report.card_failures += findings
     _say_of_card_file(
         report, origin,
-        CARD_FAILED if seq is None else "matches entry %d of the public record." % seq)
+        CARD_FAILED if seq is None else Answer(
+            GOOD, "matches entry %d of the public record." % seq, entry=seq, one_card=one_card))
 
 
-def _say_of_card_file(report: Report, origin: str, answer: str) -> None:
+def _settle_card_answers(
+    report: Report, artifacts: ArtifactSet, result: Optional["supply.SupplyResult"],
+    shown_seqs: Set[int], entries_read: bool,
+) -> None:
+    """What a card's answers owe to one another and to the rest of the run, once every check
+    of them is done."""
+    # A card that fits its entry and that the supply scan found against (§6.2t rule 4) failed.
+    for finding in report.of_kind(Kind.INTEGRITY):
+        if finding.where in report.card_files:
+            report.card_files[finding.where] = CARD_FAILED
+
+    # A card's leaf does not show that its number was given out once: its supply evidence
+    # does (§6.2s). The full report has a note of it; this is the same, beside the verdict.
+    for origin in result.numbers_unchecked if result is not None else ():
+        answer = report.card_files.get(origin)
+        if answer is None or answer.state != GOOD or not answer.one_card:
+            continue
+        # Where another file failed or could not be read, it may be the second one.
+        missing = not any(
+            other.state in (UNCHECKED, FAILED_CHECK) for other in report.card_files.values())
+        report.card_files[origin] = replace(
+            answer, state=PARTLY,
+            text=answer.text + CARD_NUMBER_UNCHECKED + (CARD_NUMBER_NEEDS if missing else ""),
+            advice=CARD_NUMBER_ADVICE if missing else "")
+
+    # What the website did not give is no file the reader left out.
+    waiting = {
+        item.origin for item in (result.evidence if result is not None else ())
+        if item.outcome == supply.UNAVAILABLE and item.issuance_seq in shown_seqs}
+    if not entries_read:
+        waiting.update(document.origin for document in (
+            *artifacts.leaf_sets, *artifacts.proofs, *artifacts.supply_evidence))
+    for origin in waiting:
+        if report.card_files.get(origin) == CARD_NOT_CHECKED:
+            report.card_files[origin] = replace(CARD_NOT_CHECKED, advice=answers.LATER)
+
+
+def _say_of_card_file(report: Report, origin: str, answer: Answer) -> None:
     """Two files may share a name as shown (:func:`~verifier.display.shown_path` cuts a very
     long one), and then no answer takes the place of a failure."""
-    if report.card_files.get(origin, CARD_FAILED) != CARD_FAILED:
+    if report.card_files.get(origin, CARD_FAILED).state != FAILED_CHECK:
         report.card_files[origin] = answer
 
 
 def _answer_card_metadata(report: Report, documents: Sequence[LoadedDocument]) -> None:
-    """A holder's metadata object has a line only where a finding names it: one that is well
-    has nothing to say of the card, and where it contradicts one, that is the evidence's."""
+    """A holder's metadata object has no line of its own where a card in the folder carries its
+    hash: it is that card's, and where it contradicts a roster, that is the evidence's. Any
+    other was compared with nothing, or is not one."""
     for document in documents:
-        kinds = {finding.kind for finding in report.findings if finding.where == document.origin}
-        if Kind.INTEGRITY in kinds:
+        failed = [finding for finding in report.findings
+                  if finding.where == document.origin and finding.kind is Kind.INTEGRITY]
+        if failed:
+            report.card_failures += failed
             report.card_files[document.origin] = CARD_FAILED
-        elif kinds & {Kind.AVAILABILITY, Kind.CAPABILITY}:
+            continue
+        try:
+            digest = metadata_content_hash(document.parsed).split(":", 1)[1]
+        except (VerifierError, HashFormatError):
+            digest = ""
+        if digest not in report.card_metadata_hashes:
             report.card_files.setdefault(document.origin, CARD_NOT_CHECKED)
 
 
-def _answer_card_evidence(item: "supply.EvidenceResult") -> str:
+def _answer_card_evidence(item: "supply.EvidenceResult") -> Answer:
     """The line beside the verdict for a holder's own supply evidence (§6.2s). It says no
     more than the outcome does: not who holds the card, and nothing past this run's head."""
     if item.outcome in (supply.CONFLICT, supply.FAILED, supply.MALFORMED):
@@ -1574,18 +1653,31 @@ def _answer_card_evidence(item: "supply.EvidenceResult") -> str:
     if item.card is None or item.outcome not in (
             supply.NOT_SUPERSEDED, supply.SUPERSEDED, supply.ISSUED):
         return CARD_NOT_CHECKED
-    standing = {
-        supply.NOT_SUPERSEDED: "No later entry in the public record replaces it.",
-        supply.SUPERSEDED: "Entry %s of the public record replaces it." % item.superseded_at_seq,
-        supply.ISSUED: "This run could not tell whether a later entry replaces it.",
+    state, standing = {
+        supply.NOT_SUPERSEDED: (GOOD, "No later entry in the public record replaces it."),
+        supply.SUPERSEDED: (
+            NO, "Entry %s of the public record replaces it." % item.superseded_at_seq),
+        supply.ISSUED: (PARTLY, "This run could not tell whether a later entry replaces it."),
     }[item.outcome]
-    return "card %s, number %d of %d. %s" % (
-        display.shown_path(item.card["cardCode"]), item.serial_no, item.card["editionCap"], standing)
+    return Answer(state, "card %s, number %d of %d.\n%s" % (
+        display.shown_path(item.card["cardCode"]), item.serial_no, item.card["editionCap"],
+        standing), advice=CARD_REPLACED_ADVICE if state is NO else "", entry=item.issuance_seq)
 
 
 #: What a card's file is said to be beside the verdict, where it did not pass.
-CARD_FAILED = "FAILED its check. The report says why."
-CARD_NOT_CHECKED = "could not be checked. The report says why."
+CARD_FAILED = Answer(
+    FAILED_CHECK, "FAILED its check.",
+    "Download that file again and run this again. If it still fails, write to "
+    "support@scorchpacks.com.")
+CARD_NOT_CHECKED = Answer(
+    UNCHECKED, "could not be checked.",
+    "Put every file you downloaded for the card in the folder, then run this again. A card "
+    "with a number, such as 14 of 30, has two files.")
+CARD_NUMBER_UNCHECKED = "\nIts number is unchecked."
+CARD_NUMBER_NEEDS = " That needs the card's second file."
+CARD_NUMBER_ADVICE = (
+    "Put the card's limited edition record in the folder too, then run this again.")
+CARD_REPLACED_ADVICE = "The number was taken back in that entry, so this file is out of date."
 
 
 def _verify_supply(
@@ -1685,6 +1777,11 @@ def _verify_supply(
     for item in result.evidence:
         counts[item.outcome] += 1
         _say_of_card_file(report, item.origin, _answer_card_evidence(item))
+        # Evidence that opened shows the record's own fault: a conflict, or a slot superseded
+        # before it was issued (§6.2s). Any other failure may be the file's.
+        if (item.origin in report.card_files and item.outcome in (supply.FAILED, supply.MALFORMED)
+                and item.reason != "superseded-before-issue"):
+            report.card_failures += item.findings
     if not evidence:
         report.mark("C17", Status.NOT_EXERCISED, "no supply evidence was supplied; a card with no "
                     "evidence has had nothing of §6.2s checked")
@@ -1963,7 +2060,8 @@ SEALED_LEAF_SET_NOTE = "SEALED ISSUANCE EVIDENCE (§9.2"
 
 
 def _mark_c3(
-    report: Report, outcomes: Dict[str, int], total: int, read: int, sealed: int = 0
+    report: Report, outcomes: Dict[str, int], total: int, read: int, sealed: int = 0,
+    held: int = 0,
 ) -> None:
     """§12's C3 — "gives every leaf set one outcome: bound; a binding that failed
     or a root that did not reproduce (integrity); a binding left incomplete
@@ -2001,7 +2099,8 @@ def _mark_c3(
         )
     )
     if outcomes[BOUND] == total:
-        report.whole["leaf sets"] = total
+        # A holder's own is not a published one: its answer is beside the verdict.
+        report.whole["leaf sets"] = total - held
     if outcomes[LEAF_SET_FAILED]:
         report.mark(
             "C3",
@@ -3012,8 +3111,9 @@ def build_parser() -> argparse.ArgumentParser:
         "--full",
         action="store_true",
         help="print the full report: every check, every note and every limit. A run over "
-        "--base-url that asks about nothing else prints a short one; every other run prints "
-        "the full one already",
+        "--base-url that asks about nothing else, or only about a card (--card) or a giveaway "
+        "(--entrant-inclusion, --rank-statement, --beacon), prints a short one; every other run "
+        "prints the full one already",
     )
     parser.add_argument(
         "--save",
@@ -3159,14 +3259,14 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
 
 
 def _asks_for_the_short_report(args: argparse.Namespace) -> bool:
-    """§11 (1.33): only a run over an origin that asked about nothing in particular.
+    """§11 (1.33, 1.36): only a run over an origin that asked about nothing in particular, or
+    about a card or a giveaway, whose answers the short report gives first.
 
-    A folder may hold a card's evidence, and every option below asks a question whose
-    answer the full report gives and the short one does not."""
+    A folder may hold anything, and every option below asks a question whose answer the full
+    report gives and the short one does not."""
     return bool(args.base_url) and not (
-        args.full or args.json or args.dir or args.card or args.seq or args.proof or args.holder_id
+        args.full or args.json or args.dir or args.seq or args.proof or args.holder_id
         or args.metadata or args.metadata_committed or args.artwork or args.tsa_root
-        or args.beacon or args.rank_statement or args.entrant_inclusion
     )
 
 

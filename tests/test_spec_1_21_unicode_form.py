@@ -482,8 +482,8 @@ class TestAnUnpairedSurrogateIsReportedNotRaised(unittest.TestCase):
 class TestTheProse(unittest.TestCase):
     def test_the_version_and_the_box(self):
         spec = _spec()
-        self.assertEqual(SPEC_VERSION, "1.34")
-        self.assertIn("**Version:** 1.34.", spec[:200])
+        self.assertEqual(SPEC_VERSION, "1.36")
+        self.assertIn("**Version:** 1.36.", spec[:200])
         self.assertRegex(spec, r"(?m)^\| 1\.21 \| ")
 
     def test_section_0_defines_utf8_once_for_every_string(self):

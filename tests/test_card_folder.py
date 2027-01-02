@@ -35,6 +35,11 @@ HEADING = "YOUR CARD'S FILES"
 ISSUANCE = "scorch-issuance-record-0b3c.json"
 LIMITED = "scorch-limited-edition-record-0b3c.json"
 NOT_CHECKED = "could not be checked. The report says why."
+NO_NUMBER = (
+    "matches entry 5 of the public record. Its number is unchecked. That needs the card's "
+    "second file.")
+#: Where another file could not be used, and may be the second one.
+NUMBER_UNCHECKED = "matches entry 5 of the public record. Its number is unchecked."
 FAILED = "FAILED its check. The report says why."
 
 
@@ -69,6 +74,10 @@ class CardFolder(unittest.TestCase):
                 handle.write(text)
 
     def run_cli(self, *argv):
+        """The full report, unless ``argv`` asks for another."""
+        return self.run_short("--full", *argv)
+
+    def run_short(self, *argv):
         def obtain(*_args, **_kwargs):
             self.fetched += 1
             artifacts = load_from_directory(self.log)
@@ -138,7 +147,10 @@ class TestTheAnswer(CardFolder):
 
     def test_an_altered_file_fails_and_takes_nothing_with_it(self):
         self.serve(ONE_CARD)
-        for what, was, digit in (("not as it is written", "", "00"), ("another value", ".", "0")):
+        # Evidence nobody could read names no card, so the number is not known to be looked at.
+        for what, was, digit, card in (
+                ("not as it is written", "", "00", NUMBER_UNCHECKED),
+                ("another value", ".", "0", "matches entry 5 of the public record.")):
             def change(name, text):
                 pattern = '("openingSecret":")' + was
                 self.assertNotIn('"openingSecret":"0', text)
@@ -150,7 +162,7 @@ class TestTheAnswer(CardFolder):
                 code, text = self.run_cli()
                 self.assertEqual(code, 1)
                 self.assertEqual(self.answers(text), {
-                    ISSUANCE: "matches entry 5 of the public record.", LIMITED: FAILED})
+                    ISSUANCE: card, LIMITED: FAILED})
 
     def test_an_altered_proof_fails(self):
         self.serve(FROM_A_PROOF)
@@ -214,7 +226,7 @@ class TestTheAnswer(CardFolder):
                 code, text = self.run_cli()
                 self.assertEqual(code, 2)
                 self.assertEqual(self.answers(text), {
-                    ISSUANCE: "matches entry 5 of the public record.", name: NOT_CHECKED})
+                    ISSUANCE: NUMBER_UNCHECKED, name: NOT_CHECKED})
                 self.assertIn("its name does not end in .json, so it was not read", unwrapped(text))
                 os.remove(os.path.join(self.card, name))
 
@@ -230,7 +242,7 @@ class TestTheAnswer(CardFolder):
             handle.write(digest)
         code, text = self.run_cli()
         self.assertEqual(code, 0)
-        self.assertEqual(self.answers(text), {ISSUANCE: "matches entry 5 of the public record."})
+        self.assertEqual(self.answers(text), {ISSUANCE: NO_NUMBER})
 
     def test_a_file_of_another_kind_is_named_and_not_examined(self):
         self.serve(ONE_CARD)
@@ -241,7 +253,7 @@ class TestTheAnswer(CardFolder):
         code, text = self.run_cli()
         self.assertEqual(code, 0, text[-3000:])
         self.assertEqual(self.answers(text), {
-            ISSUANCE: "matches entry 5 of the public record.",
+            ISSUANCE: NUMBER_UNCHECKED,
             **{name: NOT_CHECKED for name in others}})
         self.assertEqual(unwrapped(text).count("--card reads no other file"), len(others))
 
@@ -313,10 +325,10 @@ class TestTheAnswer(CardFolder):
 
     def test_a_shared_name_keeps_the_failure(self):
         report = Report()
-        report.card_files["one name"] = NOT_CHECKED
+        report.card_files["one name"] = cli.CARD_NOT_CHECKED
         for seq in (None, 5):
             cli._answer_card_file(report, "one name", seq)
-        self.assertEqual(report.card_files, {"one name": FAILED})
+        self.assertEqual(report.card_files["one name"].in_full(), FAILED)
 
     def test_json_gives_the_same_answers(self):
         self.serve(ONE_CARD)

@@ -29,9 +29,10 @@ under separate headings for the same reason.
 from __future__ import annotations
 
 import json
-from dataclasses import dataclass, field
+import textwrap
+from dataclasses import dataclass, field, replace
 from enum import Enum
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Set
 
 from .display import safe_json, safe_line
 
@@ -46,7 +47,7 @@ from .display import safe_json, safe_line
 #: them at 1.4 and 1.2 respectively — two numbers
 #: that must always agree, disagreeing, in a library whose consumers read
 #: the second one to decide what this build can do.
-SPEC_VERSION = "1.34"
+SPEC_VERSION = "1.36"
 
 #: Where every finding about the pull rates document (§9.9) says it is from. The short report
 #: leaves this out: the finding's own sentence names what it is about.
@@ -841,6 +842,38 @@ VERDICT_TEXT = {
 }
 
 
+#: What an :class:`Answer` came to. GOOD is a yes. NO is an answer that is not one: a code that
+#: is not on the list, a card's number since replaced. PARTLY is a yes with something left
+#: unchecked. Every state but GOOD puts a line of its own under VERIFIED (:data:`SHORT_ASKED`).
+GOOD, NO, PARTLY, UNCHECKED, FAILED_CHECK = "good", "no", "partly", "unchecked", "failed"
+
+
+@dataclass(frozen=True)
+class Answer:
+    """What one thing the reader asked about came to, in the words both reports give it. A
+    line break in ``text`` is where the short report begins another line.
+
+    ``advice`` is what the reader can do next, which only the short report prints."""
+
+    state: str
+    text: str
+    advice: str = ""
+    #: The entry a card's file was held to, and whether the file is of that one card alone.
+    entry: Optional[int] = None
+    one_card: bool = False
+    #: The file it is about, where the reader needs its name.
+    file: str = ""
+
+    def in_full(self) -> str:
+        """As the full report and ``--json`` give a card's file."""
+        why = " The report says why." if self.state in (UNCHECKED, FAILED_CHECK) else ""
+        name = " File: %s." % self.file if self.file else ""
+        return self.text.replace("\n", " ") + name + why
+
+
+#: What stands between an origin and a card's folder in :attr:`Report.source`.
+CARD_FILES_IN = ", and the card files in "
+
 #: How many findings of one kind the short report prints; it counts the rest.
 SHORT_FINDINGS = 3
 
@@ -869,6 +902,12 @@ SHORT_DEPARTED = "What was checked adds up, but something was not as it should b
 #: part of the record (§9.9). The second only where :meth:`Report.record_is_clear`.
 SHORT_FAILED_ELSEWHERE = "Something the website shows does not add up."
 SHORT_RECORD_CLEAR = "\nNothing wrong was found in the record."
+#: The same, where every failure is about what the reader asked about, and not the record.
+SHORT_FAILED_CARD = "Something about your card does not add up."
+SHORT_FAILED_DRAW = "Something you typed or saved for the giveaway check does not add up."
+#: Below the line for VERIFIED, where an answer is not a plain yes.
+SHORT_ASKED_UNCHECKED = "But part of what you asked could not be checked. Look at the top."
+SHORT_ASKED_NO = "That is about the public record. Your own answer is at the top."
 #: In place of the line for USAGE ERROR, where something was checked all the same.
 SHORT_UNFINISHED = "This run could not finish, so this is not a pass."
 
@@ -878,6 +917,21 @@ SHORT_LIMITS = [
     "Whether the whole record was ever replaced with a new one.",
     "Whether a pack or giveaway was fair. This run did not check one.",
 ]
+#: In place of the last, where the run asked about a giveaway.
+SHORT_LIMIT_FAIR = "Whether a pack or giveaway was fair."
+#: And what an answer does not show (limits 18 and 19).
+SHORT_LIMITS_CARD = [
+    "Who owns the card. A file can be copied.",
+    "Whether the card was taken back, if no entry says so yet.",
+]
+SHORT_LIMITS_ENTRY = ["Whose code it is, or why a code is not on the list."]
+SHORT_LIMITS_DRAW = [
+    "Who won. A place in the draw is not a prize.",
+    "Whether the list was locked before the random number came out.",
+]
+
+#: The heading over the answers of a giveaway check, in both reports.
+SHORT_GIVEAWAY = "YOUR GIVEAWAY CHECK"
 
 SHORT_FULL = "For the full report, add --full."
 SHORT_FOOTER = "These are the main limits, not all of them. " + SHORT_FULL
@@ -898,7 +952,23 @@ class Report:
     whole: Dict[str, int] = field(default_factory=dict)
     #: What each of a holder's own card files came to (``--card``), by its name: repeated
     #: beside the verdict, where the full report's thousand lines do not hide it.
-    card_files: Dict[str, str] = field(default_factory=dict)
+    card_files: Dict[str, Answer] = field(default_factory=dict)
+    #: The same of every code looked up, place checked and random number supplied (1.36), in
+    #: the order they were given.
+    entry_answers: List[Answer] = field(default_factory=list)
+    draw_answers: List[Answer] = field(default_factory=list)
+    #: The failures of a place or a random number the reader supplied. Each is that one's own
+    #: and none is about the record (§6.2v).
+    supplied_failures: List[Finding] = field(default_factory=list)
+    #: The failures of a card's own files: the file is not what it should be, or does not fit
+    #: its entry. One the supply scan found in a card that does fit its entry is not among
+    #: them, nor is one that evidence shows once it opened (§6.2s): those are the record's.
+    card_failures: List[Finding] = field(default_factory=list)
+    #: The metadataContentHash of every card whose file fitted its entry (``--card``).
+    card_metadata_hashes: Set[str] = field(default_factory=set)
+    #: The public identifier of every entry the reader asked about. The full report names them
+    #: in its findings; the short one is the one people share, and never does (§11).
+    asked_identifiers: List[str] = field(default_factory=list)
     #: SPEC §6.2s-§6.2u (1.23): the supply scan and every evidence outcome, in
     #: the shape of §13.28's MANIFEST.json, when the run held a format-6 entry or
     #: supply evidence was supplied. ``None`` otherwise, and then absent from JSON.
@@ -973,12 +1043,15 @@ class Report:
 
     def record_is_clear(self) -> bool:
         """Whether the report may say that nothing wrong was found in the record: some of it
-        was checked, and outside the pull rates, which are no part of it (§9.9), there is no
-        finding, nothing that could not be read or downloaded, and no note of anything out
-        of order."""
+        was checked, and outside the pull rates, which are no part of it (§9.9), and what the
+        reader supplied for a giveaway check, which is none either (§6.2v), there is no
+        finding, nothing that could not be read or downloaded, and no note of anything out of
+        order."""
         return self.verified_anything() and not any(
             finding.kind is not Kind.NOTE or finding.remarks
-            for finding in self.findings if not finding.where.startswith(PULL_RATES)
+            for finding in self.findings
+            if not finding.where.startswith(PULL_RATES)
+            and not _among(finding, self.supplied_failures)
         )
 
     def verdict(self) -> Verdict:
@@ -1076,7 +1149,12 @@ class Report:
         if self.card_files:
             out.append("YOUR CARD'S FILES")
             for name, answer in self.card_files.items():
-                out.append(paragraph("  - ", "%s: %s" % (name, answer), "    "))
+                out.append(paragraph("  - ", "%s: %s" % (name, answer.in_full()), "    "))
+            out.append("")
+        if self.entry_answers or self.draw_answers:
+            out.append(SHORT_GIVEAWAY)
+            for answer in self.entry_answers + self.draw_answers:
+                out.append(paragraph("  - ", answer.in_full(), "    "))
             out.append("")
         out.append("=" * 78)
         out.append("VERDICT: " + verdict.value)
@@ -1094,15 +1172,16 @@ class Report:
         # An origin can refuse one request (400) of a run that checked all the rest.
         looked = self.verified_anything() or bool(self.of_kind(Kind.INTEGRITY))
         said = SHORT_VERDICT_TEXT[verdict]
-        if verdict is Verdict.VERIFIED and departures:
-            said = SHORT_DEPARTED
-        elif verdict is Verdict.FAILED and all(
-                finding.where.startswith(PULL_RATES) for finding in self.of_kind(Kind.INTEGRITY)):
-            said = SHORT_FAILED_ELSEWHERE + (SHORT_RECORD_CLEAR if self.record_is_clear() else "")
+        if verdict is Verdict.VERIFIED:
+            said = (SHORT_DEPARTED if departures else said) + self._short_of_the_asked()
+        elif verdict is Verdict.FAILED:
+            said = self._short_failed()
         elif verdict is Verdict.USAGE and looked:
             said = SHORT_UNFINISHED
         out: List[str] = [paragraph(
-            "SCORCH PUBLIC RECORD CHECK: ", self.source.removeprefix("origin "), "  "), ""]
+            "SCORCH PUBLIC RECORD CHECK: ",
+            self.source.removeprefix("origin ").split(CARD_FILES_IN)[0], "  "), ""]
+        out += self._short_answers()
         out.append("VERDICT: " + verdict.value)
         out.append(said)
 
@@ -1112,8 +1191,8 @@ class Report:
                 continue
             out += ["", "%s (%d):" % (heading, len(items))]
             out += [
-                paragraph("- ", item.message if item.where.startswith(PULL_RATES)
-                          else item.render(), "  ")
+                paragraph("- ", self._without_codes(
+                    item.message if item.where.startswith(PULL_RATES) else item.render()), "  ")
                 for item in items[:SHORT_FINDINGS]
             ]
             if len(items) > SHORT_FINDINGS:
@@ -1124,7 +1203,8 @@ class Report:
         if checked:
             out += ["", "What it checked:"] + [paragraph("- ", line, "  ") for line in checked]
         if looked:
-            out += ["", "What this check can't tell you:"] + ["- " + line for line in SHORT_LIMITS]
+            out += ["", "What this check can't tell you:"]
+            out += ["- " + line for line in self._short_limits()]
             out += [paragraph("- ", line, "  ") for line in self.pull_rates_not_shown]
             out += ["", SHORT_FOOTER]
         else:
@@ -1134,6 +1214,89 @@ class Report:
         elif offer_save:
             out.append(SHORT_SAVE)
         return "\n".join(out)
+
+    def _without_codes(self, text: str) -> str:
+        for identifier in self.asked_identifiers:
+            text = text.replace(identifier, "(not shown here)")
+        return text
+
+    def _short_answers(self) -> List[str]:
+        """What the reader asked, before anything else: every file, code, place and random
+        number handed over has its line, and the ones that are no plain yes come first."""
+        out: List[str] = []
+        worst_first = (FAILED_CHECK, UNCHECKED, NO, PARTLY, GOOD)
+
+        def block(heading: str, answers: List[Answer]) -> None:
+            lines = [heading]
+            for answer in answers:
+                lines += [paragraph("- ", sentence, "  ") for sentence in answer.text.split("\n")]
+                if answer.file:
+                    lines.append(paragraph("  ", answer.file, "  "))
+            # What to do is said once, however many files or codes it goes for. It is this
+            # program's own text and repeats no value, so nothing marks where it continues.
+            for advice in dict.fromkeys(answer.advice for answer in answers if answer.advice):
+                lines += ["", *textwrap.wrap(advice, REPORT_WIDTH)]
+            out.extend(lines + [""])
+
+        if self.card_files:
+            files = sorted(self.card_files.items(), key=lambda f: worst_first.index(f[1].state))
+            held = [answer for _name, answer in files]
+            matched = [answer for answer in held if answer.one_card]
+            # One card, and nothing wrong with any file of it: no file needs naming.
+            if (len(matched) == 1 and len({answer.entry for answer in held}) == 1
+                    and len(held) <= 2 and matched[0].entry is not None):
+                others = [answer for answer in held if answer is not matched[0]]
+                block("YOUR CARD", [
+                    replace(matched[0], text="Your card " + matched[0].text)] + [
+                    replace(answer, text="It is " + answer.text) for answer in others])
+            else:
+                names = _last_parts([name for name, _answer in files])
+                block("YOUR CARD'S FILES", [
+                    replace(answer, text=answer.text[0].upper() + answer.text[1:], file=name)
+                    for name, (_path, answer) in zip(names, files)])
+        asked = self.entry_answers + self.draw_answers
+        if asked:
+            block(SHORT_GIVEAWAY, sorted(asked, key=lambda a: worst_first.index(a.state)))
+        return out
+
+    def _short_of_the_asked(self) -> str:
+        """What stands under VERIFIED beside the line about the record, so that no reader
+        takes the verdict for a yes to a question that did not get one."""
+        states = {answer.state for answer in
+                  [*self.card_files.values(), *self.entry_answers, *self.draw_answers]}
+        if states & {UNCHECKED, PARTLY, FAILED_CHECK}:
+            return "\n" + SHORT_ASKED_UNCHECKED
+        return "\n" + SHORT_ASKED_NO if NO in states else ""
+
+    def _short_failed(self) -> str:
+        """The line under FAILED. It blames the record only for a failure that may be its own:
+        one of the pull rates, of a card's file, or of a place or a random number the reader
+        supplied is said to be that. That the record is clear is never said beside a card's,
+        because either side of that comparison may be the one that is wrong."""
+        lines: List[str] = []
+        for finding in self.of_kind(Kind.INTEGRITY):
+            if finding.where.startswith(PULL_RATES):
+                lines.append(SHORT_FAILED_ELSEWHERE)
+            elif _among(finding, self.supplied_failures):
+                lines.append(SHORT_FAILED_DRAW)
+            elif _among(finding, self.card_failures):
+                lines.append(SHORT_FAILED_CARD)
+            else:
+                return SHORT_VERDICT_TEXT[Verdict.FAILED]
+        return "\n".join(dict.fromkeys(lines)) + (
+            SHORT_RECORD_CLEAR if self.record_is_clear() else "")
+
+    def _short_limits(self) -> List[str]:
+        limits = list(SHORT_LIMITS)
+        if self.entry_answers or self.draw_answers:
+            limits[-1] = SHORT_LIMIT_FAIR
+        if self.card_files:
+            limits += SHORT_LIMITS_CARD
+        if self.entry_answers:
+            limits += SHORT_LIMITS_ENTRY
+        if self.entry_answers or self.draw_answers:
+            limits += SHORT_LIMITS_DRAW if self.draw_answers else SHORT_LIMITS_DRAW[:1]
+        return limits
 
     def _short_checks(self) -> List[str]:
         """What the short report says was checked, and held. A requirement scored CHECKED
@@ -1170,7 +1333,9 @@ class Report:
                 {"kind": f.kind.value, "where": f.where, "message": f.message}
                 for f in self.findings
             ],
-            **({"cardFiles": safe_json(self.card_files)} if self.card_files else {}),
+            **({"cardFiles": safe_json({
+                name: answer.in_full() for name, answer in self.card_files.items()
+            })} if self.card_files else {}),
             "conformance": {
                 code: {
                     "requirement": CONFORMANCE_ITEMS[code],
@@ -1201,6 +1366,20 @@ CONTINUED = "| "
 
 #: How to read the report, said at its top.
 READING_NOTE = "  (a line beginning | continues the one above; text in '...' is quoted)"
+
+
+def _among(finding: Finding, findings: List[Finding]) -> bool:
+    """Whether it is one of them, and not merely worded as one is."""
+    return any(finding is other for other in findings)
+
+
+def _last_parts(paths: List[str]) -> List[str]:
+    """Each path's file name alone, where that still tells them apart: a downloaded record's
+    fills a line by itself. A path that had to be quoted or cut stays as it is shown."""
+    if any(path.startswith("'") or " " in path for path in paths):
+        return paths
+    names = [path.replace("\\", "/").rsplit("/", 1)[-1] for path in paths]
+    return names if len(set(names)) == len(names) else paths
 
 
 def _columns(text: str) -> int:

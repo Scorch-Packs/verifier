@@ -94,6 +94,7 @@ from .pull_rates import (
     UNAVAILABLE,
 )
 from .report import (
+    CARD_FILES_IN,
     SPEC_VERSION,
     AvailabilityError,
     CapabilityError,
@@ -1326,9 +1327,9 @@ def add_card_files(run: ArtifactSet, cards: ArtifactSet, directory: str) -> None
         if not (f.kind is Kind.NOTE and f.message.startswith("SEALED ISSUANCE EVIDENCE (§9.2")
                 and any(f.where.endswith(path) for path in sealed))
     ] + cards.findings
-    run.description += ", and the card files in %s" % shown_path(directory)
+    run.description += CARD_FILES_IN + shown_path(directory)
     # Every other file of the folder is named there too, but a metadata object only where
-    # something was found in it (``__main__._answer_card_metadata``).
+    # no card there carries its hash (``__main__._answer_card_metadata``).
     run.card_files = list(dict.fromkeys(
         [d.origin for d in cards.leaf_sets + cards.proofs + cards.supply_evidence]
         + [f.where for f in cards.findings]))

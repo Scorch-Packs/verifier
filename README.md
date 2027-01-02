@@ -81,7 +81,7 @@ No giveaway had opened. §12 of `SPEC.md` has the whole table.
 
 | Path | What it is |
 |---|---|
-| `SPEC.md` | The specification, **version 1.34**. **This implementation conforms to 1.34** |
+| `SPEC.md` | The specification, **version 1.36**. **This implementation conforms to 1.36** |
 | `verifier/` | The checker. Python's standard library only |
 | `quicknet/` | A separate checker for the public random numbers giveaways use (drand Quicknet), with its own `README.md` |
 | `fixtures/` | Sample files and test cases, with the answer each must give |

@@ -1,6 +1,6 @@
 # The Scorch Transparency Log — Format Specification
 
-**Version:** 1.34. **Status:** normative for entry format versions 1, 2, 3, 4, 5 and 6 — at format 4,
+**Version:** 1.36. **Status:** normative for entry format versions 1, 2, 3, 4, 5 and 6 — at format 4,
 for the entry types `card_issuance`, `draw_open`, `draw_digital_close`, `draw_snapshot`,
 `draw_void`, `draw_reschedule` and `pack_commitments`, at format 5 for `card_issuance`, `daily_root` and
 `correction`, and at format 6 for `card_issuance`, `supply_roster` and `card_supersession` (§6.2c). Since 1.24 it also defines a draw's ranking and an entrant's
@@ -23,6 +23,7 @@ said, or what the publisher did then, are dated by their version. What the publi
 
 | Version | What it changed |
 |---|---|
+| 1.36 | A short report may answer for a card or a giveaway entry, and what it must say of it (§11, §12's C10). No byte moved |
 | 1.34 | The numbers behind the pull rates: a document of present counts, which a verifier recalculates and holds to the sealed limits (§9.9, §12's C20, §11's limit 21). No byte moved |
 | 1.33 | A verifier may print a short report in place of its full one, and what it must say (§11, §12's C10). No byte moved |
 | 1.32 | Entry type `pack_commitments`, byte 10: one entry in each daily run for the packs resolved since the one before (§6.2x) |
@@ -6719,7 +6720,9 @@ description of what the arithmetic covers, and overstating any of them is forbid
 
 **A verifier MAY print a short report in place of its full one (1.33)**, for a run over an origin
 that asked no question of its own: no card, proof, holder, metadata, artwork, timestamp root,
-beacon, rank or entry. A short report MUST give the full report's verdict and exit code. It MUST
+beacon, rank or entry. Since 1.36 it MAY also print one for a run that asked only about a card's own
+documents (§6.2s, §9.2, §9.3), entry references (§6.2w), rank statements (§6.2v) or beacon records
+(§10.5). A short report MUST give the full report's verdict and exit code. It MUST
 count every integrity, capability and availability finding, by kind, and give at least the first of
 each. It MUST also count the notes that report a departure from this document which is no finding
 against the record — a publisher obligation not met, or a published digest that is not that of the
@@ -6733,6 +6736,28 @@ shown (limit 21); and, where the publisher publishes no document, or none for a 
 percentages were not checked. It MUST say how to get the full report, and the same program MUST
 be able to give it. Whatever else this document requires a verifier to say, state or report, its
 full report says; a short report MUST NOT contradict it, or claim more than it.
+
+**Where the run asked about a card or a giveaway (1.36)**, a short report MUST also give, before its
+verdict:
+
+- **the outcome of everything supplied**: each document, reference, statement and beacon record, by
+  itself or with the one it was checked with. It MUST NOT give a better outcome than the full report
+  does. One that failed, or that could not be checked, MUST be said there to have failed, or not to
+  have been checked, whatever the verdict is;
+- **that a card's number was not checked**, where its entry is at format 6, a bound roster before that entry
+  names its edition, and no supply evidence was supplied for it.
+
+A run refused for what it was asked, before anything was read, owes its usage error and no outcome.
+
+Where the verdict is VERIFIED and any of these outcomes is not a plain yes, it MUST say that the verdict
+is not the answer, or that part of what was asked could not be checked. A failure of a rank statement
+or a beacon record is that one's own, and it MUST NOT say that the record failed for it (§6.2v). It MUST
+NOT repeat an entry reference, or the public identifier made from one (§6.2j). Of a card, it MUST say
+that its owner is not shown, and that the card may have been taken back with no entry yet saying so
+(limit 18). Of a giveaway, it MUST say that no winner is named and that a place is not a prize, and, where
+it looked up a reference, that it does not show whose the entry is or why one is absent; where it was
+given a rank statement or a beacon record, that it does not show that the set was fixed before the round's
+value was known (limit 19). Of these, a run in which nothing was verified owes none.
 
 1. **The chain proves the PUBLISHED LEAF SETS have not been altered since publication.** It does
    not prove *supply* has not been altered, and the difference is not pedantry: limit 3 concedes

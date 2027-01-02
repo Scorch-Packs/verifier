@@ -753,11 +753,11 @@ class TestWhatTheReportDoesNotSay(unittest.TestCase):
 
 class TestTheDocumentAndTheVersion(unittest.TestCase):
     def test_the_version_everywhere(self):
-        self.assertEqual(SPEC_VERSION, "1.34")
-        self.assertIn("**Version:** 1.34.", _read("SPEC.md")[:400])
+        self.assertEqual(SPEC_VERSION, "1.36")
+        self.assertIn("**Version:** 1.36.", _read("SPEC.md")[:400])
         readme = _read("README.md")
-        self.assertIn("**version 1.34**", readme)
-        self.assertIn("**This implementation conforms to 1.34**", readme)
+        self.assertIn("**version 1.36**", readme)
+        self.assertIn("**This implementation conforms to 1.36**", readme)
         notes = _read("IMPLEMENTATION.md")
         self.assertIn("`fixtures/spec-1.32/`", notes)
         self.assertIn("test_spec_1_32_pack_commitments.py", notes)

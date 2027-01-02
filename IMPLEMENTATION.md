@@ -2,7 +2,7 @@
 
 To run the checker, read `README.md`; for its options, `USAGE.md`. Section numbers (§) are `SPEC.md`'s.
 
-**The code is written against SPEC 1.34.** It uses Python's standard library and nothing else, on Python 3.9 or
+**The code is written against SPEC 1.36.** It uses Python's standard library and nothing else, on Python 3.9 or
 newer.
 
 ## Three rules the code keeps
@@ -34,6 +34,7 @@ newer.
 | `verifier/pull_rates.py` | The numbers behind the pull rates (§9.9). It names no series and no group, and must not: every name comes from the document |
 | `verifier/anchors.py`, `verifier/rfc3161.py`, `verifier/der.py`, `verifier/x509.py`, `verifier/signatures.py` | Outside timestamps (§10) |
 | `verifier/report.py`, `verifier/display.py` | The report, its limits (§11), and showing outside text safely |
+| `verifier/answers.py` | What was asked about a giveaway, answered in plain words (§11) |
 | `quicknet/` | The drand Quicknet checker (§10.5). It imports nothing of `verifier/` |
 
 ## The sample files, and the tests that hold the code to them

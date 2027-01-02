@@ -779,7 +779,7 @@ class TestSupportIsNotAvailability(unittest.TestCase):
         self.assertIn("**That is support, not availability.**", nine_six)
         self.assertIn("a verifier MUST NOT infer from the publisher's code, or from a change having "
                       "merged, that a reschedule's document is available", nine_six)
-        self.assertIn("**Version:** 1.34.", spec[:400])
+        self.assertIn("**Version:** 1.36.", spec[:400])
 
     def test_C15_s_serviceable_cell_keeps_no_and_does_not_blame_the_route(self):
         """The §12 table's C15 cell answers "no" because no reschedule has been written, and
