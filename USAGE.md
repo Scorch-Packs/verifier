@@ -220,7 +220,7 @@ takes a prize is decided by determinations that are not arithmetic and that noth
 carries. An inclusion answer says whether one identifier is in one committed set. It is not
 identity, not eligibility, and not a right to anything; *not included* is not a reason, and
 receipt or acceptance of an entry is not inclusion. **Nothing here is a statement that a draw is
-publicly verifiable today**: when the live site was last measured, on 2027-01-01, no giveaway had
+publicly verifiable today**: when the live site was last measured, on 2027-01-02, no giveaway had
 opened, so there was no set to rank and no entry to look for (`SPEC.md` §12).
 
 A promotion's ranking (§6.2v, C18) is recomputed from the snapshot's published set, its committed

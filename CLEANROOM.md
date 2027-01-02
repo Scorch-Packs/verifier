@@ -71,6 +71,11 @@ about whether the record holds.
 **The live site measured again on 2027-01-01,** which moved no version: §12's second table, and the lines that date it.
 The same session wrote it, by running the checker and asking the site. It had read more of the publisher's code since.
 
+**The live site measured again on 2027-01-02,** after the first pack line was written there. It moved no version: §12's
+third table, the lines that date it, and the sentences that said no such entry existed. A session that had read the
+publisher's program for writing that line, and its job's log, wrote it, by running the checker and asking the site. It is
+not independent, and it decides nothing about whether the record holds.
+
 **The daily pack line, measured on 2026-12-31.** What §12 says of the publisher's writer, and the notes in §6.2c, in
 §13.35 and in `fixtures/spec-1.32/README.md`, come from the session that built that writer and had written §6.2x
 before it. None of it is independent. The checker, written by another session from the document alone, was then run

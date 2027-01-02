@@ -61,6 +61,7 @@ was given the `entries.json` of each of these 22 directories, and no leaf set or
 every entry hash `MANIFEST.json` calls reproduced, and refuses every run holding an element the manifest calls
 malformed or mismatched. It differs from the manifest in two places: it refuses PL09a, PL09b and PL12, which end
 incomplete for a verifier, and it walks PL11a and PL11b clean, whose defect is a document it was not given.
-`SPEC.md` §12 says what was measured. No file here changed.)*
+`SPEC.md` §12 says what was measured. No file here changed. The writer was switched on on 2027-01-02, and §12 has the
+measurement of its first entry.)*
 
 `MANIFEST.json` is SHA-256 `1941f9aa10c249d46e0a1261dc1b738c7dd710cd76f88719c202b206d7183e36`.

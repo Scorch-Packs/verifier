@@ -738,7 +738,7 @@ LIMITS: List[str] = [
 #: misleading without its ceiling.
 NOT_SERVICEABLE_AGAINST_THE_LIVE_PUBLISHER = (
     "CEILING: no verifier can be fully conforming against Scorch today, for reasons outside "
-    "this program. This is what the live site served when it was last measured, on 2027-01-01 "
+    "this program. This is what the live site served when it was last measured, on 2027-01-02 "
     "(§12); this run's own lines above say what this run obtained. "
     "The publisher's routes were open: GET /api/transparency/entries (§9.1) served the whole "
     "run, so C1, C2, C3, C8 and C16 could be run against the live origin, C11 over the document "

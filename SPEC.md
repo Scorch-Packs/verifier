@@ -160,7 +160,7 @@ one number today: the publisher writes at two.**
 
 | Version | Current value |
 |---|---|
-| `formatVersion` (entry format) | **6** for `card_issuance`, `supply_roster` and `card_supersession`; **5** for `daily_root`; **4** for the draw types *(the first four are read from the live site — §12 — whose `card_issuance` entries were written at 5 until its first `supply_roster`, `seq` 1 to 5. No draw entry and no `correction` has been written there. The draw types were read in the publisher's source; 1.19 defines `correction` at 5 — §6.2n. **1.32 defines `pack_commitments` at 4** — §6.2x — and the publisher writes none yet)* |
+| `formatVersion` (entry format) | **6** for `card_issuance`, `supply_roster` and `card_supersession`; **5** for `daily_root`; **4** for the draw types *(the first four are read from the live site — §12 — whose `card_issuance` entries were written at 5 until its first `supply_roster`, `seq` 1 to 5. No draw entry and no `correction` has been written there. The draw types were read in the publisher's source; 1.19 defines `correction` at 5 — §6.2n. **1.32 defines `pack_commitments` at 4** — §6.2x — and the live site has served one since 2027-01-02)* |
 | leaf format | **5** for `daily_root`, **4** for `card_issuance` *(1.19 defines 5 — §3.2; whole-ledger entries were at 3 until it was written — §12)* |
 | `leafSetFormatVersion` | 1 |
 | `proofFormatVersion` | 1 |
@@ -1521,7 +1521,7 @@ revision of this document resolves **before any such entry is written**, and nev
 resolves by guessing: a verifier hashes this type under this byte, at format 4, and no other type
 under it at any format. Formats 4, 5 and 6 stay open. *(Measured again on 2026-12-31: the
 publisher's map gives byte 10 to `pack_commitments` and to nothing else, so no such conflict arose.
-Its writer is built and switched off, and the live site serves no such entry — §12.)*
+Its writer was then built and switched off. The live site has served such an entry since 2027-01-02 — §12.)*
 
 **The type also decides what a leaf set means** — not a byte rule, and the place an implementation
 most easily goes wrong. A `daily_root`'s or a `correction`'s leaf set is the whole live ledger at a
@@ -4438,7 +4438,7 @@ holds that pack's value. *(Informative. A pack's **result** is the document the 
 database commits when it resolves a paid pack: the cards the pack holds and the randomness they were
 drawn with. The publisher calls it the pack's manifest, and this document does not define it. The
 publisher is to write one `pack_commitments` in each scheduled daily run, before that run's
-`daily_root`. It writes none yet: §12.)*
+`daily_root`. It wrote its first on 2027-01-02: §12.)*
 
 **The entry.** At `formatVersion` 4 with `entryType` `"pack_commitments"`, every member of §6.1 that
 format 4 defines is present, `drawOpenSeq` included, and a verifier MUST refuse as **malformed** an
@@ -7399,7 +7399,7 @@ this document it is about. None is a measurement of the live site, and none is a
 | it ranks the snapshot's frozen members, refuses to draw unless the stored commitment is the snapshot document's `entrySetHash`, and draws on the promotion's current round | §6.2v's `E`, `D` and the round in force | every input of a ranking is a member this document already publishes or a round the chain names |
 | it records a ranking and every selection in its database only: no entry type, document or route carries a ranking, a rank, a selection, a prize or a winner's identifier | §6.2v, §11.19 | there is no published result to bind. C18 recomputes the order, and a rank statement is the operator's. A verifier cannot say how many ranks take a prize, and MUST NOT name a winner |
 | the qualification margin and the reschedule lead are published nowhere, nor is a round's attestation disposition | §6.2o, §11.14 | whether a superseded round lacked a timely attestation, and whether a reschedule came at or after that round's deadline, are not checkable by anyone outside: never a finding, and never a pass |
-| its map gives byte 10 to `pack_commitments` and to no other type. Its writer of that type is built, at entry format 4, and switched off | §6.2c, §6.2x | read on 2026-12-31. No such entry is written until the publisher switches the writer on, and the live site served none on 2027-01-01 |
+| its map gives byte 10 to `pack_commitments` and to no other type. Its writer of that type was built, at entry format 4, and switched off | §6.2c, §6.2x | read on 2026-12-31. The writer was switched on later: *Measured again on the live site, 2027-01-02*, below |
 
 **What the publisher owes, and nothing published can show.** This document states these as obligations, and a
 verifier MUST NOT claim to have checked them beyond what §6.2s's order and §6.2t's five rules reach:
@@ -7460,6 +7460,24 @@ document, and ended VERIFIED. It supersedes the counts in the table above. The r
 | all four `daily_root` leaf sets are served and hold no leaf; the four entries were written at 09:25 or 09:26 UTC on four days running | §9.2, §6.2r, §11.16 | the public listing was still empty (C3). Four entries do not show that a schedule was fixed in advance or is kept |
 | the log holds no draw entry and no `pack_commitments` | §6.2h, §6.2x | C12, C13, C15, C18 and C19 still have nothing to run on, and no pack is under an entry |
 | every bundle's `anchors` is empty | §9.4, §10 | as before: no outside party has attested any entry |
+
+**Measured again on the live site, 2027-01-02.** From the same address, in the same way, from 12:30 UTC, minutes after
+the publisher's writer of `pack_commitments` wrote its first entry there. This repository's verifier ran over the whole
+run and over §9.9's document, and ended VERIFIED. It supersedes the counts in the two tables above, and every sentence
+and row above that says this writer is switched off, or that the log holds no `pack_commitments`. The rest still holds.
+
+| Measured again | Section | Consequence |
+|---|---|---|
+| the log holds one `pack_commitments`: `seq` 84, at entry format 4, `leafCount` 256, `publishedAt` 12:26 UTC that day | §6.2x, §0.3 | **C1, C2 and C8 ran over an entry of this type on the live origin for the first time: its hash and its link held, and its salt is no other entry's.** It shows nothing about any pack, and nothing published says how many packs are under it, or whether any is (§11.20) |
+| it stands after that day's `daily_root`, `seq` 71, and the twelve companions of it | §6.2x | no finding. §6.2x has the publisher write the entry before the day's `daily_root`, and asks nothing of a verifier about it. One entry does not show that one is written each day |
+| §9.2 and §9.6 answer `404` for `seq` 84 | §6.2x, §9.2, §9.6 | nothing under its root is published, as §6.2x says |
+| `headSeq` 84: eleven `card_issuance`, one `supply_roster`, five `daily_root`, sixty-six `card_supersession` and the `pack_commitments` | §9.1 | C1, C2, C8 and C16, as before |
+| all five `daily_root` leaf sets are served and hold no leaf; the five entries were written at 09:25 or 09:26 UTC on five days running | §9.2, §6.2r, §11.16 | as before (C3) |
+| §9.9's document is served, and its limits and percentages held | §9.9 | C20, as before |
+| the log holds no draw entry, and every bundle's `anchors` is empty | §6.2h, §9.4, §10 | as before |
+
+**Not measured on the live site.** The entry came after that day's `daily_root` because the writer was switched on
+between two of the day's runs. That was read from the log of the publisher's own job.
 
 **How the counts are kept.** A verifier's per-requirement report is a statement about the record,
 so it is held to the same classes as everything else, and every artifact is counted **once**:
@@ -10707,7 +10725,7 @@ verifier nor the publisher's code. Its tree was checked against §13.5's roots f
 written from §0.5, §6.2c, §6.2x, §7.3 and §9.6 before any verifier could read the type. **There is no publisher
 witness**: the publisher writes no `pack_commitments` (§12). One construction from the prose, and **not** the
 independent-implementer exercise of §13.1–§13.7. *(That was so when these vectors were written. Since 2026-12-31 the
-publisher's database reproduces PT01, PL01 and PL02, with its writer built and switched off: §12 says what that
+publisher's database reproduces PT01, PL01 and PL02, with its writer then built and switched off: §12 says what that
 witness is and is not. No value below changed.)*
 
 **PT01, the tree.** Three packs and 253 padding values. Nothing a verifier reads carries any of this: it is here

@@ -54,7 +54,7 @@ It does not mean more than that. In particular:
 - **It does not show that the record is complete, or that what was first written in it was true.** One party
   writes it, and could write a whole new one. Only somebody outside who recorded an earlier entry could tell.
 - **It does not show when an entry was written**, unless an outside timestamp covers it. None did when the live
-  site was last measured, on 2027-01-01.
+  site was last measured, on 2027-01-02.
 - **It does not check any pack**, or that a giveaway's rules were followed. It names no winner.
 - **It does not show that the number of cards left is true, that each card is in the right group, or that packs follow
   the pull rates.** It recalculates the percentages from the numbers Scorch publishes, and checks that every numbered
@@ -63,9 +63,12 @@ It does not mean more than that. In particular:
 The short report names the main limits. The full report prints the whole list, which is §11 of `SPEC.md`, and it is
 part of the answer.
 
-**What there is to check today**, measured on the live site on 2027-01-01: the entries themselves, the daily
-lists, which held no card yet, the published limit on each numbered card, and the numbers behind the pull rates.
-No giveaway had opened. §12 of `SPEC.md` has the whole table.
+**What there is to check today**, measured on the live site on 2027-01-02: the entries themselves, the daily
+lists, which held no card yet, the published limit on each numbered card, the numbers behind the pull rates, and the
+first pack line. No giveaway had opened. §12 of `SPEC.md` has the whole table.
+
+**A pack line** is an entry that seals what is in any new packs since the last line. Scorch plans to write one each
+day. It does not say what is in the packs, or how many there are. You can't check your own pack against it yet.
 
 ## Checking more
 
