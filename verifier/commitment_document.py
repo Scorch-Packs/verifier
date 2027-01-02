@@ -7,7 +7,9 @@ Official Rules hash and the frozen terms a promotion opened under. Since SPEC
 same, and their documents state a count and an entry-set digest (§6.2g): the
 digital entries final at online close, and the frozen set a draw is ranked
 over — the snapshot's beside the drand round its draw is to use (``drandRound``,
-§6.2i). The entry commits the digest, so the entry's own hash (§6.3) reproduces
+§6.2i). Since 1.37 a close's document at version 2 states neither: one digest
+(§6.2y) covers its count, its set and a value the publisher keeps, and this
+module says that the count was not shown. The entry commits the digest, so the entry's own hash (§6.3) reproduces
 without the document. Whether a published document is the one committed is a
 separate question, asked here, and its answer is one of four:
 
@@ -31,8 +33,8 @@ also "malformed". Only after the digest holds is the document read — its froze
 envelope (``commitment``, which must name the ENTRY's type, and
 ``documentVersion``), then the version gate, then the version's rules — the
 last of them that the bytes are the SCJ serialization of what they say — and,
-for a close or a snapshot, one rule of meaning: an empty set states the empty
-set's digest (§6.2g). A ``draw_void`` (§6.2k) is bound the same
+for a close at version 1 or a snapshot, one rule of meaning: an empty set states
+the empty set's digest (§6.2g). A ``draw_void`` (§6.2k) is bound the same
 way; its rule of meaning is that the snapshot it names lies between its open
 and itself. What else a void's document says — that the snapshot it names is
 its promotion's, that the round is that snapshot's, and the publisher's clock —
@@ -97,10 +99,11 @@ COMMITMENT_DOCUMENT_TYPES = (
 DRAW_OPEN_DOCUMENT_VERSIONS = (1,)
 
 #: SPEC §0.3 — each draw type's document has a ``documentVersion`` sequence of
-#: its own, never shared: version 1 of a close is not version 1 of an open.
+#: its own, never shared: version 1 of a close is not version 1 of an open, and
+#: version 2 (1.37) is a close's alone.
 DOCUMENT_VERSIONS = {
     DRAW_OPEN: DRAW_OPEN_DOCUMENT_VERSIONS,
-    DRAW_DIGITAL_CLOSE: (1,),
+    DRAW_DIGITAL_CLOSE: (1, 2),
     DRAW_SNAPSHOT: (1,),
     DRAW_VOID: (1,),
     DRAW_RESCHEDULE: (1,),
@@ -135,6 +138,19 @@ ENTRY_SET_MEMBERS = {
     DRAW_DIGITAL_CLOSE: ("commitment", "documentVersion", "entryCount", "entrySetHash"),
     DRAW_SNAPSHOT: ("commitment", "documentVersion", "drandRound", "entryCount", "entrySetHash"),
 }
+
+#: SPEC §6.2h (1.37) — the members of a close's document at documentVersion 2.
+#: Neither of version 1's two is among them: a document that states either is
+#: malformed, whatever else it holds.
+SEALED_CLOSE_MEMBERS = ("commitment", "documentVersion", "sealedEntrySetHash")
+
+#: What a report says beside every bound close at documentVersion 2 (§6.2h: "a
+#: verifier MUST say that the count was not shown"). It is the same for every such
+#: close, because nothing a verifier is given tells one from another.
+COUNT_NOT_SHOWN = (
+    "The number of online entries was not shown. Scorch locked it in, and nothing published "
+    "lets you check it."
+)
 
 #: SPEC §6.2k — a void's document at documentVersion 1: exactly six members.
 DRAW_VOID_MEMBERS = (
@@ -425,15 +441,44 @@ class EntrySetDocument:
     drand_round: Optional[int] = None
 
 
-def read_entry_set_document(
-    raw: bytes, entry: Entry, where: str = "commitment document"
-) -> EntrySetDocument:
+@dataclass(frozen=True)
+class SealedCloseDocument:
+    """A draw_digital_close commitment document at documentVersion 2, as committed
+    (§6.2h, 1.37). It has no count, and no member here stands for one: code that
+    asks this document for ``entry_count`` fails, and never reads a zero."""
+
+    commitment: str
+    document_version: int
+    sealed_entry_set_hash: str
+
+
+def _read_sealed_close(parsed: Dict[str, Any], version: int, raw: bytes, where: str):
+    """SPEC §6.2h's version 2, after §6.2f's steps 3 and 4: exactly its three members,
+    the digest's spelling, and the SCJ bytes. **There is no step 6**: the document
+    states no count to hold the empty set's rule to, and §6.2y's digest of no entries
+    cannot be told from any other."""
+    _exact_members(parsed, SEALED_CLOSE_MEMBERS, where)
+    digest = parsed["sealedEntrySetHash"]
+    if not isinstance(digest, str) or not _ENTRY_SET_HASH_RE.match(digest):
+        raise CommitmentDocumentError(
+            "%s.sealedEntrySetHash must be 'sha256:' followed by 64 lowercase hex characters "
+            "(§6.2h, §6.2y)" % where,
+            where=where,
+        )
+    _require_scj(parsed, raw, where, DRAW_DIGITAL_CLOSE)
+    return SealedCloseDocument(
+        commitment=DRAW_DIGITAL_CLOSE, document_version=version, sealed_entry_set_hash=digest
+    )
+
+
+def read_entry_set_document(raw: bytes, entry: Entry, where: str = "commitment document"):
     """SPEC §6.2h and §6.2i — read bytes ALREADY SHOWN to hash to a close's or a
     snapshot's slot, in §6.2f's order: JSON object; the frozen envelope, whose
     ``commitment`` must be ``entry``'s OWN type — a draw_open's or the other
     draw type's document committed in this slot is malformed, whatever it says;
-    the version gate; exactly the type's members in their shapes — a close's
-    four, a snapshot's those four and ``drandRound``; the SCJ bytes; and last,
+    the version gate; exactly the version's members in their shapes — a close's
+    three at version 2, which ends there (:func:`_read_sealed_close`), its four at
+    version 1, a snapshot's those four and ``drandRound``; the SCJ bytes; and last,
     §6.2f's step 6, the one rule of meaning the format can check without the
     entries: a document stating ``entryCount`` 0 states the empty set's digest
     for this entry's type and ``drawOpenSeq``, and one stating any other count
@@ -447,6 +492,8 @@ def read_entry_set_document(
     a draw used (§6.2i)."""
     kind = entry.entry_type
     parsed, version = _read_committed_envelope(raw, where, kind)
+    if kind == DRAW_DIGITAL_CLOSE and version == 2:
+        return _read_sealed_close(parsed, version, raw, where)
 
     # -- documentVersion 1 --------------------------------------------------------
     _exact_members(parsed, ENTRY_SET_MEMBERS[kind], where)
@@ -1127,6 +1174,16 @@ def verify_commitment_document(
                 document.superseded_round,
                 document.drand_round,
             )
+        )
+    elif isinstance(document, SealedCloseDocument):
+        # §6.2y: never that the digest was recomputed, and nothing about the number.
+        said = (
+            "it commits which digital entries of the open at seq %d were final at online close, "
+            "and how many, by one digest, %s. %s That digest was NOT recomputed, and cannot be: "
+            "it also covers a random value the publisher keeps (§6.2y), and it was checked for "
+            "form only. Nothing here shows the set held every digital entry, or no mail-in one "
+            "(§6.2h, §11.14)."
+            % (entry.draw_open_seq, document.sealed_entry_set_hash, COUNT_NOT_SHOWN)
         )
     else:
         said = _WHAT_IT_STATES[entry.entry_type] % {

@@ -1027,7 +1027,7 @@ class TestInAFolder(unittest.TestCase):
 class TestTheDocumentAndTheVersion(unittest.TestCase):
     def test_the_requirement_and_the_limit_are_the_specifications(self):
         spec = " ".join(text_of("SPEC.md").split())
-        self.assertEqual(SPEC_VERSION, "1.36")
+        self.assertEqual(SPEC_VERSION, "1.37")
         self.assertIn("| **C20** | %s |" % CONFORMANCE_ITEMS["C20"], spec)
         specified = spec[spec.index("21. **A recalculated pull rate"):].split(" --- ", 1)[0]
 

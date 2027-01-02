@@ -46,7 +46,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from dataclasses import dataclass, field
-from typing import Any, Dict, List, Optional, Sequence, Set, Tuple
+from typing import Any, Callable, Dict, List, Optional, Sequence, Set, Tuple
 
 from .canonical_json import (
     MAX_SAFE_INTEGER,
@@ -83,6 +83,7 @@ from .entry_set_pages import (
     PUBLISHED_ENTRY_SETS,
     REQUEST_LIMIT,
     EntrySetWalk,
+    parse_page,
     walk_entry_set,
 )
 from .pull_rates import (
@@ -859,7 +860,24 @@ def _walk_saved_entry_set(seq: int, pages: Dict[int, str]) -> Tuple[EntrySetWalk
     walk = walk_entry_set(
         seq, get_page, shown_path(os.path.join(os.path.dirname(first), "entry-set-%d-*.json" % seq))
     )
+    if not walk.pages:
+        walk.another_page_reads = any(
+            _reads_as_a_page(get_page, number) for number in sorted(pages) if number > walk.requested
+        )
     return walk, sorted(number for number in pages if number > walk.requested)
+
+
+def _reads_as_a_page(get_page: Callable[[Optional[str], int], Tuple[bytes, str]], number: int) -> bool:
+    """Whether the saved page ``number`` is one of §9.7's at documentVersion 1. It is asked
+    only where the walk read none, and its answer matters to one kind of close (1.37)."""
+    try:
+        raw, where = get_page(None, number)
+        if len(raw) > MAX_ENTRY_SET_PAGE_BYTES:
+            return False
+        parse_page(raw, where)
+    except VerifierError:
+        return False
+    return True
 
 
 def _walk_saved_entries(pages: Dict[int, str], max_entries: int) -> Tuple[EntriesWalk, List[int]]:
@@ -1211,15 +1229,16 @@ def load_from_directory(
     for seq, pages in sorted(entry_set_files.items()):
         walk, unread = _walk_saved_entry_set(seq, pages)
         artifacts.entry_sets[seq] = walk
-        for number in unread:
-            artifacts.findings.append(
-                Finding(
-                    Kind.NOTE,
-                    shown_path(pages[number]),
-                    "page %d of entry %d's entry set was not reached by the walk, which stopped "
-                    "at page %d, and was not examined." % (number, seq, walk.requested),
-                )
+        walk.unreached = [
+            Finding(
+                Kind.NOTE,
+                shown_path(pages[number]),
+                "page %d of entry %d's entry set was not reached by the walk, which stopped "
+                "at page %d, and was not examined." % (number, seq, walk.requested),
             )
+            for number in unread
+        ]
+        artifacts.findings.extend(walk.unreached)
 
     for path in unclassified:
         artifacts.findings.append(

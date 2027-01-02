@@ -331,7 +331,7 @@ class TestTheRule(unittest.TestCase):
         ):
             self.assertIn(owed, rule)
         self.assertIn("| **C10** | %s | yes |" % reports.CONFORMANCE_ITEMS["C10"], spec)
-        self.assertEqual(reports.SPEC_VERSION, "1.36")
+        self.assertEqual(reports.SPEC_VERSION, "1.37")
 
     def test_the_short_limits_are_the_ones_it_names(self):
         said = " ".join(reports.SHORT_LIMITS)

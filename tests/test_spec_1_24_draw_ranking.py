@@ -1034,9 +1034,9 @@ class TestTheCommandLine(unittest.TestCase):
 class TestTheDocumentAndTheReport(unittest.TestCase):
     def test_the_version_and_its_box(self):
         spec = _spec()
-        self.assertEqual(SPEC_VERSION, "1.36")
-        self.assertEqual(verifier.SPEC_VERSION, "1.36")
-        self.assertIn("**Version:** 1.36.", spec[:200])
+        self.assertEqual(SPEC_VERSION, "1.37")
+        self.assertEqual(verifier.SPEC_VERSION, "1.37")
+        self.assertIn("**Version:** 1.37.", spec[:200])
         self.assertRegex(spec, r"(?m)^\| 1\.24 \| ")
 
     def test_the_new_sections_stand_where_the_document_says(self):
@@ -1115,7 +1115,7 @@ class TestTheDocumentAndTheReport(unittest.TestCase):
     def test_the_readme_states_the_version_and_the_new_checks(self):
         with open(os.path.join(ROOT, "README.md"), "rb") as handle:
             readme = handle.read().decode("utf-8")
-        self.assertIn("**version 1.36**", readme)
+        self.assertIn("**version 1.37**", readme)
         with open(os.path.join(ROOT, "IMPLEMENTATION.md"), "rb") as handle:
             self.assertIn("fixtures/spec-1.24/", handle.read().decode("utf-8"))
         self.assertIn("--entrant-inclusion", readme)

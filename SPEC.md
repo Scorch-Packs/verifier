@@ -1,6 +1,6 @@
 # The Scorch Transparency Log — Format Specification
 
-**Version:** 1.36. **Status:** normative for entry format versions 1, 2, 3, 4, 5 and 6 — at format 4,
+**Version:** 1.37. **Status:** normative for entry format versions 1, 2, 3, 4, 5 and 6 — at format 4,
 for the entry types `card_issuance`, `draw_open`, `draw_digital_close`, `draw_snapshot`,
 `draw_void`, `draw_reschedule` and `pack_commitments`, at format 5 for `card_issuance`, `daily_root` and
 `correction`, and at format 6 for `card_issuance`, `supply_roster` and `card_supersession` (§6.2c). Since 1.24 it also defines a draw's ranking and an entrant's
@@ -23,6 +23,7 @@ said, or what the publisher did then, are dated by their version. What the publi
 
 | Version | What it changed |
 |---|---|
+| 1.37 | A close's document has a version 2, which commits the number of digital entries and does not show it (§6.2h, §6.2y, §11's limit 14). No earlier byte moved |
 | 1.36 | A short report may answer for a card or a giveaway entry, and what it must say of it (§11, §12's C10). No byte moved |
 | 1.34 | The numbers behind the pull rates: a document of present counts, which a verifier recalculates and holds to the sealed limits (§9.9, §12's C20, §11's limit 21). No byte moved |
 | 1.33 | A verifier may print a short report in place of its full one, and what it must say (§11, §12's C10). No byte moved |
@@ -147,7 +148,7 @@ pull rates document's.)*
 | `entriesFormatVersion` | §9.1 — the shape the chain's entries are served in: `1`, the single document (1.1–1.15), and since 1.16 `2`, a page of the walk | `entriesFormatVersion` in the document or the page |
 | `bundleFormatVersion` | §10.2 anchor bundle | `bundleFormatVersion` in the anchor bundle |
 | `formatVersion` (card metadata) | §2.2 metadata object — which of its closed schemas the object is held to, and so which members are hashed | inside the metadata object only |
-| `documentVersion` (a draw commitment document — and, since 1.23, a `supply_roster`'s) | §6.2f, §6.2h, §6.2i, §6.2k, §6.2o, §6.2q — **one sequence per document type**, never shared | inside the committed document only |
+| `documentVersion` (a draw commitment document — and, since 1.23, a `supply_roster`'s) | §6.2f, §6.2h, §6.2i, §6.2k, §6.2o, §6.2q — **one sequence per document type**, never shared; on a close's, also which digest it states (§6.2g at 1, §6.2y at 2) | inside the committed document only |
 | `documentVersion` (an entry-set page) | §9.7 — the page's shape, **and the identifier construction its `entries` use** (§6.2j) | in every §9.7 page; a sequence of its own, never a commitment document's |
 | `supplyEvidenceFormatVersion` (1.23) | §6.2s — the supply evidence document a rostered card's holder holds | inside that document only; no published artifact carries it |
 | `pullRatesFormatVersion` (1.34) | §9.9 — the document of the numbers behind the pull rates, **and the rule its percentages are rounded by** | inside that document only |
@@ -166,7 +167,8 @@ one number today: the publisher writes at two.**
 | `entriesFormatVersion` | 2 *(1.16: a page of the walk, which is what the publisher serves — §9.1)* |
 | `bundleFormatVersion` | 1 |
 | `formatVersion` (card metadata) | **2** *(1.22 defines it — §2.2. Version 1 stays defined and is what every version-1 hash was and is computed under; nothing re-issues a version-1 object at 2. That the publisher writes 2 is recorded from earlier readings of it and was not measured by 1.22 — §12)* |
-| `documentVersion` (`draw_open`, `draw_digital_close` and `draw_snapshot` documents) | 1 for each *(none has been written on the live site, so none is served — §12)* |
+| `documentVersion` (`draw_open` and `draw_snapshot` documents) | 1 for each *(none has been written on the live site, so none is served — §12)* |
+| `documentVersion` (a `draw_digital_close` document) | **2** *(1.37 defines it — §6.2h. Version 1 stays defined, and a publisher writes no new one. Neither has been written on the live site — §12)* |
 | `documentVersion` (a `draw_void` document) | 1 *(none has been written on the live site — §12)* |
 | `documentVersion` (a `draw_reschedule` document) | 1 *(1.20: none has been written on the live site — §12. The publisher's code serves one — §9.6)* |
 | `documentVersion` (an entry-set page) | 1 *(no set has been published on the live site — §9.7, §12)* |
@@ -538,8 +540,8 @@ exactly. A verifier MUST therefore reject any parsed `seq`, `leafCount`, `serial
 `publishedAt`, `correctsSeq`, `drawOpenSeq`, `leafIndex` or `treeSize` outside that range, as a
 **malformed document**, before using it — and, in a `draw_open`'s committed document (§6.2f),
 `documentVersion`, `entriesCloseAtMs` and `mailReceiptDeadlineAtMs`; in a `draw_digital_close`'s
-or a `draw_snapshot`'s (§6.2h, §6.2i), `documentVersion` and `entryCount`, and in a
-`draw_snapshot`'s also `drandRound`; and in a `draw_void`'s (§6.2k), `documentVersion`, `drandRound`
+or a `draw_snapshot`'s (§6.2h, §6.2i), `documentVersion` and `entryCount` (a close's at version 2
+has no `entryCount`), and in a `draw_snapshot`'s also `drandRound`; and in a `draw_void`'s (§6.2k), `documentVersion`, `drandRound`
 and `snapshotSeq`.
 
 ---
@@ -1856,11 +1858,12 @@ tables in step 5 as that type's; step 6 is asked of those four types only, each 
    the committed document, and this verifier cannot read its rules.
 5. **Structure.** Exactly the members and types of the two tables above, and `D` byte-for-byte the
    SCJ serialization of what it parses to. If not: **malformed**.
-6. **Meaning** — the document against its own entry. A close or a snapshot (§6.2g): when
+6. **Meaning** — the document against its own entry. A close at `documentVersion` 1, or a snapshot (§6.2g): when
    `entryCount` is `0`, `entrySetHash` is the empty-set digest for `E`'s type and `drawOpenSeq`,
    and when `entryCount` is not `0`, `entrySetHash` is not that digest. A void (§6.2k):
    `E.drawOpenSeq < snapshotSeq < E.seq`. A reschedule (§6.2o, 1.20): the void's rule, and
-   `supersededRound < drandRound`. If not: **malformed**. A `draw_open` has no step 6.
+   `supersededRound < drandRound`. If not: **malformed**. A `draw_open` has no step 6, and neither has
+   a close at `documentVersion` 2, which states no count to ask about (1.37, §6.2h).
    *(The second half was always true of an honest document — the count is hashed, so the empty
    set's digest is `n = 0`'s alone — and was not stated here until a review found a sealed close of three
    entries stating the empty set's digest bound and VERIFIED. It
@@ -1870,7 +1873,7 @@ tables in step 5 as that type's; step 6 is asked of those four types only, each 
 
 | Outcome | When | Channel |
 |---|---|---|
-| **bound** | steps 1–6 held — 1–5 for a `draw_open` | — |
+| **bound** | steps 1–6 held — 1–5 for a `draw_open`, and for a close at `documentVersion` 2 | — |
 | **failed** | step 2 | integrity |
 | **malformed** | step 3, 5 or 6 | integrity |
 | **unsupported** | step 4 — or, after step 2, a document past the verifier's bound on nesting (1.29, §9.8) | capability |
@@ -1893,7 +1896,9 @@ of a void, and since 1.20 of a reschedule.)*
 it.** A promotion can hold any number of entries, and a document that listed them would be
 unbounded. So each carries a **count** and one 32-byte **digest** of the set, and the set itself is
 committed only through that digest. *(Since 1.11 the set is also published — beside the
-commitment, in bounded pages, never inside it (§9.7).)*
+commitment, in bounded pages, never inside it (§9.7). Since 1.37 a close's document at version 2
+carries neither a count nor this digest, but §6.2y's, which covers both the count and the set. What
+this section says of a close is said of one at version 1.)*
 
 **The construction.** For an entry `E` of type `draw_digital_close` or `draw_snapshot`, and a set
 of `n` entry identifiers:
@@ -1998,10 +2003,11 @@ subsets of the close's count for it. The publisher's own rule forbids publishing
 from which an individual entry's route or cancellation can be inferred by correlating them. Under
 sealed names a close's digest is over strings nobody outside can compute or test, so neither the
 difference nor the search has anything to work on. **What stays public, and is still owed:** the
-close's entry, its document — count and digest — and every attestation of the entry. **What a
+close's entry, its document — at version 1 its count and digest, and since 1.37, at version 2, one
+digest and no count (below) — and every attestation of the entry. **What a
 verifier can then check of the close:** its entry (this table, §6.3, §6.4's lifecycle pass), its
-document (§6.2f: obtained, bound to the slot, its envelope, its four members and SCJ bytes), and
-§6.2g's empty-set rule; and that is the whole of it. *(Read from the publisher's source:
+document (§6.2f: obtained, bound to the slot, its envelope, its version's members and SCJ bytes), and,
+at version 1, §6.2g's empty-set rule; and that is the whole of it. *(Read from the publisher's source:
 its database digests a close over the sealed identifier of each frozen member and a snapshot over each
 member's public identifier, and its database refuses a close
 digested any other way; its entry-set route answers a close `404` without reading a member; the commitment
@@ -2013,7 +2019,7 @@ these does not hold:
 
 | Member | Value |
 |---|---|
-| `leafCount` | exactly `0` — the entry count is in the document, never here |
+| `leafCount` | exactly `0` — never the entry count, which a version-1 document states and nothing states at version 2 |
 | `merkleRoot` | 32 bytes, bare hex: `SHA256(D)`, the digest of the commitment document `D` (below) |
 | `tierStats` | present, and exactly `[]` |
 | `correctsSeq` | `0` |
@@ -2027,8 +2033,36 @@ own `seq`. It sets no rule on `leafCount`; this document does, because the type 
 Whether the `seq` it names is a `draw_open` — and whether that open has another close — is a
 question about the chain, not the entry, and §6.4's fourth pass asks it.
 
-**The commitment document, `documentVersion` 1.** `D` is the SCJ serialization (§1) of a JSON
-object with exactly these four members:
+**The commitment document, `documentVersion` 2 (1.37).** `D` is the SCJ serialization (§1) of a JSON
+object with exactly these three members:
+
+| Member | Type | Value |
+|---|---|---|
+| `commitment` | string | exactly `"draw_digital_close"` |
+| `documentVersion` | integer | `2` |
+| `sealedEntrySetHash` | string | `sha256:` followed by 64 lowercase hex characters: §6.2y's digest of the number of digital entries, their sealed identifiers and the close's nonce, under this entry's `drawOpenSeq` |
+
+So `D` is one line of UTF-8, 150 bytes whatever the number of entries:
+
+```
+{"commitment":"draw_digital_close","documentVersion":2,"sealedEntrySetHash":"sha256:<hex>"}
+```
+
+**A publisher MUST write every close at version 2, whatever the number of its entries, zero included.**
+One that hid the count of some closes only would show which closes had something to hide. *Why it is hidden:* the
+snapshot's count is public, and it has to be, because its whole set is (§9.7). A close's count beside
+it gives, all but cancellations, the number of mail-in entries; and a close of none says that every
+member of the snapshot came by mail, which is every winner's route. Nothing
+the publisher publishes may let one person's route be inferred, and a total is no exception. **The count is
+still committed:** the digest covers
+it, so the publisher cannot later state another, and whoever it hands
+the nonce, the count and the sealed identifiers to can recompute the digest (§6.2y). No artifact this
+document defines carries them. **A verifier MUST say that the count was not shown**, and MUST NOT say
+that it was checked, or what it is.
+
+**The commitment document, `documentVersion` 1.** What a close stated until 1.37. It stays defined, a
+verifier reads it, and that a close is at version 1 is no finding. `D` is the SCJ serialization (§1)
+of a JSON object with exactly these four members:
 
 | Member | Type | Value |
 |---|---|---|
@@ -2045,11 +2079,14 @@ So `D` is one line of UTF-8 with no whitespace, no BOM and no trailing newline:
 
 **Bound by §6.2f's order of questions**, with step 3 requiring `commitment` to be
 `"draw_digital_close"` — so a `draw_open`'s or a `draw_snapshot`'s document, committed in a close's
-slot, is malformed, whatever it says — and step 6 asking §6.2g's empty-set rule.
+slot, is malformed, whatever it says — step 5 asking the members of the version the document declares,
+and step 6 asking, at version 1 only, §6.2g's empty-set rule.
 
-**What it means.** The publisher committed, at this `seq`, to exactly `entryCount` digital entries
-of the promotion the open at `drawOpenSeq` began, as final at online close, and cannot add one, drop
-one or restate the count without the change showing. **What it does not commit:** which entries
+**What it means.** The publisher committed, at this `seq`, to an exact number of digital entries
+of the promotion the open at `drawOpenSeq` began, and to which they are, as final at online close. At
+version 1 it stated the number, as `entryCount`, and cannot add an entry, drop one or restate the count
+without the change showing. At version 2 it stated no number, and the same change shows only to someone
+it has given the nonce, the count and the identifiers. **What it does not commit:** which entries
 those are, to anyone without the set — and since 1.14 nobody outside the publisher holds it, so to
 nobody outside; that every digital entry made before the close is in it, or
 that each in it was lawful; any mail-in entry; any person, account or customer datum; randomness, a
@@ -2142,10 +2179,10 @@ and the draw's ranking record and the beacon it consumes must be that round's. T
 reads a round only as a JavaScript safe integer of at least 1 — this member's range exactly.)*
 
 Bound by §6.2f's order of questions, step 3 requiring `"draw_snapshot"` and step 6 asking §6.2g's
-empty-set rule. **The two documents share four members and mean different things, and only the
+empty-set rule. **The snapshot's document and a close's at version 1 share four members and mean different things, and only the
 snapshot's carries a round**, which is why `commitment` names the type, why the type byte is inside
 the digest, and why step 3 compares the document's `commitment` with the ENTRY's type rather than
-accepting any draw type. A close commits no round: its document is §6.2h's four members exactly,
+accepting any draw type. A close commits no round: its document is exactly the members §6.2h gives its version,
 and one that carries `drandRound` is malformed (§13.14's E12).
 
 **What it means.** The publisher committed, at this `seq`, to exactly `entryCount` entries as the
@@ -2221,8 +2258,8 @@ mail-in entry, so a snapshot identifier absent from its close's published set na
 entry, and a close identifier absent from its snapshot's named a cancellation. **Since 1.14 it is
 not**: a close's set is published nowhere and is digested over §6.2l's sealed identifiers, which
 share nothing an outsider can test with these, so no published artifact, alone or beside another,
-names an entry's route or a cancellation between close and snapshot. What remains is aggregate —
-the two counts (§11.14). *(Informative, read from the publisher's source:
+names an entry's route or a cancellation between close and snapshot. What remained was aggregate —
+the two counts — and since 1.37 a close's document states none (§6.2h, §11.14). *(Informative, read from the publisher's source:
 the database derives the stored identifier from the entry's id by this construction, as a
 generated column of the frozen membership, so the identifier published and the identifier hashed
 cannot differ; and the publisher's own tests hold its function and that column to the vector
@@ -2372,7 +2409,8 @@ is the publisher's clock.
 ### 6.2l The sealed close identifier (1.14)
 
 **The string a close's digest names an entry by — and that nothing publishes.** Since 1.14 a
-`draw_digital_close`'s §6.2g digest is over these identifiers of its members, one per entry, and no
+`draw_digital_close`'s digest — §6.2g's, and since 1.37, at `documentVersion` 2, §6.2y's — is over
+these identifiers of its members, one per entry, and no
 artifact this document defines carries one (§6.2h, §9.7). They are here so that whoever does hold
 the entries — the publisher, an auditor it admits, a future revision — computes the same digest,
 and so that an implementer knows what a close's digest is over; **a verifier never computes one**,
@@ -2399,9 +2437,10 @@ characters — and only the domain differs. The domain string contains no `0x00`
 **What it is, and is not.** Two SHA-256 outputs under two domains share nothing a reader can test:
 without an entry's id and its code key nobody can compute either name from the other, and no artifact
 publishes either, so a reader holding a snapshot's public identifiers has no candidate to test against a close's
-digest. It is **deterministic and keyed by no secret** — a close is recomputable from its frozen
-members for as long as they are kept, and there is no key whose loss would leave a historical close
-unverifiable or whose holder could choose another digest. It is **not a secret against an insider**:
+digest. It is **deterministic and keyed by no secret** — a close at version 1 is recomputable from its
+frozen members for as long as they are kept, and there is no key whose loss would leave it
+unverifiable or whose holder could choose another digest. *(At version 2 the digest also covers a
+nonce, which the publisher has to keep with them — §6.2y. The identifiers are the same.)* It is **not a secret against an insider**:
 anyone holding an entry's id can compute it, which is why it is published nowhere — a published one
 would let a holder of one id test that entry's membership of the close, and so its route. **A
 verifier MUST NOT ask for, or require, a sealed identifier**, and MUST NOT try to compute one from
@@ -4493,6 +4532,49 @@ when the publisher began writing them, and whether a run of its job was missed, 
 format. A verifier MUST NOT count a `pack_commitments` as a whole-ledger entry, compare its
 `leafCount` with any leaf set, or read its `leafCount` as supply.
 
+### 6.2y The sealed entry-set digest (1.37)
+
+**What a close's document at version 2 states in place of a count and a §6.2g digest.** One 32-byte
+value over the number of digital entries, their §6.2l sealed identifiers, and a **nonce** that the
+publisher makes for that close and keeps. **A verifier never computes one**: no artifact carries the
+nonce, the count or the identifiers. The construction is here so that the publisher and anyone it
+hands them to compute the same value.
+
+```
+sealedEntrySetPreimage =
+    utf8("scorch:sealed-entry-set:v1")  // 26 bytes, ASCII, NO length prefix, not NUL-terminated
+ || u8(3)                               // §6.2c's byte for draw_digital_close, the only type that has one
+ || u64(drawOpenSeq)                    // the close's own drawOpenSeq
+ || closeNonce                          // exactly 32 raw bytes, NO length prefix
+ || u64(n)                              // the number of digital entries
+ || lp(utf8(id_1)) || … || lp(utf8(id_n))
+
+sealedEntrySetHash = "sha256:" || hex(SHA256(sealedEntrySetPreimage))    // 71 characters, lowercase hex
+```
+
+- **The identifiers** are the §6.2l sealed identifiers of the close's members, under §6.2g's rules 1 to 4:
+  strictly ascending in the order of their UTF-8 bytes, none twice, and `n` may be `0`. So a close of
+  `n` entries hashes `75 + 68n` bytes.
+- **The nonce** is 32 bytes from a cryptographically secure random source, made for one close and used for no
+  other. It is hashed as bytes, never as hex. The publisher MUST keep it with the close's members for as
+  long as it keeps them, because without it nobody can recompute the digest, and MUST NOT publish it.
+  Whoever holds it can test any count for which they can name the identifiers, and **zero needs no
+  identifier at all.**
+
+**Why a nonce, where §6.2l needs none.** §6.2g's digest of an empty set depends only on values the entry
+publishes, so anyone could compute it and see that a close held nothing, though its document stated no
+count. The nonce makes the digest of an empty set as unguessable as any other. The document is the
+same size for every close, and the entry around it says nothing of the number either (`leafCount` is `0`,
+always).
+
+**What a verifier checks:** the member's form, in the document bound to the entry's slot (§6.2f), and
+nothing more. It MUST report that the count was not shown, and it MUST NOT compare the digest with
+§6.2g's empty-set digest, report it as recomputed, or say anything about the number of digital entries.
+
+**The version.** Version 1 is the tag `scorch:sealed-entry-set:v1`. A later construction is a new tag and a
+revision of this document. So is any document that would publish a close's nonce, and that one has to
+say what publishing it gives away.
+
 ### 6.3 The entry preimage and the entry hash
 
 ```
@@ -5644,13 +5726,20 @@ whose digest held. *(The publisher's `404` for a close says, in its body, that t
 entries by count and digest and its members are not published; a verifier needs neither the status
 nor the sentence, because §9.5's `404` is also what a shut publication and a missing entry answer.
 It knows a close by the chain's entry.)* **A close's set that a verifier holds anyway** — saved in a
-directory, or served by an origin that still serves one — is walked and recomputed by every rule
+directory, or served by an origin that still serves one — beside a document at version 1 is walked and recomputed by every rule
 below, exactly as a snapshot's: what a verifier is handed is checked, never trusted, and a close's
 set that breaks a rule or does not recompute to the committed digest is **integrity**. One that
 recomputes is reported as recomputed, with a **publisher obligation** note: its members were
 published, which §6.2h forbids. That note is not integrity — the arithmetic holds, and the
 publication is a breach of the publisher's privacy obligation, as §4's reused salt is — and it is
-not capability or availability; it moves no verdict.
+not capability or availability; it moves no verdict. **Beside a bound document at version 2 it is
+integrity (1.37):** a page states a count and a §6.2g digest as its close's commitment, and that
+document states neither, so the page misstates it. **One page is enough, whether or not the rest was
+obtained.** A verifier that has read one page of the shape below for such a close reports that one
+finding, and asks none of the walk's or the recomputation's questions of the set. It repeats no count
+from a page, and does not say how many identifiers it read (§6.2y). Where it read no such page, the
+outcome is the one the table below gives for what it did meet. Nothing is recomputed: the nonce is not
+on a page, and a verifier MUST NOT ask for one.
 
 **The page, `documentVersion` 1.** `Content-Type: application/json; charset=utf-8`, a JSON object
 with exactly these ten members:
@@ -5721,7 +5810,8 @@ Rules 5 and 6 bound the walk: a verifier that has read the first page knows the 
    `documentVersion` this verifier does not implement, leaves the set uncompared; C11's finding is
    the one that counts.
 3. **The pages state the commitment**: their `entryCount` and `entrySetHash` are the document's.
-   Others are **integrity**: the pages misstate the commitment they claim to publish (S18).
+   Others are **integrity**: the pages misstate the commitment they claim to publish (S18). A close
+   whose document is at version 2 never comes this far: one page was enough, above (1.37).
 4. **Recompute.** §6.2g's digest of the concatenated identifiers, under the ENTRY's type byte and
    `drawOpenSeq` — the 41-byte head, then each identifier length-prefixed — and compare it with the
    document's `entrySetHash`. Equal, and the published list is exactly the committed set. Unequal is
@@ -5746,6 +5836,7 @@ and MUST NOT recompute one over the pages it did obtain: a prefix of a set is no
 | A set offered for an entry this verifier does not support | **capability** |
 | A set offered for a supported entry whose type commits none | **integrity** |
 | A supported close's set not held — not offered, and not requested (1.14) | **sealed**: not owed and not a finding; nothing recomputed |
+| One page or more of a supported close's set held anyway, beside a bound document at version 2 (1.37) | **integrity**, one finding: a page states a count and a digest the document does not |
 | A supported close's set held anyway, and recomputed (1.14) | recomputed, with a **publisher obligation** note — never integrity, capability or availability |
 
 **Bounds.** A full page is about 70 KB. A verifier MAY bound what it reads of one page, at no less
@@ -5783,7 +5874,7 @@ require anything else. What a set does disclose is §6.2j's: one pseudonym per e
 anyone who holds the entry's code key. *(Until 1.14 it also disclosed — by the difference between a
 close's set and its snapshot's — which snapshot members were mail-in entries, and which close
 members were cancelled. Since 1.14 a close's set is published nowhere, and that difference does not
-exist; the two counts still do (§11.14).)* **An entrant's check of their own inclusion is a walk of
+exist; and since 1.37 a close's count is not published either (§6.2h, §11.14).)* **An entrant's check of their own inclusion is a walk of
 this set like anyone's (1.24, §6.2w)**: a verifier MUST NOT send an entry's reference, or a cursor
 chosen from it, to this route.
 
@@ -6946,11 +7037,16 @@ value was known (limit 19). Of these, a run in which nothing was verified owes n
     set. **Since 1.14 a close's set is sealed** (§6.2h): its digest is over identifiers no artifact
     publishes, so nobody outside recomputes a non-empty close's digest, or can tell it from any other
     32 bytes; a close's count and digest are committed and shown unrestated, and nothing more. Only
-    the snapshot's set — the set a draw is ranked over — is recomputed. **What the two counts still
-    show is aggregate:** their difference is the live mail-in entries less the digital entries
-    cancelled between close and snapshot, and a close of no digital entry says every snapshot member
-    came by mail. No artifact names which entry is which, and whether the counts themselves should be
-    published is the publisher's open question, not this document's.
+    the snapshot's set — the set a draw is ranked over — is recomputed. **Since 1.37 a
+    close's document states no count** (`documentVersion` 2, §6.2h), so a verifier cannot say how
+    many digital entries were committed, or whether there were any; it says that the count was not
+    shown. The publisher can prove the number to somebody it gives everything §6.2y's digest covers,
+    and nothing published proves it. *(At version 1 the close's count was public, and its difference
+    from the snapshot's is the live mail-in entries less the digital entries cancelled between the
+    two. Whether to publish it was an open question of the publisher's until version 2.)* **What is left is a guess:**
+    the snapshot's count is public, and so is every card the log records, and somebody who
+    sets one beside the other may estimate how many entries came with no card. That names no entry, and
+    no artifact does.
     **A match shows nothing about membership:** an identifier is a pseudonym that names no
     person and no source (§6.2j), and nothing shows that the close held every digital entry and no
     mail-in one, that the snapshot's set is complete or its entries eligible, that a cancelled grant
@@ -7284,7 +7380,8 @@ adds none, moves one outcome of C3 and puts a limit on a key C14 reads; 1.26 add
 outcome of C3, and says what C14 reports of an anchor a run's bound left unjudged; 1.27 adds none, and
 says it of an anchor that holds more than a verifier reads; 1.28 adds none, and says it of any document,
 and of an OpenTimestamps proof; 1.29 adds none, and says it of a document that nests deeper than a verifier
-reads; 1.34 adds C20, the numbers behind the pull rates, and said "nineteen MUSTs" until then.)*
+reads; 1.34 adds C20, the numbers behind the pull rates, and said "nineteen MUSTs" until then; 1.37 adds none, and gives
+a close's document a second version, which C11 binds and C12 reports sealed, as before.)*
 
 **What was read from the publisher's source.** The publisher's code is not public, so nobody outside can
 repeat these. Each was read, at some time between October and December 2026, by whoever wrote the part of
@@ -7320,6 +7417,8 @@ verifier MUST NOT claim to have checked them beyond what §6.2s's order and §6.
   are ordered by their bytes; nonces and padding are unpredictable and kept; an entry is written in each daily
   run whether or not a pack was resolved. That a pack is committed before its randomness is public is the
   publisher's own statement, and a verifier's output MUST NOT say more than §11's limit 20 does.
+- **For a close** (§6.2h, §6.2y): it is at `documentVersion` 2 whatever the number of its entries; its nonce is 32
+  unpredictable bytes used for no other close, kept with the close's members and never published.
 - **For a draw** (§6.2v, §6.2w): a frozen set is never changed to resolve an error, there is no reroll and no
   replacement chosen by an operator, and every entrant, one with no account included, is given what they need to
   check their own inclusion.
@@ -7426,7 +7525,8 @@ so it is held to the same classes as everything else, and every artifact is coun
   since 1.14, **sealed** — a supported close whose set the verifier does not hold, which is owed by
   nothing, recomputes nothing and is no finding (§9.7). A close's set the verifier does hold is given
   the outcome its walk and recomputation reach, as a snapshot's is, and when it is recomputed the
-  report carries §9.7's publisher obligation note. **A set not obtained whole is not one whose digest
+  report carries §9.7's publisher obligation note; but beside a bound document at version 2 one page of
+  it is **failed** (integrity), and no walk or recomputation is asked (1.37). **A set not obtained whole is not one whose digest
   was recomputed, and a sealed set is neither**: C12 MUST NOT read as checked on the strength of a
   bound document, of the digest a page states, or of a sealed close, and it reports how many closes
   it counted sealed apart from every other outcome.
@@ -10855,3 +10955,95 @@ page would give, and a verifier cannot tell the two apart. One that reads `rate`
 PR06. One that checks only the percentages passes PR17. One that compares sums before editions reports PR19 twice. One
 that calls an edition unsealed when a roster's document is missing accuses PR24, and one that does it for a fragment
 accuses PR26. One that prints a name as it came lets PR28h write its own verdict.
+
+### 13.37 The close that states no count (1.37)
+
+**Where they come from.** Every value below was built from this document's prose alone, §6.2y's digest, §6.2l's
+identifiers, §6.2h's document and §6.3's preimage, by a script using only `hashlib`, `struct` and `json`, which read
+neither this repository's verifier nor the publisher's code. It first rebuilt §13.19's sealed digest and the entry
+hashes of its P01. Every expectation was written from §6.2f, §6.2h, §6.2y, §9.7 and §12 before any verifier could read
+version 2. **There is no publisher witness** (§12).
+
+**The digests (§6.2y),** over the sealed identifiers of the first three entry ids of §13.19's table, in the order of their
+bytes. Nonce A is the 32 bytes `30` to `4f`, and nonce B the 32 bytes `b0` to `cf`. They are for these vectors and for no
+real close.
+
+| Vector | `drawOpenSeq` | Nonce | The set | Bytes hashed | `sealedEntrySetHash` |
+|---|---|---|---|---|---|
+| SE-three | 2 | A | the three | 279 | `sha256:ebe1b1047f7fdf19cf06c3354e34dce72c5ffd6f89f63e5562e9e236d7e72cfe` |
+| SE-three-B | 2 | B | the three | 279 | `sha256:4edb62d2093deb00a1d41d0b313889cf3109aeace9fe68f70202ffb421ed3b01` |
+| SE-three-open-1 | 1 | A | the three | 279 | `sha256:f209c6359878815c5000824d1af62b4bc6aec0153d10c218904e200cd7b514ed` |
+| SE-none | 2 | A | none | 75 | `sha256:689ecde8f8cca3b9ce44be11cdb2912d9ef019122c699538254608f6b11d556c` |
+| SE-none-B | 2 | B | none | 75 | `sha256:7e58897a717151fdcb8810d219f12f61da158db66ace662b35693500ba32210c` |
+
+SE-none's preimage, all 75 bytes:
+
+```
+73636f7263683a7365616c65642d656e7472792d7365743a7631               "scorch:sealed-entry-set:v1"
+03                                                                 u8(entryType): draw_digital_close
+0000000000000002                                                   u64(drawOpenSeq)
+303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f   closeNonce: nonce A, raw
+0000000000000000                                                   u64(n)
+```
+
+Two mistakes, over SE-three's inputs: the nonce hashed as 64 characters of hex gives
+`bc31afd96d1195dc7552992ef4069291675ef4eec8a47d0bd35d9acf9ba611b7`, and the identifiers in descending order give
+`a2101eb5d6bf1533830bb982af347d73366f2e54fd1e9fec488d92f5cc71cdfd`. Neither is a §6.2y digest.
+
+**SC01's document,** 150 bytes, whose SHA-256 is `017e45e5557dc2a995070e6ef435138b665a123f112c5d93e43f742074de4d21`:
+
+```
+{"commitment":"draw_digital_close","documentVersion":2,"sealedEntrySetHash":"sha256:ebe1b1047f7fdf19cf06c3354e34dce72c5ffd6f89f63e5562e9e236d7e72cfe"}
+```
+
+**SC01's run** is §13.19's P01 with this document at `seq` 3. Entries 1 and 2, the other two documents and the
+snapshot's two pages are P01's byte for byte, and every other member of entries 3 and 4 is P01's too. **SC02's** is §13.19's
+P02 in the same way, with SE-none-B's digest. Each row is a directory under `fixtures/spec-1.37/`, laid out as §13.16's. Where
+a row changes a document, its slot and both entry hashes are rebuilt, so that the document is the only defect, unless
+the row says otherwise.
+
+| Vector | `seq` 3's `merkleRoot` | `seq` 3's `entryHash` | `seq` 4's `entryHash` |
+|---|---|---|---|
+| SC01 | `017e45e5557dc2a995070e6ef435138b665a123f112c5d93e43f742074de4d21` | `e0c0fadca7010d5e7ff76096d45782ce7d454fa3cd994334d8a8003b2594a2e7` | `420de24c1aec863c749280358643840b02979222d8026af591e56610305e73c0` |
+| SC02 | `e51acc74c69b4c374621489cf03efc84f3d925c85fc3c4e603c899d05c81ef7a` | `45a9560ca0b00816cb09fbc898198e2464485694bead7552d1dec7ca88bed7af` | `6d1de59364de568983e30e3b23872d569efe193aeb05c14af5ca2e47b6418ee8` |
+| SC05 | `0e6150f02c08dfe5f9733fea314d444d23b958d56d0d0dfca91706f2424205f0` | `83de32e400f2d3b858cfb3144dc4a5463317458be71c19de8608475e6b66214b` | `7f046f23c676c1d934c2b52d6327ea7f0a8fbbf3e7d5e273953298e79ae60121` |
+| SC06 | `8c36ef48619d0869e64b7e52d36f8b9c7a839a9e4036cd1749e8ac480ea95da9` | `304e0348ef14bf141a6efa6c8c50f3c21677088aff7adcd256b5e6aefd87d46b` | `16adc8d9861422c75f9c03dd4cbf6ac354375b012aa882cf6b7c6b06333649e3` |
+| SC07 | `c48092b786f38d2386d659252fe68d2a6f2bd9dcde805e3d97357ad06e39f2e2` | `56260a07ec3dc0c16b2a1097b4ba55bfacb1d3d20977d41f70f65312b98f3a23` | `fb99cd4debc76c3587e1791466415a3036c1a77e12792706a736ccfc7c29d3b9` |
+| SC08 | `a7db8d7a55c0add1fe917f87a10cd87096fff5abccb85bc2e97b7f5c26d45d5e` | `31d0cad9768732dac6fa18afbc50f6bf639859a73e7040a49691327e92e9db61` | `d91210bb474d0586f1af2057bbdf57c4f01682dd24068bf59f6e78c75824a130` |
+| SC09 | `318340440a8d5d399acf96f2ff729342da80eff5a64c99e51c5b0ac54123abc4` | `d73bf9e1722b25f9e7142f46c79f9c6f7ac806362d4f318ba5f7754f08969762` | `ab1189ac9572fdf7b1a7f16814a905219d5862aefdaddbd321a0a77bb29ea1c1` |
+| SC10 | `3504490164bf579feaa25b99dc7eb74871bfa06c96482fa1884aa8f0a1b51270` | `5f2a0be604ecec5c3a833f46bb5ec631937aaa40aa4201ec5412fa0a2b26b8d6` | `6be038703ff33ed1ae73f8340f38ef3a046ec96d89d48480c64620e16f4bc5d7` |
+
+"Commitment" and "Entry set" name only the outcomes that are not **bound** and not, for the snapshot, **recomputed**.
+No run has a chain problem.
+
+| Vector | The case | Commitment | Entry set | Verdict |
+|---|---|---|---|---|
+| **SC01** | an honest close at version 2, three entries; the snapshot's set offered whole | all bound; the close's count reported as not shown | 3 sealed, no finding | VERIFIED |
+| **SC02** | an honest close at version 2 with no entries, and a snapshot of the one mail-in entry | as SC01's, and nothing says that the close was empty | 3 sealed, no finding | VERIFIED |
+| **SC03** | SC01 without the close's document | 3 unavailable: availability | 3 sealed | INCOMPLETE |
+| **SC04** | SC01, the document offered for 3 stating SE-three-B's digest, its slot and every entry unchanged | 3 failed at the digest; nothing in it read | 3 sealed | FAILED |
+| **SC05** | a version-2 document that also states `entryCount` 3 | 3 malformed: a member version 2 does not have | 3 sealed | FAILED |
+| **SC06** | a version-2 document with §13.19's `entrySetHash` in place of its own member | 3 malformed | 3 sealed | FAILED |
+| **SC07** | SC01's digest in upper-case hex, after a lower-case `sha256:` | 3 malformed | 3 sealed | FAILED |
+| **SC08** | SC01's members under `documentVersion` 1 | 3 malformed: version 1 has other members | 3 sealed | FAILED |
+| **SC09** | SC01's members under `documentVersion` 3 | 3 unsupported: capability | 3 sealed | INCOMPLETE |
+| **SC10** | SC01's members with `documentVersion` first | 3 malformed: not the SCJ bytes of what it says | 3 sealed | FAILED |
+| **SC11** | SC01, and §13.19's P09 page offered for the close | all bound | 3 failed: the pages state a count and a digest the document does not | FAILED |
+| **SC12** | SC01's close, then a snapshot whose document is at `documentVersion` 2 | 4 unsupported: capability | 3 sealed; 4 offered and not compared, C11's finding being the one that counts | INCOMPLETE |
+
+SC12's snapshot document has 167 bytes, and is, with its SHA-256 and the hash of the entry at `seq` 4:
+
+```
+{"commitment":"draw_snapshot","documentVersion":2,"drandRound":33477412,"sealedEntrySetHash":"sha256:ebe1b1047f7fdf19cf06c3354e34dce72c5ffd6f89f63e5562e9e236d7e72cfe"}
+
+SHA-256   -> 49a2394ad06be551db4a122af347b1822350c6333330f2b86182446c787f2eb1
+entryHash -> 582091823a1d115cf1ab97e69ae7a2e66b1346e89d90d41d6c2e9c84a038fd54
+```
+
+**What these catch.** A 1.34 verifier reads SC01 and SC02 as INCOMPLETE. One that asks the empty-set rule of a version-2 close
+has no count to ask it with, and one that invents `0` for the missing member refuses SC01. One that keeps version 1's
+member list refuses SC01 or passes SC05 and SC06, and one that lets either version's members stand under the other passes
+SC08. One that implements "version 2" for every draw document passes SC12, whose snapshot states no count. One that reports a
+close's set as recomputed because its pages agree with each other passes SC11. **One that says "no entries" of SC02, or "0", has
+told the reader what this version exists to keep back,** and something the publisher alone can know.
+**No verdict of §13.1 to §13.36 changes, and no byte of any earlier vector.**

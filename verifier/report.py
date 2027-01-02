@@ -47,7 +47,7 @@ from .display import safe_json, safe_line
 #: them at 1.4 and 1.2 respectively — two numbers
 #: that must always agree, disagreeing, in a library whose consumers read
 #: the second one to decide what this build can do.
-SPEC_VERSION = "1.36"
+SPEC_VERSION = "1.37"
 
 #: Where every finding about the pull rates document (§9.9) says it is from. The short report
 #: leaves this out: the finding's own sentence names what it is about.
@@ -468,18 +468,24 @@ LIMITS: List[str] = [
     "publisher committed, at that entry, to that Official Rules content hash and those terms, "
     "and that it cannot now restate them without the change being visible. It does not show "
     "that any Rules text a reader holds has that hash, or that the Rules say those terms — no "
-    "published artifact carries the Rules document. A bound draw_digital_close or "
-    "draw_snapshot document shows that the publisher committed to that entry count and that "
-    "entry-set digest — and a snapshot, to that drand round — and cannot restate any of them "
-    "unseen. Where this run obtained a set's published identifiers whole (§9.7), it recomputed "
-    "the digest from them, and a match shows the published list is EXACTLY the committed set; "
+    "published artifact carries the Rules document. A bound draw_snapshot document, or a "
+    "draw_digital_close's at version 1, shows that the publisher committed to that entry count "
+    "and that entry-set digest — and a snapshot, to that drand round — and cannot restate any of "
+    "them unseen. Where this run obtained a set's published identifiers whole (§9.7) and the entry's "
+    "document states its digest, it recomputed the digest from them, and a match shows the published list is EXACTLY the committed set; "
     "where it did not (C12), it recomputed nothing beyond the empty set. A CLOSE'S SET IS "
     "SEALED (§6.2h): its digest is over identifiers no artifact publishes, so nobody outside "
-    "recomputes a non-empty close's digest or can tell it from any other 32 bytes — its count "
-    "and digest are committed and unrestated, and nothing more; only the snapshot's set is "
-    "recomputed. What the two counts still show is aggregate: their difference is the live "
-    "mail-in entries less the digital entries cancelled between close and snapshot, and no "
-    "artifact names which entry is which. A match shows nothing "
+    "recomputes a non-empty close's digest or can tell it from any other 32 bytes — what it "
+    "states is committed and unrestated, and nothing more; only the snapshot's set is "
+    "recomputed. SINCE 1.37 A CLOSE'S DOCUMENT STATES NO COUNT (version 2, §6.2y), so this "
+    "program cannot say how many digital entries were committed, or whether there were any; it "
+    "says that the count was not shown. The publisher can prove the number to somebody it gives "
+    "everything that digest covers, and nothing published proves it. At version 1 the close's "
+    "count was public, and its difference from the snapshot's is the live mail-in entries less "
+    "the digital entries cancelled between the two. What is left is a guess: the snapshot's "
+    "count is public, and so is every card the log records, and somebody who sets one beside "
+    "the other may estimate how many entries came with no card. No artifact names which entry "
+    "is which. A match shows nothing "
     "about membership: an identifier is a pseudonym that names no person and no source (§6.2j), "
     "and nothing here shows that the close held every digital entry and no mail-in one, that "
     "the snapshot's set is complete or its entries eligible, that cancelled grants were left "

@@ -2,7 +2,7 @@
 
 To run the checker, read `README.md`; for its options, `USAGE.md`. Section numbers (§) are `SPEC.md`'s.
 
-**The code is written against SPEC 1.36.** It uses Python's standard library and nothing else, on Python 3.9 or
+**The code is written against SPEC 1.37.** It uses Python's standard library and nothing else, on Python 3.9 or
 newer.
 
 ## Three rules the code keeps
@@ -65,6 +65,7 @@ under `supersedes`.
 | `fixtures/spec-1.24/` | §13.29: a giveaway's ranking, and whether an entry is in it. Rebuilt by its `generate.py --check` | `tests/test_spec_1_24_draw_ranking.py` |
 | `fixtures/spec-1.32/` | §13.35: the daily pack line. Rebuilt by its `generate.py --check` | `tests/test_spec_1_32_pack_commitments.py` |
 | `fixtures/spec-1.34/` | §13.36: the numbers behind the pull rates. Rebuilt by its `generate.py --check` | `tests/test_spec_1_34_pull_rates.py` |
+| `fixtures/spec-1.37/` | §13.37: a close that states no count. Rebuilt by its `generate.py --check` | `tests/test_spec_1_37_sealed_count.py` |
 
 Run everything with `python -m unittest discover`. It takes several minutes; one module at a time
 (`python -m unittest tests.test_chain_and_commitment`) is quicker while you work.

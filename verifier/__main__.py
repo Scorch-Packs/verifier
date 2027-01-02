@@ -486,7 +486,18 @@ def verify_artifacts(
         set_results_by_seq[entry.seq] = result
         if walk is not None:
             set_walks_by_seq[entry.seq] = walk
-        if walk is not None and walk.pages:
+        if walk is not None and walk.page_read and entry_sets.states_no_count(
+            commitment_results.get(entry.seq)
+        ):
+            # §6.2y: not how many identifiers the pages hold, nor how many pages. Where the
+            # walk stopped can be either, so the notes that tell it go too.
+            unreached = {id(note) for note in walk.unreached}
+            report.findings[:] = [f for f in report.findings if id(f) not in unreached]
+            report.observe(
+                "entry set offered for seq %d, a close whose document states no count (digest not "
+                "recomputed): %s" % (entry.seq, walk.origin)
+            )
+        elif walk is not None and walk.pages:
             report.observe(
                 "entry set for seq %d (%d identifier(s) over %d page(s), digest %s): %s"
                 % (entry.seq, len(walk.identifiers), walk.pages,

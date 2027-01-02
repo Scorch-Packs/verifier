@@ -59,6 +59,7 @@ are the ones all the implementations agreed on.
 | 1.33 | One session wrote both the rule and the program, for what a report prints. No check changed | Parts of its code, before, none of it about this |
 | 1.34 | A session with the publisher's code open, which had just written the publisher's side of it, wrote the document. A separate one wrote the checker's part from it, and opened none of the publisher's code | For the checker's part: instruction and status files, and a note on how the publisher's page gets its numbers, that its tools had loaded by themselves |
 | 1.36 | One session wrote both the rule and the program, for what a report prints. No check changed | None of its code for this. Instruction and status files that its tools had loaded by themselves |
+| 1.37 | A session with the publisher's code open wrote the document. A separate one wrote the sample files and the checker's part from it, and opened none of the publisher's code | For the checker's part: instruction and status files, and the titles of the project's notes, that its tools had loaded by themselves |
 
 **Work of 2026-12-31, which moved no version:** §12's account of the live site, asking again when the website says to
 wait, how many entries' documents a run fetches, and two sentences of the report. One session wrote it.
@@ -75,7 +76,7 @@ The same session wrote it, by running the checker and asking the site. It had re
 before it. None of it is independent. The checker, written by another session from the document alone, was then run
 once over a log that writer made on a test database, and every check it made passed.
 
-So the versions whose code comes closest to a clean room are 1.22, 1.23, 1.32 and 1.34. For the rest, agreement shows
+So the versions whose code comes closest to a clean room are 1.22, 1.23, 1.32, 1.34 and 1.37. For the rest, agreement shows
 that the specification and the code say the same thing. It is weaker evidence that a stranger would read the
 specification the same way.
 
@@ -86,8 +87,8 @@ hashing, not this checker. Where that is not so, the directory's `README.md` or 
 were built with the publisher's own code.
 
 A *publisher witness* is the publisher's own code run over finished vectors, kept apart from what each vector
-expects. There is one for 1.21, for most of 1.7, 1.12, 1.13, 1.20 and 1.24, and none for 1.17, 1.18, 1.19, 1.22 and
-1.23. For 1.14 two of the publisher's answers were compared, and its code was not run over the vectors. For 1.32 its
+expects. There is one for 1.21, for most of 1.7, 1.12, 1.13, 1.20 and 1.24, and none for 1.17, 1.18, 1.19, 1.22,
+1.23 and 1.37. For 1.14 two of the publisher's answers were compared, and its code was not run over the vectors. For 1.32 its
 database gives three of the values, and the session that wrote the specification wrote that code too. So it did for
 1.34, whose seventeen rows of percentages the publisher's rounding function was run over, and whose directories it was not.
 Some sample files carry the label `scorch-verifier`, the name of the private workshop they were made in.

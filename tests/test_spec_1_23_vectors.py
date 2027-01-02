@@ -687,7 +687,7 @@ class TestTheDocumentPrintsTheManifest(unittest.TestCase):
 
     def test_the_header_the_box_and_the_new_sections(self):
         spec = _spec()
-        self.assertIn("**Version:** 1.36.", spec[:200])
+        self.assertIn("**Version:** 1.37.", spec[:200])
         self.assertIn("at format 6 for `card_issuance`, `supply_roster` and `card_supersession`", spec[:600])
         self.assertRegex(spec, r"(?m)^\| 1\.23 \| ")
         headings = re.findall(r"^### (6\.2[p-u]) ", spec, re.M)

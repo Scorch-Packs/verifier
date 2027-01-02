@@ -1,0 +1,1137 @@
+{
+ "manifest": "scorch-verifier SPEC 1.37 normative vectors: the close that states no count",
+ "manifestVersion": 1,
+ "spec": "SPEC.md version 1.37, section 13.37",
+ "derivation": "Every value was built from SPEC 1.37's prose alone (section 6.2l's identifiers, sections 6.2g's and 6.2y's digests, section 6.2h's document, section 6.3's preimage and section 9.7's page) by generate.py, with hashlib, struct, json and uuid. It imports neither this repository's verifier nor the publisher's code. Every expectation was written from sections 6.2f, 6.2h, 6.2y, 9.7 and 13.37, before this repository's verifier could read version 2. What sections 13.16, 13.19 and 13.37 print is compared with what was built, and nothing is written if one value differs. Not the independent-implementer exercise of sections 13.1-13.7.",
+ "omissionRule": "A key this manifest omits from an expect block is NOT SPECIFIED by that vector: never zero, never false. Every key listed is asserted.",
+ "vocabulary": {
+  "commitments.outcome": "BOUND, FAILED, MALFORMED, UNSUPPORTED or UNAVAILABLE: section 6.2f's outcome",
+  "commitments.countNotShown": "true where the report has to say, beside this close, that the count was not shown (section 6.2h)",
+  "commitments.refusedMembers": "the members the finding has to name",
+  "entrySets.outcome": "RECOMPUTED, SEALED, FAILED or INCOMPLETE: section 9.7's outcome. INCOMPLETE here is a set offered and not compared, C11's finding being the one that counts"
+ },
+ "sealedEntrySets": {
+  "note": "Construction vectors (section 6.2y). No artifact carries a nonce, a count or an identifier, and no verifier computes one of these. The nonces are counted bytes, for these vectors and for no real close.",
+  "sets": [
+   {
+    "id": "SE-three",
+    "drawOpenSeq": 2,
+    "nonce": "A",
+    "closeNonce": "303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f",
+    "identifiers": [
+     "28daae3bbbe7b50476ea6ec6c5c649791a8c74ebf612414768d6344b0faa8fd3",
+     "68e8a23150e2c4072e3593e3fe52a9824c5c48cd929b4d2715cd0aec8957102d",
+     "8dddae592447f61a762a7a51cce3269f20de1075a62acbaa6e592f7ff273c9ce"
+    ],
+    "length": 279,
+    "sealedEntrySetHash": "sha256:ebe1b1047f7fdf19cf06c3354e34dce72c5ffd6f89f63e5562e9e236d7e72cfe"
+   },
+   {
+    "id": "SE-three-B",
+    "drawOpenSeq": 2,
+    "nonce": "B",
+    "closeNonce": "b0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecf",
+    "identifiers": [
+     "28daae3bbbe7b50476ea6ec6c5c649791a8c74ebf612414768d6344b0faa8fd3",
+     "68e8a23150e2c4072e3593e3fe52a9824c5c48cd929b4d2715cd0aec8957102d",
+     "8dddae592447f61a762a7a51cce3269f20de1075a62acbaa6e592f7ff273c9ce"
+    ],
+    "length": 279,
+    "sealedEntrySetHash": "sha256:4edb62d2093deb00a1d41d0b313889cf3109aeace9fe68f70202ffb421ed3b01"
+   },
+   {
+    "id": "SE-three-open-1",
+    "drawOpenSeq": 1,
+    "nonce": "A",
+    "closeNonce": "303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f",
+    "identifiers": [
+     "28daae3bbbe7b50476ea6ec6c5c649791a8c74ebf612414768d6344b0faa8fd3",
+     "68e8a23150e2c4072e3593e3fe52a9824c5c48cd929b4d2715cd0aec8957102d",
+     "8dddae592447f61a762a7a51cce3269f20de1075a62acbaa6e592f7ff273c9ce"
+    ],
+    "length": 279,
+    "sealedEntrySetHash": "sha256:f209c6359878815c5000824d1af62b4bc6aec0153d10c218904e200cd7b514ed"
+   },
+   {
+    "id": "SE-none",
+    "drawOpenSeq": 2,
+    "nonce": "A",
+    "closeNonce": "303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f",
+    "identifiers": [],
+    "length": 75,
+    "sealedEntrySetHash": "sha256:689ecde8f8cca3b9ce44be11cdb2912d9ef019122c699538254608f6b11d556c"
+   },
+   {
+    "id": "SE-none-B",
+    "drawOpenSeq": 2,
+    "nonce": "B",
+    "closeNonce": "b0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecf",
+    "identifiers": [],
+    "length": 75,
+    "sealedEntrySetHash": "sha256:7e58897a717151fdcb8810d219f12f61da158db66ace662b35693500ba32210c"
+   }
+  ],
+  "segments": [
+   [
+    "utf8(\"scorch:sealed-entry-set:v1\")",
+    "73636f7263683a7365616c65642d656e7472792d7365743a7631"
+   ],
+   [
+    "u8(entryType) draw_digital_close",
+    "03"
+   ],
+   [
+    "u64(drawOpenSeq)",
+    "0000000000000002"
+   ],
+   [
+    "closeNonce (raw bytes)",
+    "303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f"
+   ],
+   [
+    "u64(n)",
+    "0000000000000000"
+   ]
+  ],
+  "segmentsOf": "SE-none",
+  "mistakes": {
+   "nonceHashedAsHex": "sha256:bc31afd96d1195dc7552992ef4069291675ef4eec8a47d0bd35d9acf9ba611b7",
+   "identifiersDescending": "sha256:a2101eb5d6bf1533830bb982af347d73366f2e54fd1e9fec488d92f5cc71cdfd"
+  }
+ },
+ "baseline": {
+  "note": "What this repository's SPEC 1.34 verifier, unchanged at c0ccabd5f3f1f8a818f62f801a0abf5de9505278, says of each directory: documentVersion 2 was one it did not implement, so a limit of the verifier and never a pass. Recorded, not asserted against `expect`.",
+  "vectors": {
+   "SC01": "INCOMPLETE",
+   "SC02": "INCOMPLETE",
+   "SC03": "INCOMPLETE",
+   "SC04": "FAILED",
+   "SC05": "INCOMPLETE",
+   "SC06": "INCOMPLETE",
+   "SC07": "INCOMPLETE",
+   "SC08": "FAILED",
+   "SC09": "INCOMPLETE",
+   "SC10": "INCOMPLETE",
+   "SC11": "INCOMPLETE",
+   "SC12": "INCOMPLETE"
+  }
+ },
+ "publisherWitness": null,
+ "vectors": [
+  {
+   "id": "SC01",
+   "dir": "sc01-honest-close-at-version-2",
+   "title": "An honest close at version 2, three entries; the snapshot's set offered whole",
+   "spec": [
+    "6.2h",
+    "6.2y",
+    "9.7"
+   ],
+   "files": {
+    "commitment-2.json": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+    "commitment-3.json": "017e45e5557dc2a995070e6ef435138b665a123f112c5d93e43f742074de4d21",
+    "commitment-4.json": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b",
+    "entries.json": "57dad9e460accc9138bc93b02d3cd996e940d036991295316362b6988d54fd38",
+    "entry-set-4-1.json": "f50a7f00c644e687f4e7e86cbcd60ef098e3febc97be02b77dce2a6585ba0023",
+    "entry-set-4-2.json": "e9dd1faa47a897e7cc116b27de6f7831a6742dc6909df3249848a14208628d16"
+   },
+   "expect": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "SUPPORTED",
+      "entryType": "daily_root",
+      "hash": "REPRODUCES",
+      "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "slot": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+     },
+     {
+      "seq": 2,
+      "cls": "SUPPORTED",
+      "entryType": "draw_open",
+      "hash": "REPRODUCES",
+      "publishedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "slot": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28"
+     },
+     {
+      "seq": 3,
+      "cls": "SUPPORTED",
+      "entryType": "draw_digital_close",
+      "hash": "REPRODUCES",
+      "publishedEntryHash": "e0c0fadca7010d5e7ff76096d45782ce7d454fa3cd994334d8a8003b2594a2e7",
+      "slot": "017e45e5557dc2a995070e6ef435138b665a123f112c5d93e43f742074de4d21"
+     },
+     {
+      "seq": 4,
+      "cls": "SUPPORTED",
+      "entryType": "draw_snapshot",
+      "hash": "REPRODUCES",
+      "publishedEntryHash": "420de24c1aec863c749280358643840b02979222d8026af591e56610305e73c0",
+      "slot": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b"
+     }
+    ],
+    "chainProblems": [],
+    "commitments": [
+     {
+      "seq": 2,
+      "outcome": "BOUND"
+     },
+     {
+      "seq": 3,
+      "outcome": "BOUND",
+      "countNotShown": true
+     },
+     {
+      "seq": 4,
+      "outcome": "BOUND"
+     }
+    ],
+    "entrySets": [
+     {
+      "seq": 3,
+      "outcome": "SEALED"
+     },
+     {
+      "seq": 4,
+      "outcome": "RECOMPUTED"
+     }
+    ],
+    "integrity": false,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "VERIFIED"
+   },
+   "notes": []
+  },
+  {
+   "id": "SC02",
+   "dir": "sc02-honest-close-of-none",
+   "title": "An honest close at version 2 with no entries, and a snapshot of the one mail-in entry",
+   "spec": [
+    "6.2h",
+    "6.2y",
+    "9.7"
+   ],
+   "files": {
+    "commitment-2.json": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+    "commitment-3.json": "e51acc74c69b4c374621489cf03efc84f3d925c85fc3c4e603c899d05c81ef7a",
+    "commitment-4.json": "09b42729e84c52351999d58611b45aac830cb4dd9a8803fb6018454a03405103",
+    "entries.json": "e87ba418d547881d4c7cbfd9be93a84c0cae1b2fdf0ef2bf14aae6cbe7908c13",
+    "entry-set-4-1.json": "db1c6f30de56e5e3e229c078e4b67354c87b3185a1951b9c35e8384ccb3a6422"
+   },
+   "expect": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "SUPPORTED",
+      "entryType": "daily_root",
+      "hash": "REPRODUCES",
+      "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "slot": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+     },
+     {
+      "seq": 2,
+      "cls": "SUPPORTED",
+      "entryType": "draw_open",
+      "hash": "REPRODUCES",
+      "publishedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "slot": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28"
+     },
+     {
+      "seq": 3,
+      "cls": "SUPPORTED",
+      "entryType": "draw_digital_close",
+      "hash": "REPRODUCES",
+      "publishedEntryHash": "45a9560ca0b00816cb09fbc898198e2464485694bead7552d1dec7ca88bed7af",
+      "slot": "e51acc74c69b4c374621489cf03efc84f3d925c85fc3c4e603c899d05c81ef7a"
+     },
+     {
+      "seq": 4,
+      "cls": "SUPPORTED",
+      "entryType": "draw_snapshot",
+      "hash": "REPRODUCES",
+      "publishedEntryHash": "6d1de59364de568983e30e3b23872d569efe193aeb05c14af5ca2e47b6418ee8",
+      "slot": "09b42729e84c52351999d58611b45aac830cb4dd9a8803fb6018454a03405103"
+     }
+    ],
+    "chainProblems": [],
+    "commitments": [
+     {
+      "seq": 2,
+      "outcome": "BOUND"
+     },
+     {
+      "seq": 3,
+      "outcome": "BOUND",
+      "countNotShown": true
+     },
+     {
+      "seq": 4,
+      "outcome": "BOUND"
+     }
+    ],
+    "entrySets": [
+     {
+      "seq": 3,
+      "outcome": "SEALED"
+     },
+     {
+      "seq": 4,
+      "outcome": "RECOMPUTED"
+     }
+    ],
+    "integrity": false,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "VERIFIED"
+   },
+   "notes": [
+    "Nothing published shows that the close was empty, so no finding or sentence may say it, or say that it was not."
+   ]
+  },
+  {
+   "id": "SC03",
+   "dir": "sc03-close-document-unavailable",
+   "title": "SC01 without the close's document",
+   "spec": [
+    "6.2f",
+    "9.6"
+   ],
+   "files": {
+    "commitment-2.json": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+    "commitment-4.json": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b",
+    "entries.json": "57dad9e460accc9138bc93b02d3cd996e940d036991295316362b6988d54fd38",
+    "entry-set-4-1.json": "f50a7f00c644e687f4e7e86cbcd60ef098e3febc97be02b77dce2a6585ba0023",
+    "entry-set-4-2.json": "e9dd1faa47a897e7cc116b27de6f7831a6742dc6909df3249848a14208628d16"
+   },
+   "expect": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "SUPPORTED",
+      "entryType": "daily_root",
+      "hash": "REPRODUCES",
+      "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "slot": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+     },
+     {
+      "seq": 2,
+      "cls": "SUPPORTED",
+      "entryType": "draw_open",
+      "hash": "REPRODUCES",
+      "publishedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "slot": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28"
+     },
+     {
+      "seq": 3,
+      "cls": "SUPPORTED",
+      "entryType": "draw_digital_close",
+      "hash": "REPRODUCES",
+      "publishedEntryHash": "e0c0fadca7010d5e7ff76096d45782ce7d454fa3cd994334d8a8003b2594a2e7",
+      "slot": "017e45e5557dc2a995070e6ef435138b665a123f112c5d93e43f742074de4d21"
+     },
+     {
+      "seq": 4,
+      "cls": "SUPPORTED",
+      "entryType": "draw_snapshot",
+      "hash": "REPRODUCES",
+      "publishedEntryHash": "420de24c1aec863c749280358643840b02979222d8026af591e56610305e73c0",
+      "slot": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b"
+     }
+    ],
+    "chainProblems": [],
+    "commitments": [
+     {
+      "seq": 2,
+      "outcome": "BOUND"
+     },
+     {
+      "seq": 3,
+      "outcome": "UNAVAILABLE"
+     },
+     {
+      "seq": 4,
+      "outcome": "BOUND"
+     }
+    ],
+    "entrySets": [
+     {
+      "seq": 3,
+      "outcome": "SEALED"
+     },
+     {
+      "seq": 4,
+      "outcome": "RECOMPUTED"
+     }
+    ],
+    "integrity": false,
+    "capability": false,
+    "availability": true,
+    "referenceVerdict": "INCOMPLETE"
+   },
+   "notes": []
+  },
+  {
+   "id": "SC04",
+   "dir": "sc04-another-nonce",
+   "title": "SC01, the document offered for 3 stating SE-three-B's digest, its slot and every entry unchanged",
+   "spec": [
+    "6.2f",
+    "6.2y"
+   ],
+   "files": {
+    "commitment-2.json": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+    "commitment-3.json": "d81053d6aecdce68b7c0f7241e781bf20bd7695973434d73b3db342d54f2d1ca",
+    "commitment-4.json": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b",
+    "entries.json": "57dad9e460accc9138bc93b02d3cd996e940d036991295316362b6988d54fd38",
+    "entry-set-4-1.json": "f50a7f00c644e687f4e7e86cbcd60ef098e3febc97be02b77dce2a6585ba0023",
+    "entry-set-4-2.json": "e9dd1faa47a897e7cc116b27de6f7831a6742dc6909df3249848a14208628d16"
+   },
+   "expect": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "SUPPORTED",
+      "entryType": "daily_root",
+      "hash": "REPRODUCES",
+      "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "slot": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+     },
+     {
+      "seq": 2,
+      "cls": "SUPPORTED",
+      "entryType": "draw_open",
+      "hash": "REPRODUCES",
+      "publishedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "slot": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28"
+     },
+     {
+      "seq": 3,
+      "cls": "SUPPORTED",
+      "entryType": "draw_digital_close",
+      "hash": "REPRODUCES",
+      "publishedEntryHash": "e0c0fadca7010d5e7ff76096d45782ce7d454fa3cd994334d8a8003b2594a2e7",
+      "slot": "017e45e5557dc2a995070e6ef435138b665a123f112c5d93e43f742074de4d21"
+     },
+     {
+      "seq": 4,
+      "cls": "SUPPORTED",
+      "entryType": "draw_snapshot",
+      "hash": "REPRODUCES",
+      "publishedEntryHash": "420de24c1aec863c749280358643840b02979222d8026af591e56610305e73c0",
+      "slot": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b"
+     }
+    ],
+    "chainProblems": [],
+    "commitments": [
+     {
+      "seq": 2,
+      "outcome": "BOUND"
+     },
+     {
+      "seq": 3,
+      "outcome": "FAILED"
+     },
+     {
+      "seq": 4,
+      "outcome": "BOUND"
+     }
+    ],
+    "entrySets": [
+     {
+      "seq": 3,
+      "outcome": "SEALED"
+     },
+     {
+      "seq": 4,
+      "outcome": "RECOMPUTED"
+     }
+    ],
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED"
+   },
+   "notes": [
+    "The document is well formed and its digest is a section 6.2y digest. It is not the committed one, and nothing in it is read."
+   ]
+  },
+  {
+   "id": "SC05",
+   "dir": "sc05-also-states-a-count",
+   "title": "A version-2 document that also states entryCount 3",
+   "spec": [
+    "6.2f",
+    "6.2h"
+   ],
+   "files": {
+    "commitment-2.json": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+    "commitment-3.json": "0e6150f02c08dfe5f9733fea314d444d23b958d56d0d0dfca91706f2424205f0",
+    "commitment-4.json": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b",
+    "entries.json": "81dc55296cf002ebe78668b85cf1bd96f4ded626682400b4048c2032ccf179e6",
+    "entry-set-4-1.json": "f50a7f00c644e687f4e7e86cbcd60ef098e3febc97be02b77dce2a6585ba0023",
+    "entry-set-4-2.json": "e9dd1faa47a897e7cc116b27de6f7831a6742dc6909df3249848a14208628d16"
+   },
+   "expect": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "SUPPORTED",
+      "entryType": "daily_root",
+      "hash": "REPRODUCES",
+      "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "slot": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+     },
+     {
+      "seq": 2,
+      "cls": "SUPPORTED",
+      "entryType": "draw_open",
+      "hash": "REPRODUCES",
+      "publishedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "slot": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28"
+     },
+     {
+      "seq": 3,
+      "cls": "SUPPORTED",
+      "entryType": "draw_digital_close",
+      "hash": "REPRODUCES",
+      "publishedEntryHash": "83de32e400f2d3b858cfb3144dc4a5463317458be71c19de8608475e6b66214b",
+      "slot": "0e6150f02c08dfe5f9733fea314d444d23b958d56d0d0dfca91706f2424205f0"
+     },
+     {
+      "seq": 4,
+      "cls": "SUPPORTED",
+      "entryType": "draw_snapshot",
+      "hash": "REPRODUCES",
+      "publishedEntryHash": "7f046f23c676c1d934c2b52d6327ea7f0a8fbbf3e7d5e273953298e79ae60121",
+      "slot": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b"
+     }
+    ],
+    "chainProblems": [],
+    "commitments": [
+     {
+      "seq": 2,
+      "outcome": "BOUND"
+     },
+     {
+      "seq": 3,
+      "outcome": "MALFORMED",
+      "refusedMembers": [
+       "entryCount"
+      ]
+     },
+     {
+      "seq": 4,
+      "outcome": "BOUND"
+     }
+    ],
+    "entrySets": [
+     {
+      "seq": 3,
+      "outcome": "SEALED"
+     },
+     {
+      "seq": 4,
+      "outcome": "RECOMPUTED"
+     }
+    ],
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED"
+   },
+   "notes": []
+  },
+  {
+   "id": "SC06",
+   "dir": "sc06-version-1-digest-member",
+   "title": "A version-2 document with section 13.19's entrySetHash in place of its own member",
+   "spec": [
+    "6.2f",
+    "6.2h"
+   ],
+   "files": {
+    "commitment-2.json": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+    "commitment-3.json": "8c36ef48619d0869e64b7e52d36f8b9c7a839a9e4036cd1749e8ac480ea95da9",
+    "commitment-4.json": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b",
+    "entries.json": "4f5a2cfe6f644afe9d203262d8e1afd1d1e6efceb83ae0a2b70bd84441c39ba9",
+    "entry-set-4-1.json": "f50a7f00c644e687f4e7e86cbcd60ef098e3febc97be02b77dce2a6585ba0023",
+    "entry-set-4-2.json": "e9dd1faa47a897e7cc116b27de6f7831a6742dc6909df3249848a14208628d16"
+   },
+   "expect": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "SUPPORTED",
+      "entryType": "daily_root",
+      "hash": "REPRODUCES",
+      "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "slot": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+     },
+     {
+      "seq": 2,
+      "cls": "SUPPORTED",
+      "entryType": "draw_open",
+      "hash": "REPRODUCES",
+      "publishedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "slot": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28"
+     },
+     {
+      "seq": 3,
+      "cls": "SUPPORTED",
+      "entryType": "draw_digital_close",
+      "hash": "REPRODUCES",
+      "publishedEntryHash": "304e0348ef14bf141a6efa6c8c50f3c21677088aff7adcd256b5e6aefd87d46b",
+      "slot": "8c36ef48619d0869e64b7e52d36f8b9c7a839a9e4036cd1749e8ac480ea95da9"
+     },
+     {
+      "seq": 4,
+      "cls": "SUPPORTED",
+      "entryType": "draw_snapshot",
+      "hash": "REPRODUCES",
+      "publishedEntryHash": "16adc8d9861422c75f9c03dd4cbf6ac354375b012aa882cf6b7c6b06333649e3",
+      "slot": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b"
+     }
+    ],
+    "chainProblems": [],
+    "commitments": [
+     {
+      "seq": 2,
+      "outcome": "BOUND"
+     },
+     {
+      "seq": 3,
+      "outcome": "MALFORMED"
+     },
+     {
+      "seq": 4,
+      "outcome": "BOUND"
+     }
+    ],
+    "entrySets": [
+     {
+      "seq": 3,
+      "outcome": "SEALED"
+     },
+     {
+      "seq": 4,
+      "outcome": "RECOMPUTED"
+     }
+    ],
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED"
+   },
+   "notes": [
+    "It lacks the member version 2 has and holds one it does not have. A finding may name either."
+   ]
+  },
+  {
+   "id": "SC07",
+   "dir": "sc07-digest-uppercase",
+   "title": "SC01's digest in upper-case hex, after a lower-case sha256:",
+   "spec": [
+    "6.2f",
+    "6.2h"
+   ],
+   "files": {
+    "commitment-2.json": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+    "commitment-3.json": "c48092b786f38d2386d659252fe68d2a6f2bd9dcde805e3d97357ad06e39f2e2",
+    "commitment-4.json": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b",
+    "entries.json": "4b1e7b1008b413d3b903a2ba83fc3fe2897c76e086ccd340dacbf5b03cf75008",
+    "entry-set-4-1.json": "f50a7f00c644e687f4e7e86cbcd60ef098e3febc97be02b77dce2a6585ba0023",
+    "entry-set-4-2.json": "e9dd1faa47a897e7cc116b27de6f7831a6742dc6909df3249848a14208628d16"
+   },
+   "expect": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "SUPPORTED",
+      "entryType": "daily_root",
+      "hash": "REPRODUCES",
+      "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "slot": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+     },
+     {
+      "seq": 2,
+      "cls": "SUPPORTED",
+      "entryType": "draw_open",
+      "hash": "REPRODUCES",
+      "publishedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "slot": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28"
+     },
+     {
+      "seq": 3,
+      "cls": "SUPPORTED",
+      "entryType": "draw_digital_close",
+      "hash": "REPRODUCES",
+      "publishedEntryHash": "56260a07ec3dc0c16b2a1097b4ba55bfacb1d3d20977d41f70f65312b98f3a23",
+      "slot": "c48092b786f38d2386d659252fe68d2a6f2bd9dcde805e3d97357ad06e39f2e2"
+     },
+     {
+      "seq": 4,
+      "cls": "SUPPORTED",
+      "entryType": "draw_snapshot",
+      "hash": "REPRODUCES",
+      "publishedEntryHash": "fb99cd4debc76c3587e1791466415a3036c1a77e12792706a736ccfc7c29d3b9",
+      "slot": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b"
+     }
+    ],
+    "chainProblems": [],
+    "commitments": [
+     {
+      "seq": 2,
+      "outcome": "BOUND"
+     },
+     {
+      "seq": 3,
+      "outcome": "MALFORMED",
+      "refusedMembers": [
+       "sealedEntrySetHash"
+      ]
+     },
+     {
+      "seq": 4,
+      "outcome": "BOUND"
+     }
+    ],
+    "entrySets": [
+     {
+      "seq": 3,
+      "outcome": "SEALED"
+     },
+     {
+      "seq": 4,
+      "outcome": "RECOMPUTED"
+     }
+    ],
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED"
+   },
+   "notes": []
+  },
+  {
+   "id": "SC08",
+   "dir": "sc08-version-2-members-at-version-1",
+   "title": "SC01's members under documentVersion 1",
+   "spec": [
+    "6.2f",
+    "6.2h"
+   ],
+   "files": {
+    "commitment-2.json": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+    "commitment-3.json": "a7db8d7a55c0add1fe917f87a10cd87096fff5abccb85bc2e97b7f5c26d45d5e",
+    "commitment-4.json": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b",
+    "entries.json": "65399d8b9a8c29d00fa35e9e01f92bb958ff50963aa51aa86fb73171af4d9e7e",
+    "entry-set-4-1.json": "f50a7f00c644e687f4e7e86cbcd60ef098e3febc97be02b77dce2a6585ba0023",
+    "entry-set-4-2.json": "e9dd1faa47a897e7cc116b27de6f7831a6742dc6909df3249848a14208628d16"
+   },
+   "expect": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "SUPPORTED",
+      "entryType": "daily_root",
+      "hash": "REPRODUCES",
+      "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "slot": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+     },
+     {
+      "seq": 2,
+      "cls": "SUPPORTED",
+      "entryType": "draw_open",
+      "hash": "REPRODUCES",
+      "publishedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "slot": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28"
+     },
+     {
+      "seq": 3,
+      "cls": "SUPPORTED",
+      "entryType": "draw_digital_close",
+      "hash": "REPRODUCES",
+      "publishedEntryHash": "31d0cad9768732dac6fa18afbc50f6bf639859a73e7040a49691327e92e9db61",
+      "slot": "a7db8d7a55c0add1fe917f87a10cd87096fff5abccb85bc2e97b7f5c26d45d5e"
+     },
+     {
+      "seq": 4,
+      "cls": "SUPPORTED",
+      "entryType": "draw_snapshot",
+      "hash": "REPRODUCES",
+      "publishedEntryHash": "d91210bb474d0586f1af2057bbdf57c4f01682dd24068bf59f6e78c75824a130",
+      "slot": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b"
+     }
+    ],
+    "chainProblems": [],
+    "commitments": [
+     {
+      "seq": 2,
+      "outcome": "BOUND"
+     },
+     {
+      "seq": 3,
+      "outcome": "MALFORMED"
+     },
+     {
+      "seq": 4,
+      "outcome": "BOUND"
+     }
+    ],
+    "entrySets": [
+     {
+      "seq": 3,
+      "outcome": "SEALED"
+     },
+     {
+      "seq": 4,
+      "outcome": "RECOMPUTED"
+     }
+    ],
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED"
+   },
+   "notes": []
+  },
+  {
+   "id": "SC09",
+   "dir": "sc09-version-3",
+   "title": "SC01's members under documentVersion 3",
+   "spec": [
+    "6.2f",
+    "0.3"
+   ],
+   "files": {
+    "commitment-2.json": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+    "commitment-3.json": "318340440a8d5d399acf96f2ff729342da80eff5a64c99e51c5b0ac54123abc4",
+    "commitment-4.json": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b",
+    "entries.json": "53446a7b9e6cfb8f23bf84cee81e9b5f066c7579a0e33247a20713d217b2ddd0",
+    "entry-set-4-1.json": "f50a7f00c644e687f4e7e86cbcd60ef098e3febc97be02b77dce2a6585ba0023",
+    "entry-set-4-2.json": "e9dd1faa47a897e7cc116b27de6f7831a6742dc6909df3249848a14208628d16"
+   },
+   "expect": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "SUPPORTED",
+      "entryType": "daily_root",
+      "hash": "REPRODUCES",
+      "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "slot": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+     },
+     {
+      "seq": 2,
+      "cls": "SUPPORTED",
+      "entryType": "draw_open",
+      "hash": "REPRODUCES",
+      "publishedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "slot": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28"
+     },
+     {
+      "seq": 3,
+      "cls": "SUPPORTED",
+      "entryType": "draw_digital_close",
+      "hash": "REPRODUCES",
+      "publishedEntryHash": "d73bf9e1722b25f9e7142f46c79f9c6f7ac806362d4f318ba5f7754f08969762",
+      "slot": "318340440a8d5d399acf96f2ff729342da80eff5a64c99e51c5b0ac54123abc4"
+     },
+     {
+      "seq": 4,
+      "cls": "SUPPORTED",
+      "entryType": "draw_snapshot",
+      "hash": "REPRODUCES",
+      "publishedEntryHash": "ab1189ac9572fdf7b1a7f16814a905219d5862aefdaddbd321a0a77bb29ea1c1",
+      "slot": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b"
+     }
+    ],
+    "chainProblems": [],
+    "commitments": [
+     {
+      "seq": 2,
+      "outcome": "BOUND"
+     },
+     {
+      "seq": 3,
+      "outcome": "UNSUPPORTED"
+     },
+     {
+      "seq": 4,
+      "outcome": "BOUND"
+     }
+    ],
+    "entrySets": [
+     {
+      "seq": 3,
+      "outcome": "SEALED"
+     },
+     {
+      "seq": 4,
+      "outcome": "RECOMPUTED"
+     }
+    ],
+    "integrity": false,
+    "capability": true,
+    "availability": false,
+    "referenceVerdict": "INCOMPLETE"
+   },
+   "notes": []
+  },
+  {
+   "id": "SC10",
+   "dir": "sc10-not-scj",
+   "title": "SC01's members with documentVersion first",
+   "spec": [
+    "6.2f",
+    "1"
+   ],
+   "files": {
+    "commitment-2.json": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+    "commitment-3.json": "3504490164bf579feaa25b99dc7eb74871bfa06c96482fa1884aa8f0a1b51270",
+    "commitment-4.json": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b",
+    "entries.json": "ed4e03e82ab6987f5132f35f37d14dbd59a3cd9f999e24a007fcb5547688ffa5",
+    "entry-set-4-1.json": "f50a7f00c644e687f4e7e86cbcd60ef098e3febc97be02b77dce2a6585ba0023",
+    "entry-set-4-2.json": "e9dd1faa47a897e7cc116b27de6f7831a6742dc6909df3249848a14208628d16"
+   },
+   "expect": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "SUPPORTED",
+      "entryType": "daily_root",
+      "hash": "REPRODUCES",
+      "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "slot": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+     },
+     {
+      "seq": 2,
+      "cls": "SUPPORTED",
+      "entryType": "draw_open",
+      "hash": "REPRODUCES",
+      "publishedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "slot": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28"
+     },
+     {
+      "seq": 3,
+      "cls": "SUPPORTED",
+      "entryType": "draw_digital_close",
+      "hash": "REPRODUCES",
+      "publishedEntryHash": "5f2a0be604ecec5c3a833f46bb5ec631937aaa40aa4201ec5412fa0a2b26b8d6",
+      "slot": "3504490164bf579feaa25b99dc7eb74871bfa06c96482fa1884aa8f0a1b51270"
+     },
+     {
+      "seq": 4,
+      "cls": "SUPPORTED",
+      "entryType": "draw_snapshot",
+      "hash": "REPRODUCES",
+      "publishedEntryHash": "6be038703ff33ed1ae73f8340f38ef3a046ec96d89d48480c64620e16f4bc5d7",
+      "slot": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b"
+     }
+    ],
+    "chainProblems": [],
+    "commitments": [
+     {
+      "seq": 2,
+      "outcome": "BOUND"
+     },
+     {
+      "seq": 3,
+      "outcome": "MALFORMED"
+     },
+     {
+      "seq": 4,
+      "outcome": "BOUND"
+     }
+    ],
+    "entrySets": [
+     {
+      "seq": 3,
+      "outcome": "SEALED"
+     },
+     {
+      "seq": 4,
+      "outcome": "RECOMPUTED"
+     }
+    ],
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED"
+   },
+   "notes": []
+  },
+  {
+   "id": "SC11",
+   "dir": "sc11-close-set-offered",
+   "title": "SC01, and section 13.19's P09 page offered for the close",
+   "spec": [
+    "9.7"
+   ],
+   "files": {
+    "commitment-2.json": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+    "commitment-3.json": "017e45e5557dc2a995070e6ef435138b665a123f112c5d93e43f742074de4d21",
+    "commitment-4.json": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b",
+    "entries.json": "57dad9e460accc9138bc93b02d3cd996e940d036991295316362b6988d54fd38",
+    "entry-set-3-1.json": "864ee2e457ae17e4cda1147cea6aebe247c20b2d489a53aebc7a275fd4bdf32a",
+    "entry-set-4-1.json": "f50a7f00c644e687f4e7e86cbcd60ef098e3febc97be02b77dce2a6585ba0023",
+    "entry-set-4-2.json": "e9dd1faa47a897e7cc116b27de6f7831a6742dc6909df3249848a14208628d16"
+   },
+   "expect": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "SUPPORTED",
+      "entryType": "daily_root",
+      "hash": "REPRODUCES",
+      "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "slot": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+     },
+     {
+      "seq": 2,
+      "cls": "SUPPORTED",
+      "entryType": "draw_open",
+      "hash": "REPRODUCES",
+      "publishedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "slot": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28"
+     },
+     {
+      "seq": 3,
+      "cls": "SUPPORTED",
+      "entryType": "draw_digital_close",
+      "hash": "REPRODUCES",
+      "publishedEntryHash": "e0c0fadca7010d5e7ff76096d45782ce7d454fa3cd994334d8a8003b2594a2e7",
+      "slot": "017e45e5557dc2a995070e6ef435138b665a123f112c5d93e43f742074de4d21"
+     },
+     {
+      "seq": 4,
+      "cls": "SUPPORTED",
+      "entryType": "draw_snapshot",
+      "hash": "REPRODUCES",
+      "publishedEntryHash": "420de24c1aec863c749280358643840b02979222d8026af591e56610305e73c0",
+      "slot": "7f73e6e8f14be2994398ae429a297b9e93cf6df0beb6fa7e9c3630281d6c5b3b"
+     }
+    ],
+    "chainProblems": [],
+    "commitments": [
+     {
+      "seq": 2,
+      "outcome": "BOUND"
+     },
+     {
+      "seq": 3,
+      "outcome": "BOUND",
+      "countNotShown": true
+     },
+     {
+      "seq": 4,
+      "outcome": "BOUND"
+     }
+    ],
+    "entrySets": [
+     {
+      "seq": 3,
+      "outcome": "FAILED"
+     },
+     {
+      "seq": 4,
+      "outcome": "RECOMPUTED"
+     }
+    ],
+    "integrity": true,
+    "capability": false,
+    "availability": false,
+    "referenceVerdict": "FAILED"
+   },
+   "notes": [
+    "The page holds the close's true sealed identifiers and their section 6.2g digest. It fails because the document states neither of the numbers the page repeats."
+   ]
+  },
+  {
+   "id": "SC12",
+   "dir": "sc12-snapshot-at-version-2",
+   "title": "SC01's close, then a snapshot whose document is at documentVersion 2",
+   "spec": [
+    "6.2f",
+    "0.3",
+    "9.7"
+   ],
+   "files": {
+    "commitment-2.json": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28",
+    "commitment-3.json": "017e45e5557dc2a995070e6ef435138b665a123f112c5d93e43f742074de4d21",
+    "commitment-4.json": "49a2394ad06be551db4a122af347b1822350c6333330f2b86182446c787f2eb1",
+    "entries.json": "1f97c40d5ea951af9ac0f629875955768df4e07b5031519c92ab485965df40f5",
+    "entry-set-4-1.json": "f50a7f00c644e687f4e7e86cbcd60ef098e3febc97be02b77dce2a6585ba0023",
+    "entry-set-4-2.json": "e9dd1faa47a897e7cc116b27de6f7831a6742dc6909df3249848a14208628d16"
+   },
+   "expect": {
+    "entries": [
+     {
+      "seq": 1,
+      "cls": "SUPPORTED",
+      "entryType": "daily_root",
+      "hash": "REPRODUCES",
+      "publishedEntryHash": "d77ed731d8f4ea966cb186adf80aa22ae5420d460c3775af1df32d20cd69fe34",
+      "slot": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+     },
+     {
+      "seq": 2,
+      "cls": "SUPPORTED",
+      "entryType": "draw_open",
+      "hash": "REPRODUCES",
+      "publishedEntryHash": "7f9dcb4313b6cc311c4b4e6f6c53f589d5ce3e546db7d95dece6636afd01d08c",
+      "slot": "1d7f1df0a6c170f69a820b3ff3eb40f8bdc9676706b6e00b6c184b7b1c1a9e28"
+     },
+     {
+      "seq": 3,
+      "cls": "SUPPORTED",
+      "entryType": "draw_digital_close",
+      "hash": "REPRODUCES",
+      "publishedEntryHash": "e0c0fadca7010d5e7ff76096d45782ce7d454fa3cd994334d8a8003b2594a2e7",
+      "slot": "017e45e5557dc2a995070e6ef435138b665a123f112c5d93e43f742074de4d21"
+     },
+     {
+      "seq": 4,
+      "cls": "SUPPORTED",
+      "entryType": "draw_snapshot",
+      "hash": "REPRODUCES",
+      "publishedEntryHash": "582091823a1d115cf1ab97e69ae7a2e66b1346e89d90d41d6c2e9c84a038fd54",
+      "slot": "49a2394ad06be551db4a122af347b1822350c6333330f2b86182446c787f2eb1"
+     }
+    ],
+    "chainProblems": [],
+    "commitments": [
+     {
+      "seq": 2,
+      "outcome": "BOUND"
+     },
+     {
+      "seq": 3,
+      "outcome": "BOUND",
+      "countNotShown": true
+     },
+     {
+      "seq": 4,
+      "outcome": "UNSUPPORTED"
+     }
+    ],
+    "entrySets": [
+     {
+      "seq": 3,
+      "outcome": "SEALED"
+     },
+     {
+      "seq": 4,
+      "outcome": "INCOMPLETE"
+     }
+    ],
+    "integrity": false,
+    "capability": true,
+    "availability": false,
+    "referenceVerdict": "INCOMPLETE"
+   },
+   "notes": []
+  }
+ ]
+}

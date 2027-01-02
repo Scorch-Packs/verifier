@@ -641,7 +641,10 @@ class TestTheDocumentsOrderOfQuestions(unittest.TestCase):
         self.assertIn("it is missing", integrity(bind(raw_json(missing)))[0])
 
     def test_the_version_gate(self):
-        for version, outcome in ((2, commitments.INCOMPLETE), (99, commitments.INCOMPLETE),
+        # 2 was unimplemented until SPEC 1.37 defined it for a close, with other members:
+        # version 1's under it are malformed (tests/test_spec_1_37_sealed_count.py).
+        for version, outcome in ((2, commitments.FAILED), (3, commitments.INCOMPLETE),
+                                 (99, commitments.INCOMPLETE),
                                  (0, commitments.FAILED), (-1, commitments.FAILED),
                                  ("1", commitments.FAILED), (2 ** 53, commitments.FAILED)):
             with self.subTest(version=version):

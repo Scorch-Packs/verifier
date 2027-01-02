@@ -37,7 +37,10 @@ run does not hold is SEALED: owed by nothing, recomputed by nothing, and no
 finding of any class. A close's set this run DOES hold — saved in a directory —
 is walked and recomputed exactly as a snapshot's, because what a verifier is
 handed is checked, never trusted; recomputed, it also carries a PUBLISHER
-OBLIGATION note, since §6.2h forbids publishing it.
+OBLIGATION note, since §6.2h forbids publishing it. Beside a document at version 2
+(1.37) it is FAILED at the first page read, and nothing is recomputed: that document
+states no count and no such digest, so a page that does misstates the close. The
+walk's own findings are left out, because they quote the page's count.
 
 The outcome is one of five, in the order of questions:
 
@@ -82,6 +85,7 @@ from .chain import (
 from .commitment_document import BOUND as DOCUMENT_BOUND
 from .commitment_document import FAILED as DOCUMENT_FAILED
 from .commitment_document import UNAVAILABLE as DOCUMENT_UNAVAILABLE
+from .commitment_document import SealedCloseDocument
 from .entry_set import EntrySetError, entry_set_hash
 from .hashes import sha256_hex
 from .report import (
@@ -372,6 +376,17 @@ class EntrySetWalk:
     pages: int = 0
     requested: int = 0
     findings: List[Finding] = field(default_factory=list)
+    #: Of a set saved in a folder: whether the walk read no page and another saved
+    #: one does read, and the notes the folder's reader made, among its own
+    #: findings, for pages the walk did not reach. Both are for a close whose
+    #: document states no count (§9.7, 1.37), and nothing else asks them.
+    another_page_reads: bool = False
+    unreached: List[Finding] = field(default_factory=list)
+
+    @property
+    def page_read(self) -> bool:
+        """Whether any page offered was read as one of documentVersion 1."""
+        return self.pages > 0 or self.another_page_reads
 
 
 #: ``get_page(after, page_number) -> (raw bytes, origin)``, or raises a
@@ -597,6 +612,17 @@ class EntrySetResult:
     identifiers: int = 0
 
 
+def states_no_count(commitment: Any) -> bool:
+    """Whether ``commitment``, C11's result, is a bound close at documentVersion 2
+    (§6.2h, 1.37). Of such a close nothing may be said of how many entries it holds
+    (§6.2y), and what a page offered for it says is no exception."""
+    return (
+        commitment is not None
+        and commitment.outcome == DOCUMENT_BOUND
+        and isinstance(commitment.document, SealedCloseDocument)
+    )
+
+
 def verify_entry_set(
     entry: Entry,
     walk: Optional[EntrySetWalk],
@@ -633,7 +659,10 @@ def verify_entry_set(
                 "anyone outside. Not a finding. %s"
                 % (
                     seq,
-                    "Its committed document bound (C11), so what the close commits — a count and "
+                    "Its committed document bound (C11), at documentVersion 2: it states one "
+                    "digest and no count, and was checked for form, and for nothing more."
+                    if states_no_count(commitment)
+                    else "Its committed document bound (C11), so what the close commits — a count and "
                     "a digest, unrestated — was checked for form and §6.2g's empty-set rule, and "
                     "for nothing more."
                     if bound
@@ -651,6 +680,34 @@ def verify_entry_set(
                 "entry %d is a %s, and its entry set (§9.7) was not available to this run, so "
                 "its digest was NOT recomputed. This is a statement about what was obtained, "
                 "not about the record." % (seq, entry.entry_type),
+            )
+        )
+        return result
+    if states_no_count(commitment) and not walk.page_read and walk.status == FAILED:
+        # A malformed page keeps its class. What is wrong with it is not said: that can
+        # be a position in its list, and so a number of identifiers (§6.2y).
+        result.outcome = FAILED
+        result.findings.append(
+            Finding(
+                Kind.INTEGRITY,
+                walk.origin,
+                "a page of an entry set was offered for entry %d, and it is malformed: it has not "
+                "§9.7's members in their shapes" % seq,
+            )
+        )
+        return result
+    if states_no_count(commitment) and walk.page_read:
+        # §9.7 (1.37): one page is enough, whether or not the rest was obtained, and none of
+        # the walk's questions are asked. So what the walk found is left out: it quotes counts.
+        result.outcome = FAILED
+        result.findings.append(
+            Finding(
+                Kind.INTEGRITY,
+                walk.origin,
+                "a page of an entry set was offered for entry %d. It states an entryCount and an "
+                "entrySetHash, and the entry's committed document, at documentVersion 2, states "
+                "neither: the page misstates the commitment it claims to publish (§9.7). Nothing "
+                "was recomputed" % seq,
             )
         )
         return result

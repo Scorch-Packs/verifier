@@ -1503,7 +1503,7 @@ def _check_draw_follower(entry: Entry) -> None:
                 kind,
                 no_set[1] if no_set else "a promotion's entry set",
                 rule,
-                "" if no_set else " — the entry count is in the document",
+                "" if no_set else ", never the entry count",
                 entry.leaf_count,
             )
         )

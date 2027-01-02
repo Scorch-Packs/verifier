@@ -766,11 +766,11 @@ class TestWhatIsShipped(unittest.TestCase):
     def test_the_package_implements_the_document_s_version(self):
         with io.open(os.path.join(ROOT, "SPEC.md"), encoding="utf-8") as handle:
             head = handle.read(300)
-        self.assertIn("**Version:** 1.36.", head)
+        self.assertIn("**Version:** 1.37.", head)
         # 1.22 until the package implemented SPEC 1.23 (the capped supply),
         # and 1.23 until SPEC 1.24 (a draw's ranking and entrant inclusion).
-        self.assertEqual(SPEC_VERSION, "1.36")
-        self.assertEqual(verifier.SPEC_VERSION, "1.36")
+        self.assertEqual(SPEC_VERSION, "1.37")
+        self.assertEqual(verifier.SPEC_VERSION, "1.37")
 
     def test_this_file_is_ascii(self):
         with io.open(os.path.abspath(__file__), "rb") as handle:
