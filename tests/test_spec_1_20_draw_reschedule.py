@@ -704,7 +704,8 @@ class TestTheProse(unittest.TestCase):
 
     def test_the_table_of_versions_has_every_one_newest_first(self):
         rows = re.findall(r"^\| (1\.\d+) \| ", _spec().split("## 0. ", 1)[0], re.M)
-        self.assertEqual(rows, ["1.%d" % n for n in range(34, 0, -1)])
+        # No version 1.35 came before 1.36.
+        self.assertEqual(rows, ["1.36"] + ["1.%d" % n for n in range(34, 0, -1)])
 
 
 class TestSupportIsNotAvailability(unittest.TestCase):
